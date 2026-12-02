@@ -235,6 +235,36 @@ def _names_for(rundir: Path, subjects, table_rows) -> dict:
     return {k: v for k, v in full.items() if k in want}
 
 
+def _trim_families(f, rows: int = 300):
+    """Keep the censuses and the family table whole; cap the per-ORF rows the page draws.
+
+    THE CENSUSES ARE NEVER TRIMMED, and that is the whole shape of this function. Every
+    number the panel reports - the placement shares at both operating points, the shuffled
+    arm, the non-viral arm, the grouping's collapse check - is a count over the ORFs
+    ASKED, and a trimmed census is a count over the ORFs that fitted in a page. That
+    substitution is the one that read a false-call rate of 0.707 where the answer was
+    0.097 on this exact material, so the rows are capped and the counts are not. The page
+    says how many of how many it is showing, and the whole table is a TSV in the run
+    directory.
+    """
+    if not f:
+        return None
+    out = {k: v for k, v in f.items() if k != "orfs"}
+    kept = (f.get("orfs") or [])[:rows]
+    out["orfs"] = [{k: r.get(k) for k in (
+        "orf", "contig", "start", "end", "strand", "aa_len", "partial",
+        "resemblance_family", "evidence", "placed", "role",
+        "family", "family_description", "family_bits_per_pos", "family_evalue",
+        "n_families_gathering", "n_families_evalue", "families",
+        "relative", "relative_title", "relative_role", "relative_evalue",
+        "relative_aln_aa", "relative_pident_aligned", "relative_pident_over_query",
+        "relative_significant")} for r in kept]
+    out["orfs_drawn"] = len(kept)
+    out["orfs_in_file"] = len(f.get("orfs") or [])
+    out["orfs_total"] = f.get("orfs_total")
+    return out
+
+
 def _trim_workup(w):
     """Keep the summary and the rows the page draws, drop the per-ORF payload it does not.
 
@@ -815,6 +845,10 @@ def bundle(rundir: Path, scatter_per_pile: int, table_rows: int, seed: int,
         # Only the accessions the page can actually show. The full map is 14,743 records
         # and two megabytes of page nobody reads; the strains panel and the sampled read
         # table between them name a few hundred.
+        # The resemblance families of the unidentified pile. Absent is a legitimate state:
+        # the remainder panel then reports that pile as a count, a depth and a distance to
+        # nothing, which is what it did before this stage existed.
+        "families": _trim_families(_one(rundir, "family_sort_s*.json")),
         "names": _names_for(rundir, strains_subjects, table),
         "significant_evalue": SIGNIFICANT_EVALUE,
         "ranking": _trim_ranking(load(rundir / "ranking.json"), seed),
@@ -4682,6 +4716,41 @@ function tierCanName(name) { return tierKind(name) === 'names'; }
     p.append(lg);
   })();
 
+  /* WHAT THE UNIDENTIFIED PILE RESEMBLES, one line, here, where its share is quoted.
+     The band above says a fraction of the library assembled and nothing could name it,
+     which is where a reader stops. It is one word over four findings, and the sort is in
+     its own Detail panel; this line says which of the four and how many, or says the
+     stage did not run and what that costs. Both operating points, because the gathering
+     cutoff and the E-value floor are not close together. */
+  (function () {
+    const F = D.families;
+    const line = el('div', 'callout');
+    if (!F) {
+      line.innerHTML = '<b>That pile is not sorted on this page.</b> The family sort ' +
+        'did not run, so the contigs that assembled and could not be identified are ' +
+        'reported here as a share and a depth and nothing else. It needs a Pfam HMM ' +
+        'library and the protein FASTA the viral index was built from.';
+      p.append(line); return;
+    }
+    const c = F.census || {}, ev = c.evidence || {};
+    const asked = c.orfs_asked || 0;
+    const sh = (n) => asked ? pct(n / asked) : '-';
+    line.innerHTML = '<b>' + sh(c.placed) + ' of the ' + (asked).toLocaleString() +
+      ' genes on that pile resemble something.</b>' + cite('families') +
+      ' ' + (ev.both || 0).toLocaleString() + ' have both a named relative and a ' +
+      'curated family, ' + (ev.pairwise || 0).toLocaleString() + ' a relative only, ' +
+      (ev.profile || 0).toLocaleString() + ' a family only, and ' +
+      ((ev.orf_group || 0)).toLocaleString() + ' resemble only other contigs out of ' +
+      'this water. ' + (c.unplaced || 0).toLocaleString() + ' resemble nothing ' +
+      'measured here.' +
+      '<div class="dim">Family placement is ' + pct(c.profile_share_at_gathering) +
+      ' at Pfam&rsquo;s own gathering cutoff and ' + pct(c.profile_share_at_evalue) +
+      ' at the E-value floor: the operating point, not the pile, is most of that ' +
+      'difference. Resembling something is not being named, and neither is novelty.' +
+      '</div>';
+    p.append(line);
+  })();
+
   const note = el('div', 'callout');
   /* The two sentences that remain are about what a SEARCH can establish, which is a
      property of the method and holds on every sample. The three that were here with them
@@ -4695,6 +4764,201 @@ function tierCanName(name) { return tierKind(name) === 'names'; }
     'is already known. It cannot establish novelty, because any search-derived score ' +
     'tracks distance to the database.' + cite('residue');
   p.append(note);
+  app.append(p);
+})();
+
+// ---------- detail: the resemblance families of the unidentified pile
+/* NOT on the front page, and the reason is the same one that keeps the tier
+   reconciliation off it: the front page answers what this water is, and this answers how
+   the pile that could not be named was sorted. It is here because "unidentified" is one
+   word over four findings and a reader who wants to act on one of them needs to see
+   which, with the evidence beside it.
+
+   THE CONTROL TABLE IS FIRST AND THE CALLS ARE SECOND. Every number in the call table is
+   a search result on material selected for being hard to identify by search, so the
+   question a reader has to be able to answer before reading a single call is what the
+   same path does on noise and on real sequence that is not viral. Putting the calls
+   first and the controls in a closed details element would be the layout this repo has
+   had to withdraw claims over: read the control first, because the tell in all three
+   measurements that were publishable-looking and wrong was the control moving with the
+   test. */
+(function () {
+  const F = D.families;
+  const p = panel('Resemblance families among the unidentified contigs',
+    'The contigs that assembled and could not be identified, sorted by what each gene ' +
+    'resembles: a named relative, a curated family, other contigs out of this water, or ' +
+    'nothing measured here. Both arms are searches, so nothing here is a novelty score.' +
+    cite('families'));
+  if (!F) {
+    p.append(el('div', 'absent', 'family_sort_s*.json absent: the stage needs a Pfam ' +
+      'HMM library and the protein FASTA the viral index was built from. Without it the ' +
+      'remainder panel reports this pile as a count, a depth and a distance to nothing.'));
+    app.append(p); return;
+  }
+  const arms = F.arms || {}, c = F.census || {};
+
+  // What each arm reached, which is the cascade's own case for having two of them.
+  (function () {
+    const miss = c.pairwise_misses || 0;
+    const h = el('div', 'verdict');
+    h.innerHTML = '<div class="vmain">The named arm reaches ' +
+      pct(c.pairwise_share) + ' of these genes; the profile places ' +
+      pct(c.rescue_share) + ' of the ' + miss.toLocaleString() + ' it does not.' +
+      '</div><div class="vsub">Two arms because they reach different genes. The ' +
+      'pairwise arm is the only one that returns a name and an identity to it; the ' +
+      'profile arm scores against a family&rsquo;s own variation rather than against one ' +
+      'member of it, which is why it still reads something where pairwise is at ' +
+      'background. Read at the ' + esc(c.reported_operating_point || '?') +
+      ' operating point; the other one is in the table below.</div>';
+    p.append(h);
+  })();
+
+  /* THE CONTROL TABLE. One row per arm, the identical path, so a column that reads the
+     same on the real arm and on the shuffled one is a column that measures nothing. The
+     viral-role column is the one the non-viral arm exists for: Pfam is a cellular
+     resource, so a bacterial gene carrying a helicase domain is a correct call and not a
+     false one, and the quantity that can be false is a claim about a virus particle. */
+  (function () {
+    const sc = el('div', 'scroll');
+    const tb = el('table');
+    tb.innerHTML = '<thead><tr><th>arm</th><th>what it says</th><th>genes</th>' +
+      '<th>named relative</th><th>family, gathering</th><th>family, E-value</th>' +
+      '<th>viral role</th><th>mutual groups</th></tr></thead>';
+    const body = el('tbody');
+    const WHAT = {
+      real: 'the pile itself',
+      shuffled: 'the path on sequence carrying no information',
+      nonviral: 'the path on real sequence for the wrong reason',
+    };
+    ['real', 'shuffled', 'nonviral'].forEach(k => {
+      const a = arms[k];
+      const tr = el('tr');
+      if (!a || a.not_run) {
+        tr.innerHTML = '<td>' + esc(k) + '</td><td class="dim" style="white-space:normal;'
+          + 'text-align:left;max-width:40ch">' + esc(WHAT[k]) + '</td>' +
+          '<td colspan="6" class="absent" style="white-space:normal;text-align:left">' +
+          esc((a && a.not_run) || 'not in this run') + '</td>';
+        body.append(tr); return;
+      }
+      const ac = a.census || {}, g = a.groups || {};
+      tr.innerHTML = '<td>' + esc(k) + '</td><td class="dim" style="white-space:normal;' +
+        'text-align:left;max-width:40ch">' + esc(WHAT[k]) + '</td>' +
+        '<td class="mono">' + (ac.orfs_asked || 0).toLocaleString() + '</td>' +
+        '<td class="mono">' + pct(ac.pairwise_share) + '</td>' +
+        '<td class="mono">' + pct(ac.profile_share_at_gathering) + '</td>' +
+        '<td class="mono">' + pct(ac.profile_share_at_evalue) + '</td>' +
+        '<td class="mono">' + pct(ac.viral_role_share) + '</td>' +
+        '<td class="mono">' + (g.n_groups == null ? '-' : g.n_groups) + '</td>';
+      body.append(tr);
+    });
+    tb.append(body); sc.append(tb); p.append(sc);
+    const g = (arms.real || {}).groups || {};
+    p.append(el('p', 'rule', esc(
+      'Mutual grouping: ' + (g.n_groups || 0) + ' groups over ' +
+      (g.orfs_in_a_group || 0) + ' of the ' + (g.orfs_offered || 0) +
+      ' genes no reference placed, largest group ' + (g.largest_group || 0) +
+      ' genes (' + (g.largest_group_share_of_grouped == null ? '-' :
+        (100 * g.largest_group_share_of_grouped).toFixed(1) + '%') +
+      ' of the grouped ones). ' + (g.collapse_reading || ''))));
+  })();
+
+  // The families themselves, largest first. `kind` is which arm named the family, which
+  // is the difference between "this is a Pfam family" and "this is whatever the nearest
+  // relative was called".
+  (function () {
+    const fams = (F.families || []).slice(0, 60);
+    if (!fams.length) {
+      p.append(el('div', 'absent', 'the sort produced no families, which is a ' +
+        'measurement and not an absence: every gene asked is in the call table below ' +
+        'with nothing found.'));
+      return;
+    }
+    const sc = el('div', 'scroll');
+    const tb = el('table');
+    tb.innerHTML = '<thead><tr><th>resemblance family</th><th>by</th><th>genes</th>' +
+      '<th>contigs</th><th>role</th><th>what it is</th></tr></thead>';
+    const body = el('tbody');
+    const KIND = {pfam: 'a curated family', relative: 'the nearest relative',
+                  group: 'other contigs here', unplaced: 'nothing'};
+    fams.forEach(f => {
+      const roles = Object.keys(f.roles || {}).sort(
+        (a, b) => f.roles[b] - f.roles[a]).slice(0, 2).join(', ');
+      const tr = el('tr');
+      tr.innerHTML = '<td class="mono">' + esc(f.resemblance_family) + '</td><td>' +
+        esc(KIND[f.kind] || f.kind) + '</td><td class="mono">' + f.orfs +
+        '</td><td class="mono">' + f.contigs + '</td><td>' + esc(roles) +
+        '</td><td class="dim" style="white-space:normal;text-align:left;max-width:40ch">' +
+        esc(f.description || '') + '</td>';
+      body.append(tr);
+    });
+    tb.append(body); sc.append(tb); p.append(sc);
+    if ((F.families || []).length > fams.length) {
+      p.append(el('p', 'note', 'Showing the ' + fams.length + ' largest of ' +
+        (F.families || []).length + ' families. The whole set is in the run directory.'));
+    }
+  })();
+
+  /* THE PER-ORF CALL TABLE. A row per gene with both identities named, because the
+     aligned-span identity is what every search reports and is not a distance: two
+     proteins sharing one conserved motif align over that motif and read 100% there. The
+     graded family list is here too, since more than one family is hit routinely and a
+     single call would lose that - two families of one clan on one gene is the curators'
+     own statement that they are related below the identity floor, which is the regime
+     this whole pile sits in. */
+  (function () {
+    const rows = F.orfs || [];
+    const d = el('details');
+    d.append(el('summary', null, 'the per-gene call table, ' + rows.length +
+      ' of ' + (F.orfs_total || rows.length) + ' rows'));
+    const sc = el('div', 'scroll');
+    const tb = el('table');
+    tb.innerHTML = '<thead><tr><th>gene</th><th>aa</th><th>resemblance family</th>' +
+      '<th>by</th><th>role</th><th>families hit</th><th>nearest relative</th>' +
+      '<th>identity, aligned</th><th>identity, over gene</th></tr></thead>';
+    const body = el('tbody');
+    rows.forEach(r => {
+      const grad = (r.families || []).map(x => x.family + ' ' + x.bits_per_pos).join(', ');
+      const tr = el('tr');
+      tr.innerHTML = '<td class="mono">' + esc(r.orf) + '</td>' +
+        '<td class="mono">' + (r.aa_len == null ? '-' : r.aa_len) + '</td>' +
+        '<td class="mono">' + esc(r.resemblance_family || 'unplaced') + '</td>' +
+        '<td>' + esc(r.evidence || '-') + '</td>' +
+        '<td>' + esc(r.role || '<span class="dim">not called</span>') + '</td>' +
+        '<td class="dim mono" title="' + esc(grad) + '">' +
+        (r.n_families_gathering == null ? '-' : r.n_families_gathering) + ' / ' +
+        (r.n_families_evalue == null ? '-' : r.n_families_evalue) + '</td>' +
+        '<td class="dim" style="white-space:normal;text-align:left;max-width:30ch">' +
+        esc(r.relative_title || r.relative || '') + '</td>' +
+        '<td class="mono">' + (r.relative_pident_aligned == null ? '-' :
+          r.relative_pident_aligned + '%') + '</td>' +
+        '<td class="mono">' + (r.relative_pident_over_query == null ? '-' :
+          r.relative_pident_over_query + '%') + '</td>';
+      body.append(tr);
+    });
+    tb.append(body); sc.append(tb); d.append(sc);
+    d.append(el('p', 'note', esc('"families hit" is how many families the gene hit at ' +
+      'the gathering cutoff and at the E-value floor, in that order; hover for the ' +
+      'graded list with bits per model position. The whole table, every gene asked, is ' +
+      ((F.table || {}).path || 'the run directory family call table') + '.')));
+    p.append(d);
+  })();
+
+  // The bias block, from the stage's own output rather than written here, so a claim
+  // about what these numbers lean towards is wrong in exactly one place.
+  (function () {
+    const b = F.bias || {};
+    const keys = Object.keys(b);
+    if (!keys.length) return;
+    const d = el('details');
+    d.append(el('summary', null, 'which way each of these numbers leans, and the ' +
+      'control that removes it'));
+    const ul = el('ul', 'note');
+    keys.forEach(k => {
+      ul.append(el('li', null, '<b>' + esc(k.replace(/_/g, ' ')) + '.</b> ' + esc(b[k])));
+    });
+    d.append(ul); p.append(d);
+  })();
+
   app.append(p);
 })();
 

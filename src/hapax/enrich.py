@@ -1,6 +1,8 @@
-"""The three enrichment stages, run by the package. PLAN.md step 6.
+"""The enrichment stages, run by the package. PLAN.md step 6, plus the family sort.
 
-WHAT THESE ARE, AND WHY THEY ARE NOT THE OTHER THREE. Writing the registry's declarations
+WHAT THESE ARE, AND WHY THEY ARE NOT THE OTHER THREE. (Three when this was written; the
+family sort was added to the same list because it refuses in the same way and for the same
+kind of reason - a database the cascade does not need.) Writing the registry's declarations
 down found six files the report reads that no stage wrote. Three of them -
 `public_health_profile_s*.json`, `known_strain_divergence_s*.json`, `ranking.json` - were
 sections rendering a census of an absent file, and are ordinary stages now: on real water
@@ -136,6 +138,51 @@ def enrich(cfg: Config, out: Path, repo: Path, seed: int,
         records.append({"stage": "architecture", "status": "skipped",
                         "reason": "it reads the per-gene workup, which this run has not "
                                   "produced"})
+
+    # THE FAMILY SORT. It is here rather than in the driver for the same reason the other
+    # three are: it needs databases the cascade does not, so a run without them is a
+    # legitimate run of a tool whose job is the cascade and the absence is RECORDED
+    # instead of raised.
+    #
+    # It reads the UNIDENTIFIED pile and not the assembly. That is the whole point of the
+    # stage - the contigs that assembled and could not be identified are what it sorts -
+    # and passing `assembly` here would hand it the identified contigs too, which would
+    # read as a far higher placement rate for a reason that is a property of the input.
+    # Same shape as the `strains`/`taxa` filename confusion above, so it is named here.
+    unidentified = None
+    if prepared.exists():
+        unidentified = json.loads(prepared.read_text()).get("unidentified_contigs")
+    nonviral = cfg.databases.get("nonviral_control")
+    if not (pfam and cfg.databases.get("protein_fasta")):
+        records.append({
+            "stage": "families", "status": "skipped",
+            "reason": "the family sort needs a Pfam HMM library and the protein FASTA "
+                      "the viral index was built from; pfam or protein_fasta is not "
+                      "named under [databases]. It searches the FASTA rather than the "
+                      ".dmnd because its pairwise arm needs each subject's published "
+                      "title, which an index does not carry."})
+    elif not unidentified:
+        records.append({
+            "stage": "families", "status": "skipped",
+            "reason": "prepared.json names no unidentified_contigs, so there is no pile "
+                      "to sort. Sorting the whole assembly instead would report a "
+                      "placement rate that is a property of the input."})
+    else:
+        records.append(_attempt(
+            repo, "family_sort.py", ["--seed", seed,
+             "--contigs", unidentified,
+             "--pfam", pfam,
+             "--viral-proteins", cfg.databases["protein_fasta"],
+             # Passed only where the config states it. A default here would be a control
+             # whose answer is a property of whatever file was lying around, and the
+             # script records the arm as not run with the reason when it is absent.
+             *(["--nonviral", nonviral] if nonviral else []),
+             "--threads", cfg.threads,
+             "--work", out / "work" / "family_sort",
+             "--table", out / f"family_calls_s{seed}.tsv",
+             "--out", out / f"family_sort_s{seed}.json"],
+            "families",
+            [str(unidentified), str(pfam), str(cfg.databases["protein_fasta"])]))
 
     # The name map reads the FASTA the protein index was BUILT FROM, not the index: a
     # second source for the same names could disagree with the index the search used, and

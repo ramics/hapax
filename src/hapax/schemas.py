@@ -109,6 +109,39 @@ SCHEMAS: dict[str, dict] = {
     },
     "workup": {"type": "object", "minProperties": 1},
     "architecture": {"type": "object", "minProperties": 1},
+    "families": {
+        "type": "object",
+        # `census`, `controls`, `bias` and `operating_points` are all four required, and
+        # each for its own reason in CLAUDE.md. A placement share without its operating
+        # point is unreadable, because the gathering cutoff and an E-value floor are not
+        # close together. A field without its null does not say what it reads on sequence
+        # carrying no information, and a null is not a bias statement: the shuffled arm
+        # cannot say what the path reads on REAL sequence for the wrong reason, which is
+        # what the non-viral arm and the `bias` block are for. `census` may describe a
+        # pile where nothing was placed - that is a legitimate measurement - so what is
+        # required is the census itself, not a non-zero count in it.
+        "required": ["census", "controls", "bias", "operating_points", "atlas",
+                     "pairwise_reference", "families", "orfs"],
+        "properties": {
+            "census": {"type": "object", "required": ["orfs_asked"],
+                       "properties": {"orfs_asked": {"type": "integer", "minimum": 1}}},
+            "controls": NONEMPTY_OBJECT,
+            "bias": NONEMPTY_OBJECT,
+            "operating_points": NONEMPTY_OBJECT,
+            # The atlas identity, because "hits no family" always means "no family in
+            # this atlas" and a run whose page does not carry which atlas it consulted
+            # cannot be compared with another one.
+            "atlas": {"type": "object", "required": ["sha256_16", "engine"]},
+            "pairwise_reference": {"type": "object",
+                                   "required": ["sequences", "engine"]},
+            "families": {"type": "array"},
+            "orfs": {"type": "array"},
+        },
+    },
+    # The per-ORF call table is a TSV, so the report checks that it is not empty rather
+    # than validating it: the contract it has to meet is one row per ORF asked, which is
+    # a property of how it was built and is asserted in tests/test_family_sort.py.
+    "family_calls": {},
     "names": {"type": "object", "required": ["names"],
               # `names` may be empty: a run whose subjects are all unnamed in the source
               # FASTA has nothing to map, and that is a measured absence rather than a

@@ -195,7 +195,18 @@ def test_the_enrichments_are_optional_and_the_measurements_are_not():
     optional = {out.filename for s in R.stages.values() for out in s.outputs
                 if out.optional}
     assert optional == {"divergent_contig_workup_s{seed}.json", "architecture_s{seed}.json",
-                        "subject_names.json"}, sorted(optional)
+                        "subject_names.json",
+                        # The family sort is on the enrichment side of the line on
+                        # purpose, and this is the decision rather than a note about it.
+                        # It needs a Pfam HMM library and the protein FASTA the viral
+                        # index was built from, so calling it a measurement would make
+                        # every run without those two refuse to produce a page at all -
+                        # which is the failure the optional/required split exists to
+                        # prevent in the other direction. The remainder panel renders
+                        # without it and says what that costs: the unidentified pile
+                        # reported as a count, a depth and a distance to nothing.
+                        "family_sort_s{seed}.json", "family_calls_s{seed}.tsv"
+                        }, sorted(optional)
     required_sections = {out.filename for s in R.stages.values() for out in s.outputs
                          if out.section and not out.optional}
     for f in ("public_health_profile_s{seed}.json",

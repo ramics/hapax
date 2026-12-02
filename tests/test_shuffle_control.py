@@ -80,6 +80,14 @@ IMPORTERS = {
     ("reach_queries.py", "load_shuffle"): ("loads holdout_run.dinuc_shuffle by file path, "
                                            "because experiments/ is not a package; "
                                            "publishes results/reach/"),
+    # Implements no shuffle: it calls shuffle_control.shuffle_arm once per contig so that
+    # a walk that dead-ends can be caught and COUNTED by the caller, which the shared
+    # module's docstring requires a caller that must continue to do in its own code. The
+    # delegation is asserted in tests/test_family_sort.py rather than taken on trust
+    # here, so this entry cannot become a licence to re-type a walk under this name.
+    ("family_sort.py", "shuffle_arm_counting_refusals"):
+        ("wraps shuffle_control.shuffle_arm per contig to count the refusals the shared "
+         "module raises on purpose; publishes results/family_sort/"),
 }
 
 CANONICAL = "shuffle_control.py"
