@@ -729,6 +729,9 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | Host confidence maxes at 0.40 over 41,829 subjects | `results/full_residue_search/` |
 | Below ~3.8% divergence every assembler fuses lineages; MEGAHIT separates from ~5% | `results/pair_ladder/` |
 | Blocks are contiguous: overdispersion 1.57×/1.43×, design effect applied | `results/block_position_bias/` |
+| 81.74% of the genes on unidentified contigs land in a curated Pfam family at the gathering cutoff; 86.63% at E<1e-3, where the shuffled null goes 0.00% -> 3.32% | `results/family_sort/` |
+| The profile rescues 81.49% of what pairwise misses on real contigs, against 83.5% predicted on surrogate relatives | `results/family_sort/` |
+| 3 of 2,722 unidentified-contig genes carry a viral structural role; the largest block is 435 ribosomal-protein genes | `results/family_sort/` |
 | Which committed claims rest on a null that did not shuffle, and which way it points | `results/fail_loudly_audit/SHUFFLES.md` |
 
 ---
