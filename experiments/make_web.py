@@ -4735,6 +4735,20 @@ function tierCanName(name) { return tierKind(name) === 'names'; }
     const c = F.census || {}, ev = c.evidence || {};
     const asked = c.orfs_asked || 0;
     const sh = (n) => asked ? pct(n / asked) : '-';
+    /* NO GENE TO SORT IS A MEASUREMENT AND NOT AN ABSENCE. A pile of short contigs can
+       carry no open reading frame long enough to score at the stage's residue floor, and
+       printing "- of the 0 genes resemble something" would read as a broken panel. The
+       floor is an operating point, so it is named: the reader can see that the answer is
+       about the length of these contigs and not about what is in them. */
+    if (!asked) {
+      const fl = ((F.parameters || {}).min_aa);
+      line.innerHTML = '<b>No gene on that pile was long enough to sort.</b>' +
+        cite('families') + ' The sort ran and found no open reading frame of ' +
+        (fl == null ? 'the configured minimum' : fl + ' residues') + ' or more on the ' +
+        (((F.parameters || {}).contigs_scored) || 0).toLocaleString() + ' contigs it was ' +
+        'given, which is a fact about their length rather than about what is on them.';
+      p.append(line); return;
+    }
     line.innerHTML = '<b>' + sh(c.placed) + ' of the ' + (asked).toLocaleString() +
       ' genes on that pile resemble something.</b>' + cite('families') +
       ' ' + (ev.both || 0).toLocaleString() + ' have both a named relative and a ' +
@@ -4852,14 +4866,31 @@ function tierCanName(name) { return tierKind(name) === 'names'; }
       body.append(tr);
     });
     tb.append(body); sc.append(tb); p.append(sc);
+    /* THE GROUPING HAS THREE STATES AND THEY MUST NOT READ ALIKE: it did not run, it
+       ran and nothing grouped, or it ran and something did. The one sentence that
+       covered all three printed "0 groups over 0 of the 5 genes, largest group 0 genes
+       (- of the grouped ones)", which is the shape of a broken panel and was in fact a
+       true and ordinary answer. Nothing grouping is the expected result on a small pile:
+       it says no two of those genes reached each other. */
     const g = (arms.real || {}).groups || {};
-    p.append(el('p', 'rule', esc(
-      'Mutual grouping: ' + (g.n_groups || 0) + ' groups over ' +
-      (g.orfs_in_a_group || 0) + ' of the ' + (g.orfs_offered || 0) +
-      ' genes no reference placed, largest group ' + (g.largest_group || 0) +
-      ' genes (' + (g.largest_group_share_of_grouped == null ? '-' :
-        (100 * g.largest_group_share_of_grouped).toFixed(1) + '%') +
-      ' of the grouped ones). ' + (g.collapse_reading || ''))));
+    const offered = (g.orfs_offered || 0).toLocaleString();
+    let gline;
+    if (g.not_run) {
+      gline = 'Mutual grouping did not run on the ' + offered + ' genes no reference ' +
+        'placed: ' + g.not_run;
+    } else if (!g.n_groups) {
+      gline = 'Mutual grouping: no two of the ' + offered + ' genes no reference placed ' +
+        'reached each other at the grouping threshold, so none of them is the same ' +
+        'unknown thing as another. That is a measurement, not an absence.';
+    } else {
+      gline = 'Mutual grouping: ' + g.n_groups + ' groups over ' +
+        (g.orfs_in_a_group || 0).toLocaleString() + ' of the ' + offered +
+        ' genes no reference placed, largest group ' + (g.largest_group || 0) +
+        ' genes (' + (g.largest_group_share_of_grouped == null ? 'share not reported' :
+          (100 * g.largest_group_share_of_grouped).toFixed(1) + '% of the grouped ones') +
+        '). ' + (g.collapse_reading || '');
+    }
+    p.append(el('p', 'rule', esc(gline)));
   })();
 
   // The families themselves, largest first. `kind` is which arm named the family, which
@@ -4923,7 +4954,11 @@ function tierCanName(name) { return tierKind(name) === 'names'; }
         '<td class="mono">' + (r.aa_len == null ? '-' : r.aa_len) + '</td>' +
         '<td class="mono">' + esc(r.resemblance_family || 'unplaced') + '</td>' +
         '<td>' + esc(r.evidence || '-') + '</td>' +
-        '<td>' + esc(r.role || '<span class="dim">not called</span>') + '</td>' +
+        // esc() AROUND THE FALLBACK PRINTED ITS OWN MARKUP AS TEXT, which is what a
+        // reader saw: the literal string <span class="dim">not called</span> in the role
+        // column of every gene whose family name carries no role. The value is escaped
+        // and the fallback is markup, so they cannot share one expression.
+        '<td>' + (r.role ? esc(r.role) : '<span class="dim">not called</span>') + '</td>' +
         '<td class="dim mono" title="' + esc(grad) + '">' +
         (r.n_families_gathering == null ? '-' : r.n_families_gathering) + ' / ' +
         (r.n_families_evalue == null ? '-' : r.n_families_evalue) + '</td>' +

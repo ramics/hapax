@@ -564,6 +564,47 @@ def test_an_empty_selection_is_a_property_of_the_arguments_and_says_so(tmp_path,
 # ------------------------------------------------------------- the output meets its contract
 
 
+def test_a_pile_with_no_callable_gene_is_a_census_and_not_a_refusal(tmp_path, fixture):
+    """Zero genes asked is a measurement, and the report must still build.
+
+    THIS TEST EXISTS BECAUSE THE SCHEMA SAID OTHERWISE AND THE END-TO-END FIXTURE CAUGHT
+    IT. The schema's own comment said what the rule is - what is required is the census,
+    not a non-zero count in it - and the line under it required at least one gene anyway.
+    The CI fixture's unidentified pile is short contigs with no open reading frame over
+    the residue floor, so the stage wrote a correct census of nothing and the report
+    refused the whole page over it. A reader of their own water would have been told a
+    section was missing when what was missing was a gene over 60 residues.
+
+    So: short contigs in, a census out, and the census meets the contract.
+    """
+    from hapax.schemas import validate
+
+    short = tmp_path / "short.fa"
+    short.write_text(">s1\n" + "ACGTTCAGGATCAACGTAACGT" * 6 + "\n"
+                     ">s2\n" + "TTGACCAGTTCAGGATCAACGT" * 6 + "\n")
+    out = tmp_path / "o.json"
+    proc = subprocess.run(
+        [sys.executable, "-I", str(ROOT / "experiments/family_sort.py"),
+         "--contigs", str(short), "--pfam", str(fixture["atlas"]),
+         "--viral-proteins", str(fixture["ref"]), "--min-aa", "60", "--threads", "1",
+         "--work", str(tmp_path / "w"), "--out", str(out),
+         "--table", str(tmp_path / "t.tsv")],
+        cwd=ROOT, capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stderr[-3000:]
+    doc = json.loads(out.read_text())
+    assert doc["census"]["orfs_asked"] == 0, doc["census"]
+    assert doc["census"]["placed"] == 0 and doc["census"]["unplaced"] == 0
+    assert doc["orfs"] == [] and doc["families"] == []
+    assert not validate("families", doc), validate("families", doc)
+    # The table is a header and no rows, which is the explicit census of nothing: an
+    # absent file and a file saying nothing was found must not be the same thing.
+    lines = (tmp_path / "t.tsv").read_text().strip().splitlines()
+    assert lines == ["\t".join(family_sort.TABLE_COLUMNS)], lines
+    # And the page has the floor to name, so it can say the answer is about length.
+    assert doc["parameters"]["min_aa"] == 60
+    assert doc["parameters"]["contigs_scored"] == 2
+
+
 def test_the_output_meets_the_report_contract(fixture):
     """The schema the report validates this against, checked here too.
 

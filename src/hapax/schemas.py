@@ -123,8 +123,25 @@ SCHEMAS: dict[str, dict] = {
         "required": ["census", "controls", "bias", "operating_points", "atlas",
                      "pairwise_reference", "families", "orfs"],
         "properties": {
-            "census": {"type": "object", "required": ["orfs_asked"],
-                       "properties": {"orfs_asked": {"type": "integer", "minimum": 1}}},
+            # ZERO GENES ASKED IS A MEASUREMENT, AND REQUIRING ONE WAS A BUG THE
+            # END-TO-END FIXTURE CAUGHT. The comment above this schema already said what
+            # the rule is - what is required is the census, not a non-zero count in it -
+            # and the line below it required `minimum: 1` anyway. The fixture's
+            # unidentified pile holds contigs with no open reading frame long enough to
+            # score at the stage's residue floor, which is a true statement about a pile
+            # of short contigs and an operating point of the stage. With the minimum at 1
+            # the report refused the whole page over it, and a reader of their own water
+            # would have been told a section was missing when what was missing was a gene
+            # over 60 residues. So the keys the panel reads are required and the counts
+            # may be zero; a stage that genuinely did not run has no file at all, which
+            # is the case the optional declaration already covers.
+            "census": {"type": "object",
+                       "required": ["orfs_asked", "placed", "unplaced", "evidence",
+                                    "profile_share_at_gathering",
+                                    "profile_share_at_evalue"],
+                       "properties": {"orfs_asked": {"type": "integer", "minimum": 0},
+                                      "placed": {"type": "integer", "minimum": 0},
+                                      "unplaced": {"type": "integer", "minimum": 0}}},
             "controls": NONEMPTY_OBJECT,
             "bias": NONEMPTY_OBJECT,
             "operating_points": NONEMPTY_OBJECT,
