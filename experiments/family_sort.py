@@ -257,33 +257,41 @@ def pairwise(queries: dict[str, str], reference: dict[str, dict], threads: int,
     if qs and len(block):
         for hits in pyhmmer.phmmer(qs, block, cpus=threads, E=evalue):
             qname = _txt(hits.query.name)
+            # THE HIGHEST-SCORING INCLUDED HIT, FOUND BY LOOKING, not the first row in the
+            # list. hmmer does sort its hits, so taking the first would normally be the
+            # same answer -- but "normally" is how a tie broken by array order came to
+            # inflate a control in the sibling repository, and one pass over the included
+            # hits costs nothing next to the search that produced them.
+            top = None
             for h in hits:
-                if not h.included:
-                    continue
-                d = h.best_domain
-                al = d.alignment
-                tgt, hmm = al.target_sequence, al.hmm_sequence
-                matches = sum(1 for a, b in zip(hmm, tgt)
-                              if a != "-" and b != "-" and a.upper() == b.upper())
-                cols = sum(1 for a, b in zip(hmm, tgt) if a != "-" and b != "-")
-                qlen = len(queries[qname])
-                subject = _txt(h.name)
-                row = {
-                    "subject": subject,
-                    "title": (reference.get(subject, {}).get("title") or "")[:200],
-                    "bits": round(float(h.score), 1),
-                    "evalue": float(h.evalue),
-                    "aln_aa": int(cols),
-                    "pident_aligned": round(100.0 * matches / cols, 1) if cols else None,
-                    "pident_over_query": round(100.0 * matches / qlen, 1) if qlen else None,
-                }
-                row["role"] = gene_role(row["title"])
-                row["significant"] = bool(row["evalue"] < evalue
-                                          and row["aln_aa"] >= MIN_ALN_AA)
-                prev = best.get(qname)
-                if prev is None or row["bits"] > prev["bits"]:
-                    best[qname] = row
-                break  # phmmer returns hits best-first; the rest are not the relative
+                if h.included and (top is None or float(h.score) > float(top.score)):
+                    top = h
+            if top is None:
+                continue
+            al = top.best_domain.alignment
+            tgt, hmm = al.target_sequence, al.hmm_sequence
+            matches = sum(1 for a, b in zip(hmm, tgt)
+                          if a != "-" and b != "-" and a.upper() == b.upper())
+            cols = sum(1 for a, b in zip(hmm, tgt) if a != "-" and b != "-")
+            qlen = len(queries[qname])
+            subject = _txt(top.name)
+            row = {
+                "subject": subject,
+                "title": (reference.get(subject, {}).get("title") or "")[:200],
+                "bits": round(float(top.score), 1),
+                "evalue": float(top.evalue),
+                "aln_aa": int(cols),
+                "pident_aligned": round(100.0 * matches / cols, 1) if cols else None,
+                "pident_over_query": round(100.0 * matches / qlen, 1) if qlen else None,
+                # How many subjects cleared the floor at all. A gene with one hit and a
+                # gene with four hundred are different findings, and the identity of the
+                # best of four hundred is a statement about a well-sampled family.
+                "subjects_at_this_floor": sum(1 for h in hits if h.included),
+            }
+            row["role"] = gene_role(row["title"])
+            row["significant"] = bool(row["evalue"] < evalue
+                                      and row["aln_aa"] >= MIN_ALN_AA)
+            best[qname] = row
     return {"best": best, "seconds": round(time.time() - t0, 1),
             "reference_sequences": len(block)}
 
@@ -613,11 +621,21 @@ def families_table(rows: list[dict]) -> list[dict]:
     acc: dict[str, dict] = {}
     for r in rows:
         key = r["resemblance_family"] or "unplaced"
+        # WHAT THE FAMILY IS, OR NOTHING. A row carries `relative_title` whenever the
+        # pairwise arm returned anything at all, including a hit that did not clear the
+        # floor, so reading it unconditionally would caption the UNPLACED bucket and the
+        # mutual-resemblance groups with the name of a virus nothing was placed against.
+        # That is the one caption on this table a reader would act on.
+        if r.get("family_description"):
+            desc = r["family_description"]
+        elif r["evidence"] in ("pairwise", "both"):
+            desc = r.get("relative_title")
+        else:
+            desc = None
         rec = acc.setdefault(key, {"resemblance_family": key, "orfs": 0,
                                    "contigs": set(), "roles": collections.Counter(),
                                    "evidence": collections.Counter(),
-                                   "description": r.get("family_description")
-                                   or r.get("relative_title")})
+                                   "description": desc})
         rec["orfs"] += 1
         rec["contigs"].add(r["contig"])
         rec["roles"][r["role"] or "not called"] += 1
@@ -699,7 +717,26 @@ def run_arm(name: str, seqs: dict[str, str], args, reference: dict, point: str) 
             graded_count(prof["hits"], "evalue", o["orf"]),
             point))
     unplaced = {r["orf"]: queries[r["orf"]] for r in rows if not r["placed"]}
-    groups = mutual_groups(unplaced, args.threads, args.group_evalue)
+    # ALL-AGAINST-ALL IS QUADRATIC, so the size it was run at is an operating point and
+    # not running it is a state the output has to be able to report. Above the cap the
+    # grouping is recorded as not run WITH the count, rather than started and left to
+    # run for hours on a pile nobody chose to group: a run directory holding no groups
+    # because the step was skipped and one holding no groups because nothing grouped are
+    # otherwise the same directory.
+    if len(unplaced) > args.group_max:
+        groups = {
+            "groups": {}, "n_groups": None, "orfs_offered": len(unplaced),
+            "orfs_in_a_group": None, "largest_group": None,
+            "largest_group_share_of_grouped": None, "size_histogram": {},
+            "mutual_pairs": None, "directed_pairs": None, "seconds": 0.0,
+            "not_run": f"{len(unplaced)} unplaced genes is above --group-max "
+                       f"({args.group_max}); the grouping is all-against-all and so "
+                       f"quadratic in this count. Raise the cap on purpose or narrow "
+                       f"the pile with --min-contig-nt.",
+            "collapse_reading": "not run, so there is no collapse to read",
+        }
+    else:
+        groups = mutual_groups(unplaced, args.threads, args.group_evalue)
     label = {}
     for i, (_root, members) in enumerate(
             sorted(groups["groups"].items(), key=lambda kv: (-len(kv[1]), kv[0])), start=1):
@@ -745,6 +782,11 @@ def main() -> None:
     ap.add_argument("--profile-evalue", type=float, default=1e-3)
     ap.add_argument("--pairwise-evalue", type=float, default=1e-3)
     ap.add_argument("--group-evalue", type=float, default=1e-5)
+    ap.add_argument("--group-max", type=int, default=5000,
+                    help="the largest unplaced pile the all-against-all grouping will "
+                         "run on. Above it the grouping is recorded as not run with the "
+                         "count, because it is quadratic and a skipped step must not "
+                         "look like a step that found nothing.")
     ap.add_argument("--max-families", type=int, default=5)
     ap.add_argument("--report-at", choices=("gathering", "evalue"), default="gathering",
                     help="which operating point the single `resemblance_family` column "
@@ -853,6 +895,7 @@ def main() -> None:
             "profile_evalue": args.profile_evalue,
             "pairwise_evalue": args.pairwise_evalue,
             "group_evalue": args.group_evalue,
+            "group_max": args.group_max,
             "min_aln_aa": MIN_ALN_AA,
             "why_both_profile_points": ("the choice dominates the answer. Every profile "
                                         "count in this file is given at both, and the "

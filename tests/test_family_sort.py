@@ -375,6 +375,43 @@ def test_the_unplaced_bucket_is_a_row_in_the_family_table(fixture):
     assert "unplaced" in fams, sorted(fams)
     assert fams["unplaced"]["orfs"] >= 1
     assert fams["unplaced"]["kind"] == "unplaced"
+    # AND IT CARRIES NO CAPTION. A row holds `relative_title` whenever the pairwise arm
+    # returned anything at all, a hit below the floor included, so reading it
+    # unconditionally would caption the unplaced bucket and the mutual-resemblance groups
+    # with the name of a virus nothing was placed against - the one caption on this table
+    # a reader would act on.
+    assert fams["unplaced"]["description"] is None, fams["unplaced"]
+    for key, f in fams.items():
+        if key.startswith("group:"):
+            assert f["description"] is None, f
+
+
+def test_a_pile_too_large_to_group_says_so_rather_than_reporting_no_groups(
+        tmp_path, fixture):
+    """A skipped step and a step that found nothing must not be the same output.
+
+    The grouping is all-against-all and so quadratic in the unplaced count, which makes
+    the size it ran at an operating point. Run here with the cap at zero: the output has
+    to say the grouping did not run, and the unplaced genes have to stay unplaced rather
+    than acquiring a group that was never computed.
+    """
+    out = tmp_path / "o.json"
+    proc = subprocess.run(
+        [sys.executable, "-I", str(ROOT / "experiments/family_sort.py"),
+         "--contigs", str(fixture["contigs"]), "--pfam", str(fixture["atlas"]),
+         "--viral-proteins", str(fixture["ref"]), "--group-max", "0",
+         "--threads", "1", "--work", str(tmp_path / "w"), "--out", str(out),
+         "--table", str(tmp_path / "t.tsv")],
+        cwd=ROOT, capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stderr[-3000:]
+    doc = json.loads(out.read_text())
+    g = doc["arms"]["real"]["groups"]
+    assert "not_run" in g and "quadratic" in g["not_run"], g
+    assert g["n_groups"] is None and g["orfs_offered"] >= 1, g
+    rows = longest_per_contig(doc)
+    assert rows["ctg_orphan_a"]["resemblance_family"] is None
+    assert rows["ctg_orphan_a"]["evidence"] == "none"
+    assert doc["operating_points"]["group_max"] == 0
 
 
 # ---------------------------------------------------------------------------- the grading
