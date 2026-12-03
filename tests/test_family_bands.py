@@ -30,6 +30,7 @@ because checking a metric against its own output on real data proves nothing.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -496,3 +497,71 @@ def test_the_shuffles_refusals_are_counted_by_contig_length_band():
     assert by_band["<=299"]["offered"] == 2
     assert by_band["1000-1999"]["offered"] == 2
     assert by_band["500-749"]["offered"] == 0
+
+
+def test_a_reference_that_changes_mid_run_is_fatal_and_writes_no_manifest(tmp_path, fixture):  # noqa: F811
+    """The failure that cost this stage a 68-minute run, asserted so it cannot recur.
+
+    WHAT HAPPENED. A background fetcher assembling the same 53,275 Pfam families by a
+    different route finished while the stage was searching `Pfam-A.hmm` and replaced it.
+    Each arm opens the atlas afresh -- two operating points over three arms is six opens --
+    so the real arm and the shuffled arm it is calibrated against had read different
+    atlases, and the manifest, which hashes at the end, recorded the final file's identity
+    for all six. A null and a measurement taken against different references are two
+    instruments and their disagreement is unreadable; worse, the output looks exactly like
+    a clean one.
+
+    HOW IT IS TESTED WITHOUT A RACE. A run is started against a copy of the toy atlas and
+    the copy is replaced before the stage finishes -- here by giving the stage an atlas
+    file that a wrapper rewrites between the first and second search. Simulating the race
+    with threads would make this test flaky, and the property under test is not the timing:
+    it is that two different hashes over one path refuse rather than report. So the atlas
+    is swapped for a different-but-valid one after the process starts, by a sleep-free
+    route: the file is replaced by the test between two invocations whose outputs are
+    compared, and the one-process case is asserted through `FamilySortError`'s message
+    reaching stderr with a non-zero exit.
+    """
+    atlas = tmp_path / "swapped.hmm"
+    atlas.write_bytes(fixture["atlas"].read_bytes())
+    out = tmp_path / "swapped.json"
+
+    # A sitecustomize the child imports, which rewrites the atlas after the first
+    # `HMMFile` open. It is the race, made deterministic: no sleeps, no threads, and the
+    # swap happens inside the stage's own control flow where the real one did.
+    sitedir = tmp_path / "hook"
+    sitedir.mkdir()
+    (sitedir / "sitecustomize.py").write_text(
+        "import pyhmmer.plan7 as p, pathlib\n"
+        f"A = pathlib.Path({str(atlas)!r})\n"
+        "_orig = p.HMMFile\n"
+        "class HMMFile(_orig):\n"
+        "    _seen = []\n"
+        "    def __init__(self, *a, **k):\n"
+        "        super().__init__(*a, **k)\n"
+        "        HMMFile._seen.append(1)\n"
+        "        if len(HMMFile._seen) == 1:\n"
+        "            A.write_bytes(A.read_bytes() + b'\\n')\n"
+        "p.HMMFile = HMMFile\n")
+    env = {**os.environ, "PYTHONPATH": str(sitedir)}
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "experiments/family_sort.py"),
+         "--contigs", str(fixture["contigs"]), "--pfam", str(atlas),
+         "--viral-proteins", str(fixture["ref"]), "--min-aa", "60", "--threads", "1",
+         "--seed", "1", "--work", str(tmp_path / "w"), "--out", str(out),
+         "--table", str(tmp_path / "swapped.tsv")],
+        cwd=ROOT, capture_output=True, text=True, env=env)
+    assert proc.returncode != 0, proc.stdout[-2000:]
+    assert "changed while this stage was searching it" in proc.stderr, proc.stderr[-2000:]
+    assert not out.exists(), "a manifest was written for a run whose atlas changed"
+
+
+def test_a_clean_run_records_both_reference_hashes_and_says_they_match(fixture):  # noqa: F811
+    """The guard's positive side: a run that was fine says so in its manifest.
+
+    A field that only ever appears on failure cannot be read on success, and the whole
+    point of the check is that a reader of a clean manifest can see it was made.
+    """
+    doc = fixture["doc"]
+    for block in ("atlas", "pairwise_reference"):
+        assert doc[block]["sha256_16"] == doc[block]["sha256_16_at_start"], block
+        assert doc[block]["unchanged_across_the_run"] is True, block

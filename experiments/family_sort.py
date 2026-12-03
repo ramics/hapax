@@ -1181,6 +1181,21 @@ def main() -> None:
                 f"identical in the output, and that distinction has cost a claim here.")
 
     t_start = time.time()
+    # THE REFERENCES ARE HASHED BEFORE ANYTHING IS SEARCHED AND AGAIN AFTER, AND A CHANGE
+    # IS FATAL. This is CLAUDE.md's script-hash rule one layer out, and it is here because
+    # the failure happened: a background fetcher finished mid-run and replaced
+    # `Pfam-A.hmm` with a different assembly of the same 53,275 families while this stage
+    # was searching it. Each arm opens the atlas afresh -- two operating points times three
+    # arms is six opens -- so the real arm and the null it is calibrated against had read
+    # different atlases, and the manifest, which hashes at the end, stamped the final
+    # file's identity onto all six. A null and a measurement from different references are
+    # two instruments, and their disagreement cannot be read.
+    #
+    # Hashing twice is the cheap check that makes that impossible to publish rather than
+    # merely unlikely: ~4 s over 3.6 GB against an hour of search. It raises rather than
+    # warning, because the output of such a run is indistinguishable from a clean one.
+    refs_at_start = {"pfam": sha16(args.pfam),
+                     "viral_proteins": sha16(args.viral_proteins)}
     reference = read_fasta_with_titles(args.viral_proteins)
     if not reference:
         raise FamilySortError(f"{args.viral_proteins} holds no sequences")
@@ -1215,6 +1230,21 @@ def main() -> None:
                 "reads on no information; it cannot say what it reads on REAL sequence "
                 "for the wrong reason, which is the bias the viral-role share carries. "
                 "Without this arm that share has a direction (up) and no control."}
+
+    refs_at_end = {"pfam": sha16(args.pfam),
+                   "viral_proteins": sha16(args.viral_proteins)}
+    changed = {k: (refs_at_start[k], refs_at_end[k]) for k in refs_at_start
+               if refs_at_start[k] != refs_at_end[k]}
+    if changed:
+        raise FamilySortError(
+            "a reference changed while this stage was searching it: "
+            + "; ".join(f"{k} was {a} and is now {b}" for k, (a, b) in changed.items())
+            + ". Every arm opens the references afresh, so the arms have searched "
+              "different data and the null no longer calibrates the measurement. "
+              "Refusing to write a manifest, because an output from this run is "
+              "indistinguishable from a clean one. Point --pfam and --viral-proteins at "
+              "files nothing else writes, and run again."
+        )
 
     rows = arms["real"]["orfs"]
     # THE BAND CALIBRATION, which has to happen after both arms and before the table: the
@@ -1284,7 +1314,9 @@ def main() -> None:
         },
         "atlas": {
             "path": provenance.rel(args.pfam),
-            "sha256_16": sha16(args.pfam),
+            "sha256_16": refs_at_end["pfam"],
+            "sha256_16_at_start": refs_at_start["pfam"],
+            "unchanged_across_the_run": True,
             "header": hmm_text_head,
             "models_searched": arms["real"].get("models_searched"),
             "engine": f"pyhmmer=={__import__('pyhmmer').__version__}",
@@ -1294,7 +1326,9 @@ def main() -> None:
         },
         "pairwise_reference": {
             "path": provenance.rel(args.viral_proteins),
-            "sha256_16": sha16(args.viral_proteins),
+            "sha256_16": refs_at_end["viral_proteins"],
+            "sha256_16_at_start": refs_at_start["viral_proteins"],
+            "unchanged_across_the_run": True,
             "sequences": len(reference),
             "engine": f"pyhmmer=={__import__('pyhmmer').__version__}",
             "what_it_is": ("the published protein set. The accuracy figures quoted for "
