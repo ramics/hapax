@@ -705,6 +705,14 @@ class Run:
             argv += ["--genome-pool", str(a.spike_genomes)]
         if a.cross_sample_ref:
             argv += ["--cross-sample-ref", str(a.cross_sample_ref)]
+        # THE STRIDE, for the third time in this file. spike_holdout.py resolves `block`
+        # through library_facts like every other script, so a stage that is not passed one
+        # reads the stride out of the registry - and a library whose stride is measured
+        # from its own read count has no registry entry to read, by design, so the ladder
+        # refused the whole run on exactly the libraries production is for. The cascade and
+        # the linkage stage pass it above; this is the one that did not.
+        if a.block:
+            argv += ["--block", str(a.block)]
         # THE SPIKE IS WRITTEN WITH THIS LIBRARY'S INSTRUMENT, MEASURED. The script's
         # defaults are SRR23973193's post-trim mate-1 length and its Q-derived error
         # means, and a default is how one library's instrument reaches every library: a

@@ -439,12 +439,18 @@ def test_every_flag_the_ladder_is_required_to_pass_is_one_it_does_pass(tmp_path)
         r1=files["r1.fq.gz"], r2=files["r2.fq.gz"],
         contigs=[files["contigs.fa"]], unidentified_contigs=[files["unidentified.fa"]],
         k2_dbs=[files["k2"]], dmnd=[files["prot.dmnd"]],
-        spike_genome=None, spike_genomes=files["pool.fna"],
+        spike_genome=None, spike_genomes=files["pool.fna"], block=1_200_000,
         cross_sample_ref=None,                     # the case that refused
         read_len=150, read_len2=150, err1=0.001, err2=0.002,
-        classify_bin=None, diamond_bin=None, report_without=[])
+        classify_bin=None, diamond_bin=None, report_without=[],
+        stages=list(hapax.STAGE_ORDER))
+    # The REAL `Run.call` runs, because it is what appends `--library` and applies
+    # SAMPLE_SPECIFIC: a test that stubs it out tests the method and not the joint, and
+    # the joint is where every one of this stage's failures has been. Only the subprocess
+    # at the end is replaced.
     seen = {}
-    run.call = lambda name, script, argv, outputs, manifest: seen.setdefault(script, argv)
+    run.preflighting = True
+    run._preflight_script = lambda name, script, argv: seen.setdefault(script, argv) or {}
 
     hapax.Run.calibration(run)
 
@@ -456,3 +462,38 @@ def test_every_flag_the_ladder_is_required_to_pass_is_one_it_does_pass(tmp_path)
             f"every run of this stage fails preflight")
     # and the optional one is genuinely absent rather than passed empty
     assert "--cross-sample-ref" not in argv
+    # `--library` is what sends the script to the registry for anything it was not given,
+    # and `--block` is what stops it needing to go: this library's stride is measured from
+    # its own read count and is deliberately absent from libraries.json, so a ladder
+    # without the stride refuses the run.
+    assert "--library" in argv and argv[argv.index("--library") + 1] == "SRR34217566"
+    assert "--block" in argv and argv[argv.index("--block") + 1] == "1200000"
+
+
+def test_a_stage_whose_script_reads_the_stride_is_passed_one(tmp_path):
+    """Three stages run a script that resolves `block` through library_facts, and each
+    must pass it. Two did; the ladder did not, and it refused seed 1 on a library whose
+    stride is measured rather than committed - which is any library this tool is for.
+    """
+    import inspect
+    import re
+
+    wants_stride = set()
+    for script in (ROOT / "experiments").glob("*.py"):
+        text = script.read_text()
+        if re.search(r'resolve_args\(args, \[[^\]]*"block"', text):
+            wants_stride.add(script.name)
+    assert "spike_holdout.py" in wants_stride and "mate_friends.py" in wants_stride
+
+    checked = []
+    for stage in hapax.SCRIPT_STAGES:
+        src = inspect.getsource(getattr(hapax.Run, stage))
+        for script in wants_stride:
+            if f'"{script}"' not in src:
+                continue
+            checked.append((stage, script))
+            assert '"--block"' in src, (
+                f"the {stage} stage runs {script}, which resolves the stride through "
+                f"library_facts, and does not pass --block: it will read another "
+                f"library's stride or refuse")
+    assert checked, "no stage was checked, so this test proves nothing"
