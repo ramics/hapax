@@ -503,6 +503,12 @@ def call_row(orf: dict, rel: dict | None, prof_ga: list, prof_ev: list, n_ga: in
         "family_description": None if not top else top["description"],
         "family_bits": None if not top else top["bits"],
         "family_bits_per_pos": None if not top else top["bits_per_pos"],
+        # THE MODEL'S OWN LENGTH, in the row because bits per position is a ratio and a
+        # bar read off it is meaningless without the denominator it came from: the
+        # loudest bits-per-position score a shuffled null reaches is set by the shortest
+        # model in the atlas, and comparing it to a call on a 300-position model is not a
+        # comparison. `bpp_bar_for` below uses this to refuse that comparison.
+        "family_model_positions": None if not top else top["model_positions"],
         "family_evalue": None if not top else top["evalue"],
         "families": [{"family": r["family"], "bits_per_pos": r["bits_per_pos"],
                       "evalue": r["evalue"], "role": r["role"]} for r in prof],
@@ -533,7 +539,8 @@ TABLE_COLUMNS = [
     "orf", "contig", "start", "end", "strand", "aa_len", "partial",
     "resemblance_family", "evidence", "placed", "role",
     "family", "family_accession", "family_description", "family_bits",
-    "family_bits_per_pos", "family_evalue", "n_families_gathering",
+    "family_bits_per_pos", "family_model_positions", "family_evalue",
+    "n_families_gathering",
     "n_families_evalue", "placed_at_gathering", "placed_at_evalue", "families_graded",
     "relative", "relative_title", "relative_role", "relative_bits", "relative_evalue",
     "relative_aln_aa", "relative_pident_aligned", "relative_pident_over_query",
@@ -542,8 +549,10 @@ TABLE_COLUMNS = [
     # too thin to set a bar, and False in a band where the call did not clear one; the two
     # are different findings and the band census counts them apart.
     "aa_band", "profile_bar_bits", "profile_bar_bits_per_pos", "pairwise_bar_bits",
-    "clears_bar_bits", "clears_bar_bits_per_pos", "profile_beats_band_null",
+    "clears_bar_bits", "clears_bar_bits_per_pos", "bits_per_pos_bar_comparable",
+    "clears_bar_bits_per_pos_band_wide", "profile_beats_band_null",
     "pairwise_beats_band_null", "placed_band_calibrated",
+    "placed_band_calibrated_band_wide",
 ]
 
 
@@ -689,6 +698,43 @@ NT_BAND_EDGES = (299, 499, 749, 999, 1999)
 #: the fallback available here is exactly the one this whole section exists to remove.
 MIN_NULL_PER_BAND = 30
 
+#: How far apart two Pfam models' lengths may be and still have comparable bits-per-
+#: position scores, as a multiplicative window either side. Bits per position is a ratio
+#: whose denominator varies across the atlas by nearly two orders of magnitude, so a
+#: MAXIMUM over it is set by the shortest model the null happened to hit -- measured on
+#: this pile, one 13-position low-complexity repeat (`CXCXC`, PF03128) was the only null
+#: placement above the curated cutoff in the 101-150 aa band, and its 1.2737 bits per
+#: position withdrew 1,557 of that band's 1,758 real calls, whose models have a median
+#: length of 127 positions and only 3 of which sit on a model that short. A bar that
+#: withdraws nearly everything because of the one thing it cannot be compared to is not a
+#: control, so the bits-per-position channel judges a call only against null placements
+#: on models of comparable length, and declines where the null offers none. Two is the
+#: window because it is the coarsest that still separates the atlas's short repeats from
+#: its domains; it is fixed here rather than fitted, and the band-wide reading is reported
+#: beside the matched one so the stricter number cannot be hidden by the choice.
+MODEL_LENGTH_FACTOR = 2.0
+
+
+def bpp_bar_for(model_positions, null_hits: list[tuple], 
+                factor: float = MODEL_LENGTH_FACTOR):
+    """The bits-per-position bar a call of this model length may be judged against.
+
+    The maximum over the null placements whose own model is within `factor` either side,
+    or None when the null placed nothing on a comparable model -- in which case the
+    channel declines rather than falling back on the band-wide maximum. The fallback is
+    the bug (CLAUDE.md), and here the fallback is a bar from a model an order of magnitude
+    shorter than the call it would withdraw.
+
+    Returning None is NOT a free pass: the raw-bits bar and Pfam's curated gathering
+    cutoff both still apply to the call. What declines is one of the two profile bars.
+    """
+    if model_positions is None:
+        return None
+    m = float(model_positions)
+    near = [bpp for bpp, pos in null_hits
+            if pos is not None and m / factor <= float(pos) <= m * factor]
+    return max(near) if near else None
+
 
 def band_label(value: int, edges: tuple[int, ...]) -> str:
     """Which band a length falls in, as the label that is also the sort key's source.
@@ -778,7 +824,11 @@ def band_thresholds(null_rows: list[dict], point: str,
         if r[placed_key] and r["family_bits"] is not None:
             b["_prof_bits"].append(float(r["family_bits"]))
             if r["family_bits_per_pos"] is not None:
-                b["_prof_bpp"].append(float(r["family_bits_per_pos"]))
+                # Carried as a PAIR with the model's own length, because the bar read off
+                # it is only applicable to calls on models of comparable length. See
+                # `bpp_bar_for` and MODEL_LENGTH_FACTOR.
+                b["_prof_bpp"].append((float(r["family_bits_per_pos"]),
+                                       r.get("family_model_positions")))
         if r["relative_significant"]:
             b["null_pairwise_significant"] += 1
             if r["relative_bits"] is not None:
@@ -787,7 +837,7 @@ def band_thresholds(null_rows: list[dict], point: str,
     for label, b in acc.items():
         n = b["null_genes"]
         prof_bits, rel_bits = b.pop("_prof_bits"), b.pop("_rel_bits")
-        prof_bpp = b.pop("_prof_bpp")
+        prof_bpp = sorted(b.pop("_prof_bpp"), reverse=True)
         out[label] = {
             **b,
             "null_false_call_rate_at_gathering": (round(b["null_placed_at_gathering"] / n, 4)
@@ -797,7 +847,15 @@ def band_thresholds(null_rows: list[dict], point: str,
             "null_pairwise_false_call_rate": (round(b["null_pairwise_significant"] / n, 4)
                                               if n else None),
             "profile_bar_bits": round(max(prof_bits), 1) if prof_bits else None,
-            "profile_bar_bits_per_pos": round(max(prof_bpp), 4) if prof_bpp else None,
+            "profile_bar_bits_per_pos": (round(max(x[0] for x in prof_bpp), 4)
+                                         if prof_bpp else None),
+            "profile_bar_bits_per_pos_set_by_model_positions": (
+                max(prof_bpp)[1] if prof_bpp else None),
+            # The rows the per-call bits-per-position bar is read from, each with the
+            # model length that makes it comparable or not. In the output so the bar any
+            # one call faced is recomputable without re-running the null arm.
+            "profile_bpp_null_hits": [[bpp, pos] for bpp, pos in prof_bpp],
+            "model_length_factor": MODEL_LENGTH_FACTOR,
             "pairwise_bar_bits": round(max(rel_bits), 1) if rel_bits else None,
             "calibrated": bool(n >= min_null),
             "min_null_per_band": min_null,
@@ -826,7 +884,14 @@ def apply_band_calibration(rows: list[dict], thresholds: dict, point: str) -> No
         t = thresholds[label]
         r["aa_band"] = label
         r["profile_bar_bits"] = t["profile_bar_bits"]
-        r["profile_bar_bits_per_pos"] = t["profile_bar_bits_per_pos"]
+        # THE BAND-WIDE MAXIMUM and the bar this call may actually be judged against
+        # are different numbers, and the row carries the second. See MODEL_LENGTH_FACTOR
+        # for why the first withdraws calls it cannot be compared to.
+        bar_bpp = bpp_bar_for(r.get("family_model_positions"),
+                              t.get("profile_bpp_null_hits") or [],
+                              t.get("model_length_factor", MODEL_LENGTH_FACTOR))
+        r["profile_bar_bits_per_pos"] = bar_bpp
+        r["bits_per_pos_bar_comparable"] = bar_bpp is not None
         r["pairwise_bar_bits"] = t["pairwise_bar_bits"]
         placed_key = "placed_at_gathering" if point == "gathering" else "placed_at_evalue"
         if not t["calibrated"]:
@@ -835,14 +900,16 @@ def apply_band_calibration(rows: list[dict], thresholds: dict, point: str) -> No
             r["placed_band_calibrated"] = None
             r["clears_bar_bits"] = None
             r["clears_bar_bits_per_pos"] = None
+            r["clears_bar_bits_per_pos_band_wide"] = None
+            r["placed_band_calibrated_band_wide"] = None
             continue
         prof_ok = bool(
             r[placed_key] and r["family_bits"] is not None
             and (t["profile_bar_bits"] is None
                  or float(r["family_bits"]) > t["profile_bar_bits"])
-            and (t["profile_bar_bits_per_pos"] is None
+            and (bar_bpp is None
                  or (r["family_bits_per_pos"] is not None
-                     and float(r["family_bits_per_pos"]) > t["profile_bar_bits_per_pos"])))
+                     and float(r["family_bits_per_pos"]) > bar_bpp)))
         rel_ok = bool(r["relative_significant"] and r["relative_bits"] is not None
                       and (t["pairwise_bar_bits"] is None
                            or float(r["relative_bits"]) > t["pairwise_bar_bits"]))
@@ -855,10 +922,19 @@ def apply_band_calibration(rows: list[dict], thresholds: dict, point: str) -> No
                  or float(r["family_bits"]) > t["profile_bar_bits"]))
         r["clears_bar_bits_per_pos"] = bool(
             r[placed_key] and r["family_bits_per_pos"] is not None
-            and (t["profile_bar_bits_per_pos"] is None
-                 or float(r["family_bits_per_pos"]) > t["profile_bar_bits_per_pos"]))
+            and (bar_bpp is None or float(r["family_bits_per_pos"]) > bar_bpp))
+        # THE STRICTER READING, kept per row rather than only described, because the
+        # choice to match on model length restores calls and therefore runs in the
+        # direction that flatters the result. Both numbers are reported; neither is the
+        # only one a reader is given. (cognate: serve the baseline.)
+        wide = t["profile_bar_bits_per_pos"]
+        r["clears_bar_bits_per_pos_band_wide"] = bool(
+            r[placed_key] and r["family_bits_per_pos"] is not None
+            and (wide is None or float(r["family_bits_per_pos"]) > wide))
         r["pairwise_beats_band_null"] = rel_ok
         r["placed_band_calibrated"] = bool(prof_ok or rel_ok)
+        r["placed_band_calibrated_band_wide"] = bool(
+            rel_ok or (r["clears_bar_bits"] and r["clears_bar_bits_per_pos_band_wide"]))
 
 
 def band_census(rows: list[dict], thresholds: dict, point: str) -> list[dict]:
@@ -877,6 +953,8 @@ def band_census(rows: list[dict], thresholds: dict, point: str) -> list[dict]:
         raw = sum(1 for r in band if r[placed_key])
         raw_any = sum(1 for r in band if r[placed_key] or r["relative_significant"])
         cal = sum(1 for r in band if r["placed_band_calibrated"] is True)
+        cal_wide = sum(1 for r in band
+                       if r["placed_band_calibrated_band_wide"] is True)
         t = thresholds[label]
         out.append({
             "aa_band": label,
@@ -888,6 +966,9 @@ def band_census(rows: list[dict], thresholds: dict, point: str) -> list[dict]:
             "placed_calibrated": None if not t["calibrated"] else cal,
             "placed_calibrated_share": (None if not t["calibrated"] or not n
                                         else round(cal / n, 4)),
+            "placed_calibrated_band_wide": None if not t["calibrated"] else cal_wide,
+            "placed_calibrated_band_wide_share": (
+                None if not t["calibrated"] or not n else round(cal_wide / n, 4)),
             "lost_to_the_band_null": None if not t["calibrated"] else raw_any - cal,
             "unknown_after_calibration": None if not t["calibrated"] else n - cal,
             "null_genes": t["null_genes"],
@@ -904,6 +985,17 @@ def band_census(rows: list[dict], thresholds: dict, point: str) -> list[dict]:
                 None if not t["calibrated"]
                 else sum(1 for r in band if r[placed_key]
                          and r["clears_bar_bits_per_pos"] is False)),
+            "withdrawn_by_the_bits_per_pos_bar_band_wide": (
+                None if not t["calibrated"]
+                else sum(1 for r in band if r[placed_key]
+                         and r["clears_bar_bits_per_pos_band_wide"] is False)),
+            # Calls the null could not speak to on this channel: it placed nothing on a
+            # model of comparable length. They are still judged on raw bits and on the
+            # curated cutoff; what is uncalibrated is one bar, not the call.
+            "bits_per_pos_bar_not_comparable": (
+                None if not t["calibrated"]
+                else sum(1 for r in band if r[placed_key]
+                         and r["bits_per_pos_bar_comparable"] is False)),
             "calibrated": t["calibrated"],
             "reading": t["reading"],
         })
@@ -1032,7 +1124,11 @@ def shuffle_arm_counting_refusals(contigs: dict[str, str], rng: random.Random,
         "shuffled_count": len(out),
         "refused_by_the_walk": len(refused),
         "refused_examples": refused[:10],
-        "dropped_identical": len(contigs) - len(out) - len(refused),
+        # OVER THE OFFER, which is the pile times the replicates. Reading it against
+        # `len(contigs)` made this field negative the moment replicates were added, and a
+        # negative count of dropped sequences is the kind of thing that discredits every
+        # number beside it.
+        "dropped_identical": len(contigs) * replicates - len(out) - len(refused),
         "reading": ("`refused_by_the_walk` is a contig the dinucleotide shuffle could not "
                     "produce a valid null for and `dropped_identical` is one whose "
                     "shuffle came back as itself. Both are absent from the null, so the "
@@ -1418,8 +1514,20 @@ def main() -> None:
             "bars": thresholds,
             "by_gene_length": bands,
             "by_contig_length": contig_bands,
+            "model_length_factor": MODEL_LENGTH_FACTOR,
+            "two_readings": ("the bits-per-position bar is a maximum over a ratio, so a "
+                             "band-wide one is set by the shortest model the null hit and "
+                             "withdraws calls it is not comparable to. The reported "
+                             "reading matches model length within "
+                             f"{MODEL_LENGTH_FACTOR}x and declines where the null offers "
+                             "no comparable placement; `*_band_wide` is the unmatched "
+                             "reading, which is stricter, and both are given because the "
+                             "matched one restores calls and so runs in the direction "
+                             "that flatters this stage."),
             "calibrated_total": sum(1 for r in rows
                                     if r["placed_band_calibrated"] is True),
+            "calibrated_total_band_wide": sum(
+                1 for r in rows if r["placed_band_calibrated_band_wide"] is True),
             "failed_the_band_null": sum(1 for r in rows
                                         if r["placed_band_calibrated"] is False
                                         and (r["placed"] or r["relative_significant"])),

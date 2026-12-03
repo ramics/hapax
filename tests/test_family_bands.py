@@ -49,7 +49,7 @@ from test_family_sort import fixture  # noqa: F401,E402  (the whole-run fixture,
 
 
 def row(aa_len: int, *, family_bits=None, relative_bits=None, contig="c1",
-        orf=None, bits_per_pos=None) -> dict:
+        orf=None, bits_per_pos=None, model_positions=200) -> dict:
     """One call row, with only the fields the band code reads. Every value is a choice.
 
     Built here rather than taken from a run so that the expected answer is arithmetic over
@@ -68,6 +68,12 @@ def row(aa_len: int, *, family_bits=None, relative_bits=None, contig="c1",
         "family_bits_per_pos": (bits_per_pos if bits_per_pos is not None
                                 else (None if family_bits is None
                                       else round(family_bits / 200.0, 4))),
+        # The model's own length, which decides whether a bits-per-position bar is
+        # comparable to this call at all. Defaulted to the same nominal 200 positions the
+        # score is normalised over, so a test that does not care about comparability gets
+        # rows that are all mutually comparable and the matched bar equals the band-wide
+        # one -- the state every pre-existing assertion in this file was written against.
+        "family_model_positions": None if family_bits is None else model_positions,
         "placed_at_gathering": family_bits is not None,
         "placed_at_evalue": family_bits is not None,
         "relative_bits": relative_bits,
@@ -565,3 +571,90 @@ def test_a_clean_run_records_both_reference_hashes_and_says_they_match(fixture):
     for block in ("atlas", "pairwise_reference"):
         assert doc[block]["sha256_16"] == doc[block]["sha256_16_at_start"], block
         assert doc[block]["unchanged_across_the_run"] is True, block
+
+
+# ------------------------------------------------- the bits-per-position bar's denominator
+
+
+def test_the_bits_per_position_bar_only_judges_comparable_models():
+    """A null hit on a 13-position model does not set a bar for a 127-position call.
+
+    This is the defect the first full run exposed, asserted so it cannot come back. Bits
+    per position is a ratio over a denominator that varies across Pfam by nearly two
+    orders of magnitude, so a MAXIMUM over it is set by the shortest model the null
+    happened to hit. On the real pile that was one 13-position low-complexity repeat, and
+    applying its 1.2737 bits per position band-wide withdrew 1,557 of 1,758 real calls
+    whose models have a median length of 127 positions.
+
+    So the matched bar declines for the long-model call -- which is NOT a free pass, since
+    the raw-bits bar and the curated cutoff still apply -- and bites on the short-model
+    call, which the null can actually speak to.
+    """
+    hits = [(1.2737, 13)]
+    # Comparable within the factor-of-two window: judged.
+    assert family_sort.bpp_bar_for(13, hits) == 1.2737
+    assert family_sort.bpp_bar_for(26, hits) == 1.2737
+    # Outside it: no comparable null placement, so no bar on this channel.
+    assert family_sort.bpp_bar_for(27, hits) is None
+    assert family_sort.bpp_bar_for(127, hits) is None
+    # A call with no model length cannot be matched and is not judged on this channel.
+    assert family_sort.bpp_bar_for(None, hits) is None
+    # The window is two-sided: a null hit on a model far LONGER than the call is just as
+    # incomparable as one far shorter, which a one-sided guard would have let through.
+    assert family_sort.bpp_bar_for(13, [(0.9, 400)]) is None
+
+
+def test_both_readings_are_reported_and_the_stricter_one_is_not_hidden():
+    """The matched bar restores calls, so the unmatched one ships beside it.
+
+    Matching on model length runs in the direction that flatters this stage, which is
+    exactly the direction this repo has been wrong in before. The census therefore carries
+    `placed_calibrated` (matched), `placed_calibrated_band_wide` (not matched), and the
+    count of calls the null could not speak to on the channel at all.
+    """
+    # One null gene placed on a very short model; forty real calls on long ones. The
+    # band needs >= 30 null genes to be calibrated at all, so the rest are null misses.
+    nulls = [row(120, family_bits=16.6, bits_per_pos=1.2737, model_positions=13,
+                 contig="n0", orf="n0__orf1")]
+    nulls += [row(120, contig=f"n{i}", orf=f"n{i}__orf1") for i in range(1, 40)]
+    reals = [row(120, family_bits=60.0, bits_per_pos=0.47, model_positions=127,
+                 contig=f"r{i}", orf=f"r{i}__orf1") for i in range(10)]
+    t = family_sort.band_thresholds(nulls, "gathering")
+    assert t["101-150"]["calibrated"] is True
+    assert t["101-150"]["profile_bar_bits_per_pos"] == 1.2737
+    assert t["101-150"]["profile_bar_bits_per_pos_set_by_model_positions"] == 13
+    family_sort.apply_band_calibration(reals, t, "gathering")
+    cen = {b["aa_band"]: b for b in family_sort.band_census(reals, t, "gathering")}
+    b = cen["101-150"]
+    # Matched: the null said nothing about a 127-position model on this channel, and the
+    # calls clear the raw-bits bar, so they stand.
+    assert b["placed_calibrated"] == 10
+    assert b["bits_per_pos_bar_not_comparable"] == 10
+    assert b["withdrawn_by_the_bits_per_pos_bar"] == 0
+    # Band-wide: every one of them is withdrawn by a bar from a model a tenth the length.
+    assert b["placed_calibrated_band_wide"] == 0
+    assert b["withdrawn_by_the_bits_per_pos_bar_band_wide"] == 10
+
+
+def test_a_short_model_call_is_still_withdrawn_by_a_short_model_null():
+    """Declining is per call, not per band: the channel still bites where it can.
+
+    Written because the easy wrong implementation of comparability is to drop the channel
+    for the whole band as soon as one call cannot be matched, which would silence the
+    control exactly where it works.
+    """
+    nulls = [row(120, family_bits=16.6, bits_per_pos=1.2737, model_positions=13,
+                 contig="n0", orf="n0__orf1")]
+    nulls += [row(120, contig=f"n{i}", orf=f"n{i}__orf1") for i in range(1, 40)]
+    t = family_sort.band_thresholds(nulls, "gathering")
+    quiet = row(120, family_bits=14.0, bits_per_pos=1.0, model_positions=14,
+                contig="r1", orf="r1__orf1")
+    loud = row(120, family_bits=30.0, bits_per_pos=2.1, model_positions=14,
+               contig="r2", orf="r2__orf1")
+    family_sort.apply_band_calibration([quiet, loud], t, "gathering")
+    assert quiet["bits_per_pos_bar_comparable"] is True
+    assert quiet["clears_bar_bits_per_pos"] is False
+    assert quiet["placed_band_calibrated"] is False
+    assert loud["bits_per_pos_bar_comparable"] is True
+    assert loud["clears_bar_bits_per_pos"] is True
+    assert loud["placed_band_calibrated"] is True
