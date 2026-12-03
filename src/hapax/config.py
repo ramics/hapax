@@ -72,7 +72,8 @@ SCHEMA = {
                   # answer a property of that choice. Left out, the stage records the arm
                   # as not run with the reason, and the viral-role share then ships with
                   # its direction (up) and no control.
-                  "nonviral_control"},
+                  "nonviral_control",
+                  "spike_genomes"},
     "tools": {"diamond", "classify", "minimap2", "megahit"},
 }
 
