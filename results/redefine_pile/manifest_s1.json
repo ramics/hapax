@@ -1,0 +1,43 @@
+{
+  "script": "experiments/redefine_pile.py",
+  "git_sha": "2aea071856c2ecf6097c046622c1e0bb4bfea5ff-dirty",
+  "tree_dirty": true,
+  "script_sha256": "35b38fb6fe20780e",
+  "modules_sha256": {
+    "experiments/loud.py": "f4092b57016034c2",
+    "experiments/provenance.py": "ffe687a85906eed6",
+    "experiments/search_hits.py": "bf8df74ed64dbe91",
+    "experiments/shuffle_control.py": "1185d0c48296a803"
+  },
+  "code_sha256": "43595a6807f1c221",
+  "parameters": {
+    "seed": 1,
+    "contigs": "/home/user/hapax/results/prod_SRR34217566/sample_contigs.fa.gz",
+    "pile": "/home/user/hapax/results/prod_SRR34217566/run_s1/contigs.jsonl",
+    "dmnd": [
+      "data/db/prot/sprot.dmnd"
+    ],
+    "diamond_bin": "/home/user/hapax/data/bin/diamond",
+    "operating_bitscore": 50.0,
+    "bitscore_sweep": [
+      "30",
+      "40",
+      "50",
+      "60",
+      "80",
+      "100"
+    ],
+    "threads": 4,
+    "work": "work/redefine_pile",
+    "out": "results/redefine_pile",
+    "tag": "s1",
+    "no_shuffle": false,
+    "preflight": false
+  },
+  "wall_seconds": 251.30870528399998,
+  "timings_seconds": {
+    "diamond_sprot": 133.30442943100002,
+    "shuffle": 7.258853509000005,
+    "diamond_sprot_shuffled": 110.12551931600001
+  }
+}

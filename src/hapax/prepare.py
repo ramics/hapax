@@ -228,6 +228,19 @@ def assemble(cfg: Config, r1: Path, r2: Path | None, trim_r2: int, work: Path,
     return contigs
 
 
+
+def _protein_indexes(cfg: Config) -> list[Path]:
+    """The protein indexes the contig stage consults, in tier order.
+
+    The same ordered pair the read-level cascade is given (`hapax.cli`): viral first
+    because it is the tier that answers "like what" with a name, Swiss-Prot second
+    because without a cellular background range a viral index reports every conserved
+    fold as viral. Returned as a list rather than resolved at the call site so that the
+    order is stated once and a config carrying only one of the two is a one-index run
+    instead of a KeyError.
+    """
+    return [cfg.database(name) for name in ("protein", "sprot") if name in cfg.databases]
+
 def split(cfg: Config, contigs: Path, work: Path, out: Path, repo: Path) -> dict:
     """Identify the contigs, and split them by that and never by assembly.
 
@@ -252,7 +265,19 @@ def split(cfg: Config, contigs: Path, work: Path, out: Path, repo: Path) -> dict
               # `classify_contigs.py` reads one `hash.k2d` and writes that database's name
               # into every row it produces. See CONFIG_KEYS in config.py.
               "--k2-db", cfg.database("classifier_contigs"),
-              "--dmnd", cfg.database("protein"),
+              # BOTH protein indexes, in the cascade's order, viral then Swiss-Prot.
+              # This read `cfg.database("protein")` and so handed the stage ONE index
+              # while the config declared two, which is why
+              # `results/prod_SRR34217566/run_s1/contig_identification.json` records
+              # `protein_dbs: ["viral"]`. The pile that stage writes is defined by what
+              # the protein tier could not name, and a viral-only tier leaves every
+              # cellular protein in it: 435 of the 2,722 genes in results/family_sort/
+              # are ribosomal. Swiss-Prot is the index `fetch-db` calls "the second
+              # protein tier, added because 88% of Berlin reads score 1.0 against a
+              # viral-only index"; it was fetched, declared, and never consulted here.
+              # `database_list` rather than two calls so that a config naming only
+              # `protein` still runs, with one index, and says so in its manifest.
+              "--dmnd", *_protein_indexes(cfg),
               "--silva-mmi", silva_mmi,
               "--threads", cfg.threads, "--work", work / "contigs", "--out", out,
               # Always passed, never left to the script's default, which is the layout of

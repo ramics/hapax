@@ -701,6 +701,10 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | Below ~3.8% divergence every assembler fuses lineages; MEGAHIT separates from ~5% | `results/pair_ladder/` |
 | Blocks are contiguous: overdispersion 1.57×/1.43×, design effect applied | `results/block_position_bias/` |
 | Which committed claims rest on a null that did not shuffle, and which way it points | `results/fail_loudly_audit/SHUFFLES.md` |
+| Half the pile was identifiable by a declared index the run never opened: 24,442 -> 11,491 contigs, 52.99% at median 56.1% identity over 87.9% of the contig | `results/redefine_pile/` |
+| A declared protein index absent from disk was skipped and the stage exited 0; `protein_dbs` recorded what existed, not what was asked | `results/redefine_pile/`, fixed in `tests/test_contig_indexes.py` |
+| Family placement on the pile is 35.79% at the gathering cutoff once it is defined against both declared indexes, not 81.74%; the 435 ribosomal genes go to 0 and all 3 viral structural calls survive | `results/redefine_pile/`, over `results/family_sort/`'s committed table |
+| The contig protein tier's bitscore 50 sits clear of chance and 30 does not: 0 of 24,442 dinucleotide shuffles at 50, 7 at 40, 2,740 at 30 | `results/redefine_pile/` |
 
 ---
 
@@ -824,6 +828,15 @@ at all. A databank-wide structure library is being measured in a separate thread
 lands, class C says *no identity*.
 
 ### 12.3 The full protein index — this is disk, not science
+
+**The cheap half of this is now done, and it was not science either: it was a bug.**
+`results/redefine_pile/` searched the pile against Swiss-Prot — 0.294 GB, declared in the
+run's own config and never opened — and removed **52.99% of it** at the run's own operating
+point, at median 56.1% identity. So before any 160 GB machine is bought, the question this
+section asks has already moved: the pile is now defined against both declared indexes, and
+what remains unmeasured is the step from Swiss-Prot to UniRef50/nr, not the step from
+viral-only to a cellular reference. Any extrapolation of what a full index would remove has
+to start from 11,491 contigs, not 24,442.
 
 Requirement (iii) (evidence that no-match sequence really sits below ~80% identity) needs a
 translated search against full UniRef50 or nr: **~160 GB**, against ~15 GB of writable disk

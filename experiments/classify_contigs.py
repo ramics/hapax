@@ -51,6 +51,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import loud
+
 from subtract_known import dir_bytes, git_sha, kraken2
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,7 +105,29 @@ def main() -> None:
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--work", type=Path, default=Path("/tmp/claude-0/wk/contigs"))
     ap.add_argument("--out", type=Path, default=ROOT / "results/subtract_known")
+    ap.add_argument("--preflight", action="store_true",
+                    help="check every input, index and binary and exit, running nothing")
     args = ap.parse_args()
+
+    # REFUSE TO START. Asking for an index is a statement that the number depends on it
+    # (loud.py rule 1). This stage defines the unidentified pile that tiers 2 and 3 are
+    # about, so an index it was asked for and did not open changes what "unidentified"
+    # means while the label and the exit status stay the same -- which is what happened:
+    # `results/prod_SRR34217566/run_s1/contig_identification.json` records
+    # `protein_dbs: ["viral"]` from a run whose config declared viral AND Swiss-Prot.
+    pre = loud.Preflight("classify_contigs.py")
+    pre.file(args.contigs, "assembly to classify")
+    pre.kraken2_db(args.k2_db)
+    pre.exe(args.classify_bin, "Kraken2 classify binary")
+    pre.exe(args.diamond_bin, "DIAMOND binary")
+    pre.file(args.silva_mmi, "SILVA minimap2 index")
+    pre.require(bool(args.dmnd),
+                "--dmnd was given no protein index. It has no default here because the "
+                "pile this stage writes is defined by what the protein tier could not "
+                "name, so an unnamed index is an unreadable pile")
+    for db in args.dmnd:
+        pre.file(db, "DIAMOND protein index (declared on --dmnd)")
+    pre.done(args.preflight)
 
     args.work.mkdir(parents=True, exist_ok=True)
     args.out.mkdir(parents=True, exist_ok=True)
@@ -186,8 +210,12 @@ def main() -> None:
     # so that nothing downstream has to re-derive it from a boolean. SPEC 2.1(i), 5.
     prot_sweep, prot_hit, evidence = {}, {}, {}
     for db in args.dmnd:
-        if not db.exists():
-            continue
+        # NO SKIP HERE. It used to read `if not db.exists(): continue`, and that one line
+        # defined the production pile against RefSeq viral proteins alone: a declared
+        # protein index absent from disk was stepped over, the stage reported success, and
+        # `protein_dbs` recorded what existed rather than what was asked for. Every index
+        # is checked in the preflight above, so reaching this loop means all of them are
+        # on disk; an absent one is a refusal before any search runs.
         tsv = args.work / f"{db.stem}.tsv"
         t0 = time.perf_counter()
         # SPEC 2.1(i) IS A REQUIREMENT ON THE OUTPUT, AND THIS CALL IS WHERE IT WAS FAILED.
@@ -346,7 +374,13 @@ def main() -> None:
         "operating_point": {"kraken2_confidence": args.operating_confidence,
                             "diamond_bitscore": args.operating_bitscore,
                             "kraken2_db": args.k2_db.name,
-                            "protein_dbs": [d.stem for d in args.dmnd if d.exists()]},
+                            "protein_dbs": [d.stem for d in args.dmnd],
+                            # Every declared index is searched or the stage
+                            # refused, so this is both what was asked for and
+                            # what was opened. It used to be filtered by
+                            # `if d.exists()`, which made the two silently
+                            # differ in the only place a reader could check.
+                            "protein_dbs_declared": [str(d) for d in args.dmnd]},
         "kraken2_confidence_sweep": k2_sweep,
         "protein_bitscore_sweep": prot_sweep,
         "identified_frac": len(identified) / len(contigs),
@@ -381,7 +415,7 @@ def main() -> None:
                   "rrna_contigs": str(rr_fa),
                   "unidentified_tier2": str(un_fa)},
         "index_bytes": {"kraken2": dir_bytes(args.k2_db / "hash.k2d"),
-                        **{d.stem: dir_bytes(d) for d in args.dmnd if d.exists()}},
+                        **{d.stem: dir_bytes(d) for d in args.dmnd}},
         "timings_seconds": timings,
     }
     (args.out / "contig_identification.json").write_text(json.dumps(result, indent=2))

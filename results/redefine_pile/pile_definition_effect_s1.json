@@ -1,0 +1,439 @@
+{
+  "question": "what the family-placement headline reads on a pile defined against the protein indexes the run declared, rather than against RefSeq viral proteins alone",
+  "method": "no search. The re-derived pile is a subset of the committed one, so every scored gene already carries its call against the same atlas at the same cutoffs; the shares are that table restricted to surviving contigs",
+  "harness_check": {
+    "what": "the committed census, recomputed from the committed table before anything new is reported",
+    "values": {
+      "orfs_asked": {
+        "recomputed": 2722,
+        "committed": 2722
+      },
+      "placed_at_gathering": {
+        "recomputed": 2225,
+        "committed": 2225
+      },
+      "share_at_gathering": {
+        "recomputed": 0.8174,
+        "committed": 0.8174
+      },
+      "pairwise_significant": {
+        "recomputed": 210,
+        "committed": 210
+      }
+    },
+    "agrees": true
+  },
+  "scored_set": {
+    "length_floor_nt": 1000,
+    "note": "family_sort scored the pile's contigs of at least this length: 6.5% of the pile by count and 19.36% by bases, and it selects the abundant end (median coverage 5.0 against 2.0), which is the end the cascade's indexes had the best chance of naming"
+  },
+  "before": {
+    "genes": 2722,
+    "contigs": 1521,
+    "placed_at_gathering": 2225,
+    "share_at_gathering": 0.8174136664217487,
+    "placed_at_evalue": 2358,
+    "share_at_evalue": 0.8662747979426892,
+    "pairwise_significant": 210,
+    "pairwise_share": 0.07714915503306392,
+    "distinct_families": 880,
+    "largest_family": [
+      "Ribosomal_L16",
+      22
+    ],
+    "ribosomal_genes": 435,
+    "ribosomal_share_of_genes": 0.159808963997061,
+    "ribosomal_families": 45,
+    "viral_role_calls": 3,
+    "viral_role_share": 0.0011021307861866275,
+    "viral_roles_counted": [
+      "coat",
+      "capsid",
+      "maturation",
+      "lysis",
+      "movement"
+    ],
+    "role_census": [
+      [
+        "ribosomal",
+        465
+      ],
+      [
+        "other",
+        172
+      ],
+      [
+        "protease",
+        32
+      ],
+      [
+        "glycosyltransferase",
+        26
+      ],
+      [
+        "polymerase",
+        13
+      ],
+      [
+        "methyltransferase",
+        3
+      ],
+      [
+        "coat",
+        2
+      ],
+      [
+        "helicase",
+        2
+      ],
+      [
+        "capsid",
+        1
+      ]
+    ],
+    "contigs_all_genes_placed": 1113,
+    "contigs_no_gene_placed": 246,
+    "contigs_mixed": 162,
+    "top_families": [
+      [
+        "Ribosomal_L16",
+        22
+      ],
+      [
+        "Ribosomal_S17",
+        21
+      ],
+      [
+        "Ribosomal_L29",
+        21
+      ],
+      [
+        "Ribosomal_L18p",
+        21
+      ],
+      [
+        "Ribosomal_S3_C",
+        20
+      ],
+      [
+        "Ribosomal_L14",
+        19
+      ],
+      [
+        "CarbopepD_reg_2",
+        18
+      ],
+      [
+        "Fer4",
+        18
+      ],
+      [
+        "Ribosomal_L3",
+        18
+      ],
+      [
+        "ATP-synt_ab",
+        18
+      ],
+      [
+        "Ribosomal_S19",
+        18
+      ],
+      [
+        "ribosomal_L24",
+        17
+      ],
+      [
+        "Ribosomal_L22",
+        17
+      ],
+      [
+        "Ribosomal_L4",
+        16
+      ],
+      [
+        "Ribosomal_L6",
+        16
+      ]
+    ]
+  },
+  "after": {
+    "genes": 542,
+    "contigs": 400,
+    "placed_at_gathering": 194,
+    "share_at_gathering": 0.35793357933579334,
+    "placed_at_evalue": 266,
+    "share_at_evalue": 0.4907749077490775,
+    "pairwise_significant": 58,
+    "pairwise_share": 0.1070110701107011,
+    "distinct_families": 148,
+    "largest_family": [
+      "HemolysinCabind",
+      5
+    ],
+    "ribosomal_genes": 0,
+    "ribosomal_share_of_genes": 0.0,
+    "ribosomal_families": 0,
+    "viral_role_calls": 3,
+    "viral_role_share": 0.005535055350553505,
+    "viral_roles_counted": [
+      "coat",
+      "capsid",
+      "maturation",
+      "lysis",
+      "movement"
+    ],
+    "role_census": [
+      [
+        "other",
+        53
+      ],
+      [
+        "polymerase",
+        5
+      ],
+      [
+        "coat",
+        2
+      ],
+      [
+        "protease",
+        1
+      ],
+      [
+        "glycosyltransferase",
+        1
+      ],
+      [
+        "capsid",
+        1
+      ]
+    ],
+    "contigs_all_genes_placed": 128,
+    "contigs_no_gene_placed": 236,
+    "contigs_mixed": 36,
+    "top_families": [
+      [
+        "HemolysinCabind",
+        5
+      ],
+      [
+        "GGGtGRT",
+        5
+      ],
+      [
+        "NifU-like_C",
+        5
+      ],
+      [
+        "Cu_amine_oxidN1",
+        5
+      ],
+      [
+        "Choline_bind_1",
+        4
+      ],
+      [
+        "SBP_bac_8",
+        3
+      ],
+      [
+        "OmpA",
+        3
+      ],
+      [
+        "Porin_O_P",
+        3
+      ],
+      [
+        "Collagen",
+        3
+      ],
+      [
+        "Cohesin",
+        3
+      ],
+      [
+        "DUF17726",
+        3
+      ],
+      [
+        "Rotamase_2",
+        2
+      ],
+      [
+        "Birna_VP2",
+        2
+      ],
+      [
+        "Patatin",
+        2
+      ],
+      [
+        "Phasin",
+        2
+      ]
+    ]
+  },
+  "left_the_pile": {
+    "genes": 2180,
+    "contigs": 1121,
+    "placed_at_gathering": 2031,
+    "share_at_gathering": 0.931651376146789,
+    "placed_at_evalue": 2092,
+    "share_at_evalue": 0.9596330275229358,
+    "pairwise_significant": 152,
+    "pairwise_share": 0.06972477064220184,
+    "distinct_families": 766,
+    "largest_family": [
+      "Ribosomal_L16",
+      22
+    ],
+    "ribosomal_genes": 435,
+    "ribosomal_share_of_genes": 0.19954128440366972,
+    "ribosomal_families": 45,
+    "viral_role_calls": 0,
+    "viral_role_share": 0.0,
+    "viral_roles_counted": [
+      "coat",
+      "capsid",
+      "maturation",
+      "lysis",
+      "movement"
+    ],
+    "role_census": [
+      [
+        "ribosomal",
+        465
+      ],
+      [
+        "other",
+        119
+      ],
+      [
+        "protease",
+        31
+      ],
+      [
+        "glycosyltransferase",
+        25
+      ],
+      [
+        "polymerase",
+        8
+      ],
+      [
+        "methyltransferase",
+        3
+      ],
+      [
+        "helicase",
+        2
+      ]
+    ],
+    "contigs_all_genes_placed": 985,
+    "contigs_no_gene_placed": 10,
+    "contigs_mixed": 126,
+    "top_families": [
+      [
+        "Ribosomal_L16",
+        22
+      ],
+      [
+        "Ribosomal_S17",
+        21
+      ],
+      [
+        "Ribosomal_L29",
+        21
+      ],
+      [
+        "Ribosomal_L18p",
+        21
+      ],
+      [
+        "Ribosomal_S3_C",
+        20
+      ],
+      [
+        "Ribosomal_L14",
+        19
+      ],
+      [
+        "CarbopepD_reg_2",
+        18
+      ],
+      [
+        "Ribosomal_L3",
+        18
+      ],
+      [
+        "ATP-synt_ab",
+        18
+      ],
+      [
+        "Ribosomal_S19",
+        18
+      ],
+      [
+        "ribosomal_L24",
+        17
+      ],
+      [
+        "Fer4",
+        17
+      ],
+      [
+        "Ribosomal_L22",
+        17
+      ],
+      [
+        "Ribosomal_L4",
+        16
+      ],
+      [
+        "Ribosomal_L6",
+        16
+      ]
+    ],
+    "why": "identified by the added protein index at the run's own operating bitscore of 50",
+    "nearest_identity_pident_aligned": {
+      "n": 12951,
+      "median": 56.1,
+      "min": 21.5,
+      "max": 100.0
+    },
+    "query_coverage_median": 0.879
+  },
+  "deltas": {
+    "genes_removed": 2180,
+    "genes_removed_share": 0.8008817046289493,
+    "share_at_gathering_before_after": [
+      0.8174136664217487,
+      0.35793357933579334
+    ],
+    "ribosomal_genes_before_after": [
+      435,
+      0
+    ],
+    "viral_role_calls_before_after": [
+      3,
+      3
+    ]
+  },
+  "inputs": {
+    "calls": {
+      "path": "results/family_sort/family_calls_s1.tsv",
+      "sha256_16": "640b5c9579d27c8b"
+    },
+    "family_sort": {
+      "path": "results/family_sort/family_sort_s1.json",
+      "sha256_16": "e46978a67abd8f07"
+    },
+    "pile_after": {
+      "path": "results/redefine_pile/pile_after_s1.txt",
+      "contigs": 11491
+    }
+  },
+  "wall_seconds": 0.09663302700005261
+}
