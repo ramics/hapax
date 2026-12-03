@@ -257,7 +257,14 @@ R.add(Stage(
              Output("family_calls_s{seed}.tsv", "family_calls", optional=True,
                     absence_means="there is no per-ORF call table to check a page number "
                                   "against. It is written by the same stage as the "
-                                  "summary, so it is absent exactly where that is.")),
+                                  "summary, so it is absent exactly where that is."),
+             Output("null_calls_s{seed}.tsv", "family_null_calls", optional=True,
+                    absence_means="the shuffled arm's own rows are missing, so the "
+                                  "per-length-band bars in the summary cannot be "
+                                  "recomputed and their spread across shuffle "
+                                  "replicates cannot be read. The placement shares are "
+                                  "still there; what is gone is the ability to check "
+                                  "the control that decides which of them count.")),
 ))
 
 R.add(Stage(
