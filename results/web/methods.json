@@ -514,7 +514,7 @@
     ],
     [
      "Procedure",
-     "experiments/architecture_call.py applies the vocabulary’s rule to the scored contigs and writes the call with the evidence that fired. This page assembles sentences from those fields and has no vocabulary of its own."
+     "experiments/architecture_call.py applies the vocabulary\u2019s rule to the scored contigs and writes the call with the evidence that fired. This page assembles sentences from those fields and has no vocabulary of its own."
     ],
     [
      "Threshold",
@@ -593,6 +593,37 @@
     [
      "Bias direction",
      "towards the familiar. A looser floor admits chance alignments, which are drawn from whatever a database holds most of; so a reader who loosens a floor sees the database more and the sample less, and the panel states which arms were measured at that setting and which were not"
+    ]
+   ]
+  },
+  {
+   "id": "families",
+   "title": "Resemblance families of the unidentified pile",
+   "about": "tool",
+   "rows": [
+    [
+     "Input",
+     "The contigs that assembled and could not be identified, as this run's contigs stage selected them. ORFs are called by pyrodigal in meta mode at a stated amino-acid floor."
+    ],
+    [
+     "Procedure",
+     "Two arms over every ORF, one pinned engine (pyhmmer). Pairwise: phmmer against the protein FASTA the viral index was built from, which gives a named nearest relative and an identity to it. Profile: hmmsearch against the Pfam-A library, every hit kept and ranked on bits per model position, because an atlas ranked on raw bits puts long models on top for every query. ORFs neither arm places are grouped against each other by mutual phmmer, single linkage, which says these contigs are the same unknown thing and nothing about what it is."
+    ],
+    [
+     "Threshold",
+     "The profile arm at both Pfam's curated per-family gathering cutoff and a stated E-value floor, because the choice dominates the answer and a share quoted without it is unreadable. The pairwise arm at a stated E-value with a minimum aligned length. The grouping at its own stricter E-value."
+    ],
+    [
+     "Denominator",
+     "ORFs asked, never ORFs that answered. A table built by grouping the score frame has its silent queries missing from every rate, which on this material read a false-call rate of 0.707 where the answer was 0.097."
+    ],
+    [
+     "Control",
+     "Two, because a null is not a bias statement. A dinucleotide-preserving shuffle of the contigs, which puts the ORF caller inside the null and says what the path reads on sequence carrying no information. And non-viral nucleotide sequence, which says what it reads on real sequence for the wrong reason; absent from the configuration, that arm is recorded as not run with its reason."
+    ],
+    [
+     "Bias",
+     "Profile placement is biased up on real non-viral sequence because Pfam is overwhelmingly cellular, which the non-viral arm's viral-role share is the control for. A local identity is biased up by alignment: a pair sharing one conserved motif aligns over that motif and reads 100% there, so identity over the whole query is reported beside it and is the one that behaves like a distance. The grouping is biased towards one large component because single linkage chains, so the largest component's share ships beside the count. And the pile itself was selected for being hard to identify, so every placement share here is a floor."
     ]
    ]
   }

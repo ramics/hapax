@@ -43,3 +43,50 @@ def test_enrich_runs_with_reads_given_on_the_command_line(tmp_path):
 def test_a_single_end_run_passes_one_mate_and_not_the_word_none(tmp_path):
     records = enrich(_cfg(tmp_path), tmp_path, Path.cwd(), 1, (tmp_path / "a.fq.gz", None))
     assert records, "no enrichment was attempted"
+
+
+def test_the_family_sort_is_skipped_with_the_reason_it_cannot_run(tmp_path):
+    """Three different absences, three different reasons, none of them a fallback.
+
+    The stage needs a Pfam library, the protein FASTA the viral index was built from, and
+    the unidentified pile. A run with none of those is a legitimate run of a tool whose
+    job is the cascade, so each absence is RECORDED with what is missing. The reason has
+    to name which one: "could not run" sends the next reader to the wrong fix, the same
+    way one sentence naming the wrong cause did for the render check.
+    """
+    cfg = _cfg(tmp_path)
+    records = {r["stage"]: r for r in enrich(cfg, tmp_path, Path.cwd(), 1,
+                                             (tmp_path / "a.fq.gz", None))}
+    assert "families" in records, sorted(records)
+    assert records["families"]["status"] == "skipped"
+    assert "protein_fasta" in records["families"]["reason"]
+
+
+def test_the_family_sort_is_given_the_unidentified_pile_and_not_the_assembly(tmp_path):
+    """The one argument that would be wrong in a way nothing else catches.
+
+    `prepared.json` names both, and handing over `assembly` would sort the identified
+    contigs too - reporting a far higher placement rate for a reason that is a property
+    of the input rather than of the water. It is the same shape as the filename confusion
+    that fed a read-level subject table to a script expecting a per-contig one, where the
+    answer came back as "0 divergent contigs" and read like a fact about the sample.
+    """
+    import json
+
+    cfg = _cfg(tmp_path)
+    cfg.databases["protein_fasta"] = str(tmp_path / "ref.faa")
+    (tmp_path / "ref.faa").write_text(">a\nMKV\n")
+    (tmp_path / "none.hmm").write_text("")
+    (tmp_path / "unidentified.fa").write_text(">c\nACGT\n")
+    (tmp_path / "prepared.json").write_text(json.dumps({
+        "assembly": str(tmp_path / "all.fa"),
+        "unidentified_contigs": str(tmp_path / "unidentified.fa")}))
+    records = {r["stage"]: r for r in enrich(cfg, tmp_path, Path.cwd(), 1,
+                                             (tmp_path / "a.fq.gz", None))}
+    row = records["families"]
+    # Attempted, not skipped: every input it checks for exists. It then fails on the
+    # empty HMM file, which is the script's business and not this test's.
+    assert row["status"] in ("ok", "failed"), row
+    argv = [str(a) for a in row["argv"]]
+    assert str(tmp_path / "unidentified.fa") in argv, argv
+    assert str(tmp_path / "all.fa") not in argv, argv

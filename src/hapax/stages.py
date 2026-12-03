@@ -234,6 +234,33 @@ R.add(Stage(
 ))
 
 R.add(Stage(
+    name="families",
+    in_driver=False,
+    why="Sort the contigs that assembled and could not be identified into resemblance "
+        "families. 'Unidentified' is one word over four findings - a named relative at "
+        "real distance, a curated family with no relative, a thing that resembles only "
+        "other contigs out of this water, and a thing that resembles nothing measured - "
+        "and a reader of their own water cannot act on any of them while they look the "
+        "same. Two arms because they reach different ORFs: pairwise reaches about half "
+        "and gives the name, and a profile places 83.5% of what pairwise misses because "
+        "it scores against a family's variation rather than against one member of it.",
+    script="family_sort.py",
+    needs=("contigs",),
+    outputs=(Output("family_sort_s{seed}.json", "families", section=REMAINDER,
+                    optional=True,
+                    absence_means="the remainder panel reports the unidentified pile as "
+                                  "a count, a depth and a distance to nothing, which is "
+                                  "what it did before this stage existed. It needs a "
+                                  "Pfam HMM library and the protein FASTA the viral "
+                                  "index was built from, which not every machine has "
+                                  "staged."),
+             Output("family_calls_s{seed}.tsv", "family_calls", optional=True,
+                    absence_means="there is no per-ORF call table to check a page number "
+                                  "against. It is written by the same stage as the "
+                                  "summary, so it is absent exactly where that is.")),
+))
+
+R.add(Stage(
     name="names",
     in_driver=False,
     why="Accession to organism name, read from the same protein FASTA the search index "
@@ -308,7 +335,7 @@ R.add(Stage(
     # at each use, because `--stages report` to the driver is an argparse error.
     in_driver=False,
     needs=("intervals", "layers", "census", "strains", "ranking", "profile", "taxa",
-           "workup", "architecture", "names"),
+           "workup", "architecture", "names", "families"),
     outputs=(Output("report.html", "report", section=METHODS),
              Output("render_check.json", "render_check")),
 ))
@@ -343,6 +370,7 @@ REPORT_INPUTS = {
     "divergent_contig_workup_s*.json": "workup",
     "architecture_s*.json": "architecture",
     "subject_names.json": "names",
+    "family_sort_s*.json": "families",
 }
 
 #: Files the report reads that no stage writes. Empty since PLAN.md step 6.
