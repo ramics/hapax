@@ -36,6 +36,24 @@ from . import scripts, tools
 from .config import Config
 
 
+#: The structural sort's bit threshold and where it was fitted. It is a constant here
+#: rather than a flag with a default because it is NOT a fact about this library -- it is a
+#: fact about the benchmark that fitted it, and the same number is right for any library
+#: this stage is pointed at. The matching rule from `library_facts` still applies in the
+#: other direction: a value that IS a property of one sequencing run never has a default,
+#: and this is not one.
+#:
+#: 94.85 bits is `tdi_sprof` at a matched 1e-3 false-positive rate over 2,673,642
+#: known non-homologues, with HMMER's filter cascade off for every arm. Changing it means
+#: re-running cognate's benchmark, which is what `--threshold-from` records.
+STRUCTURE_BITS = 94.85364532470705
+STRUCTURE_BITS_FROM = (
+    "ramics/cognate PR 12, runs/deep_families/report_sprof_nofilt/operating_points.csv, "
+    "arm tdi_sprof at fpr=1e-3 over 1,803 SCOPe ASTRAL-40 superfamily-holdout splits, "
+    "filters off"
+)
+
+
 def _attempt(repo: Path, name: str, args: list, stage: str, needs: list[str]) -> dict:
     """Run one enrichment, recording the outcome either way."""
     absent = [n for n in needs if not Path(n).exists()]
@@ -183,6 +201,66 @@ def enrich(cfg: Config, out: Path, repo: Path, seed: int,
              "--out", out / f"family_sort_s{seed}.json"],
             "families",
             [str(unidentified), str(pfam), str(cfg.databases["protein_fasta"])]))
+
+    # THE STRUCTURAL SORT. After the family sort and on its residue, which is why it is
+    # keyed off the call table that stage writes rather than off the contigs: the
+    # population is "the genes neither of its arms placed", and that is a fact about that
+    # table. Pointing it at the contigs instead would run it on the whole pile and report
+    # a placement rate that is a property of the input, the same trap named above.
+    scop = cfg.databases.get("scop_tokens")
+    scop_sccs = cfg.databases.get("scop_sccs")
+    prostt5 = cfg.databases.get("prostt5")
+    calls = out / f"family_calls_s{seed}.tsv"
+    if not (scop and scop_sccs and prostt5):
+        records.append({
+            "stage": "structures", "status": "skipped",
+            "reason": "the structural sort needs a SCOPe 3Di token corpus and ProstT5 "
+                      "weights plus the classification that groups the corpus into "
+                      "superfamilies; scop_tokens, scop_sccs or prostt5 is not named "
+                      "under [databases]. "
+                      "Its library is built from token strings rather than from "
+                      "coordinates, which is what lets it run on a machine that holds "
+                      "no structures."})
+    elif not calls.exists():
+        records.append({
+            "stage": "structures", "status": "skipped",
+            "reason": f"{calls.name} does not exist, so the family sort did not run and "
+                      "there is no residue to sort. The population this stage reports on "
+                      "is defined by that table, not by the contig file."})
+    elif not unidentified:
+        records.append({
+            "stage": "structures", "status": "skipped",
+            "reason": "prepared.json names no unidentified_contigs, so the genes the "
+                      "call table names cannot be recalled from the contigs they came "
+                      "from, and this stage refuses rather than scoring a different "
+                      "protein under the same ORF id."})
+    else:
+        records.append(_attempt(
+            repo, "structure_sort.py", ["--seed", seed,
+             "--calls", calls,
+             "--contigs", unidentified,
+             "--scop-tokens", scop,
+             "--scop-sccs", scop_sccs,
+             "--prostt5", prostt5,
+             # Fitted in ramics/cognate on the shared deep-family benchmark at a matched
+             # 1e-3 false-positive rate, and recorded with the run that fitted it because
+             # a threshold without its provenance is a number nobody can check. There is
+             # no labelled negative among these genes to fit one on here.
+             "--threshold", STRUCTURE_BITS,
+             "--threshold-from", STRUCTURE_BITS_FROM,
+             # Resolved here rather than taken from PATH, so the run's foldseek is the
+             # one its config names. The pin matters: TOOLS.md records that 9-427df8a
+             # segfaults loading the f16 ProstT5 weights this account holds and
+             # 10-941cd33 reads them.
+             *(["--foldseek", cfg.tools["foldseek"]]
+               if cfg.tools.get("foldseek") else []),
+             "--threads", cfg.threads,
+             "--work", out / "work" / "structure_sort",
+             "--table", calls.parent / f"structure_calls_s{seed}.tsv",
+             "--out", out / f"structure_sort_s{seed}.json"],
+            "structures",
+            [str(calls), str(unidentified), str(scop), str(scop_sccs),
+             str(prostt5)]))
 
     # The name map reads the FASTA the protein index was BUILT FROM, not the index: a
     # second source for the same names could disagree with the index the search used, and
