@@ -88,6 +88,15 @@ IMPORTERS = {
     ("family_sort.py", "shuffle_arm_counting_refusals"):
         ("wraps shuffle_control.shuffle_arm per contig to count the refusals the shared "
          "module raises on purpose; publishes results/family_sort/"),
+    # The same wrapper, for the same reason, in the stage that runs after the family
+    # sort: one contig at a time so a refused walk is caught and counted rather than
+    # taking the arm down. Identical in shape to the entry above on purpose -- the shared
+    # module's docstring asks a caller that must continue to do exactly this -- and its
+    # delegation is asserted in tests/test_structure_sort.py, so this entry is not a
+    # licence to re-type a walk under the name either.
+    ("structure_sort.py", "shuffle_arm_counting_refusals"):
+        ("wraps shuffle_control.shuffle_arm per contig to count the refusals the shared "
+         "module raises on purpose; publishes results/structure_sort/"),
 }
 
 CANONICAL = "shuffle_control.py"

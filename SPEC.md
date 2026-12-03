@@ -807,6 +807,14 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | At the gathering cutoff the per-band control reads **1 false placement in 8,299 shuffled genes**, in one band, against 0.49–0.71% at E < 1e-3 — so the floor can come down at the first operating point and not the second | `results/family_floor/` |
 | **22 genes carry a viral structural role raw, 12 survive their band's control, and 10 of those 12 sit on contigs under 1,000 nt** (ssRNA phage maturation and coat proteins, 339–809 nt), so the published census missed them for want of asking rather than for want of signal | `results/family_floor/` |
 | **A band-wide maximum over `family_bits_per_pos` is not a control.** It is a ratio, so the maximum is set by the shortest model the null hit: one 13-position repeat (`CXCXC`, PF03128) at 1.2737 withdrew 1,557 of 1,758 real calls against models of median length 127. The channel judges a call only against null placements on models within 2× its own and declines where there are none; both readings are reported (3,437 matched, 1,947 band-wide) | `results/family_floor/` |
+| A calibrated 3Di structure-token profile reads **0.374** of held-out superfamily members below 10% identity at a matched 1e-3 false-positive rate, against **0.082** for a properly served amino-acid profile and 0.293 for the same tokens through HMMER's amino-acid calibration — and **loses above 20% identity** (0.404 against 0.665) | `ramics/cognate` PR 12, `notes/deep_families.md` §9-§10; 1,803 SCOPe ASTRAL-40 superfamily-holdout splits |
+| The calibration is the prior, not the aligner: of the 0.409 gained below 15%, the mat3di emission prior is 0.211, the 3Di-aware training alignment 0.007 and not significant, and a 3Di null with an amino-acid prior is **worse** than the fully amino-acid arm | `ramics/cognate` PR 12, `notes/deep_families.md` §10c |
+| Foldseek's own aligner beats every profile in every identity band (0.645 below 10%) and needs coordinates a contig does not have, which is the only reason the token route exists | `ramics/cognate` PR 12, `notes/deep_families.md` §9 |
+| **65 of the 322 residue genes, 20.19%, place in a SCOPe superfamily** across 32 superfamilies and all six classes, with **0 of 176** length- and composition-matched null ORFs at the same imported threshold (loudest 64.39 bits against 94.85, a 1.47x margin, a third of the headroom a token-space null implied) | `results/structure_sort/` |
+| An imported operating point is an assumption about a population and one of these failed it: at the threshold cognate fitted for the *amino-acid* arm, 28.1% of shuffled ORFs placed, so that arm's 180 placements were not placements | `ramics/cognate` PR 12, `runs/deep_families/hapax_structure_nofilt_s1/` |
+| A fixed bit threshold is a length filter — 1.4% placed at <=150 aa against 40.0% above 400 — and the per-contig matched null is what says that is sensitivity and not false positives | `results/structure_sort/` |
+| ProstT5 writes the query tokens from sequence and agrees with observed 3Di at **0.47** per residue on viral chains against 0.64 on bacterial ones, release date measured to be worth nothing; so the caveat on every structural call here is "viral", not "memorised" | `ramics/cognate` PR 12, `runs/deep_families/prostt5_holdout_s1/` |
+| Of 45,180 contigs, 33,689 are identified and 11,491 are not; of those, **11,015 are under the family sort's 1,000 nt floor and were never asked**, 187 of the 400 asked already had a gene placed, 213 had nothing, the structural profile clears **58** of those, and **155 contigs were asked and nothing resembles them** | `results/structure_sort/`, over `results/redefine_pile/` and `results/family_sort/` |
 
 ---
 
@@ -982,6 +990,14 @@ maximum, so a deeper null is a stricter bar and the band's calibrated share is b
 which is the safe direction. Until it is run, no number from `results/family_floor/` may be
 compared across the 400 aa boundary, and the ≥1,000 nt contigs' 81.74% and 35.79% keep
 `results/family_sort/` and `results/known_positive/` as their source.
+### 12.9 The structural stage has no panel on the web view
+
+`structure_sort` declares its outputs with no `section`, so `REPORT_INPUTS` carries no entry
+for it and the page does not show it. Wiring one is not rendering: every plain-English claim
+on that page goes through `experiments/virus_vocabulary.json` with its basis, and a
+superfamily placement needs vocabulary entries of its own — including what a SCOPe
+superfamily name is allowed to be said to mean, which is less than it reads like. Until then
+the stage's result is `results/structure_sort/REPORT.md` and its run manifest.
 
 ---
 

@@ -1,0 +1,421 @@
+{
+  "what": "census of the unidentified contigs with no calibrated family call: how many distinct unknowns, whether they are genes, and which are joins",
+  "scores_novelty": false,
+  "seed": 1,
+  "provenance": {
+    "git_sha": "2a3d4b7965fd981a316e34078bf2c905e9a8b992",
+    "tree_dirty": false,
+    "git_sha_source": "repo",
+    "script_sha256": "4713a9031a6102e3",
+    "modules_sha256": {
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/shuffle_control.py": "1185d0c48296a803"
+    },
+    "code_sha256": "b146a0c3fb03f777"
+  },
+  "inputs": {
+    "contigs": "results/prod_SRR34217566/sample_contigs.fa.gz",
+    "pile": "results/redefine_pile/pile_after_s1.txt",
+    "calls": "results/family_floor/family_calls_s1.tsv"
+  },
+  "parameters": {
+    "contigs": "results/prod_SRR34217566/sample_contigs.fa.gz",
+    "pile": "results/redefine_pile/pile_after_s1.txt",
+    "calls": "results/family_floor/family_calls_s1.tsv",
+    "seed": 1,
+    "threads": 4,
+    "min_aa": 60,
+    "evalue": 0.001,
+    "parent_half_cov": 0.9,
+    "parent_whole_cov": 0.8,
+    "parent_min_nt": 300,
+    "comparator_n": 2000,
+    "constructed_n": 500,
+    "containment": [
+      0.3,
+      0.5,
+      0.8,
+      0.95
+    ],
+    "out": "results/unknown_census/unknown_census_s1.json",
+    "table": "results/unknown_census/per_contig_s1.tsv",
+    "orf_table": "results/unknown_census/orfs_s1.tsv",
+    "group_table": "results/unknown_census/protein_groups_s1.tsv",
+    "link_table": "results/unknown_census/protein_links_s1.tsv"
+  },
+  "pile_census": {
+    "pile": 11491,
+    "calibrated_placed_contigs": 3361,
+    "unknown": 8130,
+    "unknown_below_1000nt": 7780,
+    "unknown_with_a_gene_asked": 5328,
+    "placed_column": "placed_band_calibrated"
+  },
+  "assembly": {
+    "contigs": 45180,
+    "named_by_the_cascade": 33689,
+    "pile_with_a_calibrated_call": 3361,
+    "unknown": 8130
+  },
+  "comparator": {
+    "what": "contigs the cascade named, sampled to the unknown pile's length distribution in 100 nt bands",
+    "contigs": 1997,
+    "median_length_nt": 392,
+    "unknown_median_length_nt": 388.0
+  },
+  "shuffle_census": {
+    "kind": "dinuc",
+    "offered": 8130,
+    "shuffled": 8130,
+    "dropped_identical": 0
+  },
+  "are_they_genes": {
+    "genes": 5518,
+    "null_genes": 1879,
+    "genes_over_their_band_null": 3967,
+    "by_band": {
+      "<=100": {
+        "real_genes": 1443,
+        "null_genes": 1204,
+        "null_loudest_score": 29.13,
+        "real_median_score": 23.3,
+        "null_median_score": 6.24,
+        "real_over_loudest_null": 530,
+        "share": 0.3673,
+        "calibrated": true
+      },
+      "101-150": {
+        "real_genes": 2689,
+        "null_genes": 457,
+        "null_loudest_score": 26.93,
+        "real_median_score": 41.94,
+        "null_median_score": 7.82,
+        "real_over_loudest_null": 2158,
+        "share": 0.8025,
+        "calibrated": true
+      },
+      "151-250": {
+        "real_genes": 1030,
+        "null_genes": 209,
+        "null_loudest_score": 22.62,
+        "real_median_score": 62.68,
+        "null_median_score": 8.9,
+        "real_over_loudest_null": 928,
+        "share": 0.901,
+        "calibrated": true
+      },
+      "251-400": {
+        "real_genes": 208,
+        "null_genes": 8,
+        "null_loudest_score": 20.77,
+        "real_median_score": 105.39,
+        "null_median_score": 16.5,
+        "real_over_loudest_null": 205,
+        "share": 0.9856,
+        "calibrated": true
+      },
+      "401+": {
+        "real_genes": 148,
+        "null_genes": 1,
+        "null_loudest_score": 36.37,
+        "real_median_score": 177.48,
+        "null_median_score": 36.37,
+        "real_over_loudest_null": 146,
+        "share": 0.9865,
+        "calibrated": true
+      }
+    }
+  },
+  "distinct_unknowns_nucleotide": {
+    "unknown_pile": {
+      "contigs": 8130,
+      "by_threshold": {
+        "0.30": {
+          "edges": 1160,
+          "components": 7540,
+          "largest_component": 35,
+          "contigs_in_a_multi_component": 818,
+          "centroid_clusters": 7639,
+          "largest_centroid_cluster": 14,
+          "contigs_absorbed_by_a_centroid": 491
+        },
+        "0.50": {
+          "edges": 583,
+          "components": 7767,
+          "largest_component": 25,
+          "contigs_in_a_multi_component": 523,
+          "centroid_clusters": 7850,
+          "largest_centroid_cluster": 10,
+          "contigs_absorbed_by_a_centroid": 280
+        },
+        "0.80": {
+          "edges": 91,
+          "components": 8049,
+          "largest_component": 17,
+          "contigs_in_a_multi_component": 132,
+          "centroid_clusters": 8071,
+          "largest_centroid_cluster": 4,
+          "contigs_absorbed_by_a_centroid": 59
+        },
+        "0.95": {
+          "edges": 5,
+          "components": 8122,
+          "largest_component": 7,
+          "contigs_in_a_multi_component": 11,
+          "centroid_clusters": 8129,
+          "largest_centroid_cluster": 2,
+          "contigs_absorbed_by_a_centroid": 1
+        }
+      }
+    },
+    "named_comparator": {
+      "contigs": 1997,
+      "by_threshold": {
+        "0.30": {
+          "edges": 75,
+          "components": 1929,
+          "largest_component": 9,
+          "contigs_in_a_multi_component": 119,
+          "centroid_clusters": 1937,
+          "largest_centroid_cluster": 4,
+          "contigs_absorbed_by_a_centroid": 60
+        },
+        "0.50": {
+          "edges": 23,
+          "components": 1976,
+          "largest_component": 4,
+          "contigs_in_a_multi_component": 40,
+          "centroid_clusters": 1977,
+          "largest_centroid_cluster": 3,
+          "contigs_absorbed_by_a_centroid": 20
+        },
+        "0.80": {
+          "edges": 0,
+          "components": 1997,
+          "largest_component": 1,
+          "contigs_in_a_multi_component": 0,
+          "centroid_clusters": 1997,
+          "largest_centroid_cluster": 1,
+          "contigs_absorbed_by_a_centroid": 0
+        },
+        "0.95": {
+          "edges": 0,
+          "components": 1997,
+          "largest_component": 1,
+          "contigs_in_a_multi_component": 0,
+          "centroid_clusters": 1997,
+          "largest_centroid_cluster": 1,
+          "contigs_absorbed_by_a_centroid": 0
+        }
+      }
+    },
+    "dinuc_shuffled_pile": {
+      "contigs": 8130,
+      "by_threshold": {
+        "0.30": {
+          "edges": 0,
+          "components": 8130,
+          "largest_component": 1,
+          "contigs_in_a_multi_component": 0,
+          "centroid_clusters": 8130,
+          "largest_centroid_cluster": 1,
+          "contigs_absorbed_by_a_centroid": 0
+        },
+        "0.50": {
+          "edges": 0,
+          "components": 8130,
+          "largest_component": 1,
+          "contigs_in_a_multi_component": 0,
+          "centroid_clusters": 8130,
+          "largest_centroid_cluster": 1,
+          "contigs_absorbed_by_a_centroid": 0
+        },
+        "0.80": {
+          "edges": 0,
+          "components": 8130,
+          "largest_component": 1,
+          "contigs_in_a_multi_component": 0,
+          "centroid_clusters": 8130,
+          "largest_centroid_cluster": 1,
+          "contigs_absorbed_by_a_centroid": 0
+        },
+        "0.95": {
+          "edges": 0,
+          "components": 8130,
+          "largest_component": 1,
+          "contigs_in_a_multi_component": 0,
+          "centroid_clusters": 8130,
+          "largest_centroid_cluster": 1,
+          "contigs_absorbed_by_a_centroid": 0
+        }
+      }
+    },
+    "note": "containment of the smaller contig's distinct canonical 21-mers; exact k-mers see about 2% divergence, so this counts pieces of the same molecule and not relatives"
+  },
+  "distinct_unknowns_protein": {
+    "group_sizes_top20": [
+      176,
+      87,
+      74,
+      68,
+      49,
+      48,
+      41,
+      40,
+      28,
+      26,
+      19,
+      18,
+      18,
+      17,
+      14,
+      13,
+      13,
+      13,
+      12,
+      12
+    ],
+    "distinct_protein_groups_including_singletons": 4014,
+    "contigs_with_a_gene": 5328,
+    "contig_groups_from_protein_links": 3840,
+    "largest_contig_group": 180,
+    "contigs_in_a_multi_contig_group": 1885,
+    "orfs": 5518,
+    "null_orfs": 1879,
+    "seconds_real": 34.7,
+    "seconds_null": 5.1,
+    "null_links_at_E10": 45,
+    "null_loudest_link_bits": 20.29,
+    "evalue_bar": 0.001,
+    "at_evalue_bar_only": {
+      "links_kept": 13378,
+      "orfs_in_a_group": 2027,
+      "groups": 424,
+      "largest_group": 181,
+      "group_size_top10": [
+        181,
+        160,
+        88,
+        75,
+        48,
+        44,
+        42,
+        34,
+        30,
+        23
+      ]
+    },
+    "at_null_bar_and_evalue": {
+      "links_kept": 12404,
+      "orfs_in_a_group": 1919,
+      "groups": 415,
+      "largest_group": 176,
+      "group_size_top10": [
+        176,
+        87,
+        74,
+        68,
+        49,
+        48,
+        41,
+        40,
+        28,
+        26
+      ]
+    },
+    "null_arm_at_its_own_evalue_bar": {
+      "links_kept": 8,
+      "orfs_in_a_group": 9,
+      "groups": 4,
+      "largest_group": 3,
+      "group_size_top10": [
+        3,
+        2,
+        2,
+        2
+      ]
+    },
+    "distinct_contig_pairs_linked": 6329
+  },
+  "joins": {
+    "test": "the best two-parent explanation of each query over every breakpoint: two different assembly contigs, each covering >= half_cov of its own side over >= min_side_kmers positions, while no single contig covers >= whole_cov of the query",
+    "bound": "sees a join only when both parents also assembled separately, so every rate is a floor; the constructed arm measures that the test fires on the detectable class, not what share of joins it catches",
+    "unknown_pile": {
+      "offered": 8130,
+      "tested": 7869,
+      "flagged": 1,
+      "rate": 0.0001
+    },
+    "named_intact_false_flag": {
+      "offered": 1997,
+      "tested": 1933,
+      "flagged": 2,
+      "rate": 0.001
+    },
+    "constructed_joins_sensitivity": {
+      "offered": 500,
+      "tested": 500,
+      "flagged": 477,
+      "rate": 0.954
+    },
+    "dinuc_shuffled": {
+      "offered": 8130,
+      "tested": 7869,
+      "flagged": 0,
+      "rate": 0.0
+    },
+    "composition_channel": {
+      "operating_point": "95th percentile of intact named contigs, matched to the pile's length distribution",
+      "tetra_half_distance_bar": 0.12208,
+      "named_intact_over_bar": 0.0502,
+      "constructed_joins_over_bar": 0.09,
+      "unknown_pile_over_bar": 0.0737,
+      "shuffled_over_bar": 0.0384,
+      "median_tetra_half_distance": {
+        "named_intact": 0.09947,
+        "constructed_joins": 0.09681,
+        "unknown_pile": 0.10125,
+        "shuffled": 0.10031
+      },
+      "bias": "a real genome has internal composition variation, so this field reads high on intact sequence too; the bar is therefore fitted on intact named contigs at a 5% false-flag rate by construction and the only readable number is the constructed-join arm's rate above it"
+    },
+    "flagged_unknown_contigs": [
+      "SRR34217566_NODE_35090_length_325_cov_1.0000_megahit_k141_34107"
+    ],
+    "flagged_named_contigs": [
+      "SRR34217566_NODE_38457_length_324_cov_1.0000_megahit_k141_17023",
+      "SRR34217566_NODE_33789_length_405_cov_1.0000_megahit_k141_10231"
+    ],
+    "untested": {
+      "unknown_pile": [
+        [
+          "shorter than min_nt",
+          261
+        ]
+      ],
+      "named_intact": [
+        [
+          "shorter than min_nt",
+          64
+        ]
+      ]
+    }
+  },
+  "coverage": {
+    "what": "the assembler's own cov field, which `results/divergent_contigs/` measured to understate mapped-back depth about fourfold, so it is comparable between arms and not an absolute depth",
+    "unknown_median": 2.0,
+    "named_comparator_median": 2.0,
+    "unknown_at_cov_le_2": 0.5127,
+    "named_at_cov_le_2": 0.6725
+  },
+  "timings_s": {
+    "read_assembly_s": 0.2,
+    "shuffle_s": 1.7,
+    "orfs_s": 5.2,
+    "nucleotide_grouping_s": 7.4,
+    "protein_grouping_s": 40.0,
+    "assembly_kmer_table_s": 11.4,
+    "parent_test_s": 25.0
+  },
+  "total_seconds": 188.0
+}

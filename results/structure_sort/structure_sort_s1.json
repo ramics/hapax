@@ -1,0 +1,102 @@
+{
+ "genes_asked": 322,
+ "placed": 65,
+ "placed_fraction": 0.2019,
+ "distinct_superfamilies": 32,
+ "scop_classes": {
+  "a": 2,
+  "b": 27,
+  "c": 16,
+  "d": 8,
+  "e": 4,
+  "f": 8
+ },
+ "placed_by_length_band": {
+  "<=150": {
+   "asked": 74,
+   "placed": 1,
+   "fraction": 0.0135
+  },
+  "151-250": {
+   "asked": 61,
+   "placed": 4,
+   "fraction": 0.0656
+  },
+  "251-400": {
+   "asked": 97,
+   "placed": 24,
+   "fraction": 0.2474
+  },
+  ">400": {
+   "asked": 90,
+   "placed": 36,
+   "fraction": 0.4
+  }
+ },
+ "length_bias": "a bit score grows with alignable length, so this threshold is a length filter. The per-contig matched null below is what says the gradient is sensitivity and not false positives.",
+ "null": {
+  "asked": 253,
+  "shuffled": 253,
+  "refused": 0,
+  "dropped_identical": 0,
+  "examples": [],
+  "reading": "a contig absent from the null is either one the dinucleotide walk refused or one whose shuffle came back as itself; the null is over `shuffled` and not over `asked`.",
+  "run": true,
+  "orfs_called": 176,
+  "orfs_scored": 176,
+  "orfs_placed": 0,
+  "rate": 0.0,
+  "loudest_bits": 64.39,
+  "margin_to_threshold": 1.47,
+  "transports": true,
+  "reads": "no null ORF reaches the threshold, so the count beside it is readable as a placement at this operating point"
+ },
+ "threshold": 94.85364532470705,
+ "threshold_from": "ramics/cognate PR 12, runs/deep_families/report_sprof_nofilt/operating_points.csv, arm tdi_sprof at fpr=1e-3, filters off",
+ "translator_bound": "ProstT5 agrees with observed 3Di at 0.64 per residue on bacterial chains and 0.47 on viral ones (cognate notes/deep_families.md 9f, length-matched PDB chains). Every token here is predicted, so the viral end of this is bounded by that.",
+ "not_a_novelty_score": "a search answers whether a thing is already known. A placement here is the 'like X' half of 'new AND like X' and says nothing about how new the gene is.",
+ "search": {
+  "superfamilies": 1245,
+  "superfamilies_failed": 0,
+  "failures": {},
+  "mat3di_reconstruction_mass": 1.00375,
+  "threshold": 94.85364532470705,
+  "seconds": 766.0,
+  "filters": false,
+  "filters_why": "HMMER's heuristic cascade is amino-acid calibrated. Measured in cognate: it costs the 3Di arms nothing (identical recall to four decimal places at identical thresholds) and costs an amino-acid profile 0.095 of its recall, which made it a comparison the baseline could not win. Off for both, always."
+ },
+ "prostt5": {
+  "proteins": 498,
+  "residues_translated": 127403,
+  "seconds": 2076.8,
+  "ms_per_residue": 16.301,
+  "threads": 4,
+  "from_cache": 0,
+  "translated": 498
+ },
+ "library": {
+  "source": "/home/user/cognate/data/derived/scop_3di_observed.json",
+  "classification": "/home/user/cognate/data/raw/scop/astral40.fa",
+  "min_members": 2,
+  "member_cap": 40,
+  "max_families": 0
+ },
+ "foldseek_version": "427df8a6b5d0ef78bee0f98cd3e6faaca18f172d",
+ "calls": "results/known_positive/pile_redefined/family_calls_s1.tsv",
+ "contigs": "results/prod_SRR34217566/sample_contigs.fa.gz",
+ "table": "results/structure_sort/structure_calls_s1.tsv",
+ "seed": 1,
+ "threads": 4,
+ "git_sha": "81a3b26ee681e60a5bf20cd894b161b28377869a",
+ "tree_dirty": false,
+ "git_sha_source": "repo",
+ "script_sha256": "0990937d55867e7c",
+ "modules_sha256": {
+  "experiments/provenance.py": "392798d6f6b2b2f4",
+  "experiments/shuffle_control.py": "1185d0c48296a803",
+  "experiments/structure_alphabet.py": "6f75b083bf0ca2b8",
+  "experiments/token_profile.py": "11fbcc37950f9eb4"
+ },
+ "code_sha256": "fa842d1a6f0fbf08",
+ "seconds": 2871.5
+}
