@@ -266,3 +266,25 @@ per position — and it withdrew 1,557 of the 101–150 aa band's 1,758 real cal
 models of median length 127. The numbers were in hand and were not published. The channel
 now judges a call only against null placements on models within 2× its own and declines
 where there are none, both readings are reported, and the committed run is the third.
+
+## 9. Two discarded runs of `unknown_census.py` for `results/unknown_census/`
+
+Neither is committed and neither contributed a number. Both are recorded because what they
+cost is now a test and a rule rather than a memory.
+
+**Run 1, discarded for a defect in its own test, not in its control.** The join arm split
+each query at its midpoint and asked for a parent per half. A join's junction sits wherever
+its two parents' lengths put it, so one "half" of a constructed join contained sequence from
+both parents and the arm measured **36% sensitivity on 500 joins it should have caught every
+one of**. The breakpoint is a parameter of a split test and is now fitted over every
+position, which took the same arm to 95.4% with its false-flag arm unchanged. What makes
+this an entry rather than a commit message: the number that exposed it was the
+**constructed-positive** arm, and a version of this test shipped without one would have
+read 0.01% on the pile and been believed.
+
+**Run 2, discarded for unresolved provenance.** The first complete run was made against a
+dirty tree and its manifest carried `9a7cb611...-dirty`, which names HEAD and not the code
+that ran (CLAUDE.md). The scripts were committed and the whole run was repeated from
+`2a3d4b7` with every output deleted first; every number is identical across the two, which
+is the cheap reproduction the provenance rule exists to produce. The run is 188 seconds, so
+there was no reason to argue about it.

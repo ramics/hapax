@@ -816,6 +816,11 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | ProstT5 writes the query tokens from sequence and agrees with observed 3Di at **0.47** per residue on viral chains against 0.64 on bacterial ones, release date measured to be worth nothing; so the caveat on every structural call here is "viral", not "memorised" | `ramics/cognate` PR 12, `runs/deep_families/prostt5_holdout_s1/` |
 | Of 45,180 contigs, 33,689 are identified and 11,491 are not; of those, **11,015 are under the family sort's 1,000 nt floor and were never asked**, 187 of the 400 asked already had a gene placed, 213 had nothing, the structural profile clears **58** of those, and **155 contigs were asked and nothing resembles them** | `results/structure_sort/`, over `results/redefine_pile/` and `results/family_sort/` |
 
+| The pile of contigs with no family call is **not redundant**: 8,130 contigs are **7,767 components** at 0.50 21-mer containment, against length-matched named contigs of the same assembly at 1,976 of 1,997 and **0 edges** on a dinucleotide shuffle — so a contig count is very nearly a distinct-piece count | `results/unknown_census/` |
+| The pile is **not the assembler's joins**: a reference-free two-parent test that catches **477 of 500 planted joins** and fires on 2 of 1,933 intact named contigs fires on **1 of 7,869** pile contigs. It only sees a join whose **both parents also assembled separately**, so the rate is a floor | `results/unknown_census/` |
+| **3,967 of the pile's 5,518 genes beat the loudest dinucleotide-shuffled gene score in their own length band** — 36.7% at ≤100 aa, 80.3% at 101–150, ~99% above 250 — so 'too short to say' is a statement about the shortest band and not about the pile | `results/unknown_census/` |
+| The pile holds **415 recurring protein groups** above the null arm's loudest all-against-all link, the largest **176 genes on 175 separate contigs** with essentially no member carrying even a raw sub-threshold hit, and 4,014 distinct protein-level unknowns | `results/unknown_census/` |
+
 ---
 
 ## 11. What is dead — do not re-propose
@@ -883,6 +888,17 @@ section exists to prevent.
     denominator also doubles with mutation, non-monotonically, so it cannot be corrected.
     Read `family_bits_per_pos` as *how well this ORF matches the family it matched*
     (`results/divergence_calibration/`).
+19. **Tetranucleotide composition across a contig's halves as a chimaera flag.** With its bar
+    fitted at the 95th percentile of intact named contigs — a 5.0% false-flag rate by
+    construction — it reads **9.0% on constructed joins**. It cannot separate a join from
+    intact sequence, because a real genome's internal composition variation reads the same way
+    and no control here removes it (`results/unknown_census/`).
+20. **"The two halves hit different families or taxa" as a chimaera flag on this pile.** Not a
+    weak result, an unanswerable test: 162 of the 8,130 unnamed contigs carry two or more
+    genes and **0 carry two genes that point anywhere at all**. On the pile's *called* contigs
+    it is answerable for 2.4% and fires on 89% of those — two Pfam families on one contig is
+    what a genome looks like, which is what `results/divergent_contigs/` found by another route
+    (46.3% against a 39.3% control) (`results/unknown_census/`).
 
 ---
 
