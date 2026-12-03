@@ -1,0 +1,992 @@
+{
+  "question": "does family placement, and the graded bits-per-position beside it, order known divergence once the query's own family is held out",
+  "deliverable_if_it_does": "distance to the nearest family we hold -- shipped with that family's name or not at all. Never novelty: SPEC 11.1 kills scoring novelty with a search, and this is a search",
+  "operating_points": {
+    "reported": "gathering",
+    "why": "Pfam's curated per-family cutoffs do not depend on the size of the model set, so holding a family out at scoring time gives the same calls as an atlas without it. E-values do depend on it (results/profile_reach/: up to 0.42 points when the target set grew), so the E-value column here is full-atlas only and is NOT held out",
+    "profile_evalue": 0.001
+  },
+  "panel": {
+    "D00239": {
+      "what": "human rhinovirus A1B (Picornaviridae) - this repo's clean holdout",
+      "nt": 7133,
+      "sha256_16": "66eccdab1599ae7e"
+    },
+    "NC_045512": {
+      "what": "SARS-CoV-2 (Coronaviridae)",
+      "nt": 29903,
+      "sha256_16": "0891c00cc2d503f5"
+    },
+    "NC_001959": {
+      "what": "Norovirus GI (Caliciviridae)",
+      "nt": 7654,
+      "sha256_16": "bee61e967839a4c0"
+    },
+    "NC_001477": {
+      "what": "Dengue virus 1 (Flaviviridae)",
+      "nt": 10735,
+      "sha256_16": "ab440a65538d153a"
+    },
+    "NC_004102": {
+      "what": "Hepatitis C virus (Flaviviridae)",
+      "nt": 9646,
+      "sha256_16": "88106be5874df70f"
+    },
+    "NC_001802": {
+      "what": "HIV-1 (Retroviridae)",
+      "nt": 9181,
+      "sha256_16": "a5d0c305e5674328"
+    },
+    "NC_002549": {
+      "what": "Zaire ebolavirus (Filoviridae)",
+      "nt": 18959,
+      "sha256_16": "5abf062fa420f183"
+    },
+    "NC_001547": {
+      "what": "Sindbis virus (Togaviridae)",
+      "nt": 11703,
+      "sha256_16": "61a272a79f01d89b"
+    },
+    "NC_003977": {
+      "what": "Hepatitis B virus (Hepadnaviridae)",
+      "nt": 3182,
+      "sha256_16": "f67fb089e5d313a5"
+    },
+    "NC_001416": {
+      "what": "Escherichia phage lambda (dsDNA, Siphoviridae)",
+      "nt": 48502,
+      "sha256_16": "78a78913d3585570"
+    },
+    "NC_001422": {
+      "what": "Escherichia phage phiX174 (ssDNA, Microviridae)",
+      "nt": 5386,
+      "sha256_16": "caa155c83967cc08"
+    },
+    "NC_001890": {
+      "what": "Escherichia virus Qbeta (ssRNA, Fiersviridae)",
+      "nt": 4215,
+      "sha256_16": "a3a7980aee7d9595"
+    },
+    "NC_001330": {
+      "what": "Escherichia virus MS2 (ssRNA, Fiersviridae)",
+      "nt": 6087,
+      "sha256_16": "a5660acbb30d5de5"
+    }
+  },
+  "own_families": {
+    "D00239": [
+      "P3A",
+      "Pico_P1A",
+      "Pico_P2A",
+      "Pico_P2B",
+      "Rhv"
+    ],
+    "NC_045512": [
+      "CoV_ExoN",
+      "CoV_M",
+      "CoV_Methyltr_2",
+      "CoV_NSP10",
+      "CoV_NSP13_1B",
+      "CoV_NSP13_stalk",
+      "CoV_NSP15_N",
+      "CoV_NSP8",
+      "CoV_S1_C",
+      "CoV_S2",
+      "CoV_nucleocap",
+      "Peptidase_C30",
+      "bCoV_NS6",
+      "bCoV_NS7A",
+      "bCoV_NS8",
+      "bCoV_S1_N",
+      "bCoV_S1_RBD",
+      "bCoV_SUD_C",
+      "bCoV_SUD_M",
+      "bCoV_viroporin"
+    ],
+    "NC_001959": [
+      "Calici_PP_N",
+      "Calici_coat",
+      "Calici_coat_C",
+      "Peptidase_C37",
+      "RNA_capsid",
+      "RNA_helicase",
+      "RdRP_1",
+      "Rhv"
+    ],
+    "NC_001477": [
+      "Flavi_NS1",
+      "Flavi_NS4B",
+      "Flavi_NS5",
+      "Flavi_NS5_thumb",
+      "Flavi_glycoprot"
+    ],
+    "NC_004102": [
+      "HCV_NS1",
+      "HCV_NS5a_1a",
+      "HCV_NS5a_C",
+      "HCV_core",
+      "NS3_helicase_C"
+    ],
+    "NC_001802": [
+      "F-protein",
+      "GP120",
+      "GP41",
+      "Gag_p17",
+      "Gag_p24",
+      "Gag_p24_C",
+      "Gag_p6",
+      "IN_DBD_C",
+      "Integrase_Zn",
+      "RNase_H",
+      "RVT_connect",
+      "RVT_thumb",
+      "Tat",
+      "VPR",
+      "Vif",
+      "Vpu",
+      "zf-CCHC"
+    ],
+    "NC_002549": [
+      "Ebola-like_HR1-HR2",
+      "Ebola_NP",
+      "Filo_VP24",
+      "Filo_VP35",
+      "Filo_glycop",
+      "Matrix_Filo",
+      "Methyltrans_Mon_2nd",
+      "Mononeg_RNA_pol",
+      "Mononeg_mRNAcap",
+      "Transcript_VP30"
+    ],
+    "NC_001547": [
+      "Alpha_E1_glycop",
+      "Alpha_E2_glycop",
+      "Alpha_E3_glycop",
+      "Macro",
+      "Peptidase_C9",
+      "Peptidase_S3",
+      "RdRP_1",
+      "RdRP_2",
+      "RdRP_4",
+      "ToMV_Hel_N",
+      "Vmethyltransf",
+      "nsP3_ZBD"
+    ],
+    "NC_003977": [
+      "DNA_pol_viral_C",
+      "DNA_pol_viral_N",
+      "Hepatitis_core",
+      "RVT_1",
+      "X"
+    ],
+    "NC_001416": [
+      "AAA_15",
+      "AAA_21",
+      "Ail_Lom",
+      "Antiterm",
+      "Arm-DNA-bind_1",
+      "Big_2",
+      "CHP02642",
+      "CLP_protease",
+      "Caudo_TAP",
+      "Caudo_TAP_N",
+      "Collar",
+      "Cro",
+      "DUF1317",
+      "DUF1382",
+      "DUF1398",
+      "DUF2528",
+      "DUF8965",
+      "Ea31_C",
+      "Ead_Ea22",
+      "Endolysin",
+      "FNIII-A_GpJ",
+      "Gam",
+      "Gifsy-2",
+      "GpA_ATPase",
+      "GpA_nuclease",
+      "HDPD",
+      "HTH_3",
+      "Ig_GpJ_C",
+      "Ig_J",
+      "Ig_J_second",
+      "Lambda_Bor",
+      "Lambda_ea8_5",
+      "Lambda_tail_I",
+      "Metallophos",
+      "Minor_tail_Z",
+      "N36",
+      "NLPC_P60",
+      "NinB",
+      "NinG",
+      "OMP_b-brl",
+      "PAPS_reduct",
+      "Packaging_FI",
+      "Peptidase_S24",
+      "Peptidase_S49",
+      "Phage-tail_3",
+      "Phage_CII",
+      "Phage_NinH",
+      "Phage_Nu1",
+      "Phage_TAC_2",
+      "Phage_TTP_12",
+      "Phage_attach",
+      "Phage_cap_E",
+      "Phage_fiber",
+      "Phage_fiber_2",
+      "Phage_holin_3_1",
+      "Phage_int_M",
+      "Phage_int_SAM_1",
+      "Phage_integrase",
+      "Phage_lambda_Ea47",
+      "Phage_lambda_P",
+      "Phage_lysis",
+      "Phage_min_tail",
+      "Phage_portal_2",
+      "Phage_rep_O",
+      "Phage_rep_O_C",
+      "Phage_tail_L",
+      "Phage_tail_T",
+      "Phage_tail_U",
+      "Ral",
+      "RecT",
+      "RexA",
+      "RexB",
+      "SieB",
+      "TMP_2",
+      "Tape_meas_lam_C",
+      "YqaJ",
+      "gpW",
+      "phage_tail_N"
+    ],
+    "NC_001422": [
+      "Microvir_H",
+      "Phage_F",
+      "Phage_G",
+      "Phage_GPA",
+      "REP_ORF2-G2P",
+      "gpD"
+    ],
+    "NC_001890": [
+      "Levi_coat",
+      "Phage_mat-A",
+      "RNA_replicase_B",
+      "Read-through"
+    ],
+    "NC_001330": [
+      "Microvir_H",
+      "Phage_C",
+      "Phage_F",
+      "Phage_G",
+      "Phage_GPA",
+      "REP_ORF2-G2P",
+      "gpD"
+    ]
+  },
+  "own_family_counts": {
+    "D00239": 5,
+    "NC_045512": 20,
+    "NC_001959": 8,
+    "NC_001477": 5,
+    "NC_004102": 5,
+    "NC_001802": 17,
+    "NC_002549": 10,
+    "NC_001547": 12,
+    "NC_003977": 5,
+    "NC_001416": 78,
+    "NC_001422": 6,
+    "NC_001890": 4,
+    "NC_001330": 7
+  },
+  "ladder": {
+    "0.00": {
+      "rung_substitutions_per_site": 0.0,
+      "realised_protein_identity": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "seeds": 1,
+      "share_of_called": {
+        "n": 1,
+        "median": 0.9565217391304348,
+        "min": 0.9565217391304348,
+        "max": 0.9565217391304348
+      },
+      "share_of_called_held_out": {
+        "n": 1,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "share_of_reference_orfs": {
+        "n": 1,
+        "median": 0.9565217391304348,
+        "min": 0.9565217391304348,
+        "max": 0.9565217391304348
+      },
+      "share_of_reference_orfs_held_out": {
+        "n": 1,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "orf_survival": {
+        "n": 1,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "bits_per_pos_median": {
+        "n": 1,
+        "median": 1.36475,
+        "min": 1.36475,
+        "max": 1.36475
+      },
+      "bits_per_pos_median_held_out": {
+        "n": 0,
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "cells": [
+        {
+          "orfs_called": 115,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.0,
+          "placed_all_families": 110,
+          "share_of_called": 0.9565217391304348,
+          "share_of_reference_orfs": 0.9565217391304348,
+          "placed_own_families_held_out": 0,
+          "share_of_called_held_out": 0.0,
+          "share_of_reference_orfs_held_out": 0.0,
+          "bits_per_pos_median": 1.36475,
+          "bits_per_pos_median_held_out": null,
+          "placed_at_evalue_full_atlas": 110
+        }
+      ]
+    },
+    "0.05": {
+      "rung_substitutions_per_site": 0.05,
+      "realised_protein_identity": {
+        "n": 65,
+        "median": 0.8878787878787879,
+        "min": 0.8676470588235294,
+        "max": 0.9130991243489319
+      },
+      "seeds": 5,
+      "share_of_called": {
+        "n": 5,
+        "median": 0.8295964125560538,
+        "min": 0.7960199004975125,
+        "max": 0.853448275862069
+      },
+      "share_of_called_held_out": {
+        "n": 5,
+        "median": 0.1810344827586207,
+        "min": 0.17412935323383086,
+        "max": 0.20476190476190476
+      },
+      "share_of_reference_orfs": {
+        "n": 5,
+        "median": 1.5826086956521739,
+        "min": 1.391304347826087,
+        "max": 1.7217391304347827
+      },
+      "share_of_reference_orfs_held_out": {
+        "n": 5,
+        "median": 0.3652173913043478,
+        "min": 0.30434782608695654,
+        "max": 0.391304347826087
+      },
+      "orf_survival": {
+        "n": 5,
+        "median": 1.9391304347826086,
+        "min": 1.7478260869565216,
+        "max": 2.017391304347826
+      },
+      "bits_per_pos_median": {
+        "n": 5,
+        "median": 0.6462,
+        "min": 0.5974,
+        "max": 0.7916000000000001
+      },
+      "bits_per_pos_median_held_out": {
+        "n": 5,
+        "median": 0.6135,
+        "min": 0.5993,
+        "max": 0.6854
+      },
+      "cells": [
+        {
+          "orfs_called": 223,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.9391304347826086,
+          "placed_all_families": 185,
+          "share_of_called": 0.8295964125560538,
+          "share_of_reference_orfs": 1.608695652173913,
+          "placed_own_families_held_out": 45,
+          "share_of_called_held_out": 0.20179372197309417,
+          "share_of_reference_orfs_held_out": 0.391304347826087,
+          "bits_per_pos_median": 0.5974,
+          "bits_per_pos_median_held_out": 0.6026,
+          "placed_at_evalue_full_atlas": 192
+        },
+        {
+          "orfs_called": 210,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.826086956521739,
+          "placed_all_families": 178,
+          "share_of_called": 0.8476190476190476,
+          "share_of_reference_orfs": 1.5478260869565217,
+          "placed_own_families_held_out": 43,
+          "share_of_called_held_out": 0.20476190476190476,
+          "share_of_reference_orfs_held_out": 0.3739130434782609,
+          "bits_per_pos_median": 0.7916000000000001,
+          "bits_per_pos_median_held_out": 0.6135,
+          "placed_at_evalue_full_atlas": 184
+        },
+        {
+          "orfs_called": 201,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.7478260869565216,
+          "placed_all_families": 160,
+          "share_of_called": 0.7960199004975125,
+          "share_of_reference_orfs": 1.391304347826087,
+          "placed_own_families_held_out": 35,
+          "share_of_called_held_out": 0.17412935323383086,
+          "share_of_reference_orfs_held_out": 0.30434782608695654,
+          "bits_per_pos_median": 0.6462,
+          "bits_per_pos_median_held_out": 0.5993,
+          "placed_at_evalue_full_atlas": 171
+        },
+        {
+          "orfs_called": 224,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.9478260869565218,
+          "placed_all_families": 182,
+          "share_of_called": 0.8125,
+          "share_of_reference_orfs": 1.5826086956521739,
+          "placed_own_families_held_out": 40,
+          "share_of_called_held_out": 0.17857142857142858,
+          "share_of_reference_orfs_held_out": 0.34782608695652173,
+          "bits_per_pos_median": 0.6068,
+          "bits_per_pos_median_held_out": 0.6788000000000001,
+          "placed_at_evalue_full_atlas": 191
+        },
+        {
+          "orfs_called": 232,
+          "orfs_in_reference": 115,
+          "orf_survival": 2.017391304347826,
+          "placed_all_families": 198,
+          "share_of_called": 0.853448275862069,
+          "share_of_reference_orfs": 1.7217391304347827,
+          "placed_own_families_held_out": 42,
+          "share_of_called_held_out": 0.1810344827586207,
+          "share_of_reference_orfs_held_out": 0.3652173913043478,
+          "bits_per_pos_median": 0.72945,
+          "bits_per_pos_median_held_out": 0.6854,
+          "placed_at_evalue_full_atlas": 203
+        }
+      ]
+    },
+    "0.10": {
+      "rung_substitutions_per_site": 0.1,
+      "realised_protein_identity": {
+        "n": 65,
+        "median": 0.7833607907742999,
+        "min": 0.750038476804562,
+        "max": 0.8113615664845173
+      },
+      "seeds": 5,
+      "share_of_called": {
+        "n": 5,
+        "median": 0.7086956521739131,
+        "min": 0.6923076923076923,
+        "max": 0.7300884955752213
+      },
+      "share_of_called_held_out": {
+        "n": 5,
+        "median": 0.1688888888888889,
+        "min": 0.1583710407239819,
+        "max": 0.19383259911894274
+      },
+      "share_of_reference_orfs": {
+        "n": 5,
+        "median": 1.4,
+        "min": 1.3304347826086957,
+        "max": 1.434782608695652
+      },
+      "share_of_reference_orfs_held_out": {
+        "n": 5,
+        "median": 0.33043478260869563,
+        "min": 0.30434782608695654,
+        "max": 0.3826086956521739
+      },
+      "orf_survival": {
+        "n": 5,
+        "median": 1.9652173913043478,
+        "min": 1.9217391304347826,
+        "max": 2.0
+      },
+      "bits_per_pos_median": {
+        "n": 5,
+        "median": 0.4435,
+        "min": 0.394,
+        "max": 0.4512
+      },
+      "bits_per_pos_median_held_out": {
+        "n": 5,
+        "median": 0.42715000000000003,
+        "min": 0.3412,
+        "max": 0.4502
+      },
+      "cells": [
+        {
+          "orfs_called": 227,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.9739130434782608,
+          "placed_all_families": 161,
+          "share_of_called": 0.7092511013215859,
+          "share_of_reference_orfs": 1.4,
+          "placed_own_families_held_out": 44,
+          "share_of_called_held_out": 0.19383259911894274,
+          "share_of_reference_orfs_held_out": 0.3826086956521739,
+          "bits_per_pos_median": 0.394,
+          "bits_per_pos_median_held_out": 0.38915,
+          "placed_at_evalue_full_atlas": 178
+        },
+        {
+          "orfs_called": 225,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.9565217391304348,
+          "placed_all_families": 159,
+          "share_of_called": 0.7066666666666667,
+          "share_of_reference_orfs": 1.382608695652174,
+          "placed_own_families_held_out": 38,
+          "share_of_called_held_out": 0.1688888888888889,
+          "share_of_reference_orfs_held_out": 0.33043478260869563,
+          "bits_per_pos_median": 0.4512,
+          "bits_per_pos_median_held_out": 0.42715000000000003,
+          "placed_at_evalue_full_atlas": 170
+        },
+        {
+          "orfs_called": 226,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.9652173913043478,
+          "placed_all_families": 165,
+          "share_of_called": 0.7300884955752213,
+          "share_of_reference_orfs": 1.434782608695652,
+          "placed_own_families_held_out": 36,
+          "share_of_called_held_out": 0.1592920353982301,
+          "share_of_reference_orfs_held_out": 0.3130434782608696,
+          "bits_per_pos_median": 0.4435,
+          "bits_per_pos_median_held_out": 0.43235,
+          "placed_at_evalue_full_atlas": 175
+        },
+        {
+          "orfs_called": 230,
+          "orfs_in_reference": 115,
+          "orf_survival": 2.0,
+          "placed_all_families": 163,
+          "share_of_called": 0.7086956521739131,
+          "share_of_reference_orfs": 1.4173913043478261,
+          "placed_own_families_held_out": 40,
+          "share_of_called_held_out": 0.17391304347826086,
+          "share_of_reference_orfs_held_out": 0.34782608695652173,
+          "bits_per_pos_median": 0.4485,
+          "bits_per_pos_median_held_out": 0.3412,
+          "placed_at_evalue_full_atlas": 177
+        },
+        {
+          "orfs_called": 221,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.9217391304347826,
+          "placed_all_families": 153,
+          "share_of_called": 0.6923076923076923,
+          "share_of_reference_orfs": 1.3304347826086957,
+          "placed_own_families_held_out": 35,
+          "share_of_called_held_out": 0.1583710407239819,
+          "share_of_reference_orfs_held_out": 0.30434782608695654,
+          "bits_per_pos_median": 0.4316,
+          "bits_per_pos_median_held_out": 0.4502,
+          "placed_at_evalue_full_atlas": 169
+        }
+      ]
+    },
+    "0.20": {
+      "rung_substitutions_per_site": 0.2,
+      "realised_protein_identity": {
+        "n": 65,
+        "median": 0.5964253187613844,
+        "min": 0.5584887931243976,
+        "max": 0.6365946812905525
+      },
+      "seeds": 5,
+      "share_of_called": {
+        "n": 5,
+        "median": 0.437125748502994,
+        "min": 0.35135135135135137,
+        "max": 0.4942528735632184
+      },
+      "share_of_called_held_out": {
+        "n": 5,
+        "median": 0.08383233532934131,
+        "min": 0.0670391061452514,
+        "max": 0.12209302325581395
+      },
+      "share_of_reference_orfs": {
+        "n": 5,
+        "median": 0.6782608695652174,
+        "min": 0.5652173913043478,
+        "max": 0.7478260869565218
+      },
+      "share_of_reference_orfs_held_out": {
+        "n": 5,
+        "median": 0.12173913043478261,
+        "min": 0.10434782608695652,
+        "max": 0.1826086956521739
+      },
+      "orf_survival": {
+        "n": 5,
+        "median": 1.5130434782608695,
+        "min": 1.4521739130434783,
+        "max": 1.608695652173913
+      },
+      "bits_per_pos_median": {
+        "n": 5,
+        "median": 0.30565,
+        "min": 0.25329999999999997,
+        "max": 0.3545
+      },
+      "bits_per_pos_median_held_out": {
+        "n": 5,
+        "median": 0.3528,
+        "min": 0.293,
+        "max": 0.4087
+      },
+      "cells": [
+        {
+          "orfs_called": 179,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.5565217391304347,
+          "placed_all_families": 78,
+          "share_of_called": 0.43575418994413406,
+          "share_of_reference_orfs": 0.6782608695652174,
+          "placed_own_families_held_out": 12,
+          "share_of_called_held_out": 0.0670391061452514,
+          "share_of_reference_orfs_held_out": 0.10434782608695652,
+          "bits_per_pos_median": 0.30565,
+          "bits_per_pos_median_held_out": 0.3528,
+          "placed_at_evalue_full_atlas": 89
+        },
+        {
+          "orfs_called": 185,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.608695652173913,
+          "placed_all_families": 65,
+          "share_of_called": 0.35135135135135137,
+          "share_of_reference_orfs": 0.5652173913043478,
+          "placed_own_families_held_out": 13,
+          "share_of_called_held_out": 0.07027027027027027,
+          "share_of_reference_orfs_held_out": 0.11304347826086956,
+          "bits_per_pos_median": 0.3002,
+          "bits_per_pos_median_held_out": 0.3139,
+          "placed_at_evalue_full_atlas": 88
+        },
+        {
+          "orfs_called": 174,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.5130434782608695,
+          "placed_all_families": 86,
+          "share_of_called": 0.4942528735632184,
+          "share_of_reference_orfs": 0.7478260869565218,
+          "placed_own_families_held_out": 21,
+          "share_of_called_held_out": 0.1206896551724138,
+          "share_of_reference_orfs_held_out": 0.1826086956521739,
+          "bits_per_pos_median": 0.25329999999999997,
+          "bits_per_pos_median_held_out": 0.293,
+          "placed_at_evalue_full_atlas": 93
+        },
+        {
+          "orfs_called": 172,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.4956521739130435,
+          "placed_all_families": 79,
+          "share_of_called": 0.45930232558139533,
+          "share_of_reference_orfs": 0.6869565217391305,
+          "placed_own_families_held_out": 21,
+          "share_of_called_held_out": 0.12209302325581395,
+          "share_of_reference_orfs_held_out": 0.1826086956521739,
+          "bits_per_pos_median": 0.3545,
+          "bits_per_pos_median_held_out": 0.4087,
+          "placed_at_evalue_full_atlas": 91
+        },
+        {
+          "orfs_called": 167,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.4521739130434783,
+          "placed_all_families": 73,
+          "share_of_called": 0.437125748502994,
+          "share_of_reference_orfs": 0.6347826086956522,
+          "placed_own_families_held_out": 14,
+          "share_of_called_held_out": 0.08383233532934131,
+          "share_of_reference_orfs_held_out": 0.12173913043478261,
+          "bits_per_pos_median": 0.3309,
+          "bits_per_pos_median_held_out": 0.35940000000000005,
+          "placed_at_evalue_full_atlas": 90
+        }
+      ]
+    },
+    "0.30": {
+      "rung_substitutions_per_site": 0.3,
+      "realised_protein_identity": {
+        "n": 65,
+        "median": 0.4418173388966157,
+        "min": 0.4097617678269111,
+        "max": 0.49958321756043345
+      },
+      "seeds": 5,
+      "share_of_called": {
+        "n": 5,
+        "median": 0.20610687022900764,
+        "min": 0.136986301369863,
+        "max": 0.22900763358778625
+      },
+      "share_of_called_held_out": {
+        "n": 5,
+        "median": 0.03816793893129771,
+        "min": 0.030534351145038167,
+        "max": 0.04794520547945205
+      },
+      "share_of_reference_orfs": {
+        "n": 5,
+        "median": 0.23478260869565218,
+        "min": 0.17391304347826086,
+        "max": 0.2608695652173913
+      },
+      "share_of_reference_orfs_held_out": {
+        "n": 5,
+        "median": 0.043478260869565216,
+        "min": 0.034782608695652174,
+        "max": 0.06086956521739131
+      },
+      "orf_survival": {
+        "n": 5,
+        "median": 1.1391304347826088,
+        "min": 1.0782608695652174,
+        "max": 1.2695652173913043
+      },
+      "bits_per_pos_median": {
+        "n": 5,
+        "median": 0.20665,
+        "min": 0.1927,
+        "max": 0.2299
+      },
+      "bits_per_pos_median_held_out": {
+        "n": 5,
+        "median": 0.2934,
+        "min": 0.2407,
+        "max": 0.5433
+      },
+      "cells": [
+        {
+          "orfs_called": 131,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.1391304347826088,
+          "placed_all_families": 30,
+          "share_of_called": 0.22900763358778625,
+          "share_of_reference_orfs": 0.2608695652173913,
+          "placed_own_families_held_out": 5,
+          "share_of_called_held_out": 0.03816793893129771,
+          "share_of_reference_orfs_held_out": 0.043478260869565216,
+          "bits_per_pos_median": 0.20665,
+          "bits_per_pos_median_held_out": 0.3539,
+          "placed_at_evalue_full_atlas": 40
+        },
+        {
+          "orfs_called": 131,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.1391304347826088,
+          "placed_all_families": 27,
+          "share_of_called": 0.20610687022900764,
+          "share_of_reference_orfs": 0.23478260869565218,
+          "placed_own_families_held_out": 5,
+          "share_of_called_held_out": 0.03816793893129771,
+          "share_of_reference_orfs_held_out": 0.043478260869565216,
+          "bits_per_pos_median": 0.1927,
+          "bits_per_pos_median_held_out": 0.5433,
+          "placed_at_evalue_full_atlas": 38
+        },
+        {
+          "orfs_called": 124,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.0782608695652174,
+          "placed_all_families": 27,
+          "share_of_called": 0.21774193548387097,
+          "share_of_reference_orfs": 0.23478260869565218,
+          "placed_own_families_held_out": 5,
+          "share_of_called_held_out": 0.04032258064516129,
+          "share_of_reference_orfs_held_out": 0.043478260869565216,
+          "bits_per_pos_median": 0.1994,
+          "bits_per_pos_median_held_out": 0.2511,
+          "placed_at_evalue_full_atlas": 35
+        },
+        {
+          "orfs_called": 146,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.2695652173913043,
+          "placed_all_families": 20,
+          "share_of_called": 0.136986301369863,
+          "share_of_reference_orfs": 0.17391304347826086,
+          "placed_own_families_held_out": 7,
+          "share_of_called_held_out": 0.04794520547945205,
+          "share_of_reference_orfs_held_out": 0.06086956521739131,
+          "bits_per_pos_median": 0.21445,
+          "bits_per_pos_median_held_out": 0.2407,
+          "placed_at_evalue_full_atlas": 34
+        },
+        {
+          "orfs_called": 131,
+          "orfs_in_reference": 115,
+          "orf_survival": 1.1391304347826088,
+          "placed_all_families": 24,
+          "share_of_called": 0.183206106870229,
+          "share_of_reference_orfs": 0.20869565217391303,
+          "placed_own_families_held_out": 4,
+          "share_of_called_held_out": 0.030534351145038167,
+          "share_of_reference_orfs_held_out": 0.034782608695652174,
+          "bits_per_pos_median": 0.2299,
+          "bits_per_pos_median_held_out": 0.2934,
+          "placed_at_evalue_full_atlas": 36
+        }
+      ]
+    }
+  },
+  "null_shuffled": {
+    "cells": [
+      {
+        "orfs_called": 73,
+        "orfs_in_reference": 110,
+        "orf_survival": 0.6636363636363637,
+        "placed_all_families": 0,
+        "share_of_called": 0.0,
+        "share_of_reference_orfs": 0.0,
+        "placed_own_families_held_out": 0,
+        "share_of_called_held_out": 0.0,
+        "share_of_reference_orfs_held_out": 0.0,
+        "bits_per_pos_median": null,
+        "bits_per_pos_median_held_out": null,
+        "placed_at_evalue_full_atlas": 1
+      },
+      {
+        "orfs_called": 77,
+        "orfs_in_reference": 115,
+        "orf_survival": 0.6695652173913044,
+        "placed_all_families": 0,
+        "share_of_called": 0.0,
+        "share_of_reference_orfs": 0.0,
+        "placed_own_families_held_out": 0,
+        "share_of_called_held_out": 0.0,
+        "share_of_reference_orfs_held_out": 0.0,
+        "bits_per_pos_median": null,
+        "bits_per_pos_median_held_out": null,
+        "placed_at_evalue_full_atlas": 1
+      },
+      {
+        "orfs_called": 72,
+        "orfs_in_reference": 110,
+        "orf_survival": 0.6545454545454545,
+        "placed_all_families": 0,
+        "share_of_called": 0.0,
+        "share_of_reference_orfs": 0.0,
+        "placed_own_families_held_out": 0,
+        "share_of_called_held_out": 0.0,
+        "share_of_reference_orfs_held_out": 0.0,
+        "bits_per_pos_median": null,
+        "bits_per_pos_median_held_out": null,
+        "placed_at_evalue_full_atlas": 1
+      },
+      {
+        "orfs_called": 72,
+        "orfs_in_reference": 107,
+        "orf_survival": 0.6728971962616822,
+        "placed_all_families": 0,
+        "share_of_called": 0.0,
+        "share_of_reference_orfs": 0.0,
+        "placed_own_families_held_out": 0,
+        "share_of_called_held_out": 0.0,
+        "share_of_reference_orfs_held_out": 0.0,
+        "bits_per_pos_median": null,
+        "bits_per_pos_median_held_out": null,
+        "placed_at_evalue_full_atlas": 1
+      },
+      {
+        "orfs_called": 82,
+        "orfs_in_reference": 115,
+        "orf_survival": 0.7130434782608696,
+        "placed_all_families": 0,
+        "share_of_called": 0.0,
+        "share_of_reference_orfs": 0.0,
+        "placed_own_families_held_out": 0,
+        "share_of_called_held_out": 0.0,
+        "share_of_reference_orfs_held_out": 0.0,
+        "bits_per_pos_median": null,
+        "bits_per_pos_median_held_out": null,
+        "placed_at_evalue_full_atlas": 1
+      }
+    ],
+    "share_of_called": {
+      "n": 5,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "share_of_called_held_out": {
+      "n": 5,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "orfs_called": {
+      "n": 5,
+      "median": 73,
+      "min": 72,
+      "max": 82
+    },
+    "what_it_says": "what the whole path, ORF caller included, reads on sequence carrying no information. It is not the bias arm: the bias on real input is a genome's own family recognising a mutated copy of itself, which the held-out arm removes"
+  },
+  "verdict": {
+    "all_families_orders_the_rungs": true,
+    "held_out_orders_the_rungs": false,
+    "medians_all": [
+      0.9565217391304348,
+      0.8295964125560538,
+      0.7086956521739131,
+      0.437125748502994,
+      0.20610687022900764
+    ],
+    "medians_held_out": [
+      0.0,
+      0.1810344827586207,
+      0.1688888888888889,
+      0.08383233532934131,
+      0.03816793893129771
+    ],
+    "reading": "the full-atlas curve ordering the rungs is database proximity and was never in doubt. Only the held-out curve is evidence that placement carries distance to sequence the query is not a member of; if it is flat, this is a negative and must be written up as one"
+  },
+  "models_searched": 53275,
+  "atlas": {
+    "path": "data/db/pfam/Pfam-A.hmm",
+    "bytes": 3647010479
+  },
+  "orfs_scored": 4250,
+  "timings_seconds": {
+    "profile": {
+      "gathering": 80.0,
+      "evalue": 83.3
+    },
+    "total": 172.82521955499942
+  }
+}

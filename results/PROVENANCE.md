@@ -7,8 +7,11 @@ its provenance is clean. The convention they are read against is in
 content hash of the script, a `-dirty` SHA is unresolved provenance rather than provenance,
 and a provenance change forces a re-run.
 
-**None of these debts moves a number.** Where one could have, that is said explicitly and
-the direction is given. A withdrawn number stays in its table with its item closed; nothing
+**Debt 7 moves a number, and it is the largest number in this tree.** Debts 1-6 do not;
+where one could have, that is said explicitly and the direction is given. Debt 7 is
+debt 1's twin with the opposite answer, and it is the reason this file is read before a
+headline rather than after: the same manifest-writing defect, in a stage where the index
+that was named and not consulted decided what the number was ABOUT. A withdrawn number stays in its table with its item closed; nothing
 here is a quiet deletion.
 
 | # | debt | state | moves a number? |
@@ -19,6 +22,7 @@ here is a quiet deletion.
 | 4 | `divergent_known` and `divergent_contig_workup` mapped back at a mate-2 trim of 16 where the measured prefix is 14 | pinned with the discrepancy stated; **decision below** | no load-bearing number; see 4 |
 | 5 | Three scripts default their read paths to `data/ww_berlin/`, which neither `libraries.json` nor `data/MANIFEST.md` documents | **found 2026-11-23, open, not fixed here** | no — it fails loudly |
 | 6 | A *correct* dinucleotide shuffle is not interchangeable with the canonical one, so "switch it to the shared module" is a re-run | measured and pinned by a test | no — but it would if switched blind |
+| 7 | `prod_SRR34217566/run_s1` identified contigs against `viral` alone while its config declared `viral` **and** `sprot`, because `prepare.py` passed one index and `classify_contigs.py` skipped the other silently | **found and fixed 2026-12-03**; the pile re-derived in `redefine_pile/`, both defects under test | **yes — 52.99% of the pile, and the family headline from 81.74% to 35.79%**; see 7 |
 
 ## 1. SILVA is named in manifests that did not read it
 
@@ -188,3 +192,49 @@ the answer is no.** Pinned by
 `tests/test_shuffle_control.py::test_dinuc_copies_do_not_draw_identically`, which fails if a
 walk is ever changed in a way that makes them agree — at which point the committed nulls that
 used the old one need re-running.
+
+## 7. The pile was defined against one of the two protein indexes the run declared
+
+**This is debt 1 with the opposite answer.** Debt 1 is a manifest naming an index a stage
+never read, where the number was unaffected because the stage was not supposed to read it.
+Here the stage *was* supposed to read it, the manifest recorded the omission in a field
+nobody compares, and the index decided the composition of the pile that tiers 2 and 3 are
+entirely about.
+
+`results/prod_SRR34217566/run_s1/contig_identification.json`:
+
+```
+"protein_dbs": ["viral"]
+```
+
+against `invocation.json`'s own config text, which carries both
+`protein = "/opt/hapax/db/prot/viral.dmnd"` and `sprot = "/opt/hapax/db/prot/sprot.dmnd"`.
+Two causes, both now under test in `tests/test_contig_indexes.py`:
+
+- `src/hapax/prepare.py` passed `cfg.database("protein")` — one index — where
+  `hapax.cli.legacy_argv` passes the declared ordered pair to the read-level cascade. A
+  test already asserted the pair reaches the *read* stage; nothing asserted it for the
+  stage that defines the pile.
+- `experiments/classify_contigs.py` then did `if not db.exists(): continue`, and wrote
+  `"protein_dbs": [d.stem for d in args.dmnd if d.exists()]` — so the one field that could
+  have exposed the first defect was filtered by the second. The stage had no preflight at
+  all, which is `loud.py` rule 1 in the one place it was never applied.
+
+**What it moves.** `results/redefine_pile/`: the pile is 24,442 contigs, Swiss-Prot
+identifies **12,951 of them (52.99%)** at the run's own bitscore of 50, at median 56.1%
+identity over 87.9% of the contig, and the family-placement headline over the surviving
+contigs falls from **81.74% to 35.79%**. The dinucleotide-shuffled arm reads 0 of 24,442 at
+that threshold, so this is not a threshold artefact.
+
+**What it does not move, and this is the part worth reading twice.** All three viral
+structural calls survive. The pile lost 80% of its scored genes and kept its entire viral
+signal, so the removal is background removal — which is what the tier is for — and no
+viral finding in `results/` is withdrawn by this.
+
+**What is still owed.** Every production number computed *from* the pile is still the
+one-index pile's: `identified_frac` 0.4590, `identified_bases_frac` 0.5008,
+`route_protein_only` 0.1012, the tier-2 population census, and the blind-spot, ranking and
+public-health stages downstream of them. Re-deriving the pile does not re-run those, and a
+production re-run needs the 16 GB Kraken2 database, which is not on the container this was
+measured on. Until that run exists, a reader comparing a tier-2 figure from
+`prod_SRR34217566/` with one from `redefine_pile/` is comparing two different piles.

@@ -1,0 +1,36 @@
+{
+  "script": "experiments/known_positive_arm.py",
+  "git_sha": "32eb18604e12d8b53851f57f0fdfdaf9d532433e",
+  "tree_dirty": false,
+  "script_sha256": "4566aa217cd55d99",
+  "modules_sha256": {
+    "experiments/loud.py": "f4092b57016034c2",
+    "experiments/provenance.py": "ffe687a85906eed6"
+  },
+  "code_sha256": "1545718a8addd9e1",
+  "invoked": {
+    "experiments/family_sort.py": "aeafae083c4a09dfbd554d56c4bb84658d8f63190ce0a4ebc14443e0dc7cdf66"
+  },
+  "parameters": {
+    "seed": 1,
+    "contigs": "results/prod_SRR34217566/sample_contigs.fa.gz",
+    "pfam": "data/db/pfam/Pfam-A.hmm",
+    "viral_proteins": "data/db/prot/viral.1.protein.faa.gz",
+    "nonviral": "/home/user/hapax/tests/fixtures/genomes/background_ecoli.fa",
+    "pile": "results/prod_SRR34217566/run_s1/contigs.jsonl",
+    "identified": "work/arms/identified_norrna_1000.jsonl",
+    "pile_redefined": "results/redefine_pile/pile_after_s1.txt",
+    "min_contig_nt": 1000,
+    "threads": 4,
+    "arms": [
+      "pile_as_committed",
+      "identified",
+      "pile_redefined"
+    ],
+    "work": "work/known_positive",
+    "out": "results/known_positive",
+    "tag": "s1",
+    "preflight": false
+  },
+  "wall_seconds": 5352.966614649001
+}

@@ -1,0 +1,324 @@
+{
+  "question": "how much of the unidentified pile is identifiable by the protein indexes the production run declared and did not consult",
+  "operating_point": {
+    "diamond_bitscore": 50.0,
+    "diamond_args": [
+      "--sensitive",
+      "--max-target-seqs 1",
+      "--evalue 10"
+    ],
+    "protein_dbs": [
+      "sprot"
+    ],
+    "nucleotide_routes": "NOT re-run. Identification is a union over routes, so adding a protein index can only move contigs out of the pile; the committed pile already carries the nucleotide routes' verdicts"
+  },
+  "pile_before": {
+    "contigs": 24442,
+    "bases": 12901582,
+    "len_median": 423.0,
+    "len_p90": 824,
+    "len_max": 11213,
+    "cov_median": 2.0,
+    "frac_over_1000nt": 0.06533835201701989,
+    "bases_over_1000nt": 0.1935865694610165,
+    "source": "/home/user/hapax/results/prod_SRR34217566/run_s1/contigs.jsonl",
+    "defined_against": [
+      "viral"
+    ]
+  },
+  "newly_identified": {
+    "contigs": 12951,
+    "bases": 7410800,
+    "len_median": 447,
+    "len_p90": 933,
+    "len_max": 11213,
+    "cov_median": 2.0,
+    "frac_over_1000nt": 0.08655702262373562,
+    "bases_over_1000nt": 0.2418719976250877,
+    "frac_of_pile_contigs": 0.529866623025939,
+    "frac_of_pile_bases": 0.5744101769844969,
+    "pident_median": 56.1,
+    "pident_p10_p90": [
+      35.0,
+      85.3
+    ],
+    "query_coverage_median": 0.879045996592845,
+    "subject_name_census": [
+      [
+        "FLA",
+        100
+      ],
+      [
+        "NIFJ",
+        76
+      ],
+      [
+        "ATPA",
+        76
+      ],
+      [
+        "RL10",
+        73
+      ],
+      [
+        "ATPB",
+        73
+      ],
+      [
+        "RS3",
+        69
+      ],
+      [
+        "RS1",
+        67
+      ],
+      [
+        "EFG",
+        65
+      ],
+      [
+        "RL2",
+        64
+      ],
+      [
+        "SUSC",
+        63
+      ],
+      [
+        "NIRS",
+        63
+      ],
+      [
+        "HCP",
+        60
+      ],
+      [
+        "RL3",
+        58
+      ],
+      [
+        "RL14",
+        56
+      ],
+      [
+        "G3P",
+        54
+      ],
+      [
+        "RPOB",
+        52
+      ],
+      [
+        "RS2",
+        51
+      ],
+      [
+        "RS5",
+        50
+      ],
+      [
+        "RL1",
+        49
+      ],
+      [
+        "PORA",
+        49
+      ],
+      [
+        "PLH3",
+        48
+      ],
+      [
+        "RL21",
+        48
+      ],
+      [
+        "RS7",
+        48
+      ],
+      [
+        "RL6",
+        47
+      ],
+      [
+        "PCKA",
+        46
+      ],
+      [
+        "RL13",
+        46
+      ],
+      [
+        "TIG",
+        45
+      ],
+      [
+        "RS11",
+        45
+      ],
+      [
+        "SUSCL",
+        45
+      ],
+      [
+        "ALF",
+        44
+      ],
+      [
+        "RL5",
+        44
+      ],
+      [
+        "RL4",
+        44
+      ],
+      [
+        "RL16",
+        43
+      ],
+      [
+        "PNP",
+        43
+      ],
+      [
+        "PGK",
+        42
+      ],
+      [
+        "SECY",
+        42
+      ],
+      [
+        "RPOC",
+        41
+      ],
+      [
+        "ATPG",
+        41
+      ],
+      [
+        "EFTS",
+        41
+      ],
+      [
+        "RNY",
+        40
+      ]
+    ],
+    "a_pident_here_is": "identity to the nearest Swiss-Prot protein over the aligned part, measured against this index only, so it is an upper bound on distance"
+  },
+  "pile_after": {
+    "contigs": 11491,
+    "bases": 5490782,
+    "len_median": 398,
+    "len_p90": 706,
+    "len_max": 7226,
+    "cov_median": 2.0,
+    "frac_over_1000nt": 0.041423722913584544,
+    "bases_over_1000nt": 0.12841668090264738,
+    "defined_against": [
+      "sprot",
+      "viral"
+    ]
+  },
+  "per_index": {
+    "sprot": {
+      "queries": 24442,
+      "queries_with_any_row": 17047,
+      "identified_at_operating_point": 12951,
+      "bitscore_sweep_contigs": {
+        "30": 16627,
+        "40": 13910,
+        "50": 12951,
+        "60": 12018,
+        "80": 10346,
+        "100": 8780
+      },
+      "bitscore_sweep_frac_of_pile": {
+        "30": 0.6802634808935439,
+        "40": 0.5691023647819328,
+        "50": 0.529866623025939,
+        "60": 0.49169462400785535,
+        "80": 0.4232877833237869,
+        "100": 0.35921773995581374
+      }
+    }
+  },
+  "shuffled_arm": {
+    "state": "searched",
+    "contigs": 24442,
+    "census": {
+      "kind": "dinuc",
+      "offered": 24442,
+      "shuffled": 24442,
+      "dropped_identical": 0
+    },
+    "by_index": {
+      "sprot": {
+        "queries": 24442,
+        "identified_at_operating_point": 0,
+        "bitscore_sweep_contigs": {
+          "30": 2740,
+          "40": 7,
+          "50": 0,
+          "60": 0,
+          "80": 0,
+          "100": 0
+        },
+        "bitscore_sweep_frac": {
+          "30": 0.11210211930283938,
+          "40": 0.0002863922755911955,
+          "50": 0.0,
+          "60": 0.0,
+          "80": 0.0,
+          "100": 0.0
+        },
+        "max_bitscore": 43.5,
+        "max_pident": 83.3
+      }
+    }
+  },
+  "identified_frac_restated": {
+    "source": "/home/user/hapax/results/prod_SRR34217566/run_s1/contig_identification.json",
+    "assembly_contigs": 45180,
+    "assembly_bases": 25843777,
+    "identified_frac_committed": 0.4590084108012395,
+    "identified_frac_with_both_indexes": 0.7456617972554227,
+    "identified_bases_frac_committed": 0.5007857404124791,
+    "identified_bases_frac_with_both_indexes": 0.7875394916153317,
+    "unidentified_frac_committed": 0.5409915891987604,
+    "unidentified_frac_with_both_indexes": 0.2543382027445773,
+    "what_this_is_not": "the read-level cascade's removal fraction, which is a different instrument over reads and cannot be derived from contigs"
+  },
+  "length_floor_1000nt": {
+    "why": "results/family_sort/ scores the pile's contigs of at least 1,000 nt, so the before/after that matters to that result is this one",
+    "before": 1597,
+    "after": 476
+  },
+  "consulted": [
+    {
+      "role": "protein index",
+      "path": "data/db/prot/sprot.dmnd",
+      "bytes": 294430316,
+      "mtime": 1796281504,
+      "state": "searched",
+      "queries": 24442,
+      "hits": 12951,
+      "operating_bitscore": 50.0
+    },
+    {
+      "role": "protein index, shuffled arm",
+      "path": "data/db/prot/sprot.dmnd",
+      "bytes": 294430316,
+      "mtime": 1796281504,
+      "state": "searched",
+      "queries": 24442,
+      "hits": 0
+    }
+  ],
+  "timings_seconds": {
+    "diamond_sprot": 149.4983420200001,
+    "shuffle": 7.720256781999979,
+    "diamond_sprot_shuffled": 116.12095001599982
+  }
+}

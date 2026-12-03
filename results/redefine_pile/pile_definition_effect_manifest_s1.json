@@ -1,0 +1,22 @@
+{
+  "script": "experiments/pile_definition_effect.py",
+  "git_sha": "2aea071856c2ecf6097c046622c1e0bb4bfea5ff-dirty",
+  "tree_dirty": true,
+  "script_sha256": "defdcb087ec51df1",
+  "modules_sha256": {
+    "experiments/loud.py": "f4092b57016034c2",
+    "experiments/provenance.py": "ffe687a85906eed6"
+  },
+  "code_sha256": "eead3e94bf56015d",
+  "parameters": {
+    "seed": 1,
+    "calls": "results/family_sort/family_calls_s1.tsv",
+    "family_sort": "results/family_sort/family_sort_s1.json",
+    "pile_after": "results/redefine_pile/pile_after_s1.txt",
+    "newly_identified": "results/redefine_pile/newly_identified_s1.tsv",
+    "min_len": 1000,
+    "out": "results/redefine_pile",
+    "tag": "s1",
+    "preflight": false
+  }
+}

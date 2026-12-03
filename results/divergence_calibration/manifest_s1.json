@@ -1,0 +1,46 @@
+{
+  "script": "experiments/divergence_calibration.py",
+  "git_sha": "32eb18604e12d8b53851f57f0fdfdaf9d532433e",
+  "tree_dirty": false,
+  "script_sha256": "840d29eb70ab692d",
+  "modules_sha256": {
+    "experiments/berlin_io.py": "2357f8fa390b9b2a",
+    "experiments/codon_assembler/experiments/common.py": "4fe666dfe8bc5766",
+    "experiments/conserved_positions.py": "9c4629766d0a8bd6",
+    "experiments/divergent_contig_workup.py": "6e45def80af2c350",
+    "experiments/family_sort.py": "aeafae083c4a09df",
+    "experiments/library_facts.py": "057c46d53c7a3abd",
+    "experiments/loud.py": "f4092b57016034c2",
+    "experiments/provenance.py": "ffe687a85906eed6",
+    "experiments/residue_report.py": "b35706cb07558d2f",
+    "experiments/shuffle_control.py": "1185d0c48296a803",
+    "experiments/spike_holdout.py": "5066d0455520a279",
+    "experiments/subtract_known.py": "8fe97eb5c6c50170"
+  },
+  "code_sha256": "a708f87707706740",
+  "invoked": {
+    "experiments/family_sort.py": "aeafae083c4a09dfbd554d56c4bb84658d8f63190ce0a4ebc14443e0dc7cdf66"
+  },
+  "parameters": {
+    "seed": 1,
+    "pfam": "data/db/pfam/Pfam-A.hmm",
+    "genomes": "data/calibration",
+    "divergence": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "seeds": 5,
+    "min_aa": 60,
+    "profile_evalue": 0.001,
+    "max_families": 5,
+    "threads": 4,
+    "work": "work/divergence_calibration",
+    "out": "results/divergence_calibration",
+    "tag": "s1",
+    "preflight": false
+  },
+  "wall_seconds": 172.85688917699918
+}
