@@ -156,6 +156,13 @@ jobs:
         # --basetemp into a mounted directory so the run directory survives the container
         # and can be uploaded below; 777 because the image runs as its own unprivileged
         # user and the runner's uid is not it.
+        #
+        # A SUBDIRECTORY OF THE MOUNT, not the mount itself. pytest removes its basetemp
+        # before using it, and removing a directory needs write permission on the parent
+        # — which for a mount point is the container's `/`, owned by root. Pointing it at
+        # the mount failed at setup with "Permission denied: '/out'" before any stage
+        # ran, which read as the run failing rather than as the directory it was told to
+        # use. One level in, the removal is inside the 777 mount and the parent is ours.
         run: |
           mkdir -p "${{ runner.temp }}/image-run" && chmod 777 "${{ runner.temp }}/image-run"
           docker run --rm \
@@ -163,7 +170,7 @@ jobs:
             -e HAPAX_E2E=1 \
             -v "${{ runner.temp }}/image-run:/out" \
             -w /opt/hapax \
-            hapax:ci python -m pytest tests/test_end_to_end.py -v --basetemp=/out
+            hapax:ci python -m pytest tests/test_end_to_end.py -v --basetemp=/out/pytest
 
       - name: what the image weighs, recorded in the log
         # Printed rather than asserted. The image is large because it carries a conda
