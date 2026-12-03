@@ -1,0 +1,35 @@
+[inputs]
+r1 = "/opt/hapax/data/reads/SRR34217566_1.fastq.gz"
+r2 = "/opt/hapax/data/reads/SRR34217566_2.fastq.gz"
+accession = "SRR34217566"
+
+[inputs.sample_facts]
+matrix = "municipal wastewater"
+place = "Szeged"
+country = "Hungary"
+collected = "2024"
+molecule = "RNA"
+basis = "PRJNA1282049 run metadata via ENA filereport. The archive gives the year only, with no month or day, so the page says 2024 and does not invent a date. The matrix is recorded as municipal wastewater because the paired DNA libraries of the same study name the plant ('Szeged Municipal Wastewater Treatment Plant') while the RNA libraries name only the city; whether this run is influent or effluent is NOT stated by the archive and is therefore not stated here, which matters because the ribosomal fraction differs by two orders of magnitude between the two."
+
+[library]
+trim_r2 = 0
+trim_r2_basis = "read from SRR34217566's own entry in experiments/libraries.json, because the five-seed measurement on this instance named no trim; both the entry's basis and the measurement's reasons for refusing are in out/nontemplate_prefix/trim_from_prefix.json"
+
+[run]
+seeds = 5
+pairs = 200000
+report_pairs = 2000
+threads = 8
+stages = ["profile", "cascade", "contigs", "reads", "linkage", "census", "calibration", "intervals", "layers", "strains", "taxa", "divergent", "shortlist", "crossplant", "ranking"]
+report_without = ["cross_sample", "rfam", "crispr", "pfam"]
+
+[databases]
+rrna = "/opt/hapax/db/silva/silva_dna.fa"
+classifier = ["/opt/hapax/db/k2/k2_viral_20261022.d", "/opt/hapax/db/k2/k2_standard_08_GB_20261022.d", "/opt/hapax/db/k2/k2_pluspf_08_GB_20261022.d", "/opt/hapax/db/k2/k2_pluspf_16_GB_20261022.d"]
+classifier_contigs = "/opt/hapax/db/k2/k2_pluspf_16_GB_20261022.d"
+protein = "/opt/hapax/db/prot/viral.dmnd"
+protein_fasta = "/opt/hapax/db/prot/viral.1.protein.faa.gz"
+spike_genomes = "/opt/hapax/db/nt/viral.1.1.genomic.fna.gz"
+sprot = "/opt/hapax/db/prot/sprot.dmnd"
+pfam = "/opt/hapax/db/pfam/Pfam-A.hmm"
+

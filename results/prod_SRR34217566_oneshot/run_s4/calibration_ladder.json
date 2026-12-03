@@ -1,0 +1,1343 @@
+{
+  "seed": 4,
+  "genomes": {
+    "NC_042068.1": 6503,
+    "NC_001477.1": 10735,
+    "NC_027632.1": 3442
+  },
+  "spike_pairs_per_rung": 2000,
+  "insert_quantiles": [
+    [
+      0.5,
+      194
+    ],
+    [
+      0.75,
+      246
+    ],
+    [
+      0.95,
+      363
+    ],
+    [
+      0.99,
+      485
+    ],
+    [
+      1.0,
+      600
+    ]
+  ],
+  "error_rates": [
+    0.0025667182843896836,
+    0.0023390919524730546
+  ],
+  "instrument": {
+    "read_len": [
+      151,
+      151
+    ],
+    "error_rates": [
+      0.0025667182843896836,
+      0.0023390919524730546
+    ],
+    "basis": "measured on this run's own reads by experiments/measure_library.py: mate 1 151 nt; mate 2 151 nt (151 less this run's 0 nt trim); error rates from this library's own Q strings, an upper bound conservative by about 2.6x where it has been checked against a reference-free measurement (SRR23973193: 0.00206 implied against 0.00068 measured), so the spike is noisier than the real reads and the bias costs recognition"
+  },
+  "genome_pick": {
+    "pool": "/opt/hapax/db/nt/viral.1.1.genomic.fna.gz",
+    "length_band": [
+      2000,
+      15000
+    ],
+    "candidates_read": 5,
+    "candidate_limit": 60,
+    "wanted": 3,
+    "window_nt": 150,
+    "min_match_bases": 40,
+    "avoid_indexes": [
+      "selfasm_identified",
+      "selfasm_unidentified"
+    ],
+    "one_record_per_organism": "segments of one virus are rejected after the first: three accessions of one organism are one genome's decay, not three",
+    "candidates": [
+      {
+        "genome": "NC_042068.1",
+        "organism": "pseudomonas phage phinn",
+        "length": 6503,
+        "windows": 43,
+        "windows_mapping_this_sample": 0,
+        "longest_match_bases": 0,
+        "chosen": true
+      },
+      {
+        "genome": "NC_042069.1",
+        "organism": "pseudomonas phage phinn",
+        "length": 3814,
+        "windows": 25,
+        "windows_mapping_this_sample": 0,
+        "longest_match_bases": 0,
+        "rejected_because": "another segment or record of pseudomonas phage phinn is already chosen, and three segments of one virus are one genome's recognition decay wearing three accessions"
+      },
+      {
+        "genome": "NC_042070.1",
+        "organism": "pseudomonas phage phinn",
+        "length": 2945,
+        "windows": 19,
+        "windows_mapping_this_sample": 0,
+        "longest_match_bases": 0,
+        "rejected_because": "another segment or record of pseudomonas phage phinn is already chosen, and three segments of one virus are one genome's recognition decay wearing three accessions"
+      },
+      {
+        "genome": "NC_001477.1",
+        "organism": "dengue virus 1",
+        "length": 10735,
+        "windows": 71,
+        "windows_mapping_this_sample": 0,
+        "longest_match_bases": 0,
+        "chosen": true
+      },
+      {
+        "genome": "NC_027632.1",
+        "organism": "temperate fruit decay-associated virus isolate mfb10",
+        "length": 3442,
+        "windows": 22,
+        "windows_mapping_this_sample": 0,
+        "longest_match_bases": 0,
+        "chosen": true
+      }
+    ],
+    "chosen": [
+      "NC_001477.1",
+      "NC_027632.1",
+      "NC_042068.1"
+    ]
+  },
+  "cross_sample_recurrence_state": "not measured: no cross-sample reference was given. It is assemblies of other samples from the same works, which no release can supply, and it is excluded from tier 1 by construction, so the ladder's sensitivity-at-divergence is unaffected and this one observed field is absent rather than zero.",
+  "rungs": [
+    {
+      "divergence": 0.0,
+      "genomes": {
+        "NC_042068.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 1.0,
+              "k2_standard_08_GB_20261022.d": 0.097,
+              "k2_pluspf_08_GB_20261022.d": 0.0755,
+              "k2_pluspf_16_GB_20261022.d": 0.6185,
+              "prot_viral": 0.9735,
+              "prot_sprot": 0.9725
+            },
+            "tier1_removed": 1.0,
+            "survives_tier1": 0.0,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3979,
+              "min": 26.6,
+              "median": 101.0,
+              "max": 119.0
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3979,
+              "min": 34.1,
+              "median": 98.0,
+              "max": 100.0
+            }
+          },
+          "ladder_on_survivors": null
+        },
+        "NC_001477.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 1.0,
+              "k2_standard_08_GB_20261022.d": 0.131,
+              "k2_pluspf_08_GB_20261022.d": 0.0995,
+              "k2_pluspf_16_GB_20261022.d": 0.6095,
+              "prot_viral": 0.9745,
+              "prot_sprot": 0.9745
+            },
+            "tier1_removed": 1.0,
+            "survives_tier1": 0.0,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3978,
+              "min": 26.6,
+              "median": 105.0,
+              "max": 121.0
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3978,
+              "min": 35.1,
+              "median": 100.0,
+              "max": 100.0
+            }
+          },
+          "ladder_on_survivors": null
+        },
+        "NC_027632.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 1.0,
+              "k2_standard_08_GB_20261022.d": 0.108,
+              "k2_pluspf_08_GB_20261022.d": 0.1075,
+              "k2_pluspf_16_GB_20261022.d": 0.413,
+              "prot_viral": 0.7015,
+              "prot_sprot": 0.1155
+            },
+            "tier1_removed": 1.0,
+            "survives_tier1": 0.0,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3484,
+              "min": 25.8,
+              "median": 47.4,
+              "max": 118.0
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3484,
+              "min": 28.0,
+              "median": 55.9,
+              "max": 100.0
+            }
+          },
+          "ladder_on_survivors": null
+        }
+      }
+    },
+    {
+      "divergence": 0.05,
+      "genomes": {
+        "NC_042068.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 0.935,
+              "k2_standard_08_GB_20261022.d": 0.004,
+              "k2_pluspf_08_GB_20261022.d": 0.004,
+              "k2_pluspf_16_GB_20261022.d": 0.104,
+              "prot_viral": 0.9595,
+              "prot_sprot": 0.9495
+            },
+            "tier1_removed": 0.989,
+            "survives_tier1": 0.01100000000000001,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3998,
+              "min": 26.6,
+              "median": 89.0,
+              "max": 110.0
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3998,
+              "min": 33.3,
+              "median": 89.6,
+              "max": 100.0
+            }
+          },
+          "ladder_on_survivors": {
+            "n": 22,
+            "gc": {
+              "mean": 0.5063090909090909,
+              "min": 0.4669,
+              "max": 0.543,
+              "sd": 0.029887756835500528,
+              "n": 22
+            },
+            "entropy3": {
+              "mean": 0.9326,
+              "min": 0.9202,
+              "max": 0.9414,
+              "sd": 0.006551844523999839,
+              "n": 22
+            },
+            "longest_orf_aa": {
+              "mean": 61.59090909090909,
+              "min": 40,
+              "max": 95,
+              "sd": 12.53436833711175,
+              "n": 22
+            },
+            "frame_identifiable_frac": 0.0,
+            "kmer16_duplicate_frac": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 22
+            },
+            "CpG_oe": {
+              "mean": 1.1474136363636365,
+              "min": 0.9954,
+              "max": 1.2933,
+              "sd": 0.09717617920660807,
+              "n": 22
+            },
+            "UpA_oe": {
+              "mean": 0.8945954545454545,
+              "min": 0.5689,
+              "max": 1.1391,
+              "sd": 0.18475122649833936,
+              "n": 22
+            },
+            "fold_z": {
+              "mean": -0.6899545454545455,
+              "min": -2.862,
+              "max": 0.152,
+              "sd": 0.6886988751933901,
+              "n": 22
+            }
+          }
+        },
+        "NC_001477.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 0.9215,
+              "k2_standard_08_GB_20261022.d": 0.013,
+              "k2_pluspf_08_GB_20261022.d": 0.0065,
+              "k2_pluspf_16_GB_20261022.d": 0.0615,
+              "prot_viral": 0.976,
+              "prot_sprot": 0.976
+            },
+            "tier1_removed": 0.9915,
+            "survives_tier1": 0.008499999999999952,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3964,
+              "min": 26.6,
+              "median": 92.8,
+              "max": 109.0
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3964,
+              "min": 35.3,
+              "median": 90.0,
+              "max": 100.0
+            }
+          },
+          "ladder_on_survivors": {
+            "n": 17,
+            "gc": {
+              "mean": 0.5416823529411765,
+              "min": 0.4404,
+              "max": 0.5695,
+              "sd": 0.03720976409650628,
+              "n": 17
+            },
+            "entropy3": {
+              "mean": 0.9141470588235294,
+              "min": 0.8986,
+              "max": 0.9313,
+              "sd": 0.008573660073668865,
+              "n": 17
+            },
+            "longest_orf_aa": {
+              "mean": 60.23529411764706,
+              "min": 36,
+              "max": 88,
+              "sd": 13.636024951230775,
+              "n": 17
+            },
+            "frame_identifiable_frac": 0.0,
+            "kmer16_duplicate_frac": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 17
+            },
+            "CpG_oe": {
+              "mean": 0.5900705882352941,
+              "min": 0.4456,
+              "max": 0.8065,
+              "sd": 0.1134956098529029,
+              "n": 17
+            },
+            "UpA_oe": {
+              "mean": 0.9070588235294118,
+              "min": 0.4668,
+              "max": 1.0822,
+              "sd": 0.17620532078665904,
+              "n": 17
+            },
+            "fold_z": {
+              "mean": 0.26576470588235296,
+              "min": -1.598,
+              "max": 1.334,
+              "sd": 0.806018108466845,
+              "n": 17
+            }
+          }
+        },
+        "NC_027632.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 0.944,
+              "k2_standard_08_GB_20261022.d": 0.019,
+              "k2_pluspf_08_GB_20261022.d": 0.019,
+              "k2_pluspf_16_GB_20261022.d": 0.048,
+              "prot_viral": 0.6915,
+              "prot_sprot": 0.026
+            },
+            "tier1_removed": 0.995,
+            "survives_tier1": 0.0050000000000000044,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3685,
+              "min": 25.8,
+              "median": 37.0,
+              "max": 110.0
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3685,
+              "min": 25.0,
+              "median": 52.6,
+              "max": 98.0
+            }
+          },
+          "ladder_on_survivors": {
+            "n": 10,
+            "gc": {
+              "mean": 0.49833,
+              "min": 0.4371,
+              "max": 0.5166,
+              "sd": 0.03152875407201072,
+              "n": 10
+            },
+            "entropy3": {
+              "mean": 0.92827,
+              "min": 0.9012,
+              "max": 0.9428,
+              "sd": 0.012897204692835148,
+              "n": 10
+            },
+            "longest_orf_aa": {
+              "mean": 73.3,
+              "min": 62,
+              "max": 86,
+              "sd": 8.499019551297275,
+              "n": 10
+            },
+            "frame_identifiable_frac": 0.0,
+            "kmer16_duplicate_frac": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 10
+            },
+            "CpG_oe": {
+              "mean": 0.66115,
+              "min": 0.6001,
+              "max": 0.7652,
+              "sd": 0.05348393839898728,
+              "n": 10
+            },
+            "UpA_oe": {
+              "mean": 1.14333,
+              "min": 1.0521,
+              "max": 1.2345,
+              "sd": 0.0587572416340696,
+              "n": 10
+            },
+            "fold_z": {
+              "mean": -1.3863,
+              "min": -2.358,
+              "max": -0.185,
+              "sd": 0.6057267535778819,
+              "n": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "divergence": 0.1,
+      "genomes": {
+        "NC_042068.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 0.427,
+              "k2_standard_08_GB_20261022.d": 0.005,
+              "k2_pluspf_08_GB_20261022.d": 0.005,
+              "k2_pluspf_16_GB_20261022.d": 0.009,
+              "prot_viral": 0.952,
+              "prot_sprot": 0.9335
+            },
+            "tier1_removed": 0.964,
+            "survives_tier1": 0.03600000000000003,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3963,
+              "min": 25.8,
+              "median": 79.3,
+              "max": 106.0
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3963,
+              "min": 26.7,
+              "median": 80.0,
+              "max": 95.9
+            }
+          },
+          "ladder_on_survivors": {
+            "n": 72,
+            "gc": {
+              "mean": 0.5186708333333333,
+              "min": 0.4801,
+              "max": 0.5695,
+              "sd": 0.02085699421648476,
+              "n": 72
+            },
+            "entropy3": {
+              "mean": 0.9432138888888889,
+              "min": 0.9129,
+              "max": 0.9644,
+              "sd": 0.011969777735185143,
+              "n": 72
+            },
+            "longest_orf_aa": {
+              "mean": 57.111111111111114,
+              "min": 34,
+              "max": 101,
+              "sd": 15.715387234527261,
+              "n": 72
+            },
+            "frame_identifiable_frac": 0.041666666666666664,
+            "kmer16_duplicate_frac": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 72
+            },
+            "CpG_oe": {
+              "mean": 1.107801388888889,
+              "min": 0.7671,
+              "max": 1.3554,
+              "sd": 0.12008307862763891,
+              "n": 72
+            },
+            "UpA_oe": {
+              "mean": 0.9947736111111112,
+              "min": 0.6659,
+              "max": 1.4466,
+              "sd": 0.17905085829785555,
+              "n": 72
+            },
+            "fold_z": {
+              "mean": -0.22605555555555557,
+              "min": -2.359,
+              "max": 1.363,
+              "sd": 0.7308093504664979,
+              "n": 72
+            }
+          }
+        },
+        "NC_001477.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 0.346,
+              "k2_standard_08_GB_20261022.d": 0.0,
+              "k2_pluspf_08_GB_20261022.d": 0.0,
+              "k2_pluspf_16_GB_20261022.d": 0.0,
+              "prot_viral": 0.957,
+              "prot_sprot": 0.957
+            },
+            "tier1_removed": 0.9625,
+            "survives_tier1": 0.03749999999999998,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3984,
+              "min": 26.6,
+              "median": 80.9,
+              "max": 102.0
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3984,
+              "min": 28.9,
+              "median": 81.6,
+              "max": 100.0
+            }
+          },
+          "ladder_on_survivors": {
+            "n": 75,
+            "gc": {
+              "mean": 0.49947199999999997,
+              "min": 0.4272,
+              "max": 0.596,
+              "sd": 0.04892971395898516,
+              "n": 75
+            },
+            "entropy3": {
+              "mean": 0.9128373333333333,
+              "min": 0.8842,
+              "max": 0.9537,
+              "sd": 0.016508808241346488,
+              "n": 75
+            },
+            "longest_orf_aa": {
+              "mean": 74.16,
+              "min": 43,
+              "max": 101,
+              "sd": 17.261142112474104,
+              "n": 75
+            },
+            "frame_identifiable_frac": 0.09333333333333334,
+            "kmer16_duplicate_frac": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 75
+            },
+            "CpG_oe": {
+              "mean": 0.6594786666666667,
+              "min": 0.433,
+              "max": 0.8818,
+              "sd": 0.10204202935533453,
+              "n": 75
+            },
+            "UpA_oe": {
+              "mean": 0.7463706666666666,
+              "min": 0.4146,
+              "max": 1.1297,
+              "sd": 0.1703785679750397,
+              "n": 75
+            },
+            "fold_z": {
+              "mean": -0.12153333333333333,
+              "min": -2.35,
+              "max": 1.329,
+              "sd": 0.7764595381695136,
+              "n": 75
+            }
+          }
+        },
+        "NC_027632.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 0.408,
+              "k2_standard_08_GB_20261022.d": 0.0,
+              "k2_pluspf_08_GB_20261022.d": 0.0,
+              "k2_pluspf_16_GB_20261022.d": 0.005,
+              "prot_viral": 0.5955,
+              "prot_sprot": 0.0
+            },
+            "tier1_removed": 0.816,
+            "survives_tier1": 0.18400000000000005,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3548,
+              "min": 25.8,
+              "median": 32.0,
+              "max": 100.0
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3548,
+              "min": 26.7,
+              "median": 54.5,
+              "max": 94.0
+            }
+          },
+          "ladder_on_survivors": {
+            "n": 368,
+            "gc": {
+              "mean": 0.4586274456521739,
+              "min": 0.3079,
+              "max": 0.5563,
+              "sd": 0.05283167225687191,
+              "n": 368
+            },
+            "entropy3": {
+              "mean": 0.9251230978260869,
+              "min": 0.8151,
+              "max": 0.9508,
+              "sd": 0.0163345835683092,
+              "n": 368
+            },
+            "longest_orf_aa": {
+              "mean": 72.51086956521739,
+              "min": 41,
+              "max": 101,
+              "sd": 17.853777603595134,
+              "n": 368
+            },
+            "frame_identifiable_frac": 0.10869565217391304,
+            "kmer16_duplicate_frac": {
+              "mean": 0.0005429347826086956,
+              "min": 0.0,
+              "max": 0.0074,
+              "sd": 0.0019321189046420401,
+              "n": 368
+            },
+            "CpG_oe": {
+              "mean": 0.8602817934782608,
+              "min": 0.3713,
+              "max": 1.4687,
+              "sd": 0.22910244432261048,
+              "n": 368
+            },
+            "UpA_oe": {
+              "mean": 0.9208557065217391,
+              "min": 0.6344,
+              "max": 1.459,
+              "sd": 0.19371272479980045,
+              "n": 368
+            },
+            "fold_z": {
+              "mean": -0.2761494565217391,
+              "min": -4.008,
+              "max": 1.757,
+              "sd": 0.7350524583772653,
+              "n": 368
+            }
+          }
+        }
+      }
+    },
+    {
+      "divergence": 0.2,
+      "genomes": {
+        "NC_042068.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 0.0,
+              "k2_standard_08_GB_20261022.d": 0.0,
+              "k2_pluspf_08_GB_20261022.d": 0.0,
+              "k2_pluspf_16_GB_20261022.d": 0.0,
+              "prot_viral": 0.733,
+              "prot_sprot": 0.673
+            },
+            "tier1_removed": 0.733,
+            "survives_tier1": 0.267,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3966,
+              "min": 26.2,
+              "median": 56.6,
+              "max": 82.8
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3966,
+              "min": 28.9,
+              "median": 65.3,
+              "max": 90.6
+            }
+          },
+          "ladder_on_survivors": {
+            "n": 500,
+            "gc": {
+              "mean": 0.533475,
+              "min": 0.457,
+              "max": 0.6093,
+              "sd": 0.0332592879579666,
+              "n": 500
+            },
+            "entropy3": {
+              "mean": 0.9333454,
+              "min": 0.8923,
+              "max": 0.9645,
+              "sd": 0.012605479565258131,
+              "n": 500
+            },
+            "longest_orf_aa": {
+              "mean": 66.02,
+              "min": 37,
+              "max": 101,
+              "sd": 15.699954686377557,
+              "n": 500
+            },
+            "frame_identifiable_frac": 0.02,
+            "kmer16_duplicate_frac": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 500
+            },
+            "CpG_oe": {
+              "mean": 1.0517212,
+              "min": 0.563,
+              "max": 1.7774,
+              "sd": 0.22348485548650415,
+              "n": 500
+            },
+            "UpA_oe": {
+              "mean": 0.8858922,
+              "min": 0.2705,
+              "max": 1.3828,
+              "sd": 0.24670660822166982,
+              "n": 500
+            },
+            "fold_z": {
+              "mean": -0.236718,
+              "min": -2.753,
+              "max": 1.69,
+              "sd": 0.6776822566350073,
+              "n": 500
+            }
+          }
+        },
+        "NC_001477.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 0.0,
+              "k2_standard_08_GB_20261022.d": 0.0,
+              "k2_pluspf_08_GB_20261022.d": 0.0,
+              "k2_pluspf_16_GB_20261022.d": 0.0,
+              "prot_viral": 0.7425,
+              "prot_sprot": 0.7455
+            },
+            "tier1_removed": 0.7455,
+            "survives_tier1": 0.25449999999999995,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3957,
+              "min": 26.2,
+              "median": 59.3,
+              "max": 84.3
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3957,
+              "min": 32.6,
+              "median": 64.6,
+              "max": 87.9
+            }
+          },
+          "ladder_on_survivors": {
+            "n": 500,
+            "gc": {
+              "mean": 0.4732994,
+              "min": 0.3775,
+              "max": 0.5629,
+              "sd": 0.03845926949983478,
+              "n": 500
+            },
+            "entropy3": {
+              "mean": 0.9248192,
+              "min": 0.8769,
+              "max": 0.9575,
+              "sd": 0.014377028526733783,
+              "n": 500
+            },
+            "longest_orf_aa": {
+              "mean": 65.008,
+              "min": 34,
+              "max": 101,
+              "sd": 15.768361311083462,
+              "n": 500
+            },
+            "frame_identifiable_frac": 0.036,
+            "kmer16_duplicate_frac": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 500
+            },
+            "CpG_oe": {
+              "mean": 0.7133834,
+              "min": 0.2962,
+              "max": 1.1654,
+              "sd": 0.15135831931576205,
+              "n": 500
+            },
+            "UpA_oe": {
+              "mean": 0.8314758,
+              "min": 0.3804,
+              "max": 1.4859,
+              "sd": 0.20570596715751446,
+              "n": 500
+            },
+            "fold_z": {
+              "mean": -0.134092,
+              "min": -3.7,
+              "max": 2.376,
+              "sd": 0.7464712413511512,
+              "n": 500
+            }
+          }
+        },
+        "NC_027632.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 0.0,
+              "k2_standard_08_GB_20261022.d": 0.0,
+              "k2_pluspf_08_GB_20261022.d": 0.0,
+              "k2_pluspf_16_GB_20261022.d": 0.0,
+              "prot_viral": 0.4935,
+              "prot_sprot": 0.0
+            },
+            "tier1_removed": 0.4935,
+            "survives_tier1": 0.5065,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3359,
+              "min": 25.8,
+              "median": 30.4,
+              "max": 76.6
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3359,
+              "min": 25.0,
+              "median": 52.0,
+              "max": 84.6
+            }
+          },
+          "ladder_on_survivors": {
+            "n": 500,
+            "gc": {
+              "mean": 0.4648486,
+              "min": 0.3079,
+              "max": 0.5728,
+              "sd": 0.06234017687933435,
+              "n": 500
+            },
+            "entropy3": {
+              "mean": 0.9273564,
+              "min": 0.8783,
+              "max": 0.9581,
+              "sd": 0.015960627252228188,
+              "n": 500
+            },
+            "longest_orf_aa": {
+              "mean": 64.396,
+              "min": 32,
+              "max": 101,
+              "sd": 16.37741198255979,
+              "n": 500
+            },
+            "frame_identifiable_frac": 0.016,
+            "kmer16_duplicate_frac": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 500
+            },
+            "CpG_oe": {
+              "mean": 0.9701584,
+              "min": 0.4268,
+              "max": 1.6949,
+              "sd": 0.23174271181289993,
+              "n": 500
+            },
+            "UpA_oe": {
+              "mean": 0.9114406,
+              "min": 0.4393,
+              "max": 1.356,
+              "sd": 0.1691651288335351,
+              "n": 500
+            },
+            "fold_z": {
+              "mean": -0.30763,
+              "min": -4.202,
+              "max": 1.629,
+              "sd": 0.7904021585525238,
+              "n": 500
+            }
+          }
+        }
+      }
+    },
+    {
+      "divergence": 0.3,
+      "genomes": {
+        "NC_042068.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 0.0,
+              "k2_standard_08_GB_20261022.d": 0.0,
+              "k2_pluspf_08_GB_20261022.d": 0.0,
+              "k2_pluspf_16_GB_20261022.d": 0.0,
+              "prot_viral": 0.1765,
+              "prot_sprot": 0.128
+            },
+            "tier1_removed": 0.1765,
+            "survives_tier1": 0.8235,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3773,
+              "min": 26.2,
+              "median": 38.9,
+              "max": 70.9
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3773,
+              "min": 27.1,
+              "median": 50.0,
+              "max": 78.6
+            }
+          },
+          "ladder_on_survivors": {
+            "n": 500,
+            "gc": {
+              "mean": 0.5279852,
+              "min": 0.4371,
+              "max": 0.6391,
+              "sd": 0.031782003909524174,
+              "n": 500
+            },
+            "entropy3": {
+              "mean": 0.9351228,
+              "min": 0.8872,
+              "max": 0.9611,
+              "sd": 0.011939256755080169,
+              "n": 500
+            },
+            "longest_orf_aa": {
+              "mean": 73.98,
+              "min": 37,
+              "max": 101,
+              "sd": 16.12015256246896,
+              "n": 500
+            },
+            "frame_identifiable_frac": 0.104,
+            "kmer16_duplicate_frac": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 500
+            },
+            "CpG_oe": {
+              "mean": 1.0570298,
+              "min": 0.5118,
+              "max": 1.691,
+              "sd": 0.17935057197370347,
+              "n": 500
+            },
+            "UpA_oe": {
+              "mean": 0.82499,
+              "min": 0.2925,
+              "max": 1.4058,
+              "sd": 0.23645132962739948,
+              "n": 500
+            },
+            "fold_z": {
+              "mean": -0.146852,
+              "min": -3.227,
+              "max": 2.377,
+              "sd": 0.7438385669777058,
+              "n": 500
+            }
+          }
+        },
+        "NC_001477.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 0.0,
+              "k2_standard_08_GB_20261022.d": 0.0,
+              "k2_pluspf_08_GB_20261022.d": 0.0,
+              "k2_pluspf_16_GB_20261022.d": 0.0,
+              "prot_viral": 0.14,
+              "prot_sprot": 0.1405
+            },
+            "tier1_removed": 0.141,
+            "survives_tier1": 0.859,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3653,
+              "min": 25.8,
+              "median": 37.0,
+              "max": 64.7
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3653,
+              "min": 26.7,
+              "median": 49.0,
+              "max": 83.3
+            }
+          },
+          "ladder_on_survivors": {
+            "n": 500,
+            "gc": {
+              "mean": 0.474538,
+              "min": 0.3841,
+              "max": 0.5795,
+              "sd": 0.035016451844805736,
+              "n": 500
+            },
+            "entropy3": {
+              "mean": 0.930681,
+              "min": 0.855,
+              "max": 0.9603,
+              "sd": 0.012542587132803502,
+              "n": 500
+            },
+            "longest_orf_aa": {
+              "mean": 70.166,
+              "min": 35,
+              "max": 101,
+              "sd": 16.17100636614146,
+              "n": 500
+            },
+            "frame_identifiable_frac": 0.048,
+            "kmer16_duplicate_frac": {
+              "mean": 0.0001326,
+              "min": 0.0,
+              "max": 0.0221,
+              "sd": 0.0017084246162294308,
+              "n": 500
+            },
+            "CpG_oe": {
+              "mean": 0.7935634,
+              "min": 0.2693,
+              "max": 1.4028,
+              "sd": 0.19259539665856018,
+              "n": 500
+            },
+            "UpA_oe": {
+              "mean": 0.8511926,
+              "min": 0.4106,
+              "max": 1.3646,
+              "sd": 0.16906046897361654,
+              "n": 500
+            },
+            "fold_z": {
+              "mean": -0.12594,
+              "min": -2.727,
+              "max": 2.884,
+              "sd": 0.7614064696494561,
+              "n": 500
+            }
+          }
+        },
+        "NC_027632.1": {
+          "survival": {
+            "pairs": 2000,
+            "removed_by_tier": {
+              "rrna": 0.0,
+              "selfasm_identified": 0.0,
+              "selfasm_unidentified": 0.0,
+              "k2_viral_20261022.d": 0.0,
+              "k2_standard_08_GB_20261022.d": 0.0,
+              "k2_pluspf_08_GB_20261022.d": 0.0,
+              "k2_pluspf_16_GB_20261022.d": 0.0,
+              "prot_viral": 0.0255,
+              "prot_sprot": 0.0
+            },
+            "tier1_removed": 0.0255,
+            "survives_tier1": 0.9745,
+            "survivor_maps_unidentified_contig": 0.0,
+            "protein_bitscore_of_best_hit": {
+              "n": 3086,
+              "min": 26.2,
+              "median": 29.3,
+              "max": 53.5
+            },
+            "protein_pident_of_best_hit": {
+              "n": 3086,
+              "min": 27.9,
+              "median": 48.9,
+              "max": 85.7
+            }
+          },
+          "ladder_on_survivors": {
+            "n": 500,
+            "gc": {
+              "mean": 0.466207,
+              "min": 0.3278,
+              "max": 0.5861,
+              "sd": 0.04117610465049331,
+              "n": 500
+            },
+            "entropy3": {
+              "mean": 0.9293674,
+              "min": 0.8658,
+              "max": 0.9653,
+              "sd": 0.016515640162584066,
+              "n": 500
+            },
+            "longest_orf_aa": {
+              "mean": 66.678,
+              "min": 35,
+              "max": 101,
+              "sd": 15.930281344893283,
+              "n": 500
+            },
+            "frame_identifiable_frac": 0.05,
+            "kmer16_duplicate_frac": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "sd": 0.0,
+              "n": 500
+            },
+            "CpG_oe": {
+              "mean": 0.8641498,
+              "min": 0.3662,
+              "max": 1.3224,
+              "sd": 0.18202914403610493,
+              "n": 500
+            },
+            "UpA_oe": {
+              "mean": 0.9354962,
+              "min": 0.5027,
+              "max": 1.4773,
+              "sd": 0.17289290383921463,
+              "n": 500
+            },
+            "fold_z": {
+              "mean": -0.209036,
+              "min": -4.042,
+              "max": 2.778,
+              "sd": 0.8073270990085661,
+              "n": 500
+            }
+          }
+        }
+      }
+    }
+  ],
+  "background_ladder": {
+    "n": 500,
+    "gc": {
+      "mean": 0.508806,
+      "min": 0.2815,
+      "max": 0.7417,
+      "sd": 0.06065914826748785,
+      "n": 500
+    },
+    "entropy3": {
+      "mean": 0.9176304,
+      "min": 0.5972,
+      "max": 0.9589,
+      "sd": 0.02265031101371538,
+      "n": 500
+    },
+    "longest_orf_aa": {
+      "mean": 70.53,
+      "min": 34,
+      "max": 101,
+      "sd": 17.273037243960964,
+      "n": 500
+    },
+    "frame_identifiable_frac": 0.064,
+    "kmer16_duplicate_frac": {
+      "mean": 0.0009192,
+      "min": 0.0,
+      "max": 0.4522,
+      "sd": 0.020225043290737956,
+      "n": 500
+    },
+    "CpG_oe": {
+      "mean": 0.8786032,
+      "min": 0.0,
+      "max": 1.5525,
+      "sd": 0.2092877639185149,
+      "n": 500
+    },
+    "UpA_oe": {
+      "mean": 0.936196,
+      "min": 0.2344,
+      "max": 1.812,
+      "sd": 0.23710576177844578,
+      "n": 500
+    },
+    "fold_z": {
+      "mean": -0.294856,
+      "min": -4.087,
+      "max": 1.598,
+      "sd": 0.8030210663051498,
+      "n": 500
+    }
+  },
+  "abundance_at_real_rate": {
+    "real_rate": 1e-06,
+    "library_pairs_in_sketch": 400000,
+    "spike_pairs_in_sketch": 1,
+    "spike_median_31mer_count_per_genome": {
+      "NC_042068.1": {
+        "mean": 1,
+        "min": 1,
+        "max": 1,
+        "sd": 0.0,
+        "n": 1
+      },
+      "NC_001477.1": {
+        "mean": 1,
+        "min": 1,
+        "max": 1,
+        "sd": 0.0,
+        "n": 1
+      },
+      "NC_027632.1": {
+        "mean": 1,
+        "min": 1,
+        "max": 1,
+        "sd": 0.0,
+        "n": 1
+      }
+    },
+    "background_median_31mer_count": {
+      "mean": 98.84545910687406,
+      "min": 1,
+      "max": 255,
+      "sd": 100.64540820860316,
+      "n": 1993
+    },
+    "sketch_saturation": 0.0001844167709350586,
+    "note": "the sketch block is the SAME 400,000 pairs for every seed by design - it stands for 'the library' - so seeds vary the spike reads and not the background, and the background number here is one measurement rather than five. the count-min sketch only overstates, so a read it calls rare is rare for certain; a genome already present in the library recurs for a biological reason, which is why all three are reported"
+  },
+  "one_in_a_million_arithmetic": {
+    "run_pairs": 8731224,
+    "expected_spike_pairs_in_run": 8.731224,
+    "note": "per-read survival from the rungs above times this expectation gives the expected number of surviving spike pairs in one run; nothing here was measured at this rate directly"
+  },
+  "wall_seconds": 958.2459256859984
+}
