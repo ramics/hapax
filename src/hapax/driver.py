@@ -1788,9 +1788,16 @@ SAMPLE_SPECIFIC = {
     "linkage_census.py": [("--r1", None), ("--r2", None), ("--trim-r2", None),
                           ("--rrna-contigs", None), ("--identified-contigs", None),
                           ("--unidentified-contigs", None)],
+    # `--cross-sample-ref` was in this list and is not any more, and it refused a run
+    # that `Run.calibration` had already decided to make: the stage's default for it is
+    # None rather than one sample's file, the field it feeds records itself as not
+    # measured when it is absent, and the method passes it only when the configuration
+    # names one. Two statements of one requirement disagreed, and the one that fires is
+    # this table - 50 minutes and about $0.42 into a production pass, after the install,
+    # the five reference sets and 1.8 GB of reads.
     "spike_holdout.py": [("--r1", None), ("--r2", None), ("--trim-r2", None),
                          ("--identified", None),
-                         ("--unidentified", None), ("--cross-sample-ref", None),
+                         ("--unidentified", None),
                          ("--silva", None)],
     "mate_friends.py": [("--r1", None), ("--r2", None), ("--trim-r2", None)],
     "divergent_known.py": [("--r1", None), ("--r2", None), ("--trim-r2", None),

@@ -401,3 +401,58 @@ def test_a_stage_refuses_the_index_it_was_not_given_naming_the_config_key(flag, 
     assert flag in problems, problems
     assert key in problems, (
         f"the refusal names {flag} and not the config key that supplies it; {problems}")
+
+
+# ------------------------------------- the two statements of one stage's requirements
+
+def test_every_flag_the_ladder_is_required_to_pass_is_one_it_does_pass(tmp_path):
+    """SAMPLE_SPECIFIC and the stage method must not disagree about one flag.
+
+    The table says which flags `hapax` must always pass, because the script's default for
+    them is one specific sample's file; the method decides what it actually passes. When
+    `--cross-sample-ref` became optional - its default is None, the method passes it only
+    where the configuration names one, and the field it feeds records itself as not
+    measured otherwise - the table kept requiring it. Nothing caught that until a
+    production pass refused at seed 1, 50 minutes and about $0.42 in, with the install,
+    five reference sets and 1.8 GB of reads already done.
+
+    So the two are compared here on the argv the method really builds, for a run
+    configured the way a default pass configures one: no sibling samples, a genome pool
+    rather than a chosen genome.
+    """
+    files = {}
+    for n in ("r1.fq.gz", "r2.fq.gz", "contigs.fa", "unidentified.fa", "pool.fna",
+              "k2", "prot.dmnd"):
+        p = tmp_path / n
+        p.write_text("x")
+        files[n] = p
+    work = tmp_path / "work"
+    (work / "cascade_work").mkdir(parents=True)
+    (work / "cascade_work" / "silva.fa").write_text("x")
+
+    run = hapax.Run.__new__(hapax.Run)
+    run.work = work
+    run.preflighting = False
+    run.problems = []
+    run.args = argparse.Namespace(
+        seed=1, threads=2, trim_r2=0, library="SRR34217566",
+        r1=files["r1.fq.gz"], r2=files["r2.fq.gz"],
+        contigs=[files["contigs.fa"]], unidentified_contigs=[files["unidentified.fa"]],
+        k2_dbs=[files["k2"]], dmnd=[files["prot.dmnd"]],
+        spike_genome=None, spike_genomes=files["pool.fna"],
+        cross_sample_ref=None,                     # the case that refused
+        read_len=150, read_len2=150, err1=0.001, err2=0.002,
+        classify_bin=None, diamond_bin=None, report_without=[])
+    seen = {}
+    run.call = lambda name, script, argv, outputs, manifest: seen.setdefault(script, argv)
+
+    hapax.Run.calibration(run)
+
+    assert "spike_holdout.py" in seen, "the stage did not reach its script at all"
+    argv = seen["spike_holdout.py"]
+    for flag, _field in hapax.SAMPLE_SPECIFIC["spike_holdout.py"]:
+        assert flag in argv, (
+            f"SAMPLE_SPECIFIC requires {flag} but Run.calibration does not pass it, so "
+            f"every run of this stage fails preflight")
+    # and the optional one is genuinely absent rather than passed empty
+    assert "--cross-sample-ref" not in argv
