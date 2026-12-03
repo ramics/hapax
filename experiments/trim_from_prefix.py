@@ -36,6 +36,24 @@ A refusal is the useful answer. It says: measure this library another way, or st
 trim on the command line and own it, and SPEC 4.1 allows exactly that ("stating the value
 on the command line always wins and is never checked, because stating it is the override").
 
+WHERE THE COMMITTED ENTRY COMES IN. A refusal and an unknown are not the same thing, and
+treating them as one made the documented command unable to run a library whose trim this
+repo has already established. SRR34217566's mode is 0 in all five seeds and holds
+21.4-21.9% of anchored reads against a floor of 25%, so this script refuses - rightly, a
+mode at the top of a flat histogram is not a prefix - and the reason it gives is itself
+the finding that there is nothing to cut. That finding belongs in
+`experiments/libraries.json` with its numbers, which is where every other per-library fact
+lives, and a run of a library that HAS such an entry should not stop to be told again on a
+launcher flag. So when the measurement names no trim, this reads the accession's own
+committed value through `library_facts`, which raises for a library or a key it does not
+know and therefore cannot supply another library's prefix.
+
+The measurement still wins wherever it names a value. The committed entry is consulted
+only after a refusal, and a committed value that DISAGREES with a measured one is reported
+on stderr and in the JSON rather than resolved: Berlin carries 14 measured beside 16 for
+map-back, so a difference between two statements of one quantity is a thing to pin, not an
+error to raise.
+
 The output is one line on stdout, the integer, so a shell can read it; everything else goes
 to stderr and to the JSON written beside the seeds.
 """
@@ -48,6 +66,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I drops the script dir
 
+import library_facts
 from provenance import provenance
 
 #: Operating points, stated because thresholds dominate: both are the shape of Berlin's
@@ -128,10 +147,32 @@ def main() -> int:
                          "pass every seed's file")
 
     d = decide(rows, args.library, args.min_mode_share, args.min_anchored)
+
+    # The committed fact for THIS accession, never a default and never another library's:
+    # `fact` raises both for a library the file does not hold and for a key it holds no
+    # value for, and the accession is the key.
+    committed, committed_absent = None, None
+    try:
+        committed = library_facts.fact(args.library, "trim_r2")
+    except library_facts.UnknownLibrary as e:
+        committed_absent = str(e)
+
+    named, source = d["trim_r2"], "measured_here"
+    if named is None and committed is not None:
+        named, source = committed, "committed_entry"
+    elif named is None:
+        source = None
+
     out = {"script": "experiments/trim_from_prefix.py", **provenance(__file__),
            "parameters": {"library": args.library,
                           "prefix_json": [str(p) for p in args.prefix_json]},
            **d,
+           "trim_r2_named": named,
+           "trim_r2_source": source,
+           "committed_trim_r2": committed,
+           "committed_trim_r2_basis": (library_facts.library(args.library).get(
+               "trim_r2_basis") if committed is not None else None),
+           "committed_trim_r2_absent_because": committed_absent,
            "rule": "the mate-2 5' soft-clip mode, required to be identical in every seed, "
                    "to hold at least min_mode_share of anchored reads, to sit beside a "
                    "mate-1 mode that is not the same number, and to rest on at least "
@@ -144,13 +185,26 @@ def main() -> int:
     dst.write_text(json.dumps(out, indent=2) + "\n")
 
     if d["problems"]:
-        print(f"trim_from_prefix: REFUSING to name a trim for {args.library}:",
+        print(f"trim_from_prefix: the measurement names no trim for {args.library}:",
               file=sys.stderr)
         for p in dict.fromkeys(d["problems"]):
             print(f"  - {p}", file=sys.stderr)
         print(f"  modes {d['modes']}, shares {d['mode_shares']}, "
               f"anchored {d['anchored_r2']}; written {dst}", file=sys.stderr)
-        return 2
+        if source != "committed_entry":
+            print(f"  and {args.library} has no committed trim to fall back on: "
+                  f"{committed_absent}", file=sys.stderr)
+            return 2
+        print(f"  falling back to this library's own committed value {named}, whose basis "
+              f"is in experiments/libraries.json and is reproduced in {dst}",
+              file=sys.stderr)
+        print(named)
+        return 0
+    if committed is not None and committed != d["trim_r2"]:
+        print(f"trim_from_prefix: NOTE, the measurement says {d['trim_r2']} where "
+              f"libraries.json says {committed}. The measurement is used; the difference "
+              f"is recorded in {dst} rather than resolved here, because a second statement "
+              f"of one quantity is pinned in this repo and not averaged", file=sys.stderr)
     lo, hi = min(d["mode_shares"]), max(d["mode_shares"])
     print(f"trim_from_prefix: {args.library} mode {d['trim_r2']} in {d['seeds']}/"
           f"{d['seeds']} seeds, mode share {lo:.3f}-{hi:.3f}, "

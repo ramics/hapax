@@ -268,14 +268,27 @@ if [ -n "$TRIM" ]; then
   TRIM_BASIS="@@TRIM_R2_BASIS_STATED@@ (stated on the launcher; the instance's own \
 measurement exited $MEASURED_RC with answer '${MEASURED:-none}' and was not used)"
 else
-  [ "$MEASURED_RC" = "0" ] || die "no single mate-2 trim can be named for $ACC; see \
+  [ "$MEASURED_RC" = "0" ] || die "no mate-2 trim can be named for $ACC: the measurement \
+named none and $ACC has no committed trim_r2 in experiments/libraries.json either; see \
 out/nontemplate_prefix/trim_from_prefix.json. The run stops here rather than inheriting \
 another library's prefix or picking a mode by eye. State it on the launcher's --trim-r2 \
 with a basis if this library cannot be measured this way"
   TRIM="$MEASURED"
-  TRIM_BASIS="measured on this instance by experiments/nontemplate_prefix_map.py over \
+  # Which of the two named it. trim_from_prefix.py prints the integer and nothing else, so
+  # the source is read from the decision it wrote: a value that came from the committed
+  # entry must not be described as measured on this instance, which is the sentence the
+  # report prints and the only record of where the number came from.
+  TRIM_SOURCE=$("$PY" -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("trim_r2_source") or "unknown")' \
+    /opt/hapax/out/nontemplate_prefix/trim_from_prefix.json 2>/dev/null || echo unknown)
+  if [ "$TRIM_SOURCE" = "committed_entry" ]; then
+    TRIM_BASIS="read from $ACC's own entry in experiments/libraries.json, because the \
+five-seed measurement on this instance named no trim; both the entry's basis and the \
+measurement's reasons for refusing are in out/nontemplate_prefix/trim_from_prefix.json"
+  else
+    TRIM_BASIS="measured on this instance by experiments/nontemplate_prefix_map.py over \
 @@PREFIX_SEEDS@@ seeds of @@PREFIX_PAIRS@@ pairs against SILVA, mode agreed by every seed \
 (experiments/trim_from_prefix.py refuses otherwise)"
+  fi
 fi
 echo "=== mate-2 trim for $ACC: $TRIM ($TRIM_BASIS) ==="
 
