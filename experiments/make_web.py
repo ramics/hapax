@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import platform
 import random
@@ -43,6 +44,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import library_facts
+import page_descriptor
+import run_rows
+import web_controls
 from subtract_known import provenance
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,17 +60,17 @@ SCATTER_AXES = [
     ("gc", "GC fraction", lambda r: r.get("gc")),
     ("entropy3", "Triplet entropy", lambda r: r.get("entropy3")),
     ("log_abundance", "log2 library occurrences",
-     lambda r: _log2(((r.get("library_abundance") or {}).get("median_31mer_count")))),
+     lambda r: _log2((_sub(r, "library_abundance").get("median_31mer_count")))),
     ("longest_orf_aa", "Longest ORF (aa)",
-     lambda r: (r.get("frame") or {}).get("longest_orf_aa")),
+     lambda r: _sub(r, "frame").get("longest_orf_aa")),
     ("CpG_oe", "CpG observed/expected",
-     lambda r: (r.get("dinuc") or {}).get("CpG_oe")),
+     lambda r: _sub(r, "dinuc").get("CpG_oe")),
     ("UpA_oe", "UpA observed/expected",
-     lambda r: (r.get("dinuc") or {}).get("UpA_oe")),
+     lambda r: _sub(r, "dinuc").get("UpA_oe")),
     ("fold_z", "Folding energy z",
-     lambda r: (r.get("fold") or {}).get("z")),
+     lambda r: _sub(r, "fold").get("z")),
     ("kmer16_duplicate_frac", "Repetitive fraction",
-     lambda r: (r.get("repetitive") or {}).get("kmer16_duplicate_frac")),
+     lambda r: _sub(r, "repetitive").get("kmer16_duplicate_frac")),
     ("best_bitscore", "Best protein bitscore", lambda r: _best(r, "bitscore")),
     ("best_pident", "Protein identity %, significant hits only",
      lambda r: _best_significant(r, "pident")),
@@ -86,6 +91,19 @@ SCATTER_AXES = [
 SIGNIFICANT_EVALUE = 1e-5
 
 
+def _sub(row: dict, field: str) -> dict:
+    """A per-read sub-record, or an empty one where the run did not produce it.
+
+    A field dropped on purpose with `--report-without` records WHY it is absent rather
+    than a number, and a run that did not search is not a run that found nothing. Every
+    axis here used `(r.get(f) or {}).get(k)`, which reads a mapping and throws on a
+    reason, so one run with a field dropped by name would have taken the whole build
+    down. The reason belongs in the census the page already prints, not in a traceback.
+    """
+    v = row.get(field)
+    return v if isinstance(v, dict) else {}
+
+
 def _log2(x):
     import math
     return None if x is None or x <= 0 else round(math.log2(x), 4)
@@ -95,8 +113,9 @@ def _best(row: dict, key: str):
     """The strongest protein hit on a row, whichever index found it.
 
     Reported with its E-value elsewhere and never without one: an identity quoted without
-    its E-value is the retracted claim this project is most careful about, because a 107 nt
-    query against a large database finds about 40 bases at about 88% by chance.
+    its E-value is the retracted claim this project is most careful about, because a short
+    nucleotide query against a large database finds a chance-level partial match: about 40
+    bases at about 88% identity, measured on SRR23973193's 107 nt reads.
     """
     best = None
     for k, v in row.items():
@@ -250,9 +269,43 @@ def _trim_workup(w):
              "title": o["best_title"], "sig": bool(o.get("significant")),
              "pfam": [x["id"] for x in o["pfam"]]}
             for o in r.get("orf_rows", [])]
-    return {k: w[k] for k in ("summary", "operating_point", "the_number_to_rank_by",
-                              "bands", "blind_spots", "seed", "git_sha",
-                              "script_sha256") if k in w} | {"rows": rows}
+    out = {k: w[k] for k in ("summary", "operating_point", "the_number_to_rank_by",
+                             "bands", "blind_spots", "seed", "git_sha",
+                             "script_sha256") if k in w} | {"rows": rows}
+    out["summary"] = _flaggable(w.get("rows", []), out.get("summary") or {})
+    return out
+
+
+def _flaggable(rows, summary):
+    """Fill in the chimaera flag's own denominator, which is not the arm's contig count.
+
+    The flag fires only where a contig carries two or more ORFs with a subject, so a
+    fraction over every contig in the arm is a fraction over a pile that includes
+    contigs the test could not have fired on. Both readings are kept, each beside its
+    count, because the page prints the conditional one and the archived result files
+    quote the unconditional one. This is computed here as well as in the stage so that a
+    run produced before the stage carried the field renders the same number rather than
+    silently falling back to the wider denominator, which reads lower and in the
+    direction of "the flag separates the two arms".
+    """
+    summary = {k: dict(v) if isinstance(v, dict) else v for k, v in summary.items()}
+    for arm, s in summary.items():
+        if not isinstance(s, dict) or "contigs_that_could_be_flagged" in s:
+            continue
+        rs = [r for r in rows if r.get("arm") == arm]
+        flagged = sum(1 for r in rs if r.get("subject_disagreement_flag"))
+        flaggable = sum(1 for r in rs
+                        if (r.get("orfs_with_a_subject") or 0) >= 2
+                        and (r.get("orfs") or 0) > 1)
+        if flagged > flaggable:
+            raise ValueError(
+                f"arm {arm}: {flagged} contigs carry the subject-disagreement flag out "
+                f"of {flaggable} that carry two or more named ORFs, which is the only "
+                "way it can fire")
+        s["contigs_that_could_be_flagged"] = flaggable
+        s["fraction_flagged_of_the_contigs_that_could_be"] = (
+            round(flagged / flaggable, 4) if flaggable else None)
+    return summary
 
 
 def load(p: Path):
@@ -346,6 +399,12 @@ def spectrum(inputs: dict) -> dict | None:
                else "alignment under 100 aa" if aln < SPECTRUM_MIN_ALN_AA else None)
         row = {
             "name": r["contig"], "arm": r["arm"], "x": x, "src": src,
+            # The whole-contig best hit travels on every row whether or not the row is
+            # ranked on it, because SPEC 13.3 makes the choice of ranking a control: the
+            # reader can put the figure back on the whole-contig identity and see what
+            # that does. Both numbers are measured and neither is recomputed in the page.
+            "x_whole": r["pident"], "cov_whole": r["subject_coverage"],
+            "aln_whole": r["aln_aa"],
             "lo": min(genes) if len(genes) > 1 else None,
             "hi": max(genes) if len(genes) > 1 else None,
             "genes": len(genes), "cov": cov, "aln": aln,
@@ -356,30 +415,6 @@ def spectrum(inputs: dict) -> dict | None:
         }
         (lane if why else on_axis).append({**row, "why": why} if why else row)
 
-    # THE ONE POINT ON THE PLOT WHOSE TRUE DISTANCE IS KNOWN. Everything else on this
-    # axis is a distance to the nearest thing a database happens to hold, which is an
-    # upper bound on identity. The holdout genome was deposited after the reference cutoff
-    # and withheld from every index, so its real divergence is a measured 30.28% at
-    # nucleotide level rather than an inference, and it belongs on the plot labelled as
-    # such. Its three genes also show the gene spread doing its job: 24.3 points.
-    hv = load(inputs["spectrum_reference_point"]) if inputs["spectrum_reference_point"] \
-        else {}
-    truth = None
-    if inputs["spectrum_reference_point"] is not None:
-        # The true distance is read from the file that fixed it, not typed here.
-        truth = (load(inputs["spectrum_reference_truth"]) or {}).get("truth") or {}
-        if truth.get("nucleotide_divergence_percent") is None:
-            raise SystemExit(f"{inputs['spectrum_reference_truth']} has no "
-                             f"truth.nucleotide_divergence_percent; the reference point "
-                             f"on the spectrum cannot be drawn without its true distance")
-    hold = None
-    for row in hv.get("per_contig_roles") or []:
-        if row.get("arm") == "extra_candidate_withheld":
-            hold = {"by_role": row["by_role"], "spread": row["spread_points"],
-                    "true_nucleotide_divergence_percent":
-                        truth["nucleotide_divergence_percent"],
-                    "note": ("a genome withheld from every index; its position here is a "
-                             "measurement of this axis, not an estimate of the genome")}
     ex = dk.get("external_positive_control") or {}
     return {
         "on_axis": on_axis,
@@ -398,7 +433,6 @@ def spectrum(inputs: dict) -> dict | None:
             "note": ("the panel draws the gene-level subset, which is every contig short "
                      "enough for per-ORF scoring; the census above it is the whole pile"),
         },
-        "holdout": hold,
         "holdout_scope": ex or None,
         # Left empty on purpose rather than omitted, so the page says the axis is coming
         # instead of the reader discovering later that it was never there. Filled when the
@@ -414,19 +448,13 @@ def spectrum(inputs: dict) -> dict | None:
 #: Every file outside the run directory that a panel may read, and what it is. A page
 #: descriptor must state each one, either as a path or as `{"not_run": reason}`: a key it
 #: leaves out is a refusal, because "nobody said" and "it does not apply" must not render
-#: the same. Nothing here is ever found by globbing - in particular a sample cannot acquire
-#: a ground truth (`truth_gene_map`) because a file with the right name happens to exist.
+#: the same. Nothing here is ever found by globbing, because a sample that acquired an
+#: input by filename would be reporting on somebody else's water.
 PAGE_INPUTS = {
     "spectrum": "experiments/divergent_known.py output: the contigs the distance "
                 "spectrum draws",
     "spectrum_big_index": "core_nt block marking what the larger index did to those "
                           "contigs",
-    "spectrum_reference_point": "experiments/conserved_positions.py output holding the "
-                                "withheld genome's per-gene identities",
-    "spectrum_reference_truth": "a gene map whose truth block fixes that genome's real "
-                                "distance",
-    "truth_gene_map": "this library's own ground truth, from "
-                      "experiments/holdout_gene_map.py",
 }
 
 #: The six fixed rows of a Methods entry, in order. Two spellings of the last two are in
@@ -435,6 +463,13 @@ METHOD_ROWS = [("Input",), ("Procedure",), ("Threshold",), ("Denominator",),
                ("Control", "Control arm"), ("Bias", "Bias direction")]
 METHODS_FILE = ROOT / "results/web/methods.json"
 NOT_MEASURED = "Not measured on this library."
+#: Appended to a row that states its design but holds no number for this sample. A row
+#: that printed the design alone would read as a measurement; NOT_MEASURED alone, which is
+#: what every such row used to read, threw the design away with the number. On a library
+#: nobody has written about, 28 of the 90 rows were blank, and nine of them were blank for
+#: the wrong reason: a shuffled control arm and the direction of a bias are properties of
+#: the procedure and hold whatever water is in the tube.
+NO_VALUE = "No number for this row is recorded for this library."
 
 
 def load_page(path: Path, rundir: Path | None) -> dict:
@@ -443,20 +478,57 @@ def load_page(path: Path, rundir: Path | None) -> dict:
     WHY A FILE AND NOT FLAGS. Two pages built from one generator with different flags are
     two generators: whatever the holdout page needed was a flag Berlin did not pass, and
     whatever Berlin said was typed into the renderer and printed on the holdout page too.
-    So everything a page says about its sample that is not in the run directory - its
-    title, the sentence that says what the water is, and every file outside the run it
-    reads - lives in one committed file per sample, and every sample goes through the same
-    command with it. A future sample needs a descriptor and nothing else.
+    So everything a page says about its sample that is not in the run directory - the
+    files outside the run it reads, and the run itself - lives in one committed file per
+    sample, and every sample goes through the same command with it.
+
+    WHAT IS NO LONGER IN IT. The title and the one-line description of the water were
+    typed here, which meant a sample nobody had touched could not have a page until
+    somebody wrote a sentence for it, and the sentence was the only unattributable English
+    on a page of numbers that all carry provenance. They are now assembled by
+    `page_descriptor.derive()` from the library's own facts. A descriptor may still state
+    either, and that is honoured - but as an override, recorded as one in the bundle
+    beside what would have been said, because a silent substitution in either direction
+    is the bug this repo keeps paying for.
     """
     d = json.loads(path.read_text())
     problems = []
-    for k in ("title", "sample", "rundir", "inputs"):
+    for k in ("sample", "rundir", "inputs"):
         if k not in d:
             problems.append(f"missing key {k!r}")
     smp = d.get("sample") or {}
-    for k in ("accession", "lede"):
-        if not smp.get(k):
-            problems.append(f"missing sample.{k}")
+    if not smp.get("accession"):
+        problems.append("missing sample.accession")
+    else:
+        try:
+            # `sample_facts`, where a descriptor carries it, is the water's own facts
+            # supplied by the caller instead of read from the registry. That is what lets
+            # a run on an input nobody has deposited from have a page at all: the
+            # registry raises for a library it does not know, correctly, and a production
+            # sample is by definition one it does not know. Supplied facts are recorded
+            # as an override below, like a stated title.
+            derived = page_descriptor.derive(smp["accession"], d.get("sample_facts"))
+        except library_facts.UnknownLibrary:
+            # A library the registry does not know is the ordinary case for this tool:
+            # production water has no entry, and the registry raising is correct, since
+            # the alternative is another library's facts. So the page is built stating
+            # that it knows nothing about the water, and the statement is RECORDED as an
+            # override rather than made quietly - the page then says it has no facts,
+            # instead of carrying a sentence nobody can attribute.
+            derived = page_descriptor.derive(smp["accession"], {})
+            d["unknown_library"] = True
+        # Derived unless overridden, and an override says so rather than looking derived.
+        d["derived"] = derived
+        d["overrides"] = sorted(
+            [k for k in ("title",) if d.get(k) and d[k] != derived.get(k)] +
+            [f"sample.{k}" for k in ("lede",)
+             if smp.get(k) and smp[k] != derived.get(k)] +
+            (["sample_facts"] if d.get("sample_facts") is not None else []) +
+            (["unknown_library"] if d.get("unknown_library") else []))
+        d.setdefault("title", derived.get("title"))
+        if not smp.get("lede"):
+            smp["lede"] = derived.get("lede")
+            d["sample"] = smp
     inputs = d.get("inputs") or {}
     for k in sorted(set(PAGE_INPUTS) - set(inputs)):
         problems.append(f"inputs.{k} is not declared: give a path or "
@@ -478,13 +550,8 @@ def load_page(path: Path, rundir: Path | None) -> dict:
             resolved[k] = f
         else:
             resolved[k] = None
-    if resolved.get("spectrum") is None and any(
-            resolved.get(k) for k in ("spectrum_big_index", "spectrum_reference_point")):
+    if resolved.get("spectrum") is None and resolved.get("spectrum_big_index"):
         problems.append("spectrum inputs are declared without the spectrum itself")
-    if bool(resolved.get("spectrum_reference_point")) != bool(
-            resolved.get("spectrum_reference_truth")):
-        problems.append("spectrum_reference_point and spectrum_reference_truth come "
-                        "together: a point drawn without its true distance is a guess")
     run = rundir if rundir is not None else ROOT / d.get("rundir", "")
     if not (run / "manifest.json").exists():
         problems.append(f"{run}/manifest.json is absent; this is not a hapax run "
@@ -502,6 +569,24 @@ def load_page(path: Path, rundir: Path | None) -> dict:
     d["_inputs"] = resolved
     d["_rundir"] = run
     return d
+
+
+def _unmeasured(entry: dict, label: str) -> str:
+    """What a per-library row says on a page whose library nobody has written about.
+
+    The wording separates two things a blank row used to merge: a control that was never
+    run, and a control that ran under a number nobody has written down. This row is the
+    second, so it says the number is not recorded rather than that nothing was measured.
+
+    The row's own number is not available and is never invented. What can still be printed
+    is the design: which control arm this figure carries, and which way its bias points.
+    Those are properties of the procedure, so they hold for whatever water is in the tube,
+    and dropping them left a reader of a new library's page unable to see that a figure had
+    a control at all - on SRR34217566, 28 of 90 rows read "Not measured on this library."
+    with nine of them stating no number in the first place.
+    """
+    design = (entry.get("design") or {}).get(label)
+    return f"{design} {NO_VALUE}" if design else NOT_MEASURED
 
 
 def resolve_methods(accession: str) -> list[dict]:
@@ -538,14 +623,114 @@ def resolve_methods(accession: str) -> list[dict]:
                                  f"{e['about']} but its Input row does not say so")
             filled = rows
         else:
+            blank = [lab for lab, txt in rows if txt is None]
             for lab in meas:
                 if lab not in labels:
                     raise SystemExit(f"{METHODS_FILE}: {e['id']!r} measured row {lab!r} "
                                      f"for {accession} is not one of its rows")
-            filled = [[lab, meas.get(lab, txt if txt is not None else NOT_MEASURED)]
+                if lab not in blank:
+                    raise SystemExit(
+                        f"{METHODS_FILE}: {e['id']!r} measures row {lab!r} for "
+                        f"{accession} where the row already holds text every page "
+                        f"prints; one library's number must not shadow a statement "
+                        f"made about the tool")
+            for lab in (e.get("design") or {}):
+                if lab not in blank:
+                    raise SystemExit(
+                        f"{METHODS_FILE}: {e['id']!r} states a design for row {lab!r}, "
+                        f"which already holds text that every page prints; a design is "
+                        f"what a row says when the number is this library's and the "
+                        f"number is absent")
+            filled = [[lab, txt if txt is not None
+                       else (meas.get(lab) or _unmeasured(e, lab))]
                       for lab, txt in rows]
         out.append({"id": e["id"], "t": e["title"], "rows": filled})
     return out
+
+
+#: One row per scored pair, per arm, as [e1, b1, e2, b2, depth, occupancy]: the strongest
+#: E-value and bitscore of each mate, the pair's median 31-mer count in the library, and
+#: how many other samples carry it. Six numbers a mate, so both arms of every pair the run
+#: scored travel into the page rather than a sample of one of them.
+SEARCH_FIELDS = ["evalue_mate1", "bitscore_mate1", "evalue_mate2", "bitscore_mate2",
+                 "library_depth", "other_samples"]
+
+
+def not_searched(piles: dict[str, list[dict]]) -> dict:
+    """The fields a run dropped by name, with the run's own reason, from the rows.
+
+    `hapax run --report-without X` writes the reason into the field where the value would
+    be, as a plain string, so the rows themselves say which fields were not searched and
+    why. That census is read once here and carried, rather than each reader inventing its
+    own wording for an absence: *searched and found nothing* and *not searched* must not
+    render the same, and this is the sentence that keeps them apart.
+    """
+    out = {}
+    for rows in piles.values():
+        for r in rows:
+            for k, v in r.items():
+                if isinstance(v, str) and k not in ("name", "set", "adapter") \
+                        and v.lower().startswith("not searched"):
+                    out.setdefault(k, v)
+        if out:
+            break
+    return out
+
+
+def search_table(piles: dict[str, list[dict]]) -> dict:
+    """The per-read search numbers the significance controls filter, both arms together.
+
+    WHY BOTH ARMS, ALWAYS, IN ONE PASS. A threshold quoted without its own control arm is
+    the exact shape behind the readings this project has withdrawn: the hit rate of the
+    residue at some floor is uninterpretable until the same floor is applied to material
+    the cascade already identified. So the residue rows and the identified rows are
+    carried together and filtered by the same predicate in the same pass, and a panel
+    THE THIRD ARM. The shuffled search null travels in the same file, tagged `set:
+    shuffled` by `residue_report.search_null`, and is filtered by this same predicate in
+    this same pass. It was absent for one reason only: the search ran over the residue and
+    over the subtracted reads and never over the shuffled copies, which were already being
+    built in the same loop for the composition fields. Where a run has no such rows the
+    panel draws two bars and says why, rather than drawing an arm it does not have.
+
+    WHY PER MATE AND NOT PER PAIR. The two mates are not interchangeable: mate 2 carries a
+    non-template prefix and is 14 nt shorter, which is 62 scorable 31-mers against 76, and
+    it hits at a different rate. A per-pair number averages two biases pointing opposite
+    ways, so the unit is a control and both are available.
+    """
+    out = {}
+    for pile, rows in piles.items():
+        acc = []
+        for r in rows:
+            per = {1: [None, None], 2: [None, None]}
+            for k, v in r.items():
+                if not (k.startswith("closest_") and isinstance(v, dict)):
+                    continue
+                m = 1 if str(v.get("mate", "1")) == "1" else 2
+                e, b = v.get("evalue"), v.get("bitscore")
+                if e is not None and (per[m][0] is None or e < per[m][0]):
+                    per[m][0] = e
+                if b is not None and (per[m][1] is None or b > per[m][1]):
+                    per[m][1] = b
+            acc.append([per[1][0], per[1][1], per[2][0], per[2][1],
+                        _sub(r, "library_abundance").get("median_31mer_count"),
+                        _sub(r, "cross_sample").get("distinct_samples")])
+        out[pile] = acc
+    return out
+
+
+def _shown(path: Path) -> str:
+    """The path as the page should print it: repo-relative where it is, absolute otherwise.
+
+    A run directory is not required to sit inside the checkout - the production runs land
+    under /opt/hapax/out and are fetched afterwards - and `relative_to` raises on one that
+    does not, so this used to refuse any page whose inputs the run itself produced. The
+    point of printing it at all is that a reader can find the file, which an absolute path
+    serves and an exception does not.
+    """
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 def bundle(rundir: Path, scatter_per_pile: int, table_rows: int, seed: int,
@@ -555,17 +740,19 @@ def bundle(rundir: Path, scatter_per_pile: int, table_rows: int, seed: int,
     if manifest is None:
         raise SystemExit(f"{rundir}/manifest.json is absent; this is not a hapax run "
                          f"directory")
-    rows_path = rundir / "reads.jsonl"
-    piles: dict[str, list[dict]] = {"residue": [], "known": []}
-    if rows_path.exists():
-        with open(rows_path) as fh:
-            for line in fh:
-                r = json.loads(line)
-                piles.setdefault("residue" if r.get("set", "residue") == "residue"
-                                 else "known", []).append(r)
+    # KEYED ON THE ROW'S OWN `set`, not on "residue or else known". A third arm arrived in
+    # this file - the shuffled search null - and under the old two-way test every one of
+    # its rows was filed as already-identified material, which would have moved the
+    # control into the comparator.
+    piles: dict[str, list[dict]] = {"residue": [], "known": [], "shuffled": []}
+    for r in run_rows.jsonl(rundir, "reads.jsonl") or []:
+        piles.setdefault(r.get("set", "residue"), []).append(r)
 
     scatter = {}
-    for pile, rows in piles.items():
+    # The scatter and the sampled table are the per-read FIELD views, and the shuffled arm
+    # carries the search fields only, so it is not drawn there: a pile of rows with every
+    # axis absent would plot as a column on zero.
+    for pile, rows in {k: piles[k] for k in ("residue", "known")}.items():
         take = rows if len(rows) <= scatter_per_pile else rng.sample(rows,
                                                                     scatter_per_pile)
         scatter[pile] = {"n_drawn": len(take), "n_total": len(rows),
@@ -576,17 +763,14 @@ def bundle(rundir: Path, scatter_per_pile: int, table_rows: int, seed: int,
     res = piles.get("residue", [])
     table = res if len(res) <= table_rows else rng.sample(res, table_rows)
     layers = {}
-    lp = rundir / "layers.jsonl"
-    if lp.exists():
-        with open(lp) as fh:
-            for line in fh:
-                d = json.loads(line)
-                layers[d["name"]] = d["layer"]
+    for d in run_rows.jsonl(rundir, "layers.jsonl") or []:
+        layers[d["name"]] = d["layer"]
 
     strains_subjects = [r.get("subject") for r in
                         ((load(rundir / "strains.json") or {}).get("subjects") or [])]
 
-    return {
+    search = search_table(piles)
+    out = {
         "run": {k: manifest.get(k) for k in
                 ("tool", "spec", "seed", "git_sha", "tree_dirty", "script_sha256",
                  "inputs", "complete", "incomplete_because", "wall_seconds",
@@ -599,13 +783,20 @@ def bundle(rundir: Path, scatter_per_pile: int, table_rows: int, seed: int,
         # vocabulary of its own and a wrong word is wrong in one place.
         "vocabulary": load(ROOT / "experiments/virus_vocabulary.json"),
         "architecture": _one(rundir, "architecture_s*.json"),
-        # Only a sample whose descriptor names one by path has a ground truth. It is
-        # never guessed from the run directory: a page that invented a ground truth for
-        # a sample that has none would be the worst failure this tool could have.
-        "holdout_gene_map": (load(page["_inputs"]["truth_gene_map"])
-                             if page["_inputs"]["truth_gene_map"] else None),
+        # `derived` is what the library's own facts say this page should call itself and
+        # the water; `overrides` names any of it the descriptor stated by hand, so a
+        # hand-written sentence is visible as one instead of passing for a derived fact.
         "page": {"title": page["title"], "sample": page["sample"],
-                 "inputs": {k: ({"path": str(v.relative_to(ROOT))} if v is not None else
+                 "derived": page.get("derived"), "overrides": page.get("overrides") or [],
+                 # What the run measured off the reads themselves, which the descriptor
+                 # carries because the registry answers a different question: it holds
+                 # this library at 150 nt where the file is 151, and a stage's prose
+                 # carried a third library's lengths. The page states the measured answer
+                 # beside either. It arrives through the descriptor rather than being read
+                 # here, because every run-directory file the renderer reads has to be a
+                 # declared output of a stage and this one is written by the launcher.
+                 "measured": page.get("measured") or {},
+                 "inputs": {k: ({"path": _shown(v)} if v is not None else
                                 {"not_run": page["inputs"][k]["not_run"]})
                             for k, v in page["_inputs"].items()}},
         "methods": resolve_methods(page["sample"]["accession"]),
@@ -640,18 +831,42 @@ def bundle(rundir: Path, scatter_per_pile: int, table_rows: int, seed: int,
         "scatter": scatter,
         "table": {"rows": [{"name": r.get("name"),
                             "layer": layers.get(r.get("name")),
+                            # Carried so the table's own filters are the controls of
+                            # SPEC 13.3 rather than a second set of numbers: the depth
+                            # stratum and the occupancy cut read these, and the control
+                            # arm reads the same fields on the identified rows.
+                            "occupancy": _sub(r, "cross_sample")
+                                         .get("distinct_samples"),
+                            "depth": _sub(r, "library_abundance")
+                                     .get("median_31mer_count"),
                             "values": [f(r) for _k, _l, f in SCATTER_AXES],
                             "closest": {k: v for k, v in r.items()
                                         if k.startswith("closest_")
                                         and isinstance(v, dict)},
-                            "motif": (r.get("motif") or [None])[0],
-                            "chimaera": r.get("chimaera")}
+                            # Same rule as _sub: a field dropped by name carries its
+                            # reason, and the page reads a hit only where there is a
+                            # list of them. The reason is a census entry, not a row.
+                            "motif": (r["motif"][0] if isinstance(r.get("motif"), list)
+                                      and r["motif"] else None),
+                            "chimaera": (r.get("chimaera")
+                                         if isinstance(r.get("chimaera"), dict)
+                                         else None)}
                            for r in table],
                   "n_drawn": len(table), "n_total": len(res), "sample_seed": seed},
+        "not_searched": not_searched(piles),
+        "search": {"fields": SEARCH_FIELDS,
+                   "piles": {k: v for k, v in search.items()},
+                   "n": {k: len(v) for k, v in search.items()}},
         "built": {"script": "experiments/make_web.py", **provenance(__file__),
                   "rundir": (str(rundir.resolve().relative_to(ROOT))
                              if rundir.resolve().is_relative_to(ROOT) else str(rundir))},
     }
+    # The controls come last because they are resolved against the bundle the panels will
+    # draw: a slider's range is derived from the rows it filters, so it cannot run past
+    # them. web_controls refuses the build where the declaration and the data disagree.
+    out["controls"] = web_controls.resolve(
+        rundir, out, {**search, "all": [r for v in search.values() for r in v]})
+    return out
 
 
 PAGE = """<title>Hapax run viewer</title>
@@ -979,6 +1194,43 @@ a { color: var(--identified); }
   .mgrid { grid-template-columns: minmax(0, 1fr); gap: 0 0; }
   .mgrid dt { margin-top: 0.3rem; }
 }
+/* ---- THE PLAYGROUND ------------------------------------------------------
+   Controls sit with the figure they move, so a reader never has to work out
+   which panel a slider belongs to, and the ones nobody moves sit behind one
+   disclosure. The strip at the top of the page carries no control of its own:
+   it says what the current reading is set to, hands back a link to it, and
+   returns everything to the shipped defaults in one click. */
+.play { border: 1px solid var(--edge); border-radius: 10px; padding: 0.6rem 0.8rem;
+  margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem;
+  align-items: center; justify-content: space-between; background: var(--panel); }
+.playline { font-size: 12.5px; min-width: 14rem; flex: 1 1 22rem; }
+.playline b { font-weight: 600; }
+.playbtns { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.play button, .ctls button { font: inherit; font-size: 12px; padding: 0.22rem 0.5rem;
+  border: 1px solid var(--edge); border-radius: 6px; background: transparent;
+  color: var(--fg); cursor: pointer; }
+.play button:hover, .ctls button:hover { border-color: var(--identified); }
+.ctls { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; align-items: center;
+  margin: 0.2rem 0 0.5rem; font-size: 12.5px; }
+.ctl { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.ctl input[type=range] { width: 11rem; max-width: 46vw; accent-color: var(--identified); }
+.clab { color: var(--dim); }
+.cval { font-family: var(--mono); font-size: 11.5px; }
+.cship { color: var(--dim); }
+.cmoved { color: var(--warn); }
+.cbtns { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.cbtns button.on { border-color: var(--identified); background: var(--v2-soft); }
+.ctl-absent { display: block; font-size: 12px; color: var(--dim);
+  border-left: 2px solid var(--warn); padding: 0.15rem 0 0.15rem 0.5rem;
+  flex-basis: 100%; }
+.cmore { flex-basis: 100%; }
+.cmore > summary { cursor: pointer; color: var(--dim); font-size: 12px; }
+.cmore[open] { border-left: 1px solid var(--edge); padding-left: 0.6rem; }
+.cmore .ctl { margin: 0.3rem 0; }
+.setting { font-family: var(--mono); font-size: 11.5px; color: var(--dim);
+  margin: 0.3rem 0 0; }
+.setting b { font-family: var(--sans); color: var(--fg); }
+.relabel { color: var(--warn); }
 :focus-visible { outline: 2px solid var(--identified); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -999,6 +1251,271 @@ function panel(title, sub) { const p = el('section', 'panel');
   p.append(el('h2', null, esc(title)));
   if (sub) p.append(el('p', 'note', sub));
   return p; }
+
+/* ---- THE PLAYGROUND -------------------------------------------------------
+   SPEC 13.3. Every control here re-filters and re-sorts numbers the run already
+   measured; nothing on this page recomputes a measurement, and nothing can be read
+   at a setting the run did not reach. Four things the store guarantees, because
+   each one exists because of a reading this project has had to withdraw:
+
+     - A control's range and its measured points come from the bundle, which
+       experiments/web_controls.py derived from the run's own files. The page never
+       invents a point, so a slider cannot run past its measurement.
+     - A discrete control snaps to those points and never interpolates. Kraken2
+       confidence was run at 0, 0.05, 0.1 and 0.2, and a factor of twelve in removal
+       lives inside that gap.
+     - Every reading carries its setting, the shipped default is marked, and the
+       state is in the URL, so a reading taken here is citable and one click returns.
+     - A control changes what is shown and never what was computed. Where moving one
+       re-labels material, the label re-renders with it and says both: at your
+       setting, and as shipped. */
+const CTLDROPPED = [];
+const CTLDEF = D.controls || {controls: [], fixed: []};
+const CTLBY = {};
+(CTLDEF.controls || []).forEach(c => { CTLBY[c.id] = c; });
+const CTLV = {};
+const CTLSUBS = [];
+
+/* Two controls are a pair: the threshold's measured points are the selected tier's,
+   so they are read off that tier rather than held twice. Two copies of a measured
+   grid is two instruments. */
+function ctlGrid(id) {
+  const c = CTLBY[id];
+  if (!c || c.absent) return null;
+  if (c.points_from_control) {
+    const g = ((CTLBY[c.points_from_control] || {}).grid || {})[ctlGet(c.points_from_control)];
+    return g ? g.points : null;
+  }
+  return c.points || null;
+}
+function ctlShipped(id) {
+  const c = CTLBY[id];
+  if (!c) return null;
+  if (c.points_from_control) {
+    const g = ((CTLBY[c.points_from_control] || {}).grid || {})[ctlGet(c.points_from_control)];
+    return g ? g.shipped : null;
+  }
+  return c.shipped;
+}
+function ctlGet(id) {
+  return Object.prototype.hasOwnProperty.call(CTLV, id) ? CTLV[id] : ctlShipped(id);
+}
+function ctlMoved(id) {
+  const c = CTLBY[id];
+  if (!c || c.absent) return false;
+  return String(ctlGet(id)) !== String(ctlShipped(id));
+}
+function ctlValid(id, v) {
+  const c = CTLBY[id];
+  if (!c || c.absent) return false;
+  const g = ctlGrid(id);
+  if (g) return g.some(p => String(p.value) === String(v));
+  const b = c.bounds;
+  return !!b && typeof v === 'number' && v >= b.min - 1e-9 && v <= b.max + 1e-9;
+}
+function ctlFmt(id, v) {
+  const c = CTLBY[id] || {};
+  const g = ctlGrid(id);
+  if (g) {
+    const p = g.filter(q => String(q.value) === String(v))[0];
+    return p ? String(p.label) : String(v);
+  }
+  if (v == null) return 'not set';
+  if (c.unit === 'fraction') return (100 * v).toFixed(0) + '%';
+  if (c.unit === 'x') return num(v, 0) + 'x';
+  return num(v, c.unit === 'aa' || c.unit === 'nt' || c.unit === 'bits' ||
+             c.unit === 'samples' ? 0 : 2) + (c.unit ? ' ' + c.unit : '');
+}
+/* The setting string. It goes under every controlled figure, so a screenshot of one
+   carries the threshold it was taken at: a fraction without its operating point is
+   unreadable, including the ones this project has quoted at itself. */
+function ctlSetting(ids) {
+  return ids.filter(id => CTLBY[id] && !CTLBY[id].absent).map(id =>
+    CTLBY[id].label + ' ' + ctlFmt(id, ctlGet(id)) +
+    (ctlMoved(id) ? ' (moved, shipped ' + ctlFmt(id, ctlShipped(id)) + ')'
+                  : ' (shipped)')).join('   |   ');
+}
+function ctlAnyMoved(ids) { return ids.some(ctlMoved); }
+function settingLine(ids) {
+  const d = el('div', 'setting');
+  // `Read at:` AND NOTHING ELSE IS NOT AN OPERATING POINT. Where every control on a
+  // figure is absent on this run, the join is empty and the page printed a bold label
+  // with nothing after it. The absences are the answer, so they are what it prints.
+  const paint = () => {
+    const said = ctlSetting(ids);
+    if (said) { d.innerHTML = '<b>Read at:</b> ' + esc(said); return; }
+    const why = ids.filter(id => CTLBY[id] && CTLBY[id].absent)
+                   .map(id => CTLBY[id].label + ': ' + CTLBY[id].absent);
+    d.innerHTML = '<b>Read at:</b> the shipped setting. ' +
+      (why.length ? esc('No control on this figure can move on this run. ' +
+                        why.join('. ') + '.')
+                  : esc('This figure has no control.'));
+  };
+  paint(); ctlOn(paint);
+  return d;
+}
+function ctlURL() {
+  const on = Object.keys(CTLBY).filter(ctlMoved).map(id => id + '~' + ctlGet(id));
+  return on.length ? '#c=' + encodeURIComponent(on.join(';')) : '';
+}
+function ctlWriteURL() {
+  try {
+    const h = ctlURL();
+    history.replaceState(null, '', h || (location.pathname + location.search));
+  } catch (e) { /* file:// in some browsers refuses replaceState; the page still works */ }
+}
+function ctlReadURL() {
+  const m = /[#&]c=([^&]*)/.exec(location.hash || '');
+  if (!m) return;
+  decodeURIComponent(m[1]).split(';').forEach(kv => {
+    const i = kv.indexOf('~');
+    if (i < 0) return;
+    const id = kv.slice(0, i), raw = kv.slice(i + 1);
+    const v = /^-?[0-9]*[.]?[0-9]+(e[-+]?[0-9]+)?$/i.test(raw) ? +raw : raw;
+    // A setting the run cannot reach is dropped rather than clamped: a link that
+    // silently moves to the nearest measured point is a citation to a reading nobody
+    // took. The strip says when a link was dropped.
+    if (ctlValid(id, v)) CTLV[id] = v; else CTLDROPPED.push(id + '~' + raw);
+  });
+}
+function ctlOn(fn) { CTLSUBS.push(fn); }
+function ctlSet(id, v) {
+  if (!ctlValid(id, v)) return;
+  CTLV[id] = v;
+  // The paired threshold follows its tier: the point that was selected on one tier's
+  // grid is meaningless on another's, so it returns to that tier's shipped point.
+  Object.keys(CTLBY).forEach(k => {
+    if ((CTLBY[k] || {}).points_from_control === id) delete CTLV[k];
+  });
+  ctlWriteURL();
+  CTLSUBS.forEach(f => f(id));
+}
+function ctlReset() {
+  Object.keys(CTLV).forEach(k => { delete CTLV[k]; });
+  ctlWriteURL();
+  CTLSUBS.forEach(f => f(null));
+}
+
+function ctlWidget(id) {
+  const c = CTLBY[id];
+  const box = el('div', 'ctl');
+  if (!c) {
+    box.className = 'ctl ctl-absent';
+    box.setAttribute('data-ctl', id);
+    box.textContent = 'the page asks for a control called ' + id + ' that nothing ' +
+      'declared, so there is nothing to move';
+    return box;
+  }
+  box.setAttribute('data-ctl', id);
+  if (c.absent) {
+    box.className = 'ctl ctl-absent';
+    box.innerHTML = '<b>' + esc(c.label) + '</b> cannot move on this run: ' +
+      esc(c.absent);
+    return box;
+  }
+  box.append(el('span', 'clab', esc(c.label)));
+  const g = ctlGrid(id);
+  const out = el('span', 'cval');
+  let range = null, btnRow = null, builtFor = null;
+  if (g && g.length <= 6) {
+    btnRow = el('span', 'cbtns');
+    // Rebuilt whenever the grid underneath changes, because a paired control's points
+    // are the selected tier's: buttons left over from another tier's sweep would offer
+    // settings that tier never measured, which is the one thing a snapping control is
+    // for. The grid is read from the bundle each time, never cached here.
+    const build = () => {
+      const gg = ctlGrid(id) || [];
+      const sig = gg.map(p => p.value).join('|');
+      if (sig === builtFor) return;
+      builtFor = sig;
+      btnRow.innerHTML = '';
+      gg.forEach(p => {
+        const b = el('button', null, esc(p.label));
+        b.type = 'button';
+        b.setAttribute('data-v', p.value);
+        b.onclick = () => ctlSet(id, p.value);
+        btnRow.append(b);
+      });
+    };
+    build();
+    ctlOn(build);
+    box.append(btnRow);
+  } else {
+    range = document.createElement('input');
+    range.type = 'range';
+    range.setAttribute('aria-label', c.label);
+    if (g) { range.min = 0; range.max = g.length - 1; range.step = 1;
+             range.oninput = () => { const gg = ctlGrid(id);
+               ctlSet(id, gg[Math.min(+range.value, gg.length - 1)].value); }; }
+    else { range.min = c.bounds.min; range.max = c.bounds.max;
+           range.step = c.bounds.step; range.oninput = () => ctlSet(id, +range.value); }
+    box.append(range);
+  }
+  box.append(out);
+  const paint = () => {
+    const v = ctlGet(id), gg = ctlGrid(id);
+    out.innerHTML = esc(ctlFmt(id, v)) + (ctlMoved(id)
+      ? ' <span class="cmoved">moved, shipped ' + esc(ctlFmt(id, ctlShipped(id))) +
+        '</span>'
+      : ' <span class="cship">shipped</span>');
+    Array.prototype.forEach.call(box.querySelectorAll('.cbtns button'), b => {
+      b.classList.toggle('on', String(b.getAttribute('data-v')) === String(v));
+      // The shipped point is named in the readout rather than marked on the button: a
+      // mark a reader has to decode is one more thing between them and the number.
+      if (String(b.getAttribute('data-v')) === String(ctlShipped(id))) {
+        b.title = 'the setting this run shipped';
+      }
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-v')) === String(v));
+    });
+    if (range) {
+      if (gg) {
+        range.max = gg.length - 1;
+        const i = gg.map(p => String(p.value)).indexOf(String(v));
+        if (i >= 0) range.value = i;
+      } else { range.value = v; }
+    }
+  };
+  paint(); ctlOn(paint);
+  return box;
+}
+
+/* A handful visible, the rest behind one disclosure, in the same summary-then-detail
+   shape as the panels. A control the reader never moves should be invisible; a control
+   that cannot move honestly should be visible as a stated constraint, which is why the
+   absent ones are rendered rather than dropped. */
+function ctlRow(ids) {
+  const d = el('div', 'ctls');
+  const head = ids.filter(id => CTLBY[id] && !CTLBY[id].absent &&
+                                CTLBY[id].placement === 'headline');
+  const rest = ids.filter(id => head.indexOf(id) < 0);
+  head.forEach(id => d.append(ctlWidget(id)));
+  if (rest.length) {
+    const det = el('details', 'cmore');
+    const s = document.createElement('summary');
+    s.textContent = 'More controls (' + rest.length + ')';
+    det.append(s);
+    rest.forEach(id => det.append(ctlWidget(id)));
+    d.append(det);
+  }
+  return d;
+}
+// The URL is read once, before any panel draws, so a cited link opens at the reading
+// it names rather than at the defaults and then jumping.
+ctlReadURL();
+
+/* A control whose null exists only at the shipped setting. Moving it renders the words
+   rather than a clean-looking number: the withdrawn readings of this project are what a
+   threshold quoted without its own null looks like. */
+function nullLine(ids, atShipped) {
+  const d = el('div', 'note');
+  const paint = () => {
+    d.innerHTML = ctlAnyMoved(ids)
+      ? '<b>Null not measured at this setting.</b> ' + esc(atShipped.moved)
+      : '<b>Null, at the shipped setting.</b> ' + esc(atShipped.shipped);
+  };
+  paint(); ctlOn(paint);
+  return d;
+}
 
 /* ---- GENE MAPS ------------------------------------------------------------
    A genome drawn as the molecule, shared by every panel that draws one, so the
@@ -1213,12 +1730,38 @@ function opChips(obj, keys) {
   return d;
 }
 
+/* Counts of one are common at the thin end of this data, which is where the page
+   spends most of its words, so "1 reads" appeared on most rows of the ranking. */
+function plural(n, one, many) {
+  return n.toLocaleString() + ' ' + (Number(n) === 1 ? one : (many || one + 's'));
+}
+
 /* No pile without its interval. */
 function interval(iv) {
   if (!iv) return '<span class="absent">no interval</span>';
   return '<span class="mono">' + pct(iv.point) + '</span> <span class="dim mono">[' +
     pct(iv.lo) + ', ' + pct(iv.hi) + ']</span>';
 }
+
+/* WHETHER A TIER RETURNS A NAME IS A PROPERTY OF THE INDEX, NOT OF ITS DIRECTORY NAME.
+   Two panels each carried a literal map of tier names that can name, keyed `k2_viral`,
+   `k2_standard08` and so on. Production pulls its Kraken2 databases through
+   `hapax fetch-db`, which names the directory after the release it downloaded, so the
+   tiers arrive as `k2_viral_20261022.d` and matched nothing: every Kraken2 read moved out
+   of "named" and into "recognised, unnamed", the named band read 2.24% where the cascade
+   had named 4.07%, and the reconciliation panel went on asserting that its two named rows
+   agreed while they stood 15 points apart. Classification is by what the tier IS, and a
+   tier this function does not recognise is returned as unknown so that a new index lands
+   in a stated category rather than quietly in the larger one. */
+function tierKind(name) {
+  const n = String(name || '');
+  if (/^k2_/.test(n) || /^prot_/.test(n)) return 'names';
+  if (n === 'rrna' || n === 'artefact' || /^selfasm_/.test(n)) return 'recognises';
+  if (/^observe_/.test(n)) return 'observes';
+  return 'unknown';
+}
+
+function tierCanName(name) { return tierKind(name) === 'names'; }
 
 // ---------- header
 (function () {
@@ -1229,19 +1772,33 @@ function interval(iv) {
   // day, and the accession is the only thing that lets them find it again or compare it
   // with another; "run viewer" told them which program wrote the page.
   const acc = ((inp.r1 || '').match(/([A-Z]{3}\\d{6,})/) || [])[1];
-  h.append(el('h1', null, acc ? esc(acc) + ', untreated wastewater'
+  // THE WATER IS NAMED BY ITS OWN FACTS, NEVER BY THIS FILE. The heading read
+  // `<accession>, untreated wastewater` and the line under it `Untargeted RNA sequencing
+  // of untreated wastewater`, both literals earned by the discriminating dataset. On
+  // the third production library the archive does not say influent or effluent - that
+  // library's own basis says so in as many words, and the ribosomal fraction differs by
+  // two orders of magnitude between the two - so the page's first sentence made a claim
+  // its own facts refused to make. `page.derived.facts` is the block, each fact with how it was
+  // established, and a fact that is absent is left out rather than guessed.
+  const facts = ((D.page || {}).derived || {}).facts || {};
+  const matrix = facts.matrix || null;
+  h.append(el('h1', null, acc ? esc(acc) + (matrix ? ', ' + esc(matrix) : '')
                               : 'Hapax run viewer'));
   h.append(el('p', 'lede',
-    'Untargeted RNA sequencing of untreated wastewater. Screening, composition, ' +
-    'divergence of assembled viruses, and the unnamed remainder. Every figure carries ' +
-    'its operating point and control. No figure scores novelty.'));
+    esc(((D.page || {}).sample || {}).lede || '') +
+    ' Screening, composition, divergence of assembled viruses, and the unnamed ' +
+    'remainder. Every figure carries its operating point and control. No figure ' +
+    'scores novelty.'));
   // Two scopes on one page, said once at the top. The classified profile and the
   // residue search read every pair; the cascade reads a block, because it cannot be run
   // over the library in this container. A reader who assumes one scope for all of it
   // will misread the panels against each other.
   const lib = (D.profile || {}).library_pairs;
   h.append(opChips({sample: acc, library: lib ? lib.toLocaleString() + ' read pairs' : null,
-    'library type': 'RNA, untargeted shotgun',
+    // The molecule is a fact about the library, and `untargeted shotgun` was a claim
+    // about its preparation that no fact here carries: PRJNA948850 alone holds 99
+    // hybrid-capture re-runs of the same RNA, so the word is not free.
+    'library type': facts.molecule || null,
     'cascade block': ((D.parameters || {}).pairs || 0).toLocaleString() + ' pairs',
     seed: r.seed, 'mate 2 trim': inp.trim_r2,
     'git sha': (r.git_sha || '').slice(0, 10),
@@ -1249,7 +1806,11 @@ function interval(iv) {
   if (r.incomplete_because && r.incomplete_because.length) {
     const d = el('div', 'note');
     d.innerHTML = '<b>Incomplete run.</b> ' +
-      r.incomplete_because.map(esc).join('; ') +
+      r.incomplete_because.map(function (s) {
+        // A stage's reason is prose written where the stage declined, so it may or
+        // may not end in a full stop. Adding one unconditionally printed "pairing..".
+        s = esc(s); return s.replace(/\.\s*$/, '');
+      }).join('; ') +
       '. A stage that could not run is absent here rather than estimated.';
     h.append(d);
   }
@@ -1266,7 +1827,7 @@ function interval(iv) {
   const t = D.tier_table, b = (t && t.breakdown) || {};
   if (!b.identified || !b.residual) return;
   const p = panel('Library partition, one square per percent',
-    'One square is one percent of this run read pairs. Pale squares were named by ' +
+    'One square is one percent of this run\\'s read pairs. Pale squares were named by ' +
     'searching; dark squares were not.');
   const frac = {identified: b.identified.point,
     assembled_unidentified: (b.assembled_unidentified || {}).point || 0,
@@ -1316,9 +1877,28 @@ function interval(iv) {
   const R = D.ranking, hc = (R && R.host_confidence_summary) || {};
   if (hc.subjects != null) card(String(hc.subjects),
     'known organisms the leftovers resemble from a distance, none of them closely');
-  if (hc.best_identity_percent != null) card(num(hc.best_identity_percent, 1) + '%',
-    'the closest any of those resemblances gets, and over only ' + hc.best_aligned_aa +
-    ' amino acids');
+  /* THE SAME PAIRING OF TWO MAXIMA, IN THE HEADLINE CARD. The warning panel further
+     down takes the closest row and prints that row's own alignment length; this card
+     printed the maximum identity beside the maximum aligned length, which are maxima
+     over the rows taken separately and usually different subjects. It read "96.3%, and
+     over only 60 amino acids" where the 96.3% row is a 31 aa alignment. The producer
+     ships `closest_row_aligned_aa` for exactly this, and a field saying in words that
+     the two maxima must not be printed as one match; the page was ignoring both. The
+     length is taken from the rows where they are available, so a ranking written before
+     that field renders the same, and the card is dropped rather than printed without a
+     length, because an identity over an unstated alignment length is the half of the
+     pair that reads as the whole. */
+  const closestRow = (D.ranking && D.ranking.subjects || [])
+    .filter(r => r.median_identity_percent != null)
+    .sort((a, b) => (b.median_identity_percent - a.median_identity_percent) ||
+                    ((b.median_aligned_aa || 0) - (a.median_aligned_aa || 0)))[0];
+  const closestAa = (closestRow && closestRow.median_aligned_aa) != null
+    ? closestRow.median_aligned_aa : hc.closest_row_aligned_aa;
+  if (hc.best_identity_percent != null && closestAa != null) {
+    card(num(hc.best_identity_percent, 1) + '%',
+      'the closest any of those resemblances gets, over ' + closestAa +
+      ' amino acids of that one match');
+  }
   // The wall, read off the only positive control the tool has. A spiked genome whose
   // reads SURVIVE tier 1 is a genome the cascade failed to recognise, so the first rung
   // where the median genome is more than half unrecognised is where recognition breaks.
@@ -1567,16 +2147,49 @@ function interval(iv) {
   });
   p.append(rows);
   const last = curve[curve.length - 1];
+  /* THE CAPTION NAMES THE ROWS THE TABLE DREW, AND IT NAMED A DIFFERENT ONE. It read
+     "the assembly of this sample is the biggest single bite in the cascade, at 2.3 points
+     from 7.1 MB, while the largest index here is tens of gigabytes and buys fractions of
+     a point". Three things were wrong on this run and none of them is visible beside a
+     table of ten rows: the biggest bite is the ribosomal index at 75.82 points, the
+     self-assembly row the sentence picked is the smaller of the two self-assembly rows
+     and left the 9.73-point one out, and the largest index bought 1.44 points rather than
+     a fraction of one. The point the sentence exists to make - that the index which buys
+     the most per byte is the sample's own assembly - is true and is now computed, with
+     every number read off the same rows the bars are drawn from. */
+  /* A RATIO NEEDS A DENOMINATOR THAT IS THE SAME KIND OF THING ON EVERY ROW. Per byte
+     over every row makes the artefact filter the winner: it is 120 bytes of patterns,
+     not a reference, so the ratio is a small number over a smaller one and says nothing
+     about consulting an index. The comparison is between references, and the floor that
+     separates a reference from a rule is stated in the sentence rather than assumed. */
+  const REFERENCE_MIN_BYTES = 1e6;
+  const sized = curve.filter(c => (c.index_bytes || 0) >= REFERENCE_MIN_BYTES);
+  const byMarginal = curve.slice()
+    .sort((a, b) => (b.marginal_removed || 0) - (a.marginal_removed || 0));
+  const biggest = byMarginal[0] || {};
+  const byBytes = sized.slice().sort((a, b) => b.index_bytes - a.index_bytes);
+  const largest = byBytes[0] || {};
+  const perByte = sized.slice().sort((a, b) =>
+    ((b.marginal_removed || 0) / b.index_bytes) -
+    ((a.marginal_removed || 0) / a.index_bytes));
+  const bestValue = perByte[0] || {};
+  const nothing = curve.filter(c => (c.marginal_removed || 0) < 0.0005).length;
   p.append(el('p', 'note',
-    '<b>The assembly of this sample is the biggest single bite in the cascade</b>, ' +
-    'at ' +
-    num(100 * (curve.filter(c => /selfasm_sample_contigs_identified/.test(c.tier))[0]
-      || {marginal_removed: 0}).marginal_removed, 1) +
-    ' points from ' + gb((curve.filter(c => /selfasm_sample_contigs_identified/
-      .test(c.tier))[0] || {}).index_bytes) +
-    ', while the largest index here is tens of gigabytes and buys fractions of a point. ' +
-    'And <b>several rows take nothing at all</b>: by the time they run, everything they ' +
-    'could name has already been named by something smaller. ' +
+    '<b>Which index you consult beats how big it is.</b> ' +
+    'Of the references over ' + gb(REFERENCE_MIN_BYTES) + ', the most per byte is ' +
+    esc(bestValue.tier) + ', ' +
+    num(100 * (bestValue.marginal_removed || 0), 2) + ' points from ' +
+    gb(bestValue.index_bytes) + ', while the largest index here, ' +
+    esc(largest.tier) + ' at ' + gb(largest.index_bytes) + ', buys ' +
+    num(100 * (largest.marginal_removed || 0), 2) + ' points. ' +
+    'The biggest single bite is ' + esc(biggest.tier) + ' at ' +
+    num(100 * (biggest.marginal_removed || 0), 2) + ' points. ' +
+    (nothing
+      ? '<b>' + nothing + ' row' + (nothing === 1 ? '' : 's') + ' take' +
+        (nothing === 1 ? 's' : '') + ' nothing at all</b>: by the time ' +
+        (nothing === 1 ? 'it runs, everything it could' : 'they run, everything they ' +
+         'could') + ' name has already been named by something else. '
+      : '') +
     'Everything left after the last row is ' + pct(last.residue) +
     ' of the library, which is the subject of this page.'));
   p.append(opChips((t || {}).operating_point || {}));
@@ -1593,6 +2206,17 @@ function interval(iv) {
   const p = panel('Kind assignment of matched subjects',
     'Leftover reads with a named relative, by what kind of thing that relative is.');
   if (!K) { p.append(el('div', 'absent', 'no kind summary in ranking.json'));
+    app.append(p); return; }
+  /* NOTHING SEARCHED IS A CENSUS, AND THE INTERVAL IS CORRECTLY NULL. The producer
+     writes `share_named: null` where the denominator is zero, which is right: a share of
+     nothing has no value and inventing 0% would read as "no leftover has a relative"
+     rather than "no leftover was searched". This panel then read `.point` off that null,
+     threw, and took every panel after it off the page - the whole report, from one
+     legitimate zero. So the zero is rendered, and it says which zero it is. */
+  if (!K.searched) {
+    p.append(el('div', 'absent', 'no leftover mate in this run was searched for a ' +
+      'named relative, so there is no kind to assign. That is a count of this run and ' +
+      'not a finding: zero searched is not zero named.'));
     app.append(p); return; }
   const KCOL = {putative_phage: 'var(--g-phage)',
     virus_no_phage_signal: 'var(--residue)',
@@ -1702,11 +2326,29 @@ function interval(iv) {
   // leaderboard rather than under it: a reader who scrolls the cards without seeing this
   // will read the host colours as claims about the sample.
   const hc = R.host_confidence_summary || {};
+  // ONE ROW'S IDENTITY WITH THAT ROW'S OWN ALIGNMENT LENGTH. The summary carries the
+  // maximum identity and the maximum aligned length as two independent maxima, and this
+  // sentence used to put them together: on the second production library that read
+  // "100.0% identity over 53 amino acids" when the 100% was a 21 aa alignment and the
+  // 53 aa belonged to a different subject. A pairing of two maxima is a subject that
+  // does not exist, and identity over a short alignment is a ratio of small integers,
+  // which is exactly why the length has to be the one that identity was measured over.
+  // The producer now carries that length itself (closest_row_aligned_aa, with a field
+  // saying the two maxima are separate maxima), and the two agree on both measured
+  // libraries - 21 aa here, 35 on the other - which is the cross-check worth having.
+  // The page keeps deriving it from the rows so a ranking written before that field
+  // renders the same rather than silently losing the length.
+  const best = (R.subjects || []).filter(r => r.median_identity_percent != null)
+    .sort((a, b) => (b.median_identity_percent - a.median_identity_percent) ||
+                    ((b.median_aligned_aa || 0) - (a.median_aligned_aa || 0)))[0];
   const warn = el('div', 'callout');
   warn.innerHTML = '<b>Read this before the colours below.</b> No residue subject is ' +
-    'close enough for its host to transfer. The best of all ' + hc.subjects + ' is ' +
-    num(hc.best_identity_percent, 1) + '% identity over ' + hc.best_aligned_aa +
-    ' amino acids, <b>' + hc['at_or_above_0.5'] + ' of ' + hc.subjects +
+    'close enough for its host to transfer. ' +
+    (best ? 'The closest of all ' + hc.subjects + ' reads ' +
+      num(best.median_identity_percent, 1) + '% identity over ' +
+      best.median_aligned_aa + ' amino acids, '
+      : 'Not one of the ' + hc.subjects + ' carries an identity, ') +
+    '<b>' + hc['at_or_above_0.5'] + ' of ' + hc.subjects +
     '</b> clear half confidence, and the median is ' + num(hc.median, 2) +
     '. The host groups below label a database record. The surveillance question has ' +
     'run past the edge of what the references answer, which is itself the ' +
@@ -1820,7 +2462,8 @@ function interval(iv) {
         '</div>' +
         axis('how far', r.distance, 'var(--residue)',
              num(r.median_identity_percent, 1) + '% id') +
-        axis('how much', r.weight_term, 'var(--identified)', r.residue_reads + ' reads') +
+        axis('how much', r.weight_term, 'var(--identified)',
+              plural(r.residue_reads, 'read')) +
         axis('host', r.host_term, GCOL[r.host_group] || 'var(--null)',
              'conf ' + num(r.host_confidence, 2)) +
         axis('alone', r.only_in_residue ? 1 : 0, 'var(--tier2)',
@@ -2002,12 +2645,28 @@ function interval(iv) {
     const w = iv => '<span class="mono">' + pct(iv.lo_block_corrected) + ', ' +
       pct(iv.hi_block_corrected) + '</span>';
     const d2 = el('p', 'note');
-    d2.innerHTML = '<b>Widened for block sampling.</b> These reads are a contiguous ' +
-      'block of the file rather than a random sample of the library, and a Wilson ' +
-      'interval assumes the latter. Measured over all 8.7 million pairs, the real ' +
+    /* BORROWED OR MEASURED IS THE FIRST THING ABOUT THIS NUMBER, NOT THE LAST. The
+       sentence opened "Measured over all 8.7 million pairs", a count typed in from the
+       library the factors were measured on, and put the source in its final clause. The
+       producer records `design_effect_borrowed` and a note saying in words that the
+       correction is applied here unmeasured, and the page printed neither: on a library
+       whose own dispersion nobody has measured, the widened interval read as this run's
+       own measurement. Where it is borrowed the sentence says so before the numbers, and
+       the pair count comes out, because the only library it could describe is the one
+       named in the source. */
+    const borrowed = b.design_effect_borrowed;
+    d2.innerHTML = '<b>Widened for block sampling' +
+      (borrowed ? ', with a factor measured elsewhere' : '') + '.</b> These reads are ' +
+      'a contiguous block of the file rather than a random sample of the library, and a ' +
+      'Wilson interval assumes the latter. ' +
+      (borrowed
+        ? 'The factor is ' + esc(b.design_effect_note || 'borrowed from another library')
+          + '. There, the '
+        : 'Over the whole library, the ') +
       'between-block spread exceeds the binomial one by ' + num(de.identified, 2) +
       'x on identified and ' + num(de.residual, 2) + 'x on the residue, with random ' +
-      'samples of the same size reading 1.0 as the control. So the honest intervals are ' +
+      'samples of the same size reading 1.0 as the control. So the ' +
+      (borrowed ? 'intervals carried here' : 'honest intervals') + ' are ' +
       'identified [' + w(ident) + ']' + (tier2 ? ', assembled-not-identified [' +
       w(tier2) + ']' : '') + ', residual [' + w(resid) + ']. ' + esc(de._source) + '.';
     p.append(d2);
@@ -2023,28 +2682,36 @@ function interval(iv) {
     'threshold of that tier, which moves a tier further than database size does.');
   if (!t) { p.append(el('div', 'absent', 'tier_table.json absent')); app.append(p); return; }
   const swept = (t.curve || []).filter(c => c.threshold_sweep);
-  const ctl = el('div', 'controls');
-  const sel = el('select');
-  swept.forEach((c, i) => { const o = document.createElement('option');
-    o.value = i; o.textContent = c.tier; sel.append(o); });
-  const range = document.createElement('input');
-  range.type = 'range'; range.id = 'sweep-range'; range.min = 0; range.step = 1;
-  const out = el('span', 'mono');
-  ctl.append(el('span', 'dim', 'tier'), sel, el('span', 'dim', 'threshold'), range, out);
-  if (swept.length) p.append(ctl);
+  /* THE CONTROL THAT MAKES THE CASE FOR SNAPPING. Kraken2 confidence was run at 0, 0.05,
+     0.1 and 0.2 and nowhere between, and one database's removal of this library moves
+     from 42.6% to 3.5% across that gap. So the threshold snaps to the points the run
+     measured, the point the run shipped is marked, and nothing is interpolated: a smooth
+     slider here would invent a factor of twelve. */
+  const SWIDS = ['sweep_tier', 'sweep_point', 'union_tiers'];
+  const out = el('div', 'mono');
+  if (swept.length) { p.append(ctlRow(SWIDS)); p.append(out); }
   const draw = () => {
-    const c = swept[+sel.value]; if (!c) return;
-    const name = Object.keys(c.threshold_sweep)[0];
-    const sweep = c.threshold_sweep[name];
-    const ks = Object.keys(sweep);
-    range.max = ks.length - 1;
-    const k = ks[Math.min(+range.value, ks.length - 1)];
-    out.textContent = name.replace('_sweep', '') + ' ' + k + ' removes ' + pct(sweep[k]) +
-      '  (span ' + num((c.sweep_span_points || {})[name], 2) + ' points across the sweep)';
+    const tier = ctlGet('sweep_tier');
+    const g = ((CTLBY.sweep_tier || {}).grid || {})[tier];
+    const c = swept.filter(x => x.tier === tier)[0];
+    if (!c || !g) { out.textContent = ''; return; }
+    const k = String(ctlGet('sweep_point'));
+    const pt = (g.points || []).filter(x => String(x.value) === k)[0];
+    out.innerHTML = esc(g.quantity + ' ' + k) + ' removes ' + pct(pt ? pt.removed : null) +
+      ' of the library on its own' +
+      (ctlMoved('sweep_point')
+        ? ' <span class="relabel">at your setting; this run shipped ' +
+          esc(g.quantity + ' ' + g.shipped) + ', which removes ' +
+          pct((g.points.filter(x => String(x.value) === String(g.shipped))[0] || {})
+              .removed) + ' and is the number every total on this page is built from' +
+          '</span>'
+        : ' <span class="dim">at the setting this run shipped</span>') +
+      '  (span ' + num(g.span_points, 2) + ' points across the measured points, and the ' +
+      'marginal contribution of this tier to the shipped union is ' + pct(g.marginal) +
+      ', which is not recomputed here: marginal contribution depends on the order the ' +
+      'tiers were applied in)';
   };
-  sel.onchange = () => { range.value = 0; draw(); };
-  range.oninput = draw;
-  if (swept.length) draw();
+  if (swept.length) { ctlOn(draw); draw(); p.append(settingLine(SWIDS)); }
 
   const sc = el('div', 'scroll');
   const tb = el('table');
@@ -2166,7 +2833,20 @@ function interval(iv) {
       'level, is what decides whether linkage is usable at library scale.'));
     p.append(s2);
   }
-  p.append(el('p', 'note', esc(L.bias || '')));
+  /* THE STAGE'S BIAS STATEMENT, WITH THIS RUN'S MATE LENGTHS BESIDE IT. The linkage
+     stage wrote its mate asymmetry clause with one library's post-trim lengths in it -
+     "mate 2 is 93 nt against mate 1's 107", which are SRR23973193's - and every
+     library's output carried the string, so a 2x151 library was told its own mates were
+     93 and 107 nt. The stage now
+     measures them, and the page states the run's own lengths here as well, because a run
+     produced before that fix would otherwise keep printing the sentence unchallenged. */
+  const lens = ((D.page || {}).measured || {}).read_length;
+  p.append(el('p', 'note', esc(L.bias || '') +
+    (Array.isArray(lens) && lens.length
+      ? ' On this run the mates measure ' + lens.map(String).join(' and ') +
+        ' nt, so read any length in the sentence above as the library it was measured ' +
+        'on and not as this one.'
+      : '')));
   app.append(p);
 })();
 
@@ -2219,18 +2899,55 @@ function interval(iv) {
   tb.innerHTML = '<thead><tr><th>field</th><th>residue</th><th>shuffled null</th>' +
     '<th>identified reads</th><th>state</th></tr></thead>';
   const body = el('tbody');
-  const mean = o => o && o.mean != null ? num(o.mean, 4) + ' <span class="dim mono">&plusmn;' +
-    num(o.sd, 3) + '</span>' : (o && o.any_hit_frac != null ? pct(o.any_hit_frac) : '-');
+  /* THREE SHAPES, AND THE THIRD RENDERED AS A DASH. A field ships either a mean with a
+     standard deviation, a hit fraction, or a bare number, and this read the first two and
+     fell through to '-' on the third: `frame_identifiable_frac` held 0.1615 on the residue
+     against 0.0950 on the null, printed an empty cell on both arms, and the state column
+     beside it still said "calibrated". A dash is this table's word for not measured, so a
+     measurement that arrives in an unexpected shape was rendered as its own absence. The
+     bare number is read, and a shape this function cannot read at all is loud rather than
+     blank, because a dash is indistinguishable from the honest case. */
+  const mean = o => {
+    if (o == null) return '-';
+    if (typeof o === 'number') return num(o, 4);
+    if (o.mean != null) {
+      return num(o.mean, 4) + (o.sd != null
+        ? ' <span class="dim mono">&plusmn;' + num(o.sd, 3) + '</span>' : '');
+    }
+    if (o.any_hit_frac != null) return pct(o.any_hit_frac);
+    if (typeof o === 'object' && Object.keys(o).length) {
+      return '<span class="absent">shape not read: ' +
+        esc(Object.keys(o).join(', ')) + '</span>';
+    }
+    return '-';
+  };
   Object.keys(fields).forEach(k => {
     const v = fields[k] || {};
     const st = state[k];
     const txt = typeof st === 'string' ? st : (st && st.state) || 'not recorded';
     const tr = el('tr');
-    tr.innerHTML = '<td>' + esc(k) + '</td><td class="mono">' + mean(v.residue || v) +
-      '</td><td class="mono">' + mean(v.shuffled_null) + '</td><td class="mono">' +
-      (v.subtracted_reads_any_hit_frac != null ? pct(v.subtracted_reads_any_hit_frac)
+    /* FOUR KEY SHAPES PER ARM, AND A FIFTH THAT IS A STATED ABSENCE. A composition field
+       writes its arms as `shuffled_null` and `subtracted_reads`; a search field writes
+       `shuffled_null_any_hit_frac` and `subtracted_reads_any_hit_frac`. Reading only the
+       search shape in the third column printed "not measured" over every composition
+       field's known-positive arm, and reading only the composition shape in the second
+       printed a dash over every search field's null. A field that cannot have a null says
+       so in `shuffled_null_absent_because`, which is a different cell from a dash: a dash
+       is this table's word for not measured. */
+    const nullCell = v.shuffled_null_absent_because
+      ? '<span class="dim" style="white-space:normal;text-align:left">no null: ' +
+        esc(v.shuffled_null_absent_because.replace(/^no null exists for this field: /, '')) +
+        '</span>'
+      : (v.shuffled_null_any_hit_frac != null ? pct(v.shuffled_null_any_hit_frac)
+        : mean(v.shuffled_null));
+    const knownCell = v.subtracted_reads != null ? mean(v.subtracted_reads)
+      : (v.subtracted_reads_any_hit_frac != null ? pct(v.subtracted_reads_any_hit_frac)
         : (v.subtracted_reads_bitscore ? num(v.subtracted_reads_bitscore.mean, 2)
-          : '<span class="absent">not measured</span>')) +
+          : '<span class="absent">not measured</span>'));
+    tr.innerHTML = '<td>' + esc(k) + '</td><td class="mono">' +
+      mean(v.residue != null ? v.residue : v) +
+      '</td><td class="mono" style="max-width:34ch">' + nullCell +
+      '</td><td class="mono">' + knownCell +
       '</td><td class="' + (/cannot/.test(txt) ? 'absent' : 'dim') +
       '" style="white-space:normal;text-align:left;max-width:30ch">' + esc(txt) + '</td>';
     body.append(tr);
@@ -2247,6 +2964,22 @@ function interval(iv) {
       'That is why a read-level chimaera call is not made on this page.'));
   }
   p.append(el('p', 'note', esc((D.run || {}).known_positive_note || '')));
+  // The two nulls are different draws and are named here rather than left to be read as
+  // one column. A composition field is calibrated against a mononucleotide shuffle, which
+  // is the null for "is this field just base composition"; a search field is calibrated
+  // against a dinucleotide shuffle, which keeps composition and destroys codon structure
+  // and is the harder null of the two. Reading one row against the other would compare
+  // two nulls drawn by different shuffles.
+  const sn = F.search_null_census;
+  if (sn) {
+    p.append(el('p', 'note', 'The null column is a mononucleotide shuffle for the ' +
+      'composition fields and a dinucleotide shuffle for the two search fields, which ' +
+      'keeps base and dinucleotide composition and destroys codon structure. Of ' +
+      sn.offered_pairs + ' pairs offered to it, ' + sn.shuffled_pairs +
+      ' were shuffled and ' + sn.dropped_pairs + ' dropped: a shuffle that hands back ' +
+      'its input is real sequence wearing the label of a null, so those are counted ' +
+      'and excluded rather than passed through.'));
+  }
   app.append(p);
 })();
 
@@ -2339,8 +3072,11 @@ function interval(iv) {
         (L.sub ? '<div class="csub">' + esc(L.sub) + '</div>' : '') +
         '<div class="cbar"><span style="width:' + Math.max(2, 100 * (r.residue_reads /
           maxr)).toFixed(1) + '%"></span></div>' +
-        '<div class="crow"><b>' + r.residue_reads + '</b> residue reads point here' +
-        (S.known_pile_searched_reads ? ', <b>' + r.known_reads + '</b> identified reads do'
+        '<div class="crow"><b>' + r.residue_reads + '</b> residue read' +
+        (r.residue_reads === 1 ? '' : 's') + ' point' +
+        (r.residue_reads === 1 ? 's' : '') + ' here' +
+        (S.known_pile_searched_reads ? ', <b>' + r.known_reads + '</b> identified read' +
+          (r.known_reads === 1 ? ' does' : 's do')
           : '') + '</div>' +
         '<div class="crow">closest at <b>' + num(id, 1) + '%</b> identity over ' +
         r.median_aligned_aa + ' amino acids' +
@@ -2594,6 +3330,14 @@ function interval(iv) {
   const tl = el('label'); tl.htmlFor = 'spec-table'; tl.textContent = 'as a table';
   ctl.append(el('span', 'dim', 'show'), armSel, bands, bl, asTable, tl);
   p.append(ctl);
+  // The floors this figure is read at are controls, because they decide whether a
+  // number can be read at all rather than what it says: a row under the coverage floor
+  // is not a far-left row, it is a row whose identity cannot be read. Moving them moves
+  // rows between the axis and the lane, and every row that moves says both labels.
+  const SPECC = ['spec_rank', 'spec_min_coverage', 'spec_min_aln_aa', 'min_contig_nt',
+                 'min_depth'];
+  p.append(ctlRow(SPECC));
+  p.append(settingLine(SPECC));
 
   // The chart keeps a minimum width and scrolls inside its own box on a narrow screen,
   // rather than shrinking its labels to four pixels. The page itself still never
@@ -2601,12 +3345,47 @@ function interval(iv) {
   const host = el('div', 'scroll'); p.append(host);
   const foot = el('div', 'note'); p.append(foot);
 
-  function rowsNow() {
+  /* Every row re-read at the reader's floors, from the numbers already on it. The axis
+     and the lane are one pile re-partitioned, never two piles: a row that crosses
+     carries both labels, because a contig that quietly changed pile when a slider moved
+     is the failure this is written against. */
+  function rowsAt() {
+    const whole = ctlGet('spec_rank') === 'whole';
+    const minc = ctlGet('spec_min_coverage'), mina = ctlGet('spec_min_aln_aa');
+    const minnt = ctlGet('min_contig_nt'), mind = ctlGet('min_depth');
+    const out = {axis: [], lane: [], below: 0, crossed: 0};
+    (S.on_axis || []).concat(S.cannot_read || []).forEach(r0 => {
+      const x = whole ? r0.x_whole : r0.x;
+      const cov = whole ? r0.cov_whole : r0.cov;
+      const aln = whole ? r0.aln_whole : r0.aln;
+      if ((r0.nt != null && r0.nt < minnt) || (r0.depth != null && r0.depth < mind)) {
+        out.below++; return;
+      }
+      const why = x == null ? 'no identity to read at this ranking'
+        : (cov == null || cov < minc)
+          ? 'under ' + Math.round(minc * 100) + '% of the scored gene covered'
+          : (aln == null || aln < mina) ? 'alignment under ' + mina + ' aa' : null;
+      const r = Object.assign({}, r0, {x: x, cov: cov, aln: aln, why: why,
+        src: whole ? 'whole contig' : r0.src,
+        shipped_axis: r0.why == null});
+      r.crossed = (why == null) !== r.shipped_axis;
+      if (r.crossed) out.crossed++;
+      (why ? out.lane : out.axis).push(r);
+    });
+    return out;
+  }
+  function armed(rows) {
     const want = armSel.value;
-    return S.on_axis.filter(r => want === 'both arms' ||
+    return rows.filter(r => want === 'both arms' ||
       (want === 'divergent only' ? r.arm === 'divergent'
                                  : r.arm !== 'divergent'));
   }
+  function relabel(r) {
+    if (!r.crossed) return '';
+    return '\\n' + (r.why ? 'in the lane at your setting, on the axis as shipped'
+                          : 'on the axis at your setting, in the lane as shipped');
+  }
+  function rowsNow() { return armed(rowsAt().axis); }
 
   function drawTable(rows) {
     const sc = el('div', 'scroll');
@@ -2638,8 +3417,9 @@ function interval(iv) {
 
   function draw() {
     host.innerHTML = '';
-    const rows = rowsNow();
-    if (asTable.checked) { host.append(drawTable(rows)); setFoot(rows); return; }
+    const R = rowsAt();
+    const rows = armed(R.axis), lane = armed(R.lane);
+    if (asTable.checked) { host.append(drawTable(rows)); setFoot(rows, R, lane); return; }
     const W = 1000, PAD_L = 54, PAD_R = 18, PAD_T = 48;
     const H_MAIN = 300, H_LANE = 92, GAP = 30;
     const H = PAD_T + H_MAIN + GAP + H_LANE + 64;  // room for two legend rows
@@ -2702,43 +3482,24 @@ function interval(iv) {
         (r.big ? '\\nagainst core_nt, a 319 GB nucleotide index: ' + r.big.state +
           (r.big.pident ? ' (' + num(r.big.pident, 1) + '% over ' +
             num(r.big.frac * 100, 0) + '% of the contig)' : '') : '') +
-        '</title></circle>';
+        relabel(r) + '</title></circle>';
     });
-
-    const hv = S.holdout;
-    if (hv && hv.by_role) {
-      const ids = Object.keys(hv.by_role).map(k => hv.by_role[k]);
-      const lo = Math.min.apply(null, ids), hi = Math.max.apply(null, ids);
-      const yy = PAD_T - 20;
-      s += '<line x1="' + x(lo) + '" y1="' + yy + '" x2="' + x(hi) + '" y2="' + yy +
-        '" stroke="var(--warn)" stroke-width="2" stroke-linecap="round"/>';
-      Object.keys(hv.by_role).forEach(k => {
-        s += '<circle cx="' + x(hv.by_role[k]) + '" cy="' + yy + '" r="4.5" ' +
-          'fill="var(--panel)" stroke="var(--warn)" stroke-width="2"><title>' +
-          'the withheld genome, ' + esc(k) + ' at ' + num(hv.by_role[k], 1) +
-          '% - true divergence ' + num(hv.true_nucleotide_divergence_percent, 2) +
-          '% at nucleotide level</title></circle>';
-      });
-      s += '<text x="' + (x(lo) - 10) + '" y="' + (yy + 4) +
-        '" text-anchor="end" class="ax">the one genome whose true distance is known, ' +
-        num(hv.spread, 1) + ' points across three genes</text>';
-    }
 
     const LY = PAD_T + H_MAIN + GAP + 34;
     s += '<rect x="' + PAD_L + '" y="' + (LY - 26) + '" width="' + (W - PAD_L - PAD_R) +
       '" height="62" fill="var(--v-faint)" rx="3"/>';
     s += '<text x="' + (PAD_L + 8) + '" y="' + (LY - 10) + '" class="ax">' +
-      'off the axis: ' + S.cannot_read.length + ' contigs whose identity cannot be read' +
-      '</text>';
-    const perRow = Math.ceil(S.cannot_read.length / 3);
+      'off the axis: ' + lane.length + ' contigs whose identity cannot be read at ' +
+      'this setting' + '</text>';
+    const perRow = Math.ceil(Math.max(1, lane.length) / 3);
     const lw = (W - PAD_L - PAD_R - 16) / Math.max(1, perRow);
-    S.cannot_read.forEach((r, i) => {
+    lane.forEach((r, i) => {
       s += '<circle cx="' + (PAD_L + 8 + (i % perRow) * lw + lw / 2) + '" cy="' +
         (LY + 2 + Math.floor(i / perRow) * 9) +
         '" r="2.6" fill="var(--null)" opacity="0.85"><title>' +
         esc(short(r.name)) + ' - ' + esc(r.why) +
         '\\nreported identity ' + num(r.x, 1) + '%, which is why it is not drawn at it' +
-        '</title></circle>';
+        relabel(r) + '</title></circle>';
     });
     s += '<text x="' + ((PAD_L + W - PAD_R) / 2) + '" y="' + (PAD_T + H_MAIN + 34) +
       '" text-anchor="middle" class="ax">identity of the conserved gene, against the ' +
@@ -2773,20 +3534,43 @@ function interval(iv) {
     });
     s += '</svg>';
     host.innerHTML = s;
-    setFoot(rows);
+    setFoot(rows, R, lane);
   }
 
-  function setFoot(rows) {
+  /* THIS RUN'S SPREAD, NOT THE REPOSITORY'S. The sentence said "the genes of a
+     divergent contig disagree by a median 12.8 points", which is the figure from the
+     11,361-contig pile of another library; this run measured 8.6 against a near-reference
+     control of 0.95 and printed those two numbers in the headline section above. The
+     repository figure is the right thing to quote only where the run measured none, and
+     then it is quoted as what it is. */
+  function spreadClause() {
+    const W = D.contig_workup;
+    const d = W && (W.summary || {}).divergent || {};
+    const c = W && (W.summary || {}).control_near_reference || {};
+    const dv = d.median_orf_identity_spread_points;
+    const cv = c.median_orf_identity_spread_points;
+    if (dv == null) {
+      return 'the genes of a divergent contig disagree by a median 12.8 points over ' +
+        'the 11,361-contig pile of results/divergent_known/, which this run did not ' +
+        'measure for itself';
+    }
+    return 'on this run the genes of one divergent contig disagree by a median ' +
+      num(dv, 1) + ' points' +
+      (cv == null ? '' : ', against ' + num(cv, 2) +
+        ' on contigs that match their reference');
+  }
+
+  function setFoot(rows, R, lane) {
     const c = S.census || {};
-    const thin = S.cannot_read.filter(r => /covered/.test(r.why)).length;
-    const shortAln = S.cannot_read.length - thin;
+    let ringed = 0;
+    const thin = lane.filter(r => /covered/.test(r.why)).length;
+    const shortAln = lane.length - thin;
     foot.innerHTML =
       '<b>How to read it.</b> Position is the identity of the conserved gene - the ' +
-      'polymerase on ' + S.on_axis.filter(r => r.src === 'polymerase').length +
-      ' of ' + S.on_axis.length + ' contigs, the whole-contig hit on the rest, stated ' +
+      'polymerase on ' + rows.filter(r => r.src === 'polymerase').length +
+      ' of ' + rows.length + ' contigs drawn, the whole-contig hit on the rest, stated ' +
       'per row - because a contig that carries one identity carries whichever gene won ' +
-      'on bitscore, and the genes of a divergent contig disagree by a median 12.8 ' +
-      'points. The ' +
+      'on bitscore, and ' + spreadClause() + '. The ' +
       'bar through each dot is that disagreement. Colour is how much of the scored gene ' +
       'the alignment spans, pale to deep, because identity flatters towards familiar by ' +
       '+17.2 points when coverage is under half against +7.1 above 90%. Height is ' +
@@ -2795,14 +3579,25 @@ function interval(iv) {
       'orders contigs by database proximity and any threshold on it would be a ' +
       'statement about the database. ' +
       '<b>The lane underneath is not a middle bucket</b>: it holds the ' +
-      S.cannot_read.length + ' contigs where the measurement failed - ' + thin +
-      ' with under ' + Math.round(S.floors.min_coverage * 100) +
+      lane.length + ' contigs where the measurement failed - ' + thin +
+      ' with under ' + Math.round(ctlGet('spec_min_coverage') * 100) +
       '% of the scored gene aligned and ' + shortAln + ' aligned over under ' +
-      S.floors.min_aln_aa + ' aa - and it is a census, not a verdict. ' +
-      '<b>A ring</b> marks the ' + S.on_axis.filter(r => r.big).length + ' contigs that ' +
-      'also went to core_nt, 319 GB: green collapsed to a strain-level identification ' +
-      'there, blue got closer without reaching one, orange stayed distant. The ring ' +
-      'is a label and not a move along this axis, ' +
+      ctlGet('spec_min_aln_aa') + ' aa - and it is a census, not a verdict. ' +
+      /* A LEGEND FOR MARKS THAT ARE NOT ON THE FIGURE. With no larger-index block run,
+         this read "a ring marks the 0 contigs that also went to core_nt, 319 GB: green
+         collapsed to a strain-level identification there, blue got closer without
+         reaching one, orange stayed distant", teaching a three-colour code for rings
+         that do not exist and implying the comparison had been made and come back
+         empty. Where none ran the sentence says so and the colours are not described. */
+      ((ringed = S.on_axis.filter(r => r.big).length)
+        ? '<b>A ring</b> marks the ' + ringed + ' contig' +
+          (ringed === 1 ? '' : 's') + ' that also went to core_nt, 319 GB: green ' +
+          'collapsed to a strain-level identification there, blue got closer without ' +
+          'reaching one, orange stayed distant. The ring ' +
+          'is a label and not a move along this axis, '
+        : '<b>No contig here went to a larger index</b>, so no ring is drawn and ' +
+          'nothing on this axis has been checked against core_nt. A ring would be ' +
+          'a label and not a move along this axis, ') +
       'because core_nt is a nucleotide index and this axis is protein identity; a ' +
       'displacement arrow waits on the protein pass against nr, which is the same ' +
       'instrument at a larger size. ' +
@@ -2814,10 +3609,28 @@ function interval(iv) {
         ' dinucleotide shuffles of the same contigs'
         : c.shuffled_with_a_significant_hit + ' from the shuffled null') + '. This panel ' +
       'draws the ' + c.drawn + ' scored gene by gene; ' + rows.length + ' shown at the ' +
-      'current filter.';
+      'current filter. ' +
+      '<b>At your setting.</b> ' + R.axis.length + ' on the axis and ' + R.lane.length +
+      ' in the lane, against ' + S.on_axis.length + ' and ' + S.cannot_read.length +
+      ' as shipped' +
+      (R.crossed ? ', with ' + R.crossed + ' contigs crossing between them - each one ' +
+        'says both labels where it is drawn' : ', with none crossing between them') +
+      (R.below ? ', and ' + R.below + ' held back by the length and depth floors' : '') +
+      '.';
   }
 
   armSel.onchange = draw; bands.onchange = draw; asTable.onchange = draw;
+  ctlOn(draw);
+  // The shuffled contigs were searched once, at the operating point the run used, so the
+  // null travels with the figure only at the shipped floors. Past that edge the panel
+  // says so rather than leaving a clean-looking count of what cannot be read.
+  p.append(nullLine(SPECC, {
+    shipped: 'none of the ' + ((S.census || {}).searched || '?') + ' dinucleotide ' +
+      'shuffles of these same contigs produced a significant protein hit, at the floors ' +
+      'this figure ships at.',
+    moved: 'the shuffled contigs were searched once, at the shipped floors. Nothing was ' +
+      'measured at this one, so the lane and the axis counts here have no null beside ' +
+      'them; the arms drawn in the same pass are the two real ones.'}));
   draw();
   app.append(p);
 })();
@@ -2828,8 +3641,9 @@ function interval(iv) {
   const p = panel('Per-read residue table, un-thresholded',
     'One row per surviving pair, un-thresholded. The closest relative is printed with its ' +
     'E-value every time: an identity without one is the claim this project has already had ' +
-    'to withdraw, because a 107 nt query against a large database finds about 40 bases at ' +
-    'about 88% by chance.');
+    'to withdraw, because a short nucleotide query against a large database finds a ' +
+    'chance-level partial match: about 40 bases at about 88% identity, measured on ' +
+    'SRR23973193\\'s 107 nt reads.');
   if (!T || !T.rows.length) { p.append(el('div', 'absent', 'no rows in this run'));
     app.append(p); return; }
   const ctl = el('div', 'controls');
@@ -2837,17 +3651,46 @@ function interval(iv) {
   ['all layers', ...new Set(T.rows.map(r => r.layer).filter(Boolean))]
     .forEach(v => { const o = document.createElement('option'); o.textContent = v;
       f.append(o); });
-  ctl.append(el('span', 'dim', 'show'), f);
+  const hide = el('input'); hide.type = 'checkbox'; hide.id = 'hide-undet';
+  const hl = el('label'); hl.htmlFor = 'hide-undet';
+  hl.textContent = 'hide the rows the fields cannot discriminate';
+  ctl.append(el('span', 'dim', 'show'), f, hide, hl);
   p.append(ctl);
+  /* THE FLOOR DOES NOT DELETE A ROW HERE, IT RE-LABELS IT. A read whose relative clears
+     the floor the reader set would have been subtracted as identified at that setting,
+     and the honest rendering is to say both: at your setting, and as shipped. A row that
+     quietly changed pile when a slider moved is the failure this is written against.
+     `cannot discriminate here` is a value, so those rows are never filtered away by
+     default; the switch that hides them ships off. */
+  const TIDS = ['evalue_floor', 'read_depth_stratum', 'min_occupancy'];
+  p.append(ctlRow(TIDS));
   const sc = el('div', 'scroll'); p.append(sc);
+  const note = el('p', 'note'); 
+  function inStratum(d) {
+    const st = ctlGet('read_depth_stratum');
+    if (st === 'all' || d == null) return st === 'all';
+    if (st === '1') return d <= 1;
+    if (st === '2-9') return d >= 2 && d <= 9;
+    if (st === '10-99') return d >= 10 && d <= 99;
+    return d >= 100;
+  }
   function draw() {
     const want = f.value;
+    const e = ctlGet('evalue_floor');
+    const minocc = ctlGet('min_occupancy');
+    let relabelled = 0, undet = 0, held = 0;
     const tb = el('table');
     tb.innerHTML = '<thead><tr><th>read</th><th>layer</th><th>closest relative</th>' +
       '<th>identity</th><th>E</th><th>occurrences</th><th>profile</th></tr></thead>';
     const body = el('tbody');
-    T.rows.filter(r => want === 'all layers' || r.layer === want)
-      .slice(0, 400).forEach(r => {
+    const rows = T.rows.filter(r => {
+      if (!(want === 'all layers' || r.layer === want)) return false;
+      if (hide.checked && (r.layer === 'undetermined' || !r.layer)) return false;
+      if (!inStratum(r.depth)) { held++; return false; }
+      if (minocc && (r.occupancy == null || r.occupancy < minocc)) { held++; return false; }
+      return true;
+    });
+    rows.slice(0, 400).forEach(r => {
       let best = null;
       Object.values(r.closest || {}).forEach(v => {
         if (v && v.evalue != null && (!best || v.evalue < best.evalue)) best = v; });
@@ -2859,8 +3702,13 @@ function interval(iv) {
           ? esc(nm.organism || nm.name) +
             ' <span class="dim mono">' + esc(best.subject) + '</span>'
           : '<span class="mono">' + esc(best.subject) + '</span>';
+      const clears = best && best.evalue != null && best.evalue <= e;
+      if (clears) relabelled++;
+      if (r.layer === 'undetermined' || !r.layer) undet++;
       tr.innerHTML = '<td class="mono">' + esc(r.name) + '</td><td class="dim">' +
-        esc((r.layer || '-').replace(/_/g, ' ')) + '</td><td>' + shown +
+        esc((r.layer || 'cannot discriminate here').replace(/_/g, ' ')) +
+        (clears ? '<br><span class="relabel">tier 1 at your setting, residue as ' +
+          'shipped</span>' : '') + '</td><td>' + shown +
         '</td><td class="mono">' + (best ? num(best.pident, 1) + '%' : '-') +
         '</td><td class="mono">' + (best ? best.evalue.toExponential(1) : '-') +
         '</td><td class="mono">' + (occ == null ? '-' : Math.round(Math.pow(2, occ))) +
@@ -2871,11 +3719,29 @@ function interval(iv) {
     });
     tb.append(body);
     sc.innerHTML = ''; sc.append(tb);
+    note.innerHTML = T.n_drawn + ' of ' + T.n_total + ' residue pairs sampled for ' +
+      'this page with seed ' + T.sample_seed + '; ' + rows.length + ' pass the filters ' +
+      'and the first 400 are shown. ' +
+      (held ? held + ' rows are held back by the depth stratum and the occupancy cut. '
+            : '') +
+      (relabelled ? '<span class="relabel">' + relabelled + ' of the rows shown would ' +
+        'have been subtracted as identified at your floor and are labelled as such, not ' +
+        'moved.</span> ' : '') +
+      (Object.keys(D.not_searched || {}).length
+        ? '<b>Not searched on this run:</b> ' +
+          Object.keys(D.not_searched).map(k => esc(k) + ' (' +
+            esc(D.not_searched[k]) + ')').join(', ') + '. A column that is empty for ' +
+          'that reason is a field nobody looked at, which is not the same as a field ' +
+          'that found nothing. '
+        : '') +
+      undet + ' of the rows shown are <i>undetermined</i> - the fields cannot ' +
+      'discriminate on them - which is a value and not a missing one, so it is never ' +
+      'filtered away unless the switch above is turned on. The full rows are in ' +
+      'reads.jsonl in the run directory.';
   }
-  f.onchange = draw; draw();
-  p.append(el('p', 'note', T.n_drawn + ' of ' + T.n_total + ' residue pairs sampled for ' +
-    'this page with seed ' + T.sample_seed + ', first 400 of the filter shown. The full ' +
-    'rows are in reads.jsonl in the run directory.'));
+  f.onchange = draw; hide.onchange = draw; ctlOn(draw); draw();
+  p.append(note);
+  p.append(settingLine(TIDS));
   app.append(p);
 })();
 
@@ -3040,15 +3906,25 @@ function interval(iv) {
          : n >= 1e3 ? '1 in ' + Math.round(n / 1e3) + ',000'
          : '1 in ' + Math.round(n);
   };
+  // Rows at or above one pair in a hundred thousand, which the sentence below counts.
+  const above = hit.filter(r => r.fraction && r.fraction >= 1e-5);
   const hero = el('div', 'verdict');
   hero.innerHTML =
     '<div class="vmain">' + (top
       ? 'Highest watchlist detection: <b>' + esc(top.name) + '</b>, at <b>' +
         oneIn(top.fraction) + ' read pairs</b>.' + cite('watchlist')
       : 'No watchlist taxon detected.' + cite('watchlist')) + '</div>' +
+    // COUNTED, NOT ASSERTED. This read `No row reaches 1 pair in 100,000`, which was
+    // true of the library the sentence was written on and false on the page it was read
+    // from: the top row directly above it said 1 in 44,000. A claim about the rows is
+    // computed from the rows. `Untargeted` went the same way as the heading's
+    // `untreated`: the preparation of an unseen library is not a fact this code holds.
     '<div class="vsub">' + hit.length + ' of ' + rows.length + ' detected at ' +
-    'confidence ' + CONF + '. No row reaches 1 pair in 100,000. Untargeted RNA ' +
-    'sequencing has low sensitivity for human pathogens at these ' +
+    'confidence ' + CONF + '. ' + (above.length
+      ? above.length + (above.length === 1 ? ' row reaches' : ' rows reach') +
+        ' 1 pair in 100,000 or more.'
+      : 'No row reaches 1 pair in 100,000.') +
+    ' RNA sequencing of wastewater has low sensitivity for human pathogens at these ' +
     'concentrations.' + cite('library') + '</div>';
   p.append(hero);
 
@@ -3226,9 +4102,20 @@ function interval(iv) {
       {lab: 'other living things', v: other, col: 'var(--v3)'},
       {lab: 'named only to a broad group', v: shallow, col: 'var(--v-mute)'},
     ].filter(s => s.v > 0);
-    inner.forEach(s => { s.pct = (100 * s.v / (named || 1)).toFixed(1) + '% of the named part'; });
+    // A SHARE THAT IS NOT ZERO IS NEVER PRINTED AS ZERO. The viral share of the named
+    // part rounded to `0%` in the middle of the ring on a library whose own virus table,
+    // directly below, lists eight named taxa and hundreds of reads. A reader takes the
+    // big number in the ring, and `0%` beside a list of viruses is the page arguing with
+    // itself. Anything present but below the printed precision is shown as a bound.
+    const small = (v, whole, dp) => {
+      const share = 100 * v / (whole || 1);
+      const floor = Math.pow(10, -dp);
+      return v > 0 && share < floor ? '<' + floor.toFixed(dp) + '%'
+                                    : share.toFixed(dp) + '%';
+    };
+    inner.forEach(s => { s.pct = small(s.v, named, 1) + ' of the named part'; });
     const d2 = donut(inner,
-      (100 * (by.Viruses || 0) / (named || 1)).toFixed(0) + '%', 'of that is viral',
+      small(by.Viruses || 0, named, 1), 'of that is viral',
       'and what that named part is');
     // The legend sits under its own donut, never off to the side, and every slice is
     // named in text: one of these three hues carries a contrast warning against the
@@ -3290,23 +4177,121 @@ function interval(iv) {
   const deep = rows.filter(r => (r.read_support || {}).mapped_mean_depth >= 100
                                 && r.contig_nt >= 3000);
 
+  /* A length claim with no chimaera number beside it is the thing CLAUDE.md refuses,
+     and this page was making one: the flag was computed by the stage, carried in the
+     payload and read by nothing, so the Methods entry describing it sat uncited while
+     the section above it counted complete genomes. Both arms are printed from the same
+     summary, flagged over the contigs that could be flagged, and the sentence says what
+     the comparison means rather than leaving two percentages side by side. A missing
+     denominator is reported as not testable, never as 0%. */
+  /* A difference of two fractions is points, not a percent: "within 15.38%" invites a
+     reader to take it as a ratio of the two rates. */
+  function points(g) { return (g * 100).toFixed(1) + ' percentage points'; }
+
+  function chimaeraLine() {
+    const pair = [['divergent', dsum], ['control_near_reference', ctrl]];
+    const got = pair.filter(([, s]) => s && s.contigs_that_could_be_flagged);
+    if (!got.length) {
+      return '<div class="vsub">No contig in this run carries two or more named genes, ' +
+        'so the chimaera check could not fire on either arm' + cite('chimaera') +
+        '. Nothing here is dropped on it.</div>';
+    }
+    const say = got.map(([k, s]) =>
+      pct(s.fraction_flagged_of_the_contigs_that_could_be) + ' of the ' +
+      s.contigs_that_could_be_flagged +
+      (k === 'divergent' ? ' divergent' : ' near-reference control') +
+      ' contigs that could be').join(' and ');
+    /* Whether the two arms read alike is a property of the run, not a sentence to
+       type: on a library where the flag did separate them, the clause below would be
+       asserting the opposite of its own numbers. It is read off the gap, and either way
+       nothing is dropped on the flag, which is the part that does not depend on it. */
+    const gap = (dsum && ctrl
+                 && dsum.fraction_flagged_of_the_contigs_that_could_be != null
+                 && ctrl.fraction_flagged_of_the_contigs_that_could_be != null)
+      ? Math.abs(dsum.fraction_flagged_of_the_contigs_that_could_be
+                 - ctrl.fraction_flagged_of_the_contigs_that_could_be)
+      : null;
+    const reading = gap == null
+      ? ' Only one arm could be tested here, so the flag has no comparison on this run.'
+      : (gap <= 0.2
+         ? ' The two arms read within ' + points(gap) + ' of each other, so the flag ' +
+           'tracks how the assembler joined genes rather than how far they sit from a ' +
+           'reference.'
+         : ' The two arms differ by ' + points(gap) + ', which this page reports without ' +
+           'reading it as divergence: the flag has not been calibrated against an ' +
+           'assembly whose joins are known.');
+    return '<div class="vsub">Genes on one contig disagree about which organism they ' +
+      'come from on ' + say + cite('chimaera') + '.' + reading +
+      ' Nothing is dropped on it.</div>';
+  }
+
   const hero = el('div', 'verdict');
   hero.innerHTML = '<div class="vmain"><b>' + belowNinety.length + ' of ' + taxa.length +
     '</b> assembled viruses sit <b>below 90% identity</b> to their closest published ' +
     'protein' + cite('contigid') +
-    '.</div>' + (deep.length ? '<div class="vmain">Of the ' + rows.length +
-      ' worked up gene by gene, <b>' + deep.length + '</b> are complete genomes carried ' +
-      'at over 100x read depth' + cite('depth') + '.</div>' : '') +
+    '.</div>' +
+    // The two counts in this section come from two piles, and the page used to print the
+    // first as a sentence and the second as a bare "15 of them" under the figure, leaving
+    // a reader to guess at the relation. They are stated side by side and NOT as a
+    // subset: the gene-level workup selects its own contigs, so 15 of 34 would be a claim
+    // about an overlap this page has not measured.
+    '<div class="vmain"><b>' + rows.length + '</b> contigs are scored gene by gene, ' +
+    'which is what the figure below lays out' +
+    (deep.length ? ', and <b>' + deep.length + '</b> of those are complete genomes ' +
+      'carried at over 100x read depth' + cite('depth') : '') + '.</div>' +
     '<div class="vsub">Identity here means one gene against the single closest protein ' +
     'in the reference sets, at E&lt;1e-5 over at least 60 aa. Below about 90% that ' +
     'protein is a nearest neighbour rather than an identification, and the name it ' +
-    'lends is borrowed.</div>';
+    'lends is borrowed.</div>' + chimaeraLine();
   p.append(hero);
 
   /* THE LINE. One quantity, one chart, no legend: everything that would need one is
      written on the drawing itself. The three bar blocks this replaced used the same
      orange bar for read depth, then distance, then identity, on one screen. */
+  /* The headline's own controls, sitting with the headline: which gene the row is ranked
+     on, and the two floors that decide whether a contig is in the characterisable set at
+     all. Nothing is recomputed - both identities and the depth were measured - and the
+     line under the rug says what moved. */
+  const HIDS = ['spec_rank', 'min_contig_nt', 'min_depth'];
+  // The pile the figure draws FROM, which is not the pile the headline counts: the
+  // sentence above says how many assembled viruses there are, and the figure marks the
+  // ones scored gene by gene that clear the shipped length and depth floors. Those were
+  // 34 and 15 on the third library through this path, printed as "34" and "15 of them"
+  // with nothing saying what the 15 were 15 of.
+  const rugTotal = rows.length;
+  const rugHost = el('div');
+  const rugNote = el('div', 'note');
+  // `shipped` reads the defaults rather than the current state, because the comparison
+  // the note makes is against what this page ships and not against where the reader
+  // happened to leave a slider, or against whatever a cited link set.
+  function rugRows(shipped) {
+    const g = shipped ? ctlShipped : ctlGet;
+    const whole = g('spec_rank') === 'whole';
+    const minnt = g('min_contig_nt'), mind = g('min_depth');
+    return rows.map(r => Object.assign({}, r, {
+      rank_pident: whole ? r.whole_contig_pident : r.rank_pident,
+      ranked_on: whole ? 'the whole-contig best hit' : r.ranked_on
+    })).filter(r => r.rank_pident != null &&
+      (r.contig_nt == null || r.contig_nt >= minnt) &&
+      ((r.read_support || {}).mapped_mean_depth == null ||
+       (r.read_support || {}).mapped_mean_depth >= mind));
+  }
   if (rows.length) {
+    p.append(ctlRow(HIDS));
+    p.append(rugHost);
+    p.append(rugNote);
+    p.append(settingLine(HIDS));
+  }
+  function drawRug() {
+    const rows = rugRows();
+    const deep = rows.filter(r => (r.read_support || {}).mapped_mean_depth >= 100
+                                  && r.contig_nt >= 3000);
+    if (!rows.length) {
+      rugHost.innerHTML = '';
+      rugNote.innerHTML = 'No contig is left at this setting, so there is no figure to ' +
+        'draw rather than an empty axis to read.';
+      return;
+    }
     const W2 = 1000, L = 20, R = 18, TOP = 54, BOT = 46, H = TOP + 96 + BOT;
     const x = v => L + 36 + (Math.min(100, Math.max(20, v)) - 20) / 80 *
       (W2 - L - R - 36);
@@ -3351,11 +4336,29 @@ function interval(iv) {
         ' finished genomes, deep enough to work on</text>';
     }
     s += '</svg>';
-    const host = el('div', 'scroll'); host.innerHTML = s; p.append(host);
-    p.append(el('p', 'note', 'One mark per contig, ' + rows.length + ' of them, stacked ' +
-      'where several land on the same identity. Position is the gene the row was ranked on, the polymerase ' +
-      'wherever one is called.' + cite('genespread')));
+    rugHost.innerHTML = '';
+    const host = el('div', 'scroll'); host.innerHTML = s; rugHost.append(host);
+    rugNote.innerHTML = 'One mark per contig, ' + rows.length +
+      (rows.length === rugTotal
+        ? ' of them'
+        : ' of the ' + rugTotal + ' scored gene by gene; the rest sit below the length ' +
+          'or depth floor on the control row above') +
+      ', stacked where several land on the same identity. Position is the gene the row ' +
+      'was ranked on, the polymerase wherever one is called.' + cite('genespread') +
+      (ctlAnyMoved(HIDS)
+        ? ' <span class="relabel">At your setting: ' + rows.length + ' contigs and ' +
+          deep.length + ' finished genomes, against ' + rugRowsShipped.n + ' and ' +
+          rugRowsShipped.deep + ' as shipped. The sentence above the figure is the ' +
+          'shipped reading and does not move, because it is what the rest of this page ' +
+          'is built from.</span>'
+        : '');
   }
+  const rugRowsShipped = (function () {
+    const r = rugRows(true);
+    return {n: r.length, deep: r.filter(x => (x.read_support || {}).mapped_mean_depth
+      >= 100 && x.contig_nt >= 3000).length};
+  })();
+  if (rows.length) { drawRug(); ctlOn(drawRug); }
 
   /* THE FEW THAT MATTER, DRAWN AS WHAT THEY ARE. A bar chart of identities beside a Latin
      name tells a reader neither what the thing is nor what the number is a property of.
@@ -3461,8 +4464,17 @@ function interval(iv) {
       'Of the <b>' + tot.toLocaleString() + '</b> leftover reads that point at a named ' +
       'relative at all, <b>' + pct((R.host_mix_reads.bacteriophage || 0) / tot) +
       '</b> point at viruses of bacteria and <b>' + pct(hum / tot) + '</b> at anything ' +
-      'human-associated' + cite('concern') + '. Those ' + hum + ' reads are the enteric ' +
-      'viruses sewage is expected to carry, matched over about 34 amino acids. ' +
+      'human-associated' + cite('concern') + '. ' +
+      // WHAT THOSE READS ARE IS NOT SOMETHING THIS PAGE KNOWS. The sentence read
+      // "Those N reads are the enteric viruses sewage is expected to carry, matched
+      // over about 34 amino acids": an identification the host group does not support,
+      // an expectation about sewage this run did not measure, and an alignment length
+      // measured on another library. At N = 0 it also read "Those 0 reads are the
+      // enteric viruses", which is the sentence arguing with its own number.
+      (hum === 0
+        ? 'No leftover read points at a record whose host is human-associated. '
+        : 'A host group is the host of the matched RECORD, so those ' + hum +
+          ' reads are reads whose nearest named relative carries that label. ') +
       '<b>Host confidence never exceeds ' + num(hc.max, 2) + '</b> anywhere in the ' +
       Number(hc.subjects || 0).toLocaleString() + ' records, so no relative here is ' +
       'close enough for its host to transfer: these are labels on the database, not ' +
@@ -3597,11 +4609,41 @@ function interval(iv) {
   const R = D.ranking, K = R && R.kind_summary, b = (D.tier_table || {}).breakdown;
   const cur = (D.tier_table || {}).curve || [];
   const tier = k => (cur.filter(c => c.tier === k)[0] || {});
-  if (!K || !b) return;
+  /* ONE FORMAT, EVERY SAMPLE: this section used to disappear on a library whose
+     ranking or cascade breakdown was missing, which made a page with no remainder
+     section and a page with an empty one look the same. It stays, and says which
+     file it needs. */
   const p = panel('The unnamed remainder',
     'The fraction no reference names.' + cite('cascade'));
+  if (!K || !b) {
+    p.append(el('div', 'absent', 'not measured in this run: ' +
+      (!K ? 'ranking.json carries no kind summary' : 'tier_table.json carries no ' +
+       'breakdown') + ', so the share of the library no reference names cannot be ' +
+      'quoted here'));
+    app.append(p); return;
+  }
   const own = tier('selfasm_sample_contigs_identified_norrna').marginal_removed;
   const rr = tier('rrna').tier_alone_removed;
+
+  /* Each tier in the recognised-but-unnamed band with its own marginal share. The
+     ribosomal index itself has its own band above, so it is excluded here rather than
+     counted twice. A tier `tierKind` does not recognise is listed under its own name, so
+     a new index appears as itself instead of swelling a label written for another one. */
+  function unnamedBandParts(curve, rrAlone) {
+    const NAMES = {artefact: 'adapter and low complexity',
+                   selfasm_sample_contigs_rrna: 'own-sample ribosomal contigs',
+                   selfasm_sample_contigs_identified_norrna:
+                     'own-sample contigs carrying no name'};
+    const parts = (curve || [])
+      .filter(c => tierKind(c.tier) === 'recognises' && c.tier !== 'rrna'
+                   && (c.marginal_removed || 0) > 0)
+      .map(c => [NAMES[c.tier] || c.tier, c.marginal_removed])
+      .sort((a, b) => b[1] - a[1]);
+    if (!parts.length) {
+      return 'no tier in this run removed reads without naming them';
+    }
+    return parts.map(x => x[0] + ' ' + pct(x[1])).join(', ');
+  }
 
   const hero = el('div', 'verdict');
   hero.innerHTML = '<div class="vmain"><b>' +
@@ -3619,25 +4661,55 @@ function interval(iv) {
   (function () {
     const brk = (D.tier_table || {}).breakdown, curve = (D.tier_table || {}).curve || [];
     if (!brk || !curve.length) return;
-    const CAN_NAME = {k2_viral: 1, k2_standard08: 1, k2_pluspf08: 1, k2_pluspf16: 1,
-                      prot_viral: 1, prot_sprot: 1};
     let named = 0;
-    curve.forEach(c => { if (CAN_NAME[c.tier]) named += c.marginal_removed || 0; });
+    curve.forEach(c => { if (tierCanName(c.tier)) named += c.marginal_removed || 0; });
     const ident = brk.identified.point;
     const bands = [
       {lab: 'named', v: named, col: 'var(--v1)',
        sub: 'a taxon or an accession'},
-      {lab: 'ribosomal RNA', v: rr, col: 'var(--v1)', op: 0.45,
-       sub: 'identifies a ribosome, not an organism'},
-      {lab: 'recognised, unnamed', v: Math.max(0, ident - named - rr),
-       col: 'var(--v-mute)', sub: 'mostly own-sample contigs (' + pct(own) +
-         '), rest adapter and low complexity'},
+      /* THE BANDS MUST PARTITION THE IDENTIFIED FRACTION, SO EVERY ONE IS A MARGINAL.
+         This band used the ribosomal index's own reach (76.06%) while the band beside it
+         was computed as identified minus named minus this, so the stacked parts summed
+         to 0.24 points more than the band they sat under. The index's own reach is a
+         different quantity, it is the one the sentence above the figure quotes, and it
+         belongs there and not in a stack. */
+      {lab: 'ribosomal RNA', v: tier('rrna').marginal_removed, col: 'var(--v1)',
+       op: 0.45, sub: 'identifies a ribosome, not an organism'},
+      /* THE SUB-LABEL IS A DECOMPOSITION, NOT A GUESS AT ONE. It read "mostly
+         own-sample contigs (2.26%), rest adapter and low complexity" over a band of
+         14.18%: the 2.26% named only the non-ribosomal self-assembly tier and left the
+         9.73% of own-sample RIBOSOMAL contigs out, while the artefact filters it
+         attributed the remainder to removed 0.61%. Every tier in the band is listed with
+         its own marginal share, largest first, in the shape the reconciliation panel
+         below already used. */
+      {lab: 'recognised, unnamed',
+       v: Math.max(0, ident - named - tier('rrna').marginal_removed),
+       col: 'var(--v-mute)', sub: unnamedBandParts(curve, rr)},
+      /* THE SUB-LABELS SAY WHAT THE PILE IS, NOT WHAT IT MEASURED SOMEWHERE ELSE.
+         These two read "median depth 6" and "median depth 1", which are one library's
+         measurements written into the renderer. No stage in a run produces a median
+         depth per pile, so on any other sample they are a number with no provenance -
+         and on a small run the page contradicted itself on one screen, printing depth 6
+         two lines above a sentence that said depth 1. What each pile IS can be said from
+         its definition, and needs no measurement. */
       {lab: 'assembles, unidentified', v: brk.assembled_unidentified.point,
-       col: 'var(--v2-soft)', sub: 'median depth 6'},
+       col: 'var(--v2-soft)', sub: 'assembled here and nothing could name it'},
       {lab: 'residual', v: brk.residual.point, col: 'var(--v2)',
-       sub: 'median depth 1'},
+       sub: 'no name, and no contig here either'},
     ].filter(b => b.v > 0);
     const tot = bands.reduce((a, b) => a + b.v, 0) || 1;
+    /* THE INVARIANT, ASSERTED WHERE THE BANDS ARE BUILT. These five are the whole
+       library split by what can be said about each part, so they sum to one. They did
+       not: the named band was short by every Kraken2 tier because a literal map of
+       undated directory names had stopped matching, and the ribosomal band carried an
+       index's own reach where the band beside it had been computed from a marginal. Both
+       faults are invisible in a stacked bar, which normalises by its own total and so
+       draws any set of numbers as a full width. A throw here fails the build, which is
+       the only tell a figure drawn from a wrong total can have. */
+    if (Math.abs(tot - 1) > 0.005) {
+      throw new Error('the library bands sum to ' + tot.toFixed(4) +
+        ' rather than 1: ' + bands.map(b => b.lab + ' ' + b.v.toFixed(4)).join(', '));
+    }
     const bar = el('div', 'split');
     bar.innerHTML = bands.map((b, i) =>
       '<i title="' + esc(b.lab + ': ' + pct(b.v)) + '" style="flex:' +
@@ -3654,11 +4726,17 @@ function interval(iv) {
   })();
 
   const note = el('div', 'callout');
+  /* The two sentences that remain are about what a SEARCH can establish, which is a
+     property of the method and holds on every sample. The three that were here with them
+     - artefact under 1%, no abundant unknown genome, median depth 1 - are measurements of
+     one library, and this run produces none of them: no stage writes a per-pile median
+     depth, and the artefact fraction of the residue is not computed anywhere. Printed
+     anyway they were a claim about somebody's water taken from another sample, which is
+     the fault the vocabulary file exists to prevent, applied to the numbers and not yet
+     to the claims beside them. */
   note.innerHTML = '<b>Unnamed is not novel.</b> A search establishes that sequence ' +
     'is already known. It cannot establish novelty, because any search-derived score ' +
-    'tracks distance to the database. Artefact signatures account for under 1% of this ' +
-    'pile, it contains no abundant unknown genome, and its median depth is 1.' +
-    cite('residue');
+    'tracks distance to the database.' + cite('residue');
   p.append(note);
   app.append(p);
 })();
@@ -3680,15 +4758,13 @@ function interval(iv) {
   // A Kraken2 or DIAMOND hit carries a taxon or an accession; an artefact filter, a
   // SILVA match and a match to a contig from this very sample tell you the sequence has
   // been seen before and nothing about what it is.
-  const CAN_NAME = {k2_viral: 1, k2_standard08: 1, k2_pluspf08: 1, k2_pluspf16: 1,
-                    prot_viral: 1, prot_sprot: 1};
   const WHY = {artefact: 'adapter and low complexity',
                rrna: 'ribosomal RNA',
                selfasm_sample_contigs_rrna: 'own-sample ribosomal contigs',
                selfasm_sample_contigs_identified_norrna: 'own-sample unnamed contigs'};
   curve.forEach(c => {
     const m = c.marginal_removed || 0;
-    if (CAN_NAME[c.tier]) { named += m; }
+    if (tierCanName(c.tier)) { named += m; }
     else { unnamed += m; if (m > 0.002) unnamedRows.push([c.tier, m]); }
   });
   const k2here = 1 - (((P.at_confidence['0.1'] || {}).by_superkingdom || [])
@@ -3707,9 +4783,18 @@ function interval(iv) {
   };
   rowbar('<b>named</b>, one index', k2here, 'var(--v1)',
     'Kraken2 PlusPF-08, confidence 0.1, whole library.');
+  /* Whether the two named rows agree is a comparison, not a sentence: the claim
+     survived the tier names changing underneath it and went on asserting agreement
+     across a fifteen-point gap. The two differ in scope as well as index, and the note
+     under the panel says so, so the row states the gap and leaves the reading there. */
   rowbar('<b>named</b>, whole cascade', named, 'var(--v1)',
-    'sum of every cascade tier returning a taxon or accession. Agrees with the row ' +
-    'above.');
+    'sum of every cascade tier returning a taxon or accession, ' +
+    ((Math.abs(named - k2here) <= 0.02)
+      ? 'within ' + ((Math.abs(named - k2here)) * 100).toFixed(1) +
+        ' percentage points of the row above.'
+      : ((named - k2here) * 100).toFixed(1) +
+        ' percentage points from the row above, which is one index over the whole ' +
+        'library against the cascade over its block.'));
   rowbar('<b>recognised, unnamed</b>', unnamed, 'var(--v-mute)',
     unnamedRows.map(r => (WHY[r[0]] || r[0]) + ', ' + pct(r[1])).join('; ') + '.');
   rowbar('residual', brk.residual.point, 'var(--v2)',
@@ -3744,125 +4829,178 @@ function interval(iv) {
 })();
 
 
-// ---------- the genome we hid from the tool
-// Only this library has one. Every other panel on this page reports a number whose
-// truth nobody knows; this one reports a number whose truth was fixed before the run,
-// by a deposit date rather than by anyone here.
-(function () {
-  const H = D.holdout_gene_map;
-  if (!H || !H.contigs || !H.contigs.length) return;
-  const T = H.truth || {};
-  const w = H.contigs.filter(c => c.arm === 'withheld')[0];
-  const ctl = H.contigs.filter(c => c.arm !== 'withheld')[0];
-  const p = panel('The genome we hid from the tool',
-    'One genome in this water was deposited after the cutoff every index here was ' +
-    'rolled back to, so the tool could not have seen it. Its real distance is known, ' +
-    'and nobody here chose it.' + cite('holdout'));
-
-  const pol = w && w.orfs.filter(o => o.role === 'polymerase')[0];
-  const ids = w ? w.orfs.filter(o => o.pident != null).map(o => o.pident) : [];
-  const hero = el('div', 'verdict');
-  hero.innerHTML = '<div class="vmain"><b>' + esc(T.organism || 'the withheld genome') +
-    '</b> sits <b>' + num(T.nucleotide_divergence_percent, 1) + '% diverged</b> in ' +
-    'nucleotide from its nearest public relative and was carried in this water at <b>' +
-    Math.round(T.mean_depth) + ' reads deep</b>.</div>' +
-    (w ? '<div class="vmain">The assembler recovered it as one <b>' +
-      (w.nt / 1000).toFixed(2) + ' kb</b> contig, <b>' +
-      pct(w.nt / (T.genome_nt || w.nt)) + '</b> of the deposited genome' +
-      (w.reached_the_unidentified_pile === false
-        ? ', and the cascade then <b>identified it and subtracted it</b>: it is absent ' +
-          'from the pile this report draws' : '') + '.</div>' : '') +
-    '<div class="vsub">Deposited ' + esc(T.deposited || '') + ', from water collected ' +
-    esc(T.collected || '') + '. ' +
-    esc((H.truth_note || '').replace(/^./, c => c.toUpperCase())) + '.</div>';
-  p.append(hero);
-
-  p.append(geneLegend(['polymerase', 'capsid', 'maturation', 'other']));
-  [[w, 'the genome that was hidden'],
-   [ctl, 'a genome from the same water that was already published, for comparison']]
-    .forEach(pair => {
-      if (!pair[0]) return;
-      const c = pair[0], hd = el('div', 'gmaphead');
-      hd.innerHTML = '<b>' + esc(pair[1]) + '</b> <span class="dim">&mdash; ' +
-        (c.nt / 1000).toFixed(2) + ' kb, ' + c.orfs_called + ' genes called, ' +
-        c.orfs_scored + ' with a significant match</span>';
-      const card = el('div', 'gmap');
-      card.append(hd);
-      card.append(geneMap(c.nt, c.orfs, (c.nt / 1000).toFixed(2) + ' kb'));
-      d2(card, c);
-      p.append(card);
-    });
-
-  function d2(card, c) {
-    const v = c.orfs.filter(o => o.pident != null).map(o => o.pident);
-    if (!v.length) return;
-    const lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
-    const s = el('div', 'gsay');
-    const A = archOf(c.contig), AX = archWords(A);
-    s.innerHTML = (AX ? '<b>' + esc(AX.label) + '.</b> ' : (A ?
-      '<span class="dim">No architecture called from its genes.</span> ' : '')) +
-      'Its genes read <b>' + v.slice().sort((a, b) => b - a)
-      .map(x => num(x, 1) + '%').join('</b>, <b>') + '</b> against the closest protein ' +
-      'the rolled-back indexes hold, a spread of <b>' + num(hi - lo, 1) + ' points ' +
-      'inside one genome</b>.' +
-      (A && A.most_diverged_role ? ' Furthest out is its <b>' +
-        esc(A.most_diverged_role) + '</b> and closest in its <b>' +
-        esc(A.least_diverged_role) + '</b>' + cite('genespread') + '.' : '');
-    card.append(s);
-  }
-
-  if (w && ids.length) {
-    const lo = Math.min.apply(null, ids), hi = Math.max.apply(null, ids);
-    const note = el('div', 'callout');
-    // Every figure in this sentence is read from the gene map. The two it used to
-    // carry - "thirty identity points apart" and an "about 66%" fallback for a genome
-    // with no polymerase called - were typed, and the second would have printed a
-    // Berlin-shaped number on a contig it had never measured.
-    const cv = ctl ? ctl.orfs.filter(o => o.pident != null).map(o => o.pident) : [];
-    const span = v => num(Math.min.apply(null, v), 1) + ' to ' +
-      num(Math.max.apply(null, v), 1) + '%';
-    note.innerHTML = '<b>This is the measurement that matters most on the page, and it ' +
-      'is a failure.</b> Two contigs from one library get the same single word: ' +
-      '<i>identified</i>, and both are subtracted as known background' +
-      (cv.length ? ', though this one&rsquo;s genes read ' + span(ids) +
-        ' and the published one&rsquo;s read ' + span(cv) : '') + '. ' +
-      (pol ? 'A whole-contig identity of ' + num(pol.pident, 1) + '% is also not a ' +
-        'property of the contig: ' : 'A single whole-contig identity is not a property ' +
-        'of the contig either: ') + 'this genome spans ' + num(hi - lo, 1) +
-      ' points between its own genes, so that figure is whichever gene won on bitscore. ' +
-      'Ranking by identity does not rescue it either, because it sits high in the ' +
-      'removed pile rather than low' + cite('nulls') + '.';
-    p.append(note);
-  }
-
-  const bs = el('details', 'more');
-  const sm = document.createElement('summary');
-  sm.textContent = 'limitations of this measurement';
-  bs.append(sm);
-  const ul = document.createElement('ul');
-  ul.className = 'note';
-  (H.blind_spots || []).concat([H.identities_are_not_measured_here]).forEach(x => {
-    if (!x) return;
-    const li = document.createElement('li');
-    li.textContent = String(x).replace(/\\.$/, '') + '.';
-    ul.append(li);
-  });
-  bs.append(ul);
-  p.append(bs);
-  app.append(p);
-})();
+/* NO GROUND-TRUTH SECTION, ON ANY SAMPLE. There used to be one here: the withheld
+   genome of results/holdout_run/, first as its own panel on the one library that had
+   one, then - worse - as a section on every page that other samples would render
+   empty. Both are the fixture leaking into the tool. Imo, 2026-11-23: "WHY WOULD WE,
+   WITH UNKNOWN WASTEWATER, HAVE A GENOME WITH A DISTANCE FIXED BEFORE THE RUN? BY
+   DEFAULT WE KNOW NOTHING. WE ALWAYS KNOW NOTHING." A genome whose distance was
+   settled before the run validates this tool; it is not something the tool found in
+   anybody's water, so it is not in the report. That measurement lives in the
+   validation suite - tests/ and results/holdout_run/ - and SPEC 13.4 says so. This
+   report contains what was measured on this water and nothing about what we happened
+   to know in advance. */
 
 // ---------- summary and detail
 // Runs last, after every panel has rendered. It reorganises rather than regenerates: the
 // detail panels keep the markup they were built with and are only moved inside a
 // disclosure, so a figure can never disagree with the summary that cites it.
+// ---------- the significance floor, both arms in one pass
+/* THE CONTROL THIS PAGE EXISTS TO MAKE VISIBLE. The reading this project has most had
+   to withdraw was a hit rate taken with no E-value floor at all: 92.3% of shuffled reads
+   "hit" something, and with a floor it is 0.00%. So the floor is a control, it is always
+   stated, and the identified arm of the same run moves with it through the same
+   predicate in the same pass. The shuffled arm is absent at read level in this run and
+   the panel says so rather than drawing two arms as though they were three. */
+(function () {
+  const SR = D.search;
+  const p = panel('Significance floor, both arms at your setting',
+    'The fraction of reads with a relative at the floor you set, for the residue and ' +
+    'for material the cascade already identified, counted in the same pass. ' +
+    cite('controls'));
+  if (!SR || !SR.piles || !(SR.piles.residue || []).length) {
+    p.append(el('div', 'absent', 'reads.jsonl holds no scored pairs in this run, so ' +
+      'there is nothing to re-filter'));
+    app.append(p); return;
+  }
+  const IDS = ['evalue_floor', 'search_unit'];
+  p.append(ctlRow(IDS));
+  const fig = el('div'); p.append(fig);
+  const foot = el('div', 'note'); p.append(foot);
+  p.append(settingLine(IDS));
+  const HAS_NULL = (SR.piles.shuffled || []).length;
+  p.append(nullLine(IDS, HAS_NULL ? {
+    shipped: 'the third bar: the same index, the same floor and the same pass over ' +
+      'dinucleotide-shuffled copies of these same reads, which keeps base and ' +
+      'dinucleotide composition and destroys codon structure and gene order. A ' +
+      'dinucleotide shuffle rather than the mononucleotide one the composition fields ' +
+      'use, because the mononucleotide shuffle inflates stop density and makes the ' +
+      'null easier to beat.',
+    moved: 'the third bar, re-filtered at your setting with the other two in the same ' +
+      'pass.'} : {
+    shipped: 'absent at every setting, including this one: no pair in this run survived ' +
+      'the shuffle, so the search null has no queries.',
+    moved: 'absent at every setting, this one included, for the same reason.'}));
+
+  // `--residual` is not a variable this page defines, which made the residue bar of
+  // this one figure render with an invalid fill while the other eighteen uses of
+  // `--residue` were right.
+  const ARMS = [['residue', 'the residue', 'var(--residue)'],
+                ['known', 'already identified', 'var(--identified)'],
+                ['shuffled', 'dinucleotide-shuffled null', 'var(--null)']]
+    .filter(a => (SR.piles[a[0]] || []).length);
+  function rate(rows, e, unit) {
+    let hit = 0, n = 0;
+    rows.forEach(r => {
+      const m1 = r[0] != null && r[0] <= e;
+      const m2 = r[2] != null && r[2] <= e;
+      if (unit === 'mate') {
+        // Per mate, and only mates that exist: mate 2 is 14 nt shorter after the
+        // non-template prefix comes off, so pooling the two averages two biases that
+        // point opposite ways.
+        n += 2; hit += (m1 ? 1 : 0) + (m2 ? 1 : 0);
+      } else { n += 1; hit += (m1 || m2) ? 1 : 0; }
+    });
+    return {hit: hit, n: n, frac: n ? hit / n : null};
+  }
+  function draw() {
+    const e = ctlGet('evalue_floor');
+    const unit = ctlGet('search_unit');
+    fig.innerHTML = '';
+    const W = 940, BARH = 30, H = 20 + ARMS.length * (BARH + 26);
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" ' +
+      'aria-label="fraction with a significant relative, both arms">';
+    const out = {};
+    ARMS.forEach((a, i) => {
+      const r = rate(SR.piles[a[0]] || [], e, unit);
+      out[a[0]] = r;
+      const y = 14 + i * (BARH + 26);
+      svg += '<text x="0" y="' + (y - 2) + '" class="ax">' + a[1] + '</text>';
+      svg += '<rect x="0" y="' + y + '" width="' + W + '" height="' + BARH +
+        '" fill="var(--v-faint)" rx="4"/>';
+      svg += '<rect x="0" y="' + y + '" width="' + ((r.frac || 0) * W) + '" height="' +
+        BARH + '" fill="' + a[2] + '" rx="4"/>';
+      svg += '<text x="' + Math.min(W - 6, (r.frac || 0) * W + 8) + '" y="' +
+        (y + BARH - 9) + '" class="ax" text-anchor="' +
+        ((r.frac || 0) > 0.8 ? 'end' : 'start') + '">' + pct(r.frac) + ' of ' + r.n +
+        ' ' + (unit === 'mate' ? 'mates' : 'pairs') + '</text>';
+    });
+    svg += '</svg>';
+    fig.innerHTML = svg;
+    const d = out.residue, k = out.known;
+    const pts = (d.frac != null && k.frac != null)
+      ? (100 * (k.frac - d.frac)).toFixed(2) : null;
+    const nl = out.shuffled;
+    foot.innerHTML = '<b>How to read it.</b> The gap, not either bar: at this floor the ' +
+      'identified arm is ' + (pts == null ? 'not comparable' : pts +
+      ' points above the residue') + '. Both arms are the same run, the same floor and ' +
+      'the same pass, which is the only way either number means anything. ' +
+      (nl ? 'The shuffled arm reads ' + pct(nl.frac) + ' at this floor, which is where ' +
+        'chance alignments sit on reads of this length against this index. ' : '') +
+      '<b>The floor is the measurement.</b> Dropping it admits chance alignments - a ' +
+      'short query against a large protein database finds about 34 amino acids at ' +
+      'chance, measured on SRR23973193\\'s 107 nt reads - and those are drawn from ' +
+      'whatever the database holds most of, so a loose floor shows the database rather ' +
+      'than the water.' +
+      (ctlMoved('search_unit') ? ' <span class="relabel">Counted per mate at your ' +
+        'setting, per pair as shipped: every percentage of this library elsewhere on ' +
+        'the page is of pairs.</span>' : '');
+  }
+  draw(); ctlOn(draw);
+  app.append(p);
+})();
+
+// ---------- what cannot move, and why
+/* A control that cannot move honestly is visible as a stated constraint rather than
+   absent from the page. Left off, the page would read as though these were simply not
+   thought about; each row is a measurement that says why the number cannot be re-taken
+   at output time. */
+(function () {
+  const p = panel('Controls that cannot move, and why',
+    'Everything a reader might reasonably expect to adjust here that cannot be adjusted ' +
+    'honestly, with the reason in each case. ' + cite('controls'));
+  const sc = el('div', 'scroll');
+  const tb = el('table');
+  tb.innerHTML = '<thead><tr><th>control</th><th>why it cannot move at output time</th>' +
+    '</tr></thead>';
+  const body = el('tbody');
+  (CTLDEF.fixed || []).forEach(f => {
+    const tr = el('tr');
+    tr.innerHTML = '<td>' + esc(f.control) + '</td><td>' + esc(f.why) + '</td>';
+    body.append(tr);
+  });
+  tb.append(body); sc.append(tb); p.append(sc);
+  /* The controls that would move on a run that measured them, stated here rather than
+     left off. This panel is also where they are guaranteed to be visible: the panel a
+     control belongs to may itself be a census of a stage that was not run, and a page
+     that simply omitted the control would read as though the setting did not exist. */
+  const gone = (CTLDEF.controls || []).filter(c => c.absent);
+  if (gone.length) {
+    p.append(el('p', 'note', 'And ' + gone.length +
+      (gone.length === 1 ? ' control that moves' : ' controls that move') +
+      ' on a run which measured them, but not on this one. ' +
+      'That is not the same thing as a control that cannot move honestly, so it is said ' +
+      'separately:'));
+    const box = el('div', 'ctls');
+    gone.forEach(c => box.append(ctlWidget(c.id)));
+    p.append(box);
+  }
+  app.append(p);
+})();
+
 (function () {
   // The front page answers a public-health reader's questions in the order they ask
   // them. Everything else on this page is how those answers were arrived at, and goes
   // below the fold: it was all on the front page before, and the front page was a
   // method report wearing a sample report's clothes.
-  const SUMMARY = ['The genome we hid from the tool',
-                   'Watchlist screen', 'What this water is',
+  /* ONE REPORT FORMAT, EVERY SAMPLE. These sections are the report: the same titles in
+     the same order on every library, whether or not the run measured what they hold. A
+     section with nothing in it says so in its own place and stays there, because a page
+     that grows and drops sections by sample is a page a reader cannot compare with
+     another one - and because a missing section and a measured absence must not look
+     the same. The rule this replaces moved an empty summary panel into Detail, which
+     kept any one page tidy at the cost of every page having a different shape. */
+  const SUMMARY = ['Watchlist screen', 'What this water is',
                    'How far the assembled viruses sit from anything published',
                    'The unnamed remainder', 'Methods'];
   const panels = Array.prototype.filter.call(app.children,
@@ -3870,11 +5008,7 @@ function interval(iv) {
   const detail = panels.filter(n => {
     const h = n.querySelector('h2');
     if (!h) return false;
-    // A summary panel whose whole body is "this stage was not run" is a hole at the
-    // top of the page. It stays on the page, as the census it is, but below the fold.
-    const empty = n.querySelectorAll('.absent').length > 0 &&
-      n.querySelectorAll('svg, table, .verdict').length === 0;
-    return SUMMARY.indexOf(h.textContent) < 0 || empty;
+    return SUMMARY.indexOf(h.textContent) < 0;
   });
   if (!detail.length) return;
   const firstSentence = t => {
@@ -3912,6 +5046,53 @@ function interval(iv) {
   });
   app.append(wrap);
 })();
+
+// ---------- the playground strip
+/* Carries no control of its own: the controls sit with the figures they move. This says
+   what the page is currently set to, hands back a link to that reading, and returns
+   everything to the shipped defaults in one click. */
+(function () {
+  const bar = el('div', 'play');
+  const line = el('div', 'playline');
+  const btns = el('div', 'playbtns');
+  const reset = el('button', null, 'Return to the shipped defaults');
+  reset.type = 'button'; reset.onclick = ctlReset;
+  const copy = el('button', null, 'Copy a link to this reading');
+  copy.type = 'button';
+  copy.onclick = () => {
+    const url = location.href.split('#')[0] + ctlURL();
+    const done = () => { copy.textContent = 'Link copied';
+      setTimeout(() => { copy.textContent = 'Copy a link to this reading'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, () => { line.append(
+        el('span', 'dim', ' ' + esc(url))); });
+    } else { line.append(el('span', 'dim', ' ' + esc(url))); }
+  };
+  btns.append(reset, copy);
+  const paint = () => {
+    const moved = Object.keys(CTLBY).filter(ctlMoved);
+    const absent = (CTLDEF.controls || []).filter(c => c.absent).length;
+    line.innerHTML = moved.length
+      ? '<b>Moved from the shipped defaults:</b> ' + esc(ctlSetting(moved)) +
+        '. Every figure these touch says so, and nothing has been recomputed.'
+      : '<b>Shipped defaults.</b> Every control sits beside the figure it moves, and ' +
+        'each one re-filters numbers this run already measured. ' +
+        (absent ? absent + (absent === 1 ? ' control cannot move on this run, and says'
+                                          : ' controls cannot move on this run, and say') +
+          ' why. ' : '') +
+        'Nothing here produces a novelty call, because there is no score to threshold.';
+    if (CTLDROPPED.length) {
+      line.append(el('div', 'dim', 'A setting in the link you opened is not one this ' +
+        'run measured, so it was dropped rather than moved to the nearest point: ' +
+        esc(CTLDROPPED.join(', '))));
+    }
+    reset.disabled = !moved.length;
+  };
+  paint(); ctlOn(paint);
+  bar.append(line, btns);
+  app.prepend(bar);
+})();
+
 // ---------- reveal
 // Grow every split from nothing the first time it is scrolled into view. The width that
 // is animated TO is the one the panel already wrote, so this cannot change a figure: if
@@ -3969,6 +5150,7 @@ const {chromium} = require('playwright');
   await p.goto('file://' + process.argv[2]);
   await p.waitForTimeout(500);
   const r = await p.evaluate(() => {
+    window.D = D;
     const app = document.getElementById('app');
     const h = n => ((n.querySelector('h2') || {}).textContent || '');
     const top = [...app.children].filter(n => n.tagName === 'SECTION').map(h)
@@ -3977,7 +5159,23 @@ const {chromium} = require('playwright');
     const cited = [...new Set([...document.querySelectorAll('a.cite')]
       .map(a => a.getAttribute('href').slice(3)))];
     const dangling = cited.filter(id => !document.getElementById('m-' + id));
-    return {top, detail, cited, dangling};
+    // Every control the generator resolved has to be ON the page: one that resolved and
+    // then rendered nowhere is a setting the reader cannot see or return from, and one
+    // that is absent has to be visible as a stated constraint rather than dropped. The
+    // build fails on either, which is the rule that a control the generator cannot
+    // verify fails the build rather than rendering.
+    const shown = new Set([...document.querySelectorAll('[data-ctl]')]
+      .map(n => n.getAttribute('data-ctl')));
+    const absentShown = new Set([...document.querySelectorAll('.ctl-absent[data-ctl]')]
+      .map(n => n.getAttribute('data-ctl')));
+    const declared = ((window.D || {}).controls || {}).controls || [];
+    const missing = declared.filter(c => !shown.has(c.id)).map(c => c.id);
+    const absent_not_stated = declared.filter(c => c.absent && !absentShown.has(c.id))
+      .map(c => c.id);
+    // A reading has to carry its setting, so a controlled panel carries a setting line.
+    const settings = document.querySelectorAll('.setting').length;
+    return {top, detail, cited, dangling, missing, absent_not_stated, settings,
+            controls: declared.length};
   });
   console.log(JSON.stringify({errors, ...r}));
   await b.close();
@@ -3985,14 +5183,30 @@ const {chromium} = require('playwright');
 """
 
 
+def _render_check_dir() -> Path:
+    """Where to put the check script, which decides whether it can find playwright.
+
+    Node resolves a bare `require` from the SCRIPT's directory upward, not from the
+    working directory. The script used to be written beside the page, which on any real
+    run is a run directory under /tmp with no node_modules above it: `npm install
+    playwright` in the checkout, which is where anyone would run it, then had no effect
+    and the check reported itself as unavailable. So the script goes where the module is
+    installed, and beside the page only when nothing in the checkout can hold it.
+    """
+    for candidate in (ROOT, Path.cwd()):
+        if (candidate / "node_modules" / "playwright").exists():
+            return candidate
+    return ROOT if os.access(ROOT, os.W_OK) else Path.cwd()
+
+
 def render_check(page_path: Path) -> dict | None:
     """Run the written page; None where no browser is available, and the build says so."""
-    tmp = page_path.parent / ".render_check.js"
+    tmp = _render_check_dir() / ".render_check.js"
     try:
         tmp.write_text(RENDER_CHECK)
         r = subprocess.run(["node", str(tmp), str(page_path.resolve())],
                            capture_output=True, text=True, timeout=120)
-    except (FileNotFoundError, subprocess.TimeoutExpired):
+    except (FileNotFoundError, subprocess.TimeoutExpired, OSError):
         return None
     finally:
         tmp.unlink(missing_ok=True)
@@ -4086,12 +5300,24 @@ def main() -> None:
         if rc["dangling"]:
             bad.append("rendered citations with no Methods entry on this page: " +
                        ", ".join(rc["dangling"]))
+        if rc.get("missing"):
+            bad.append("controls the generator resolved that the page never renders, so "
+                       "the reader cannot see or return from them: " +
+                       ", ".join(rc["missing"]))
+        if rc.get("absent_not_stated"):
+            bad.append("controls that cannot move on this run and are not visible as a "
+                       "stated constraint: " + ", ".join(rc["absent_not_stated"]))
+        if rc.get("controls") and not rc.get("settings"):
+            bad.append("the page has controls and no setting line, so a reading taken "
+                       "here would not carry the setting it was taken at")
         if bad:
             out.unlink()
             raise SystemExit("render check failed, page not written:\n  - " +
                              "\n  - ".join(bad))
         rendered = (f"render check passed: {len(rc['top'])} summary panels, "
-                    f"{len(rc['detail'])} in detail, {len(rc['cited'])} methods cited")
+                    f"{len(rc['detail'])} in detail, {len(rc['cited'])} methods cited, "
+                    f"{rc.get('controls', 0)} controls over "
+                    f"{rc.get('settings', 0)} setting lines")
     print(f"{out}  {size / 1e6:.2f} MB  {checked}; {rendered}  "
           f"residue rows {b['table']['n_total']}, drawn {b['table']['n_drawn']}; "
           f"scatter {b['scatter'].get('residue', {}).get('n_drawn', 0)}+"
