@@ -821,6 +821,10 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | **3,967 of the pile's 5,518 genes beat the loudest dinucleotide-shuffled gene score in their own length band** — 36.7% at ≤100 aa, 80.3% at 101–150, ~99% above 250 — so 'too short to say' is a statement about the shortest band and not about the pile | `results/unknown_census/` |
 | The pile holds **415 recurring protein groups** above the null arm's loudest all-against-all link, the largest **176 genes on 175 separate contigs** with essentially no member carrying even a raw sub-threshold hit, and 4,014 distinct protein-level unknowns | `results/unknown_census/` |
 
+| The structural profile placed **95 of 332** selected pile genes (28.6%) with **0 of 196** matched null ORFs, loudest null 64.96 against the imported 94.85 threshold — a 1.46x margin that **reproduces `results/structure_sort/`'s 1.47x on a different population of the same library** | `results/structure_unknown/` |
+| The recognisable structural content of the unnamed pile is **bacterial outer-membrane and transport machinery** — porins 20, periplasmic binding protein-like II 14, carbohydrate-binding domains 10 — and the pile's largest recurring group, 176 genes on 175 contigs, is an outer-membrane channel fold | `results/structure_unknown/` |
+| **Seven genes carry a DNA/RNA polymerase fold with no Pfam family and no named relative at any threshold**, on contigs of 848–5,337 nt at 3–11x coverage. A fold is not a taxon: this is the 'like X' half of §1's combined signal and says nothing about distance (§11.18) | `results/structure_unknown/` |
+
 ---
 
 ## 11. What is dead — do not re-propose
@@ -1014,6 +1018,30 @@ on that page goes through `experiments/virus_vocabulary.json` with its basis, an
 superfamily placement needs vocabulary entries of its own — including what a SCOPe
 superfamily name is allowed to be said to mean, which is less than it reads like. Until then
 the stage's result is `results/structure_sort/REPORT.md` and its run manifest.
+
+### 12.10 The pile's middle block, and the groups scored by one member
+
+Two gaps this thread opened by closing the floor.
+
+**The middle block.** Of the 8,130 contigs with no family call, 2,802 carry no gene over 60
+residues and 322 were asked by `results/structure_unknown/`. The **5,006 in between — a real
+gene, no name, too short or too unrecurrent to have been selected — are now the largest
+unexamined block in this tool**, where before this thread it was the 11,015 under a length
+floor. 4,132 of the pile's 5,518 genes are at or under 150 residues, where the structural
+profile placed 0 of 14 and the amino-acid arms place least, so this is not a block that
+running the existing stages over it would clear. **The experiment** is the one the length
+gradient implies rather than another pass: a profile scored at a per-length-band matched
+false-positive rate instead of one bit threshold, fitted on the SCOPe benchmark's short
+positives, which is cognate's to run and is what would say whether a 120-residue gene is
+unreachable or merely under-served.
+
+**The groups scored by one member.** 13 of 68 recurring-group representatives placed, and the
+groups behind them hold 476 genes on 475 contigs. That is an inference from a single-linkage
+phmmer grouping, not 476 measurements, and single linkage chains. **The experiment**: score
+every member of the thirteen groups — 5,042 genes, about 14 hours of ProstT5 at the measured
+12.76 ms per residue, or an hour on one GPU — and report the share of each group that lands
+in its representative's superfamily. A group that scatters was a chain, and the number of
+distinct unknowns in `results/unknown_census/` moves with it.
 
 ---
 
