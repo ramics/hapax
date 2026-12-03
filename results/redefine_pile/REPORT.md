@@ -146,8 +146,8 @@ which what little a search can name is a slightly larger fraction.
   assembly and the search is deterministic; the only stochastic step is the shuffled arm,
   whose figure at the operating point is 0 of 24,442. A five-seed spread here would be five
   copies of one number.
-- **The family half depends on an unmerged branch.** `results/family_sort/` is PR #67
-  (`claude/project-thread-jpet24`, commit 69243a3); its two files are read, not copied here.
+- **The family half reads `results/family_sort/`'s committed table**, which was PR #67 and
+  has since merged to main (9c32549); its two files are read, not copied here, and
   `pile_definition_effect_s1.json` records their sha256 so a reader can tell whether the
   table it has is the table this was computed from.
 
