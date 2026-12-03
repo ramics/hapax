@@ -1,0 +1,270 @@
+{
+  "question": "does the pile's family-placement share differ from the share on contigs this cascade could already name",
+  "what_a_gap_means": "a gap says the pile is less recognisable than named sequence of the same kind and length. It does NOT say the pile is novel: a search cannot answer 'is this new' (SPEC 1.1), and this is two searches",
+  "what_no_gap_means": "if the two shares are equal, the placement share is a property of the atlas and of coding sequence in general, and carries no information about the pile",
+  "the_pairwise_shares_are_not_comparable_across_arms": "and this is the mirror image of the defect that made this experiment necessary. `pile_as_committed` and `pile_redefined` were DEFINED by failing a DIAMOND search against RefSeq viral proteins, and family_sort's pairwise arm re-searches the same 722,823 proteins at a looser cutoff -- selected against. `identified` was defined partly by SUCCEEDING at a search against those same proteins -- selected for. So the pairwise column runs downhill on one arm and uphill on the other, by construction, and only the PROFILE column is a fair comparison: Pfam was never applied at pile-definition time to any arm.",
+  "arms": {
+    "pile_as_committed": {
+      "names": "results/prod_SRR34217566/run_s1/contigs.jsonl",
+      "census": {
+        "orfs_asked": 2722,
+        "contigs_asked": 1521,
+        "reported_operating_point": "gathering",
+        "pairwise_significant": 210,
+        "pairwise_share": 0.0771,
+        "profile_placed_at_gathering": 2225,
+        "profile_placed_at_evalue": 2358,
+        "profile_share_at_gathering": 0.8174,
+        "profile_share_at_evalue": 0.8663,
+        "profile_placed_at_reported_point": 2225,
+        "pairwise_misses": 2512,
+        "profile_rescues_of_pairwise_misses": 2047,
+        "rescue_share": 0.8149,
+        "evidence": {
+          "both": 178,
+          "profile": 2047,
+          "pairwise": 32,
+          "none": 341
+        },
+        "placed": 2257,
+        "unplaced": 465,
+        "viral_role_calls": 3,
+        "viral_role_share": 0.0011,
+        "nearest_identity_over_query": {
+          "n": 210,
+          "median": 12.3,
+          "min": 2.6,
+          "max": 42.6,
+          "note": "identity over the whole query, not over the aligned span. The aligned-span figure is in the table beside it and runs higher: a pair sharing one conserved motif aligns over that motif and reads 100% there."
+        }
+      },
+      "atlas": {
+        "path": "data/db/pfam/Pfam-A.hmm",
+        "sha256_16": "8918fdb274e52f5d",
+        "header": "HMMER3/f [3.3 | Nov 2019] | NAME  7tm_1 | HMMER3/f [3.3 | Nov 2019] | NAME  7tm_2 | HMMER3/f [3.3 | Nov 2019] | NAME  7tm_3 | ",
+        "models_searched": 53275,
+        "engine": "pyhmmer==0.12.3",
+        "why_size_matters": "'hits no family' always means 'no family in this atlas', so the atlas identity belongs in the manifest rather than in a reader's assumption."
+      },
+      "operating_points": {
+        "profile_gathering": "Pfam's own curated per-family gathering cutoff, applied by hmmer. This is what 'in this family' officially means.",
+        "profile_evalue": 0.001,
+        "pairwise_evalue": 0.001,
+        "group_evalue": 1e-05,
+        "group_max": 5000,
+        "min_aln_aa": 30,
+        "why_both_profile_points": "the choice dominates the answer. Every profile count in this file is given at both, and the single call column says which one it was read at."
+      },
+      "controls": {
+        "shuffled": {
+          "what_it_says": "what the whole path reads on sequence carrying no information, the ORF caller included.",
+          "kind": "dinucleotide-preserving shuffle of the CONTIGS",
+          "module": "experiments/shuffle_control.py, imported",
+          "offered": 1597,
+          "shuffled": 1597,
+          "dropped_identical": 0,
+          "refused_by_the_walk": 0,
+          "refused_examples": [],
+          "reading": "`refused_by_the_walk` is a contig the dinucleotide shuffle could not produce a valid null for and `dropped_identical` is one whose shuffle came back as itself. Both are absent from the null, so the null is over `shuffled_count` contigs and not over the pile.",
+          "census_note": "a drop rate is not a perturbation to ignore: 2.85% of contigs falling through a broken walk once supplied 304 of 304 of a null's significant hits."
+        },
+        "nonviral": {
+          "what_it_says": "what the path reads on real sequence for the wrong reason, which no shuffle can say.",
+          "calibrated_quantity": "the share of ORFs landing in a family whose name carries a viral role, not the share getting any family: Pfam is a cellular resource and a bacterial helicase call is correct, not false.",
+          "viral_roles": [
+            "coat",
+            "capsid",
+            "maturation",
+            "lysis",
+            "movement"
+          ],
+          "source": "/home/user/hapax/tests/fixtures/genomes/background_ecoli.fa"
+        },
+        "grouping_null": "the mutual grouping is run on the shuffled arm too. A grouping that also groups noise has grouped length and composition."
+      },
+      "seconds": 2248.212825466
+    },
+    "identified": {
+      "names": "work/arms/identified_norrna_1000.jsonl",
+      "census": {
+        "orfs_asked": 2568,
+        "contigs_asked": 1278,
+        "reported_operating_point": "gathering",
+        "pairwise_significant": 1236,
+        "pairwise_share": 0.4813,
+        "profile_placed_at_gathering": 2363,
+        "profile_placed_at_evalue": 2425,
+        "profile_share_at_gathering": 0.9202,
+        "profile_share_at_evalue": 0.9443,
+        "profile_placed_at_reported_point": 2363,
+        "pairwise_misses": 1332,
+        "profile_rescues_of_pairwise_misses": 1196,
+        "rescue_share": 0.8979,
+        "evidence": {
+          "both": 1167,
+          "profile": 1196,
+          "pairwise": 69,
+          "none": 118
+        },
+        "placed": 2432,
+        "unplaced": 136,
+        "viral_role_calls": 98,
+        "viral_role_share": 0.0382,
+        "nearest_identity_over_query": {
+          "n": 1236,
+          "median": 28.0,
+          "min": 2.1,
+          "max": 100.0,
+          "note": "identity over the whole query, not over the aligned span. The aligned-span figure is in the table beside it and runs higher: a pair sharing one conserved motif aligns over that motif and reads 100% there."
+        }
+      },
+      "atlas": {
+        "path": "data/db/pfam/Pfam-A.hmm",
+        "sha256_16": "8918fdb274e52f5d",
+        "header": "HMMER3/f [3.3 | Nov 2019] | NAME  7tm_1 | HMMER3/f [3.3 | Nov 2019] | NAME  7tm_2 | HMMER3/f [3.3 | Nov 2019] | NAME  7tm_3 | ",
+        "models_searched": 53275,
+        "engine": "pyhmmer==0.12.3",
+        "why_size_matters": "'hits no family' always means 'no family in this atlas', so the atlas identity belongs in the manifest rather than in a reader's assumption."
+      },
+      "operating_points": {
+        "profile_gathering": "Pfam's own curated per-family gathering cutoff, applied by hmmer. This is what 'in this family' officially means.",
+        "profile_evalue": 0.001,
+        "pairwise_evalue": 0.001,
+        "group_evalue": 1e-05,
+        "group_max": 5000,
+        "min_aln_aa": 30,
+        "why_both_profile_points": "the choice dominates the answer. Every profile count in this file is given at both, and the single call column says which one it was read at."
+      },
+      "controls": {
+        "shuffled": {
+          "what_it_says": "what the whole path reads on sequence carrying no information, the ORF caller included.",
+          "kind": "dinucleotide-preserving shuffle of the CONTIGS",
+          "module": "experiments/shuffle_control.py, imported",
+          "offered": 1279,
+          "shuffled": 1279,
+          "dropped_identical": 0,
+          "refused_by_the_walk": 0,
+          "refused_examples": [],
+          "reading": "`refused_by_the_walk` is a contig the dinucleotide shuffle could not produce a valid null for and `dropped_identical` is one whose shuffle came back as itself. Both are absent from the null, so the null is over `shuffled_count` contigs and not over the pile.",
+          "census_note": "a drop rate is not a perturbation to ignore: 2.85% of contigs falling through a broken walk once supplied 304 of 304 of a null's significant hits."
+        },
+        "nonviral": {
+          "what_it_says": "what the path reads on real sequence for the wrong reason, which no shuffle can say.",
+          "calibrated_quantity": "the share of ORFs landing in a family whose name carries a viral role, not the share getting any family: Pfam is a cellular resource and a bacterial helicase call is correct, not false.",
+          "viral_roles": [
+            "coat",
+            "capsid",
+            "maturation",
+            "lysis",
+            "movement"
+          ],
+          "source": "/home/user/hapax/tests/fixtures/genomes/background_ecoli.fa"
+        },
+        "grouping_null": "the mutual grouping is run on the shuffled arm too. A grouping that also groups noise has grouped length and composition."
+      },
+      "seconds": 2334.9423411670004
+    },
+    "pile_redefined": {
+      "names": "work/known_positive/pile_redefined.jsonl",
+      "census": {
+        "orfs_asked": 542,
+        "contigs_asked": 400,
+        "reported_operating_point": "gathering",
+        "pairwise_significant": 58,
+        "pairwise_share": 0.107,
+        "profile_placed_at_gathering": 194,
+        "profile_placed_at_evalue": 325,
+        "profile_share_at_gathering": 0.3579,
+        "profile_share_at_evalue": 0.5996,
+        "profile_placed_at_reported_point": 194,
+        "pairwise_misses": 484,
+        "profile_rescues_of_pairwise_misses": 162,
+        "rescue_share": 0.3347,
+        "evidence": {
+          "both": 32,
+          "profile": 162,
+          "pairwise": 26,
+          "none": 223
+        },
+        "placed": 220,
+        "unplaced": 322,
+        "viral_role_calls": 3,
+        "viral_role_share": 0.0055,
+        "nearest_identity_over_query": {
+          "n": 58,
+          "median": 11.1,
+          "min": 3.5,
+          "max": 42.6,
+          "note": "identity over the whole query, not over the aligned span. The aligned-span figure is in the table beside it and runs higher: a pair sharing one conserved motif aligns over that motif and reads 100% there."
+        }
+      },
+      "atlas": {
+        "path": "data/db/pfam/Pfam-A.hmm",
+        "sha256_16": "8918fdb274e52f5d",
+        "header": "HMMER3/f [3.3 | Nov 2019] | NAME  7tm_1 | HMMER3/f [3.3 | Nov 2019] | NAME  7tm_2 | HMMER3/f [3.3 | Nov 2019] | NAME  7tm_3 | ",
+        "models_searched": 53275,
+        "engine": "pyhmmer==0.12.3",
+        "why_size_matters": "'hits no family' always means 'no family in this atlas', so the atlas identity belongs in the manifest rather than in a reader's assumption."
+      },
+      "operating_points": {
+        "profile_gathering": "Pfam's own curated per-family gathering cutoff, applied by hmmer. This is what 'in this family' officially means.",
+        "profile_evalue": 0.001,
+        "pairwise_evalue": 0.001,
+        "group_evalue": 1e-05,
+        "group_max": 5000,
+        "min_aln_aa": 30,
+        "why_both_profile_points": "the choice dominates the answer. Every profile count in this file is given at both, and the single call column says which one it was read at."
+      },
+      "controls": {
+        "shuffled": {
+          "what_it_says": "what the whole path reads on sequence carrying no information, the ORF caller included.",
+          "kind": "dinucleotide-preserving shuffle of the CONTIGS",
+          "module": "experiments/shuffle_control.py, imported",
+          "offered": 476,
+          "shuffled": 476,
+          "dropped_identical": 0,
+          "refused_by_the_walk": 0,
+          "refused_examples": [],
+          "reading": "`refused_by_the_walk` is a contig the dinucleotide shuffle could not produce a valid null for and `dropped_identical` is one whose shuffle came back as itself. Both are absent from the null, so the null is over `shuffled_count` contigs and not over the pile.",
+          "census_note": "a drop rate is not a perturbation to ignore: 2.85% of contigs falling through a broken walk once supplied 304 of 304 of a null's significant hits."
+        },
+        "nonviral": {
+          "what_it_says": "what the path reads on real sequence for the wrong reason, which no shuffle can say.",
+          "calibrated_quantity": "the share of ORFs landing in a family whose name carries a viral role, not the share getting any family: Pfam is a cellular resource and a bacterial helicase call is correct, not false.",
+          "viral_roles": [
+            "coat",
+            "capsid",
+            "maturation",
+            "lysis",
+            "movement"
+          ],
+          "source": "/home/user/hapax/tests/fixtures/genomes/background_ecoli.fa"
+        },
+        "grouping_null": "the mutual grouping is run on the shuffled arm too. A grouping that also groups noise has grouped length and composition."
+      },
+      "seconds": 769.7672147499998
+    }
+  },
+  "shares_at_gathering": {
+    "pile_as_committed": 0.8174,
+    "identified": 0.9202,
+    "pile_redefined": 0.3579
+  },
+  "shares_at_evalue": {
+    "pile_as_committed": 0.8663,
+    "identified": 0.9443,
+    "pile_redefined": 0.5996
+  },
+  "pairwise_shares": {
+    "pile_as_committed": 0.0771,
+    "identified": 0.4813,
+    "pile_redefined": 0.107
+  },
+  "viral_role_shares": {
+    "pile_as_committed": 0.0011,
+    "identified": 0.0382,
+    "pile_redefined": 0.0055
+  },
+  "family_sort_script_sha256_16": "aeafae083c4a09df",
+  "wall_seconds": 5352.9444645779995
+}

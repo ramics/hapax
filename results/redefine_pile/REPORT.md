@@ -153,9 +153,12 @@ which what little a search can name is a slightly larger fraction.
 
 ## What this does not settle
 
-- **81.74% still has no known-positive comparator**, and neither does 35.79%. The arm that
-  would give it one — the same path over the contigs this cascade *did* identify, 1,279 of
-  them at ≥1,000 nt, length-matched to the pile by accident — is the next experiment.
+- **81.74% now has a known-positive comparator and 35.79% does too**, in
+  [`../known_positive/`](../known_positive/REPORT.md): the same path over the 1,279 contigs
+  this cascade *did* identify places **92.02%**. So the committed pile sat 10.3 points
+  *below* named sequence from the same water, and the residue sits 56.2 points below. That
+  arm also reproduces 81.74% exactly on an independently assembled atlas, and reproduces
+  this page's 35.79% by an HMM pass rather than a subset of the committed table.
 - **The distance half is still absent.** 92.0% of the committed placements had no named
   relative; re-defining the pile does not change that, and the graded column
   (`family_bits_per_pos`) is still calibrated against nothing.

@@ -705,6 +705,15 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | A declared protein index absent from disk was skipped and the stage exited 0; `protein_dbs` recorded what existed, not what was asked | `results/redefine_pile/`, fixed in `tests/test_contig_indexes.py` |
 | Family placement on the pile is 35.79% at the gathering cutoff once it is defined against both declared indexes, not 81.74%; the 435 ribosomal genes go to 0 and all 3 viral structural calls survive | `results/redefine_pile/`, over `results/family_sort/`'s committed table |
 | The contig protein tier's bitscore 50 sits clear of chance and 30 does not: 0 of 24,442 dinucleotide shuffles at 50, 7 at 40, 2,740 at 30 | `results/redefine_pile/` |
+| Named sequence from the same assembly places at **92.02%** at Pfam's gathering cutoff, so the pile's 81.74% was 10.3 points **below** sequence the cascade could already name and was never evidence about the pile | `results/known_positive/` |
+| The redefined residue places at 35.79%, **56.2 points below the known positive**, confirmed by an independent HMM pass rather than a subset of a committed table | `results/known_positive/` |
+| 81.74% reproduces exactly (2,722 genes, 2,225 placed, 0.8174) on a Pfam atlas assembled per family from the InterPro API, `sha256_16 8918fdb274e52f5d` against the bulk release's `4f86f23f7d673cf6` | `results/known_positive/`, re-run of `results/family_sort/` |
+| The gathering cutoff reads 0.00% on three independent dinucleotide-shuffled arms while E < 1e-3 reads 3.32%, 6.39% and **14.39%**, the worst on the smallest arm, so the residue's 59.96% at E < 1e-3 is unreadable and 35.79% at gathering is not | `results/known_positive/` |
+| The profile rescues 89.79% of pairwise misses on named sequence and **33.47%** on the residue: "a profile reaches what pairwise cannot" is a third true in the regime the tool is for | `results/known_positive/` |
+| The viral-role channel fires 98 times on named sequence (`Phage_mat-A` 29, `Levi_coat` 14, `Rhv` 5, plant and phage capsids) against 3 on either pile, so it detects real viral structure and the pile has almost none | `results/known_positive/` |
+| Family placement ordered against measured divergence is a calibration of **database proximity**: full atlas 0.957 / 0.830 / 0.709 / 0.437 / 0.206 at 100 / 88.8 / 78.3 / 59.6 / 44.2% realised protein identity, adjacent rungs non-overlapping | `results/divergence_calibration/` |
+| With the query's own 182 families held out at scoring time, placement collapses to 0.181 / 0.169 / 0.084 / 0.038 and **5% does not separate from 10%**; `family_bits_per_pos` is flat within spread from 10% on and **rises** above the full-atlas figure at 20-30% by survivorship | `results/divergence_calibration/` |
+| Mutation fragments ORFs, so the placement-share denominator rises to **1.94x and 1.97x** the reference ORF count at 5% and 10% before falling to 1.14x: a share quoted against a divergence needs its arm's ORF-survival ratio | `results/divergence_calibration/` |
 
 ---
 
@@ -755,6 +764,14 @@ section exists to prevent.
     **The constraint is the significance statistics.** Codon awareness saturates above ~30%
     protein divergence: right tool, wrong distance (11 of 22 divergent genes have no
     measurable synonymous divergence left).
+17. **Family placement, or the bits-per-position beside it, as a distance.** Measured down a
+    five-rung divergence ladder on thirteen pinned genomes: the curve is clean and monotone
+    only while the query's own family is in the atlas, which is database proximity (item 1).
+    Held out it tops out at 18%, cannot separate 5% from 10% substitutions per site, and
+    bits-per-position **rises** with divergence by survivorship. The placement share's
+    denominator also doubles with mutation, non-monotonically, so it cannot be corrected.
+    Read `family_bits_per_pos` as *how well this ORF matches the family it matched*
+    (`results/divergence_calibration/`).
 
 ---
 
