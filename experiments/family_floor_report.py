@@ -6,8 +6,10 @@ drifted from its outputs. Every table below is read out of `family_sort.py`'s ma
 a re-run moves the report and a reader can regenerate it.
 
 WHAT IT REPORTS, AND WHY IN THIS ORDER. The question the run answers is what lowering the
-stage's contig-length floor from 1,000 nt to 300 nt buys, so the contig table comes first
-and is in the units the floor is stated in. The gene-length table comes second because it
+stage's contig-length floor buys -- and the answer the run arrived at is that the floor is
+redundant with the amino-acid one and was dropped entirely, so the contig table comes
+first, is in the units the floor is stated in, and has a band below 300 nt rather than a
+refusal there. The gene-length table comes second because it
 is where the honesty lives: placement at a fixed cutoff is a strong function of query
 length, and the short bands are both where the new sequence is and where the control has
 to be read before the number beside it means anything. The two columns a reader must see
@@ -70,9 +72,10 @@ def contig_table(doc: dict) -> str:
 def gene_table(doc: dict) -> str:
     rows = doc["band_calibration"]["by_gene_length"]
     out = ["| gene length (aa) | genes asked | placed, raw | placed, over its band's null "
-           "| withdrawn by the null | null genes | null false-call rate | bar (bits) "
-           "| bar (bits/position) |",
-           "|---|---|---|---|---|---|---|---|---|"]
+           "| same, bits/position bar read band-wide | withdrawn by the null "
+           "| null could not speak to it | null genes | null false-call rate "
+           "| bar (bits) | bar (bits/position) |",
+           "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         bar = ("no bar needed" if r["calibrated"] and r["profile_bar_bits"] is None
                else "uncalibrated" if not r["calibrated"]
@@ -81,7 +84,11 @@ def gene_table(doc: dict) -> str:
                    f"{num(r['placed_either_arm_raw'])} "
                    f"({pct(r['placed_either_arm_raw_share'])}) | "
                    f"{num(r['placed_calibrated'])} ({pct(r['placed_calibrated_share'])}) | "
-                   f"{num(r['lost_to_the_band_null'])} | {num(r['null_genes'])} | "
+                   f"{num(r['placed_calibrated_band_wide'])} "
+                   f"({pct(r['placed_calibrated_band_wide_share'])}) | "
+                   f"{num(r['lost_to_the_band_null'])} | "
+                   f"{num(r['bits_per_pos_bar_not_comparable'])} | "
+                   f"{num(r['null_genes'])} | "
                    f"{pct(r['null_false_call_rate_at_gathering'])} | {bar} | "
                    f"{'uncalibrated' if not r['calibrated'] else bits(r['profile_bar_bits_per_pos'], 4)} |")
     return "\n".join(out)
@@ -98,12 +105,16 @@ def headline(doc: dict) -> str:
         "| | |",
         "|---|---|",
         f"| contigs in the re-derived pile | {num(doc['parameters']['contigs_selected_by_name'])} |",
-        f"| floor this run used (nt) | {num(doc['parameters']['min_contig_nt'])} |",
+        f"| contig-length floor this run used | "
+        f"{'none' if doc['parameters']['min_contig_nt'] is None else num(doc['parameters']['min_contig_nt']) + ' nt'} |",
+        f"| shortest-gene floor (aa) | {num(doc['parameters']['min_aa'])} |",
         f"| contigs scored | {num(scored)} |",
         f"| genes asked | {num(c['orfs_asked'])} |",
         f"| genes placed at the curated cutoff, raw | {num(c['profile_placed_at_gathering'])} "
         f"({pct(c['profile_share_at_gathering'])}) |",
         f"| genes placed over their own band's null | {num(bc['calibrated_total'])} |",
+        f"| the same, with the bits/position bar read band-wide | "
+        f"{num(bc['calibrated_total_band_wide'])} |",
         f"| raw placements withdrawn by a band null | {num(bc['failed_the_band_null'])} |",
         f"| genes in a band too thin to calibrate | {num(bc['in_an_uncalibrated_band'])} |",
         f"| contigs with any raw call | {num(raw)} |",
@@ -194,10 +205,22 @@ def main() -> None:
         "## How much of the bar is the random draw",
         bar_spread(doc, args.json.parent
                    / Path(doc.get("null_table", {}).get("path", "x")).name),
-        f"A call must clear BOTH profile bars: raw bits and bits per model position. "
-        f"They bite on different calls — a raw-bits bar alone publishes a weak hit on a "
-        f"long model and discards a strong one on a short model — and the run manifest "
-        f"records how many each withdrew per band. Bars are read at "
+        "## The two readings of the bits-per-position bar",
+        f"A call must clear BOTH profile bars: raw bits and bits per model position. They "
+        f"bite on different calls — a raw-bits bar alone publishes a weak hit on a long "
+        f"model and discards a strong one on a short model — and the run manifest records "
+        f"how many each withdrew per band.\n\n"
+        f"**Bits per position is a ratio, so a bar read off it needs the denominator it "
+        f"came from.** Pfam model lengths span nearly two orders of magnitude, so the "
+        f"loudest bits-per-position score a shuffled null reaches is set by the shortest "
+        f"model it happened to hit, and that bar withdraws calls on long models it cannot "
+        f"be compared to. The reported reading therefore matches model length within "
+        f"{bc['model_length_factor']}× and **declines** where the null placed nothing on "
+        f"a comparable model — which is not a free pass, because the raw-bits bar and the "
+        f"curated cutoff both still apply. The band-wide column above is the unmatched "
+        f"reading. It is stricter, and it is printed beside the matched one because "
+        f"matching restores calls and so runs in the direction that flatters this "
+        f"stage.\n\nBars are read at "
         f"`{bc['read_at']}`, from at least {bc['min_null_per_band']} shuffled genes in "
         f"the same band, with {doc['parameters']['null_replicates']} shuffle(s) per "
         f"contig. **A band with more null genes gets a stricter bar, because the bar is "
