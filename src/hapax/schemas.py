@@ -109,6 +109,56 @@ SCHEMAS: dict[str, dict] = {
     },
     "workup": {"type": "object", "minProperties": 1},
     "architecture": {"type": "object", "minProperties": 1},
+    "families": {
+        "type": "object",
+        # `census`, `controls`, `bias` and `operating_points` are all four required, and
+        # each for its own reason in CLAUDE.md. A placement share without its operating
+        # point is unreadable, because the gathering cutoff and an E-value floor are not
+        # close together. A field without its null does not say what it reads on sequence
+        # carrying no information, and a null is not a bias statement: the shuffled arm
+        # cannot say what the path reads on REAL sequence for the wrong reason, which is
+        # what the non-viral arm and the `bias` block are for. `census` may describe a
+        # pile where nothing was placed - that is a legitimate measurement - so what is
+        # required is the census itself, not a non-zero count in it.
+        "required": ["census", "controls", "bias", "operating_points", "atlas",
+                     "pairwise_reference", "families", "orfs"],
+        "properties": {
+            # ZERO GENES ASKED IS A MEASUREMENT, AND REQUIRING ONE WAS A BUG THE
+            # END-TO-END FIXTURE CAUGHT. The comment above this schema already said what
+            # the rule is - what is required is the census, not a non-zero count in it -
+            # and the line below it required `minimum: 1` anyway. The fixture's
+            # unidentified pile holds contigs with no open reading frame long enough to
+            # score at the stage's residue floor, which is a true statement about a pile
+            # of short contigs and an operating point of the stage. With the minimum at 1
+            # the report refused the whole page over it, and a reader of their own water
+            # would have been told a section was missing when what was missing was a gene
+            # over 60 residues. So the keys the panel reads are required and the counts
+            # may be zero; a stage that genuinely did not run has no file at all, which
+            # is the case the optional declaration already covers.
+            "census": {"type": "object",
+                       "required": ["orfs_asked", "placed", "unplaced", "evidence",
+                                    "profile_share_at_gathering",
+                                    "profile_share_at_evalue"],
+                       "properties": {"orfs_asked": {"type": "integer", "minimum": 0},
+                                      "placed": {"type": "integer", "minimum": 0},
+                                      "unplaced": {"type": "integer", "minimum": 0}}},
+            "controls": NONEMPTY_OBJECT,
+            "bias": NONEMPTY_OBJECT,
+            "operating_points": NONEMPTY_OBJECT,
+            # The atlas identity, because "hits no family" always means "no family in
+            # this atlas" and a run whose page does not carry which atlas it consulted
+            # cannot be compared with another one.
+            "atlas": {"type": "object", "required": ["sha256_16", "engine"]},
+            "pairwise_reference": {"type": "object",
+                                   "required": ["sequences", "engine"]},
+            "families": {"type": "array"},
+            "orfs": {"type": "array"},
+        },
+    },
+    # The per-ORF call table is a TSV, so the report checks that it is not empty rather
+    # than validating it: the contract it has to meet is one row per ORF asked, which is
+    # a property of how it was built and is asserted in tests/test_family_sort.py.
+    "family_calls": {},
     "names": {"type": "object", "required": ["names"],
               # `names` may be empty: a run whose subjects are all unnamed in the source
               # FASTA has nothing to map, and that is a measured absence rather than a

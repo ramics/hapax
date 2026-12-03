@@ -62,7 +62,18 @@ SCHEMA = {
     # its first member for the contig stage, or running the contig stage four times, would
     # both report something other than what the config states.
     "databases": {"nucleotide", "protein", "rrna", "classifier", "classifier_contigs",
-                  "cross_sample", "spacers", "pfam", "sprot", "protein_fasta"},
+                  "cross_sample", "spacers", "pfam", "sprot", "protein_fasta",
+                  # `nonviral_control` is the family-sort stage's BIAS control: non-viral
+                  # nucleotide sequence, which says what the two arms read on real
+                  # sequence for the wrong reason. It is a separate key and has no default
+                  # for the same reason every library fact has none. A shuffled null says
+                  # what a field reads on meaningless input and cannot say this, and
+                  # filling it with whatever was lying around would make the control's
+                  # answer a property of that choice. Left out, the stage records the arm
+                  # as not run with the reason, and the viral-role share then ships with
+                  # its direction (up) and no control.
+                  "nonviral_control",
+                  "spike_genomes"},
     "tools": {"diamond", "classify", "minimap2", "megahit"},
 }
 

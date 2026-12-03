@@ -234,6 +234,33 @@ R.add(Stage(
 ))
 
 R.add(Stage(
+    name="families",
+    in_driver=False,
+    why="Sort the contigs that assembled and could not be identified into resemblance "
+        "families. 'Unidentified' is one word over four findings - a named relative at "
+        "real distance, a curated family with no relative, a thing that resembles only "
+        "other contigs out of this water, and a thing that resembles nothing measured - "
+        "and a reader of their own water cannot act on any of them while they look the "
+        "same. Two arms because they reach different ORFs: pairwise reaches about half "
+        "and gives the name, and a profile places 83.5% of what pairwise misses because "
+        "it scores against a family's variation rather than against one member of it.",
+    script="family_sort.py",
+    needs=("contigs",),
+    outputs=(Output("family_sort_s{seed}.json", "families", section=REMAINDER,
+                    optional=True,
+                    absence_means="the remainder panel reports the unidentified pile as "
+                                  "a count, a depth and a distance to nothing, which is "
+                                  "what it did before this stage existed. It needs a "
+                                  "Pfam HMM library and the protein FASTA the viral "
+                                  "index was built from, which not every machine has "
+                                  "staged."),
+             Output("family_calls_s{seed}.tsv", "family_calls", optional=True,
+                    absence_means="there is no per-ORF call table to check a page number "
+                                  "against. It is written by the same stage as the "
+                                  "summary, so it is absent exactly where that is.")),
+))
+
+R.add(Stage(
     name="names",
     in_driver=False,
     why="Accession to organism name, read from the same protein FASTA the search index "
@@ -248,25 +275,43 @@ R.add(Stage(
                                   "which a run given only a .dmnd does not have."),),
 ))
 
-# ---------------------------------------------------------------- validation, not output
+# ------------------------------------------- the positive control, and what it is not
 #
 # Imo, 2026-11-23: "why would we, with unknown wastewater, have a genome with a distance
-# fixed before the run? by default we know nothing. we always know nothing." Both stages
-# below score a run against sequence whose distance was fixed before it. Both are real and
-# both are how this tool is known to work at all, and neither has an answer on water
-# nobody has deposited from, which is every sample production is for. So they are declared
-# as validation and are not in the default set, and no report section names their output.
+# fixed before the run? by default we know nothing. we always know nothing."
+#
+# That holds for `panel` below, which scores recovery against genomes somebody else
+# assembled out of the same water: no depositor, no panel, and most water has no
+# depositor. It does not hold for the ladder, and the difference is WHO FIXED THE
+# DISTANCE. The ladder takes a genome that is not from this water, walks it away from
+# itself at rates this run chooses, and spikes it into this library's own background.
+# Nothing about the sample is assumed. What it measures is this instrument's sensitivity
+# against this background, which is the quantity every sensitivity sentence in a run
+# otherwise asserts: without it, "survived subtraction" cannot be read as "would have
+# survived at 20% divergence". So it is in the default set, and the one property of its
+# genome that no reference set can carry - absence from the water in hand - is measured
+# per run by `spike_holdout.pick_genome` rather than written down.
 
 R.add(Stage(
     name="calibration",
-    why="The per-sample divergence ladder: a known positive at a chosen distance. The "
-        "only positive control the discriminating dataset has, since no depositor truth "
-        "panel exists for that water.",
+    why="The divergence ladder: a known genome walked away from itself and spiked into "
+        "this library's own background. The positive control, and the only thing that "
+        "turns a removal fraction into a sensitivity at a distance. Its genome is chosen "
+        "against this run's own assembly, because a resident genome is subtracted by the "
+        "sample's own contigs at every rung and reads as the tool working when it is the "
+        "sample working.",
     script="spike_holdout.py",
     needs=("cascade",),
-    validation=True,
+    # NO SECTION. The ladder is a control and not a panel of its own: a `section` here
+    # makes the page refuse to build without it, which is right for a section with no
+    # producer and wrong for this, since it would refuse every run directory produced
+    # before the stage was in the default set. The page reads the file where it has one
+    # and says so where it does not.
     outputs=(Output("calibration_ladder.json", "calibration"),),
 ))
+
+
+# ---------------------------------------------------------------- validation, not output
 
 R.add(Stage(
     name="panel",
@@ -290,7 +335,7 @@ R.add(Stage(
     # at each use, because `--stages report` to the driver is an argparse error.
     in_driver=False,
     needs=("intervals", "layers", "census", "strains", "ranking", "profile", "taxa",
-           "workup", "architecture", "names"),
+           "workup", "architecture", "names", "families"),
     outputs=(Output("report.html", "report", section=METHODS),
              Output("render_check.json", "render_check")),
 ))
@@ -325,6 +370,7 @@ REPORT_INPUTS = {
     "divergent_contig_workup_s*.json": "workup",
     "architecture_s*.json": "architecture",
     "subject_names.json": "names",
+    "family_sort_s*.json": "families",
 }
 
 #: Files the report reads that no stage writes. Empty since PLAN.md step 6.

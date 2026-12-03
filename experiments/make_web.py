@@ -113,8 +113,9 @@ def _best(row: dict, key: str):
     """The strongest protein hit on a row, whichever index found it.
 
     Reported with its E-value elsewhere and never without one: an identity quoted without
-    its E-value is the retracted claim this project is most careful about, because a 107 nt
-    query against a large database finds about 40 bases at about 88% by chance.
+    its E-value is the retracted claim this project is most careful about, because a short
+    nucleotide query against a large database finds a chance-level partial match: about 40
+    bases at about 88% identity, measured on SRR23973193's 107 nt reads.
     """
     best = None
     for k, v in row.items():
@@ -233,6 +234,36 @@ def _names_for(rundir: Path, subjects, table_rows) -> dict:
             if isinstance(v, dict) and v.get("subject"):
                 want.add(v["subject"])
     return {k: v for k, v in full.items() if k in want}
+
+
+def _trim_families(f, rows: int = 300):
+    """Keep the censuses and the family table whole; cap the per-ORF rows the page draws.
+
+    THE CENSUSES ARE NEVER TRIMMED, and that is the whole shape of this function. Every
+    number the panel reports - the placement shares at both operating points, the shuffled
+    arm, the non-viral arm, the grouping's collapse check - is a count over the ORFs
+    ASKED, and a trimmed census is a count over the ORFs that fitted in a page. That
+    substitution is the one that read a false-call rate of 0.707 where the answer was
+    0.097 on this exact material, so the rows are capped and the counts are not. The page
+    says how many of how many it is showing, and the whole table is a TSV in the run
+    directory.
+    """
+    if not f:
+        return None
+    out = {k: v for k, v in f.items() if k != "orfs"}
+    kept = (f.get("orfs") or [])[:rows]
+    out["orfs"] = [{k: r.get(k) for k in (
+        "orf", "contig", "start", "end", "strand", "aa_len", "partial",
+        "resemblance_family", "evidence", "placed", "role",
+        "family", "family_description", "family_bits_per_pos", "family_evalue",
+        "n_families_gathering", "n_families_evalue", "families",
+        "relative", "relative_title", "relative_role", "relative_evalue",
+        "relative_aln_aa", "relative_pident_aligned", "relative_pident_over_query",
+        "relative_significant")} for r in kept]
+    out["orfs_drawn"] = len(kept)
+    out["orfs_in_file"] = len(f.get("orfs") or [])
+    out["orfs_total"] = f.get("orfs_total")
+    return out
 
 
 def _trim_workup(w):
@@ -684,10 +715,12 @@ def search_table(piles: dict[str, list[dict]]) -> dict:
     residue at some floor is uninterpretable until the same floor is applied to material
     the cascade already identified. So the residue rows and the identified rows are
     carried together and filtered by the same predicate in the same pass, and a panel
-    draws both or neither. The shuffled arm is NOT here, because this run has no shuffled
-    search at read level - the composition fields have their shuffled null, the search
-    does not - and the page says that rather than drawing two arms as though they were
-    three.
+    THE THIRD ARM. The shuffled search null travels in the same file, tagged `set:
+    shuffled` by `residue_report.search_null`, and is filtered by this same predicate in
+    this same pass. It was absent for one reason only: the search ran over the residue and
+    over the subtracted reads and never over the shuffled copies, which were already being
+    built in the same loop for the composition fields. Where a run has no such rows the
+    panel draws two bars and says why, rather than drawing an arm it does not have.
 
     WHY PER MATE AND NOT PER PAIR. The two mates are not interchangeable: mate 2 carries a
     non-template prefix and is 14 nt shorter, which is 62 scorable 31-mers against 76, and
@@ -737,13 +770,19 @@ def bundle(rundir: Path, scatter_per_pile: int, table_rows: int, seed: int,
     if manifest is None:
         raise SystemExit(f"{rundir}/manifest.json is absent; this is not a hapax run "
                          f"directory")
-    piles: dict[str, list[dict]] = {"residue": [], "known": []}
+    # KEYED ON THE ROW'S OWN `set`, not on "residue or else known". A third arm arrived in
+    # this file - the shuffled search null - and under the old two-way test every one of
+    # its rows was filed as already-identified material, which would have moved the
+    # control into the comparator.
+    piles: dict[str, list[dict]] = {"residue": [], "known": [], "shuffled": []}
     for r in run_rows.jsonl(rundir, "reads.jsonl") or []:
-        piles.setdefault("residue" if r.get("set", "residue") == "residue"
-                         else "known", []).append(r)
+        piles.setdefault(r.get("set", "residue"), []).append(r)
 
     scatter = {}
-    for pile, rows in piles.items():
+    # The scatter and the sampled table are the per-read FIELD views, and the shuffled arm
+    # carries the search fields only, so it is not drawn there: a pile of rows with every
+    # axis absent would plot as a column on zero.
+    for pile, rows in {k: piles[k] for k in ("residue", "known")}.items():
         take = rows if len(rows) <= scatter_per_pile else rng.sample(rows,
                                                                     scatter_per_pile)
         scatter[pile] = {"n_drawn": len(take), "n_total": len(rows),
@@ -815,6 +854,10 @@ def bundle(rundir: Path, scatter_per_pile: int, table_rows: int, seed: int,
         # Only the accessions the page can actually show. The full map is 14,743 records
         # and two megabytes of page nobody reads; the strains panel and the sampled read
         # table between them name a few hundred.
+        # The resemblance families of the unidentified pile. Absent is a legitimate state:
+        # the remainder panel then reports that pile as a count, a depth and a distance to
+        # nothing, which is what it did before this stage existed.
+        "families": _trim_families(_one(rundir, "family_sort_s*.json")),
         "names": _names_for(rundir, strains_subjects, table),
         "significant_evalue": SIGNIFICANT_EVALUE,
         "ranking": _trim_ranking(load(rundir / "ranking.json"), seed),
@@ -2826,8 +2869,9 @@ function tierCanName(name) { return tierKind(name) === 'names'; }
   }
   /* THE STAGE'S BIAS STATEMENT, WITH THIS RUN'S MATE LENGTHS BESIDE IT. The linkage
      stage wrote its mate asymmetry clause with one library's post-trim lengths in it -
-     "mate 2 is 93 nt against mate 1's 107" - and every library's output carried the
-     string, so a 2x151 library was told its own mates were 93 and 107 nt. The stage now
+     "mate 2 is 93 nt against mate 1's 107", which are SRR23973193's - and every
+     library's output carried the string, so a 2x151 library was told its own mates were
+     93 and 107 nt. The stage now
      measures them, and the page states the run's own lengths here as well, because a run
      produced before that fix would otherwise keep printing the sentence unchallenged. */
   const lens = ((D.page || {}).measured || {}).read_length;
@@ -2916,12 +2960,28 @@ function tierCanName(name) { return tierKind(name) === 'names'; }
     const st = state[k];
     const txt = typeof st === 'string' ? st : (st && st.state) || 'not recorded';
     const tr = el('tr');
+    /* FOUR KEY SHAPES PER ARM, AND A FIFTH THAT IS A STATED ABSENCE. A composition field
+       writes its arms as `shuffled_null` and `subtracted_reads`; a search field writes
+       `shuffled_null_any_hit_frac` and `subtracted_reads_any_hit_frac`. Reading only the
+       search shape in the third column printed "not measured" over every composition
+       field's known-positive arm, and reading only the composition shape in the second
+       printed a dash over every search field's null. A field that cannot have a null says
+       so in `shuffled_null_absent_because`, which is a different cell from a dash: a dash
+       is this table's word for not measured. */
+    const nullCell = v.shuffled_null_absent_because
+      ? '<span class="dim" style="white-space:normal;text-align:left">no null: ' +
+        esc(v.shuffled_null_absent_because.replace(/^no null exists for this field: /, '')) +
+        '</span>'
+      : (v.shuffled_null_any_hit_frac != null ? pct(v.shuffled_null_any_hit_frac)
+        : mean(v.shuffled_null));
+    const knownCell = v.subtracted_reads != null ? mean(v.subtracted_reads)
+      : (v.subtracted_reads_any_hit_frac != null ? pct(v.subtracted_reads_any_hit_frac)
+        : (v.subtracted_reads_bitscore ? num(v.subtracted_reads_bitscore.mean, 2)
+          : '<span class="absent">not measured</span>'));
     tr.innerHTML = '<td>' + esc(k) + '</td><td class="mono">' +
       mean(v.residue != null ? v.residue : v) +
-      '</td><td class="mono">' + mean(v.shuffled_null) + '</td><td class="mono">' +
-      (v.subtracted_reads_any_hit_frac != null ? pct(v.subtracted_reads_any_hit_frac)
-        : (v.subtracted_reads_bitscore ? num(v.subtracted_reads_bitscore.mean, 2)
-          : '<span class="absent">not measured</span>')) +
+      '</td><td class="mono" style="max-width:34ch">' + nullCell +
+      '</td><td class="mono">' + knownCell +
       '</td><td class="' + (/cannot/.test(txt) ? 'absent' : 'dim') +
       '" style="white-space:normal;text-align:left;max-width:30ch">' + esc(txt) + '</td>';
     body.append(tr);
@@ -2938,6 +2998,22 @@ function tierCanName(name) { return tierKind(name) === 'names'; }
       'That is why a read-level chimaera call is not made on this page.'));
   }
   p.append(el('p', 'note', esc((D.run || {}).known_positive_note || '')));
+  // The two nulls are different draws and are named here rather than left to be read as
+  // one column. A composition field is calibrated against a mononucleotide shuffle, which
+  // is the null for "is this field just base composition"; a search field is calibrated
+  // against a dinucleotide shuffle, which keeps composition and destroys codon structure
+  // and is the harder null of the two. Reading one row against the other would compare
+  // two nulls drawn by different shuffles.
+  const sn = F.search_null_census;
+  if (sn) {
+    p.append(el('p', 'note', 'The null column is a mononucleotide shuffle for the ' +
+      'composition fields and a dinucleotide shuffle for the two search fields, which ' +
+      'keeps base and dinucleotide composition and destroys codon structure. Of ' +
+      sn.offered_pairs + ' pairs offered to it, ' + sn.shuffled_pairs +
+      ' were shuffled and ' + sn.dropped_pairs + ' dropped: a shuffle that hands back ' +
+      'its input is real sequence wearing the label of a null, so those are counted ' +
+      'and excluded rather than passed through.'));
+  }
   app.append(p);
 })();
 
@@ -3599,8 +3675,9 @@ function tierCanName(name) { return tierKind(name) === 'names'; }
   const p = panel('Per-read residue table, un-thresholded',
     'One row per surviving pair, un-thresholded. The closest relative is printed with its ' +
     'E-value every time: an identity without one is the claim this project has already had ' +
-    'to withdraw, because a 107 nt query against a large database finds about 40 bases at ' +
-    'about 88% by chance.');
+    'to withdraw, because a short nucleotide query against a large database finds a ' +
+    'chance-level partial match: about 40 bases at about 88% identity, measured on ' +
+    'SRR23973193\\'s 107 nt reads.');
   if (!T || !T.rows.length) { p.append(el('div', 'absent', 'no rows in this run'));
     app.append(p); return; }
   const ctl = el('div', 'controls');
@@ -4682,6 +4759,55 @@ function tierCanName(name) { return tierKind(name) === 'names'; }
     p.append(lg);
   })();
 
+  /* WHAT THE UNIDENTIFIED PILE RESEMBLES, one line, here, where its share is quoted.
+     The band above says a fraction of the library assembled and nothing could name it,
+     which is where a reader stops. It is one word over four findings, and the sort is in
+     its own Detail panel; this line says which of the four and how many, or says the
+     stage did not run and what that costs. Both operating points, because the gathering
+     cutoff and the E-value floor are not close together. */
+  (function () {
+    const F = D.families;
+    const line = el('div', 'callout');
+    if (!F) {
+      line.innerHTML = '<b>That pile is not sorted on this page.</b> The family sort ' +
+        'did not run, so the contigs that assembled and could not be identified are ' +
+        'reported here as a share and a depth and nothing else. It needs a Pfam HMM ' +
+        'library and the protein FASTA the viral index was built from.';
+      p.append(line); return;
+    }
+    const c = F.census || {}, ev = c.evidence || {};
+    const asked = c.orfs_asked || 0;
+    const sh = (n) => asked ? pct(n / asked) : '-';
+    /* NO GENE TO SORT IS A MEASUREMENT AND NOT AN ABSENCE. A pile of short contigs can
+       carry no open reading frame long enough to score at the stage's residue floor, and
+       printing "- of the 0 genes resemble something" would read as a broken panel. The
+       floor is an operating point, so it is named: the reader can see that the answer is
+       about the length of these contigs and not about what is in them. */
+    if (!asked) {
+      const fl = ((F.parameters || {}).min_aa);
+      line.innerHTML = '<b>No gene on that pile was long enough to sort.</b>' +
+        cite('families') + ' The sort ran and found no open reading frame of ' +
+        (fl == null ? 'the configured minimum' : fl + ' residues') + ' or more on the ' +
+        (((F.parameters || {}).contigs_scored) || 0).toLocaleString() + ' contigs it was ' +
+        'given, which is a fact about their length rather than about what is on them.';
+      p.append(line); return;
+    }
+    line.innerHTML = '<b>' + sh(c.placed) + ' of the ' + (asked).toLocaleString() +
+      ' genes on that pile resemble something.</b>' + cite('families') +
+      ' ' + (ev.both || 0).toLocaleString() + ' have both a named relative and a ' +
+      'curated family, ' + (ev.pairwise || 0).toLocaleString() + ' a relative only, ' +
+      (ev.profile || 0).toLocaleString() + ' a family only, and ' +
+      ((ev.orf_group || 0)).toLocaleString() + ' resemble only other contigs out of ' +
+      'this water. ' + (c.unplaced || 0).toLocaleString() + ' resemble nothing ' +
+      'measured here.' +
+      '<div class="dim">Family placement is ' + pct(c.profile_share_at_gathering) +
+      ' at Pfam&rsquo;s own gathering cutoff and ' + pct(c.profile_share_at_evalue) +
+      ' at the E-value floor: the operating point, not the pile, is most of that ' +
+      'difference. Resembling something is not being named, and neither is novelty.' +
+      '</div>';
+    p.append(line);
+  })();
+
   const note = el('div', 'callout');
   /* The two sentences that remain are about what a SEARCH can establish, which is a
      property of the method and holds on every sample. The three that were here with them
@@ -4695,6 +4821,222 @@ function tierCanName(name) { return tierKind(name) === 'names'; }
     'is already known. It cannot establish novelty, because any search-derived score ' +
     'tracks distance to the database.' + cite('residue');
   p.append(note);
+  app.append(p);
+})();
+
+// ---------- detail: the resemblance families of the unidentified pile
+/* NOT on the front page, and the reason is the same one that keeps the tier
+   reconciliation off it: the front page answers what this water is, and this answers how
+   the pile that could not be named was sorted. It is here because "unidentified" is one
+   word over four findings and a reader who wants to act on one of them needs to see
+   which, with the evidence beside it.
+
+   THE CONTROL TABLE IS FIRST AND THE CALLS ARE SECOND. Every number in the call table is
+   a search result on material selected for being hard to identify by search, so the
+   question a reader has to be able to answer before reading a single call is what the
+   same path does on noise and on real sequence that is not viral. Putting the calls
+   first and the controls in a closed details element would be the layout this repo has
+   had to withdraw claims over: read the control first, because the tell in all three
+   measurements that were publishable-looking and wrong was the control moving with the
+   test. */
+(function () {
+  const F = D.families;
+  const p = panel('Resemblance families among the unidentified contigs',
+    'The contigs that assembled and could not be identified, sorted by what each gene ' +
+    'resembles: a named relative, a curated family, other contigs out of this water, or ' +
+    'nothing measured here. Both arms are searches, so nothing here is a novelty score.' +
+    cite('families'));
+  if (!F) {
+    p.append(el('div', 'absent', 'family_sort_s*.json absent: the stage needs a Pfam ' +
+      'HMM library and the protein FASTA the viral index was built from. Without it the ' +
+      'remainder panel reports this pile as a count, a depth and a distance to nothing.'));
+    app.append(p); return;
+  }
+  const arms = F.arms || {}, c = F.census || {};
+
+  // What each arm reached, which is the cascade's own case for having two of them.
+  (function () {
+    const miss = c.pairwise_misses || 0;
+    const h = el('div', 'verdict');
+    h.innerHTML = '<div class="vmain">The named arm reaches ' +
+      pct(c.pairwise_share) + ' of these genes; the profile places ' +
+      pct(c.rescue_share) + ' of the ' + miss.toLocaleString() + ' it does not.' +
+      '</div><div class="vsub">Two arms because they reach different genes. The ' +
+      'pairwise arm is the only one that returns a name and an identity to it; the ' +
+      'profile arm scores against a family&rsquo;s own variation rather than against one ' +
+      'member of it, which is why it still reads something where pairwise is at ' +
+      'background. Read at the ' + esc(c.reported_operating_point || '?') +
+      ' operating point; the other one is in the table below.</div>';
+    p.append(h);
+  })();
+
+  /* THE CONTROL TABLE. One row per arm, the identical path, so a column that reads the
+     same on the real arm and on the shuffled one is a column that measures nothing. The
+     viral-role column is the one the non-viral arm exists for: Pfam is a cellular
+     resource, so a bacterial gene carrying a helicase domain is a correct call and not a
+     false one, and the quantity that can be false is a claim about a virus particle. */
+  (function () {
+    const sc = el('div', 'scroll');
+    const tb = el('table');
+    tb.innerHTML = '<thead><tr><th>arm</th><th>what it says</th><th>genes</th>' +
+      '<th>named relative</th><th>family, gathering</th><th>family, E-value</th>' +
+      '<th>viral role</th><th>mutual groups</th></tr></thead>';
+    const body = el('tbody');
+    const WHAT = {
+      real: 'the pile itself',
+      shuffled: 'the path on sequence carrying no information',
+      nonviral: 'the path on real sequence for the wrong reason',
+    };
+    ['real', 'shuffled', 'nonviral'].forEach(k => {
+      const a = arms[k];
+      const tr = el('tr');
+      if (!a || a.not_run) {
+        tr.innerHTML = '<td>' + esc(k) + '</td><td class="dim" style="white-space:normal;'
+          + 'text-align:left;max-width:40ch">' + esc(WHAT[k]) + '</td>' +
+          '<td colspan="6" class="absent" style="white-space:normal;text-align:left">' +
+          esc((a && a.not_run) || 'not in this run') + '</td>';
+        body.append(tr); return;
+      }
+      const ac = a.census || {}, g = a.groups || {};
+      tr.innerHTML = '<td>' + esc(k) + '</td><td class="dim" style="white-space:normal;' +
+        'text-align:left;max-width:40ch">' + esc(WHAT[k]) + '</td>' +
+        '<td class="mono">' + (ac.orfs_asked || 0).toLocaleString() + '</td>' +
+        '<td class="mono">' + pct(ac.pairwise_share) + '</td>' +
+        '<td class="mono">' + pct(ac.profile_share_at_gathering) + '</td>' +
+        '<td class="mono">' + pct(ac.profile_share_at_evalue) + '</td>' +
+        '<td class="mono">' + pct(ac.viral_role_share) + '</td>' +
+        '<td class="mono">' + (g.n_groups == null ? '-' : g.n_groups) + '</td>';
+      body.append(tr);
+    });
+    tb.append(body); sc.append(tb); p.append(sc);
+    /* THE GROUPING HAS THREE STATES AND THEY MUST NOT READ ALIKE: it did not run, it
+       ran and nothing grouped, or it ran and something did. The one sentence that
+       covered all three printed "0 groups over 0 of the 5 genes, largest group 0 genes
+       (- of the grouped ones)", which is the shape of a broken panel and was in fact a
+       true and ordinary answer. Nothing grouping is the expected result on a small pile:
+       it says no two of those genes reached each other. */
+    const g = (arms.real || {}).groups || {};
+    const offered = (g.orfs_offered || 0).toLocaleString();
+    let gline;
+    if (g.not_run) {
+      gline = 'Mutual grouping did not run on the ' + offered + ' genes no reference ' +
+        'placed: ' + g.not_run;
+    } else if (!g.n_groups) {
+      gline = 'Mutual grouping: no two of the ' + offered + ' genes no reference placed ' +
+        'reached each other at the grouping threshold, so none of them is the same ' +
+        'unknown thing as another. That is a measurement, not an absence.';
+    } else {
+      gline = 'Mutual grouping: ' + g.n_groups + ' groups over ' +
+        (g.orfs_in_a_group || 0).toLocaleString() + ' of the ' + offered +
+        ' genes no reference placed, largest group ' + (g.largest_group || 0) +
+        ' genes (' + (g.largest_group_share_of_grouped == null ? 'share not reported' :
+          (100 * g.largest_group_share_of_grouped).toFixed(1) + '% of the grouped ones') +
+        '). ' + (g.collapse_reading || '');
+    }
+    p.append(el('p', 'rule', esc(gline)));
+  })();
+
+  // The families themselves, largest first. `kind` is which arm named the family, which
+  // is the difference between "this is a Pfam family" and "this is whatever the nearest
+  // relative was called".
+  (function () {
+    const fams = (F.families || []).slice(0, 60);
+    if (!fams.length) {
+      p.append(el('div', 'absent', 'the sort produced no families, which is a ' +
+        'measurement and not an absence: every gene asked is in the call table below ' +
+        'with nothing found.'));
+      return;
+    }
+    const sc = el('div', 'scroll');
+    const tb = el('table');
+    tb.innerHTML = '<thead><tr><th>resemblance family</th><th>by</th><th>genes</th>' +
+      '<th>contigs</th><th>role</th><th>what it is</th></tr></thead>';
+    const body = el('tbody');
+    const KIND = {pfam: 'a curated family', relative: 'the nearest relative',
+                  group: 'other contigs here', unplaced: 'nothing'};
+    fams.forEach(f => {
+      const roles = Object.keys(f.roles || {}).sort(
+        (a, b) => f.roles[b] - f.roles[a]).slice(0, 2).join(', ');
+      const tr = el('tr');
+      tr.innerHTML = '<td class="mono">' + esc(f.resemblance_family) + '</td><td>' +
+        esc(KIND[f.kind] || f.kind) + '</td><td class="mono">' + f.orfs +
+        '</td><td class="mono">' + f.contigs + '</td><td>' + esc(roles) +
+        '</td><td class="dim" style="white-space:normal;text-align:left;max-width:40ch">' +
+        esc(f.description || '') + '</td>';
+      body.append(tr);
+    });
+    tb.append(body); sc.append(tb); p.append(sc);
+    if ((F.families || []).length > fams.length) {
+      p.append(el('p', 'note', 'Showing the ' + fams.length + ' largest of ' +
+        (F.families || []).length + ' families. The whole set is in the run directory.'));
+    }
+  })();
+
+  /* THE PER-ORF CALL TABLE. A row per gene with both identities named, because the
+     aligned-span identity is what every search reports and is not a distance: two
+     proteins sharing one conserved motif align over that motif and read 100% there. The
+     graded family list is here too, since more than one family is hit routinely and a
+     single call would lose that - two families of one clan on one gene is the curators'
+     own statement that they are related below the identity floor, which is the regime
+     this whole pile sits in. */
+  (function () {
+    const rows = F.orfs || [];
+    const d = el('details');
+    d.append(el('summary', null, 'the per-gene call table, ' + rows.length +
+      ' of ' + (F.orfs_total || rows.length) + ' rows'));
+    const sc = el('div', 'scroll');
+    const tb = el('table');
+    tb.innerHTML = '<thead><tr><th>gene</th><th>aa</th><th>resemblance family</th>' +
+      '<th>by</th><th>role</th><th>families hit</th><th>nearest relative</th>' +
+      '<th>identity, aligned</th><th>identity, over gene</th></tr></thead>';
+    const body = el('tbody');
+    rows.forEach(r => {
+      const grad = (r.families || []).map(x => x.family + ' ' + x.bits_per_pos).join(', ');
+      const tr = el('tr');
+      tr.innerHTML = '<td class="mono">' + esc(r.orf) + '</td>' +
+        '<td class="mono">' + (r.aa_len == null ? '-' : r.aa_len) + '</td>' +
+        '<td class="mono">' + esc(r.resemblance_family || 'unplaced') + '</td>' +
+        '<td>' + esc(r.evidence || '-') + '</td>' +
+        // esc() AROUND THE FALLBACK PRINTED ITS OWN MARKUP AS TEXT, which is what a
+        // reader saw: the literal string <span class="dim">not called</span> in the role
+        // column of every gene whose family name carries no role. The value is escaped
+        // and the fallback is markup, so they cannot share one expression.
+        '<td>' + (r.role ? esc(r.role) : '<span class="dim">not called</span>') + '</td>' +
+        '<td class="dim mono" title="' + esc(grad) + '">' +
+        (r.n_families_gathering == null ? '-' : r.n_families_gathering) + ' / ' +
+        (r.n_families_evalue == null ? '-' : r.n_families_evalue) + '</td>' +
+        '<td class="dim" style="white-space:normal;text-align:left;max-width:30ch">' +
+        esc(r.relative_title || r.relative || '') + '</td>' +
+        '<td class="mono">' + (r.relative_pident_aligned == null ? '-' :
+          r.relative_pident_aligned + '%') + '</td>' +
+        '<td class="mono">' + (r.relative_pident_over_query == null ? '-' :
+          r.relative_pident_over_query + '%') + '</td>';
+      body.append(tr);
+    });
+    tb.append(body); sc.append(tb); d.append(sc);
+    d.append(el('p', 'note', esc('"families hit" is how many families the gene hit at ' +
+      'the gathering cutoff and at the E-value floor, in that order; hover for the ' +
+      'graded list with bits per model position. The whole table, every gene asked, is ' +
+      ((F.table || {}).path || 'the run directory family call table') + '.')));
+    p.append(d);
+  })();
+
+  // The bias block, from the stage's own output rather than written here, so a claim
+  // about what these numbers lean towards is wrong in exactly one place.
+  (function () {
+    const b = F.bias || {};
+    const keys = Object.keys(b);
+    if (!keys.length) return;
+    const d = el('details');
+    d.append(el('summary', null, 'which way each of these numbers leans, and the ' +
+      'control that removes it'));
+    const ul = el('ul', 'note');
+    keys.forEach(k => {
+      ul.append(el('li', null, '<b>' + esc(k.replace(/_/g, ' ')) + '.</b> ' + esc(b[k])));
+    });
+    d.append(ul); p.append(d);
+  })();
+
   app.append(p);
 })();
 
@@ -4825,15 +5167,27 @@ function tierCanName(name) { return tierKind(name) === 'names'; }
   const fig = el('div'); p.append(fig);
   const foot = el('div', 'note'); p.append(foot);
   p.append(settingLine(IDS));
-  p.append(nullLine(IDS, {
-    shipped: 'absent at every setting, including this one: this run has no shuffled ' +
-      'search at read level. The composition fields carry their shuffled null; the ' +
-      'search does not, and a panel that drew one anyway would be inventing it.',
-    moved: 'absent at every setting, this one included, for the same reason: there is ' +
-      'no shuffled search arm at read level in this run.'}));
+  const HAS_NULL = (SR.piles.shuffled || []).length;
+  p.append(nullLine(IDS, HAS_NULL ? {
+    shipped: 'the third bar: the same index, the same floor and the same pass over ' +
+      'dinucleotide-shuffled copies of these same reads, which keeps base and ' +
+      'dinucleotide composition and destroys codon structure and gene order. A ' +
+      'dinucleotide shuffle rather than the mononucleotide one the composition fields ' +
+      'use, because the mononucleotide shuffle inflates stop density and makes the ' +
+      'null easier to beat.',
+    moved: 'the third bar, re-filtered at your setting with the other two in the same ' +
+      'pass.'} : {
+    shipped: 'absent at every setting, including this one: no pair in this run survived ' +
+      'the shuffle, so the search null has no queries.',
+    moved: 'absent at every setting, this one included, for the same reason.'}));
 
-  const ARMS = [['residue', 'the residue', 'var(--residual)'],
-                ['known', 'already identified', 'var(--identified)']];
+  // `--residual` is not a variable this page defines, which made the residue bar of
+  // this one figure render with an invalid fill while the other eighteen uses of
+  // `--residue` were right.
+  const ARMS = [['residue', 'the residue', 'var(--residue)'],
+                ['known', 'already identified', 'var(--identified)'],
+                ['shuffled', 'dinucleotide-shuffled null', 'var(--null)']]
+    .filter(a => (SR.piles[a[0]] || []).length);
   function rate(rows, e, unit) {
     let hit = 0, n = 0;
     rows.forEach(r => {
@@ -4875,14 +5229,18 @@ function tierCanName(name) { return tierKind(name) === 'names'; }
     const d = out.residue, k = out.known;
     const pts = (d.frac != null && k.frac != null)
       ? (100 * (k.frac - d.frac)).toFixed(2) : null;
+    const nl = out.shuffled;
     foot.innerHTML = '<b>How to read it.</b> The gap, not either bar: at this floor the ' +
       'identified arm is ' + (pts == null ? 'not comparable' : pts +
       ' points above the residue') + '. Both arms are the same run, the same floor and ' +
       'the same pass, which is the only way either number means anything. ' +
+      (nl ? 'The shuffled arm reads ' + pct(nl.frac) + ' at this floor, which is where ' +
+        'chance alignments sit on reads of this length against this index. ' : '') +
       '<b>The floor is the measurement.</b> Dropping it admits chance alignments - a ' +
-      '107 nt query against a large protein database finds about 34 amino acids at ' +
-      'chance - and those are drawn from whatever the database holds most of, so a ' +
-      'loose floor shows the database rather than the water.' +
+      'short query against a large protein database finds about 34 amino acids at ' +
+      'chance, measured on SRR23973193\\'s 107 nt reads - and those are drawn from ' +
+      'whatever the database holds most of, so a loose floor shows the database rather ' +
+      'than the water.' +
       (ctlMoved('search_unit') ? ' <span class="relabel">Counted per mate at your ' +
         'setting, per pair as shipped: every percentage of this library elsewhere on ' +
         'the page is of pairs.</span>' : '');
