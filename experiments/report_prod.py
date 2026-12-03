@@ -294,6 +294,21 @@ def main() -> int:
     if cid:
         w("## The contig split (identification, never assembly)")
         w("")
+        # WHICH INDEXES DEFINED THIS PILE. One word in this field is the whole of
+        # results/redefine_pile/: a run declared two protein indexes, the stage was handed
+        # one, and half the contigs in the pile tiers 2 and 3 are about were identifiable
+        # by the index nobody opened. The stage records what it actually searched, so the
+        # tables print it beside the split rather than leaving a reader to open the JSON.
+        op = cid.get("operating_point") or {}
+        dbs = op.get("protein_dbs")
+        if dbs is not None:
+            w(f"Indexes that defined this split: Kraken2 `{op.get('kraken2_db', '-')}` at "
+              f"confidence {op.get('kraken2_confidence', '-')}, protein "
+              f"`{'`, `'.join(dbs)}` at bitscore {op.get('diamond_bitscore', '-')}. "
+              f"A protein index the run declared and this stage was not handed leaves "
+              f"identifiable contigs in the unidentified pile; the size of that error is "
+              f"measured in `results/redefine_pile/`.")
+            w("")
         w("| field | value |")
         w("|---|---|")
         for k, v in cid.items():

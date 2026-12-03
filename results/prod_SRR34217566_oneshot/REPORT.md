@@ -95,6 +95,24 @@ the ladder, and the trim now resolves through the registry. The numbers agreeing
 is the second reproduction this repo can claim, and the first that crosses a refactor of the
 driver.
 
+## The contig split in this pass saw one protein index
+
+`run_s*/contig_identification.json` records `protein_dbs: ["viral"]` and `index_bytes` for
+`viral` alone, from a run whose configuration declared the viral release and Swiss-Prot. PR #69
+fixed the cause, in `src/hapax/prepare.py` and `experiments/classify_contigs.py`, and merged to
+main after this pass had started, so the pass ran without it. The contig-level numbers in
+`TABLES.md` (`identified_frac` 0.4590, the 24,442-contig unidentified pile and anything derived
+from it) therefore undercount identification and inflate the pile;
+[`../redefine_pile/`](../redefine_pile/REPORT.md) measures the size of that error on this same
+assembly, and 52.99% of the pile is identifiable by the index that was not handed over.
+
+The read-level cascade and the ladder are unaffected: both received the declared pair, and
+`removed_by_tier` in each seed carries `prot_viral` and `prot_sprot` separately. So the
+reproduction above, the ladder rungs and the field calibration stand as written, while the
+contig split is a figure from a known-defective operating point and is read that way until a
+pass after PR #69 replaces it. The generated tables now print the indexes the stage recorded
+beside the split, so a reader does not have to open the JSON to see which they were.
+
 ## What the ladder measures
 
 Three genomes out of the RefSeq viral release, one record per organism, each cut into windows
