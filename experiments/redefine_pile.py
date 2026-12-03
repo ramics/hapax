@@ -157,6 +157,12 @@ def main() -> None:
     ap.add_argument("--work", type=Path, default=ROOT / "work/redefine_pile")
     ap.add_argument("--out", type=Path, default=ROOT / "results/redefine_pile")
     ap.add_argument("--tag", default="s1")
+    ap.add_argument("--identification", type=Path,
+                    default=ROOT / "results/prod_SRR34217566/run_s1/"
+                                   "contig_identification.json",
+                    help="the committed identification census, read so that the one "
+                         "headline this re-derivation DOES move at contig level can be "
+                         "restated rather than left for a reader to divide out")
     ap.add_argument("--no-shuffle", action="store_true",
                     help="skip the shuffled arm. For a smoke run only: a committed number "
                          "from this script ships with its null")
@@ -270,6 +276,31 @@ def main() -> None:
             c[entry.split("_")[0]] += 1
         return c.most_common(40)
 
+    # The one production headline this re-derivation moves arithmetically. Everything
+    # else downstream of the pile -- the tier-2 census, the blind-spot, ranking and
+    # public-health stages -- is computed inside a production run and is NOT restated
+    # here; see results/PROVENANCE.md debt 7 for what is still owed.
+    restated: dict = {"state": "not read", "why": "--identification was not given"}
+    if args.identification and args.identification.exists():
+        committed = json.loads(args.identification.read_text())
+        n_all, b_all = committed["contigs"], committed["bases"]
+        n_id = round(committed["identified_frac"] * n_all)
+        b_id = round(committed["identified_bases_frac"] * b_all)
+        restated = {
+            "source": str(args.identification),
+            "assembly_contigs": n_all, "assembly_bases": b_all,
+            "identified_frac_committed": committed["identified_frac"],
+            "identified_frac_with_both_indexes": (n_id + len(newly)) / n_all,
+            "identified_bases_frac_committed": committed["identified_bases_frac"],
+            "identified_bases_frac_with_both_indexes": (
+                b_id + sum(lens[n] for n in newly)) / b_all,
+            "unidentified_frac_committed": 1 - committed["identified_frac"],
+            "unidentified_frac_with_both_indexes": 1 - (n_id + len(newly)) / n_all,
+            "what_this_is_not": ("the read-level cascade's removal fraction, which is a "
+                                 "different instrument over reads and cannot be derived "
+                                 "from contigs"),
+        }
+
     result = {
         "question": ("how much of the unidentified pile is identifiable by the protein "
                      "indexes the production run declared and did not consult"),
@@ -306,6 +337,7 @@ def main() -> None:
                        "defined_against": [d.stem for d in args.dmnd] + ["viral"]},
         "per_index": per_index,
         "shuffled_arm": shuffled_report,
+        "identified_frac_restated": restated,
         "length_floor_1000nt": {
             "why": ("results/family_sort/ scores the pile's contigs of at least 1,000 nt, "
                     "so the before/after that matters to that result is this one"),

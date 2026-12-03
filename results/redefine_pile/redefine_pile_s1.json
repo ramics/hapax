@@ -278,6 +278,18 @@
       }
     }
   },
+  "identified_frac_restated": {
+    "source": "/home/user/hapax/results/prod_SRR34217566/run_s1/contig_identification.json",
+    "assembly_contigs": 45180,
+    "assembly_bases": 25843777,
+    "identified_frac_committed": 0.4590084108012395,
+    "identified_frac_with_both_indexes": 0.7456617972554227,
+    "identified_bases_frac_committed": 0.5007857404124791,
+    "identified_bases_frac_with_both_indexes": 0.7875394916153317,
+    "unidentified_frac_committed": 0.5409915891987604,
+    "unidentified_frac_with_both_indexes": 0.2543382027445773,
+    "what_this_is_not": "the read-level cascade's removal fraction, which is a different instrument over reads and cannot be derived from contigs"
+  },
   "length_floor_1000nt": {
     "why": "results/family_sort/ scores the pile's contigs of at least 1,000 nt, so the before/after that matters to that result is this one",
     "before": 1597,
@@ -305,8 +317,8 @@
     }
   ],
   "timings_seconds": {
-    "diamond_sprot": 133.30442943100002,
-    "shuffle": 7.258853509000005,
-    "diamond_sprot_shuffled": 110.12551931600001
+    "diamond_sprot": 149.4983420200001,
+    "shuffle": 7.720256781999979,
+    "diamond_sprot_shuffled": 116.12095001599982
   }
 }

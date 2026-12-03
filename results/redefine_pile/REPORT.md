@@ -49,6 +49,17 @@ names say what it was — `FLA` 100, `NIFJ` 76, `ATPA`/`ATPB` 76/73, then `RL10`
 `RS1`, `EFG`, `RL2`, `RPOB`: flagellin, pyruvate-ferredoxin oxidoreductase, ATP synthase,
 ribosomal proteins, RNA polymerase. Bacterial housekeeping, named at face value.
 
+**The one production headline this moves arithmetically.** Contig identification was
+reported as `identified_frac` 0.4590 and `identified_bases_frac` 0.5008. With both declared
+indexes it is **0.7457 of contigs and 0.7875 of bases** — so the assembly this tool called
+"45.90% identifiable" is 74.57% identifiable by the indexes it was handed, and the
+unidentified fraction falls from 54.10% to **25.43%**. This is a contig-level figure and is
+*not* the read-level cascade's removal fraction (94.10% on this library), which is a
+different instrument over reads and cannot be derived from contigs. Everything else
+downstream of the pile — the tier-2 census, the blind-spot, ranking and public-health
+stages — is computed inside a production run and is not restated here; `PROVENANCE.md`
+debt 7 lists what is still owed.
+
 **No re-run of the nucleotide tiers was needed and none would change this.**
 Identification is a union over routes, so adding an index can only move contigs *out* of
 the pile; the committed pile already carries Kraken2's and SILVA's verdicts per contig in
@@ -128,6 +139,9 @@ which what little a search can name is a slightly larger fraction.
   resource, so a bacterial genome fragment matching it is correct behaviour and no shuffle
   removes that. The shuffled arm says what the search reads on no information; what the
   real arm reads is what tier 1 exists to subtract.
+- **Run twice, byte-identical on the pile.** The first pass and the pass that added the
+  restated fraction above both give 24,442 → 11,491 with 12,951 identified, which is the
+  determinism the single seed rests on rather than an assertion of it.
 - **One seed, and the convention's reason does not apply.** The input is a fixed committed
   assembly and the search is deterministic; the only stochastic step is the shuffled arm,
   whose figure at the operating point is 0 of 24,442. A five-seed spread here would be five
