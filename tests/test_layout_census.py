@@ -65,3 +65,28 @@ def test_the_product_class_comes_from_the_registry():
     assert by_path["experiments/make_web.py"]["class"] == "product"
     # provenance.py is imported by a stage rather than started, and must not read as dead.
     assert by_path["experiments/provenance.py"]["class"] in ("product", "package")
+
+
+def test_the_census_does_not_read_its_own_output():
+    """The control has to be able to fail.
+
+    `LAYOUT.tsv` carries one row per script, so a census whose corpus includes it finds
+    every file referenced and can never report an orphan again. That is how this test
+    first passed locally, where the output was not yet committed, and failed the moment CI
+    ran it with the file in the tree. The check is therefore on the property and not on
+    the exclusion list: the files nobody calls must still read as uncalled with the
+    committed census output sitting beside them.
+    """
+    sys.path.insert(0, str(ROOT / "experiments"))
+    import layout_census
+
+    assert (ROOT / "experiments/LAYOUT.tsv").exists(), (
+        "this test is vacuous without the committed census output"
+    )
+    rows = {r["path"]: r for r in layout_census.classify(layout_census.tracked())}
+    for name in layout_census.UNREFERENCED:
+        row = rows[f"experiments/{name}"]
+        assert row["referenced_by"] == 0, (
+            f"{name} reads as referenced by {row['referenced_by']} files; if LAYOUT.tsv or "
+            "the page is back in the corpus, every orphan will hide"
+        )

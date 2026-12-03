@@ -1,6 +1,6 @@
 # What is in `experiments/`, and which of it may be touched
 
-Imo, 2026-12-03: the repo should look like a product. From outside, `experiments/` is 181
+Imo, 2026-12-03: the repo should look like a product. From outside, `experiments/` is 182
 scripts that all look alike. They are not alike: three different things are mixed in there
 and they have opposite handling rules. This page says which is which, and the census that
 derives it is `experiments/layout_census.py`, whose output is `experiments/LAYOUT.tsv`.
@@ -13,7 +13,7 @@ Counts as of this page (`python3 experiments/layout_census.py --out experiments/
 | `package` | 10 | `src/hapax/` or `hapax.py` names it by path. Moving one breaks an install. |
 | `provenance` | 129 | a committed result names it and pins its hash. Removing one breaks the record. |
 | `test-pinned` | 2 | only a test names it: the two figure generators, held to their committed output. |
-| `support` | 11 | called only by another script in this directory. |
+| `support` | 12 | called only by another script in this directory. |
 | `unreferenced` | 0 | nothing names it and no committed output is recorded for it. |
 
 A file can be in two of those at once, and the order above is the order of precedence. A

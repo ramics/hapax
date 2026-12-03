@@ -76,7 +76,7 @@ marks the page as incomplete.
 - [`SPEC.md`](SPEC.md): the spec, with the bounds on every claim
 - [`results/README.md`](results/README.md): every experiment, failures included, plus the
   two archived earlier directions (codon-aware assembly, strain separation)
-- [`experiments/LAYOUT.md`](experiments/LAYOUT.md): which of the 181 scripts in
+- [`experiments/LAYOUT.md`](experiments/LAYOUT.md): which of the 182 scripts in
   `experiments/` the tool starts, which are the provenance of a committed number, and
   which may be removed (currently none)
 - [`CLAUDE.md`](CLAUDE.md): how to work in the repo

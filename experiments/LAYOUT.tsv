@@ -63,6 +63,7 @@ experiments/insert_profile.py	provenance	14	8	named by results/insert_profile/1k
 experiments/known_positive_arm.py	provenance	2	2	named by results/known_positive/REPORT.md
 experiments/known_strain_divergence.py	product	14	7	started by the package
 experiments/labeller_audit.py	provenance	5	2	named by results/labeller_audit/README.md
+experiments/layout_census.py	support	2	0	used by PLAN.md
 experiments/library_facts.py	product	73	27	imported by subtract_known.py
 experiments/library_label_classes.py	provenance	3	1	named by results/residue_census/REPORT.md
 experiments/library_labels.py	provenance	4	1	named by results/residue_census/REPORT.md

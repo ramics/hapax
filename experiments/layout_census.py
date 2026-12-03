@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Classify every file in `experiments/` by what it is for, from the repository itself.
 
-WHY THIS EXISTS. `experiments/` holds 180-odd scripts and from the outside they all look the
+WHY THIS EXISTS. `experiments/` holds 182 scripts and from the outside they all look the
 same. Three different things are mixed in there and they have opposite handling rules:
 
   - a script the installed package starts (`hapax run` shells out to it, byte-identical,
@@ -94,6 +94,19 @@ UNREFERENCED: dict[str, str | None] = {
 #: script. Reading the whole of results/ costs about 650 MB for no additional reference.
 MAX_BYTES = 2_000_000
 
+#: The census's own files, which are left out of the corpus because they are *about* every
+#: script rather than callers of any. This is not tidiness: `LAYOUT.tsv` has one row per
+#: script, so a census that reads its own output finds every file referenced and can never
+#: report an orphan again. It passed locally, where the output was not yet committed, and
+#: failed the first time CI ran it with the file in the tree -- the shape of defect this
+#: repo keeps paying for, which is a control that cannot fail.
+NOT_A_CALLER = (
+    "experiments/LAYOUT.tsv",
+    "experiments/LAYOUT.md",
+    "experiments/layout_census.py",
+    "tests/test_layout_census.py",
+)
+
 _FILE = re.compile(r"([A-Za-z0-9_]+)\.(?:py|sh)\b")
 _IMPORT = re.compile(r"(?:^|\n)[ \t]*(?:import|from)[ \t]+([A-Za-z0-9_]+)")
 
@@ -125,6 +138,8 @@ def reference_graph(files: list[str], targets: list[str]) -> dict[str, dict[str,
     stems = {Path(t).stem: t for t in targets}
     hits: dict[str, dict[str, int]] = {t: {} for t in targets}
     for f in files:
+        if f in NOT_A_CALLER:
+            continue
         p = ROOT / f
         try:
             if p.is_symlink() or not p.is_file() or p.stat().st_size > MAX_BYTES:
