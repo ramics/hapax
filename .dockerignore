@@ -1,0 +1,30 @@
+# What never enters the image build context.
+#
+# The Dockerfile copies the checkout wholesale, so this file is where the subtraction
+# happens. It removes three kinds of thing: what the image would be wrong to carry, what
+# would overwrite something the build installed, and what is gitignored anyway.
+
+# `.git` IS CARRIED, deliberately, and this is where someone would think to remove it.
+# It is 137 MB on a 7 GB image, and it is how both provenance modules name the commit and
+# say whether the tree is dirty — the second of which no build argument can answer. Two
+# tests in the suite assert that behaviour on a machine with a checkout, so dropping it
+# also means the suite cannot run green inside the artefact that ships.
+
+# The workflows describe how to build this image; they are not part of it.
+.github
+
+# Build artefacts of whatever machine ran a build last. The image builds its own, from
+# source, in the builder stage — and `node_modules` in particular MUST NOT be copied: the
+# build installs playwright into the checkout root before the copy, because node resolves
+# a bare `require` upward from the script's directory, and a stale copy from the context
+# would land on top of it.
+**/target
+**/node_modules
+**/__pycache__
+**/*.egg-info
+.pytest_cache
+
+# Fetched locally and gitignored. A run is given its databases at run time as a mount,
+# and data/MANIFEST.md records the accessions and download dates.
+data/*
+!data/MANIFEST.md
