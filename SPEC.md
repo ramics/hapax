@@ -974,7 +974,7 @@ been put in front of either instrument. **The experiment**: re-run `family_sort.
 and read the placement share and the per-contig shuffled null in each length band. The null is
 the whole question, because a short contig gives one short ORF and a bit threshold is a length
 filter in that direction; a band whose null fires is a band the floor was right to exclude.
-Cost is linear in genes asked, so roughly 25x the 850 s this stage took.
+Cost is linear in genes asked, so roughly 25x the 766 s of search this stage took.
 
 ### 12.9 The structural stage has no panel on the web view
 
