@@ -538,9 +538,38 @@ The joint space ships as **a density with reference clouds and never as a cluste
 (§2.1). Cross-sample material is **context, never a subtrahend**: subtracting the other
 libraries' contigs would make recurrence zero by construction.
 
+**The pile is sorted into resemblance families, which is a different question from the
+distance** (`families` stage, §13.1). "Assembled and unidentifiable" is one word over four
+findings, and a reader of their own water cannot act on any of them while they look the
+same: a gene whose closest published protein is a named virus at real distance, a gene with
+no relative at all but a curated domain family on it, a gene with neither that resembles
+other contigs out of the same water, and a gene that resembles nothing measured. Two arms,
+because they reach different genes and only one of them returns a name: pairwise against the
+published protein set reaches about half of these genes and is the only arm that yields a
+nearest relative and an identity to it, while a profile scores against a family's own
+position-specific variation rather than against one member of it and therefore still reads
+something where pairwise is at background — measured in the sibling repository at 444 of the
+532 genes pairwise missed, 83.5%. The genes neither arm places are grouped against each
+other, which says *these contigs are the same unknown thing* and nothing about what it is.
+Every count ships at **both** profile operating points, Pfam's own curated gathering cutoff
+and a stated E-value floor, because the choice dominates the answer. Two controls, because a
+null is not a bias statement: a dinucleotide shuffle of the contigs, which puts the gene
+caller inside the null, and non-viral sequence, which says what the arms read on real
+sequence for the wrong reason — the quantity that can be false is the claim about a virus
+particle, not the family call, since Pfam is a cellular resource and a bacterial helicase
+call is correct.
+
 ### 7.2 What this class refuses to claim
 
 - **No per-read verdict, ever**, and no aggregate called novelty.
+- **No novelty from the family sort.** Both its arms are searches, so a score from either
+  tracks distance to the database (§1.1); a resemblance family says what a gene *resembles*
+  and the identity column beside it says how far away that is. Resembling nothing in this
+  atlas is not evidence of being new, and the pile was selected for being hard to identify
+  by exactly the kind of search both arms run, so every placement share it reports is a
+  floor. Half of the genes this repository labels as carrying no Pfam domain have a published
+  relative that does carry one: for that half the family exists and the profile cannot reach
+  the gene, so the gap is distance and building new families cannot close it.
 - **No "matches nothing".** It always meant *matches nothing in an index that fits on this
   disk* — 86.8% of residue reads get *some* alignment, and the median one has E = 0.24 and is
   a chance match. The system says the former with an E-value and never the latter.
@@ -755,6 +784,9 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | Host confidence maxes at 0.40 over 41,829 subjects | `results/full_residue_search/` |
 | Below ~3.8% divergence every assembler fuses lineages; MEGAHIT separates from ~5% | `results/pair_ladder/` |
 | Blocks are contiguous: overdispersion 1.57×/1.43×, design effect applied | `results/block_position_bias/` |
+| 81.74% of the genes on unidentified contigs land in a curated Pfam family at the gathering cutoff; 86.63% at E<1e-3, where the shuffled null goes 0.00% -> 3.32% | `results/family_sort/` |
+| The profile rescues 81.49% of what pairwise misses on real contigs, against 83.5% predicted on surrogate relatives | `results/family_sort/` |
+| 3 of 2,722 unidentified-contig genes carry a viral structural role; the largest block is 435 ribosomal-protein genes | `results/family_sort/` |
 | Which committed claims rest on a null that did not shuffle, and which way it points | `results/fail_loudly_audit/SHUFFLES.md` |
 
 ---

@@ -211,6 +211,15 @@ NOT_FETCHABLE = {
                     "exactly one sample, its own. Query material from inside the library "
                     "searched gave 54% false growth against a 6% swap control.",
     "spacers": "CRISPR spacers from this sample's own assemblies, produced by the run.",
+    "nonviral_control": "the family sort's bias control: non-viral nucleotide sequence, "
+                        "which says what its two arms read on real sequence for the wrong "
+                        "reason. There is nothing to fetch because the right answer "
+                        "depends on what the sample's background actually is, and a "
+                        "download chosen here would make the control's reading a property "
+                        "of that choice rather than of the arms. The repository ships "
+                        "tests/fixtures/genomes/background_ecoli.fa, which is what the "
+                        "example configuration names; a run over water with a different "
+                        "background should say so and point this somewhere else.",
     "nucleotide": "a study-specific nucleotide pile. There is no general release to "
                   "fetch, and a wrong one here is a changed operating point for the "
                   "tier that reports named relatives.",
