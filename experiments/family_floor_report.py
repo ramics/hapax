@@ -69,6 +69,22 @@ def contig_table(doc: dict) -> str:
     return "\n".join(out)
 
 
+def ncmp(r: dict) -> str:
+    """How many calls the bits-per-position channel could not judge, or why that is moot.
+
+    In a band where the null placed nothing above the curated cutoff there is no
+    bits-per-position bar to be comparable OR incomparable to, and printing the band's
+    whole placed count under "the null could not speak to it" would read as a limitation
+    of the matching rule when it is just the clean case restated. The two are different
+    findings and the column says which.
+    """
+    if not r["calibrated"]:
+        return "uncalibrated"
+    if r["profile_bar_bits_per_pos"] is None:
+        return "no bar to compare to"
+    return num(r["bits_per_pos_bar_not_comparable"])
+
+
 def gene_table(doc: dict) -> str:
     rows = doc["band_calibration"]["by_gene_length"]
     out = ["| gene length (aa) | genes asked | placed, raw | placed, over its band's null "
@@ -87,7 +103,7 @@ def gene_table(doc: dict) -> str:
                    f"{num(r['placed_calibrated_band_wide'])} "
                    f"({pct(r['placed_calibrated_band_wide_share'])}) | "
                    f"{num(r['lost_to_the_band_null'])} | "
-                   f"{num(r['bits_per_pos_bar_not_comparable'])} | "
+                   f"{ncmp(r)} | "
                    f"{num(r['null_genes'])} | "
                    f"{pct(r['null_false_call_rate_at_gathering'])} | {bar} | "
                    f"{'uncalibrated' if not r['calibrated'] else bits(r['profile_bar_bits_per_pos'], 4)} |")
@@ -112,6 +128,12 @@ def headline(doc: dict) -> str:
         f"| genes asked | {num(c['orfs_asked'])} |",
         f"| genes placed at the curated cutoff, raw | {num(c['profile_placed_at_gathering'])} "
         f"({pct(c['profile_share_at_gathering'])}) |",
+        # EITHER ARM, so that the row below it is the same quantity minus the control.
+        # The profile-only row above is not: a calibrated count that includes the pairwise
+        # arm read against a profile-only raw count comes out HIGHER than the raw number
+        # it is supposed to be a subset of, which is how a reader concludes the control
+        # added calls.
+        f"| genes placed by either arm, raw | {num(sum(r['placed_either_arm_raw'] for r in bc['by_gene_length']))} |",
         f"| genes placed over their own band's null | {num(bc['calibrated_total'])} |",
         f"| the same, with the bits/position bar read band-wide | "
         f"{num(bc['calibrated_total_band_wide'])} |",

@@ -801,6 +801,12 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | Family placement ordered against measured divergence is a calibration of **database proximity**: full atlas 0.957 / 0.830 / 0.709 / 0.437 / 0.206 at 100 / 88.8 / 78.3 / 59.6 / 44.2% realised protein identity, adjacent rungs non-overlapping | `results/divergence_calibration/` |
 | With the query's own 182 families held out at scoring time, placement collapses to 0.181 / 0.169 / 0.084 / 0.038 and **5% does not separate from 10%**; `family_bits_per_pos` is flat within spread from 10% on and **rises** above the full-atlas figure at 20-30% by survivorship | `results/divergence_calibration/` |
 | Mutation fragments ORFs, so the placement-share denominator rises to **1.94x and 1.97x** the reference ORF count at 5% and 10% before falling to 1.14x: a share quoted against a divergence needs its arm's ORF-survival ratio | `results/divergence_calibration/` |
+| The contig-length floor is redundant with the 60 aa one — 176 of the 327 pile contigs under 300 nt carry a gene above it — so the family sort runs with **no contig floor** and scores all 11,491 contigs of the redefined pile | `results/family_floor/` |
+| Placement at a fixed cutoff runs from **31.9% at ≤100 aa to 47.4% at 251–400**, so one pile-wide null is calibrated by the long genes and a short-gene share read against it is not a measurement. Every placement share is therefore read against a shuffled null **in its own gene-length band** | `results/family_floor/` |
+| Of the 11,015 contigs the 1,000 nt floor hid, **3,235 (29.4%) carry a call that beats its own band's null**; 7,780 stay unknown | `results/family_floor/` |
+| At the gathering cutoff the per-band control reads **1 false placement in 8,299 shuffled genes**, in one band, against 0.49–0.71% at E < 1e-3 — so the floor can come down at the first operating point and not the second | `results/family_floor/` |
+| **22 genes carry a viral structural role raw, 12 survive their band's control, and 10 of those 12 sit on contigs under 1,000 nt** (ssRNA phage maturation and coat proteins, 339–809 nt), so the published census missed them for want of asking rather than for want of signal | `results/family_floor/` |
+| **A band-wide maximum over `family_bits_per_pos` is not a control.** It is a ratio, so the maximum is set by the shortest model the null hit: one 13-position repeat (`CXCXC`, PF03128) at 1.2737 withdrew 1,557 of 1,758 real calls against models of median length 127. The channel judges a call only against null placements on models within 2× its own and declines where there are none; both readings are reported (3,437 matched, 1,947 band-wide) | `results/family_floor/` |
 
 ---
 
@@ -955,6 +961,27 @@ the 94.2nd percentile of real identified background — a few hundred contigs pe
 correct nulls on two libraries read 0 of 22,110 and 0 of 11,361, which **bounds chance at ~1
 in 11,000–22,000 rather than establishing zero**. **Untested, not killed, and nothing rests on
 it.** As a *second axis* it is dead (§11.15).
+
+### 12.8 A null for the long-gene band
+
+The per-band calibration of the family sort has one hole and it is the band the published
+numbers live in. A dinucleotide shuffle essentially cannot leave a long open reading frame —
+all three stop codons are AT-rich — so the **401+ aa band drew 1 null gene in 8,299** even
+over three replicates of the whole pile, is recorded UNCALIBRATED, and its 152 genes are
+counted nowhere. The visible consequence is that the two contig bands above 1,000 nt read
+*lower* than the four below them (29.0% and 7.3% against 27–38%) for a reason that is about
+the control: 60 of the 61 long contigs with a raw call and no calibrated one are there
+because their genes are in that band, not because they failed anything.
+
+**The experiment that would settle it.** Extra shuffle replicates whose called genes are
+filtered to the thin bands *before* the search, so the cost is ORF calling rather than
+pyhmmer: reaching 30 null genes at 401+ needs roughly 90 replicates, which is about 30
+minutes of pyrodigal over 11,491 contigs and a search over the few dozen genes that survive
+the filter. The bias to state is the one the replicates already carry — the bar is a
+maximum, so a deeper null is a stricter bar and the band's calibrated share is biased DOWN,
+which is the safe direction. Until it is run, no number from `results/family_floor/` may be
+compared across the 400 aa boundary, and the ≥1,000 nt contigs' 81.74% and 35.79% keep
+`results/family_sort/` and `results/known_positive/` as their source.
 
 ---
 
