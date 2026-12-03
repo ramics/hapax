@@ -471,3 +471,28 @@ def test_the_profile_arm_has_two_bars_and_a_call_must_clear_both():
     assert band["placed_calibrated"] == 1
     assert band["withdrawn_by_the_bits_bar"] == 1
     assert band["withdrawn_by_the_bits_per_pos_bar"] == 1
+
+
+def test_the_shuffles_refusals_are_counted_by_contig_length_band():
+    """A refusal census as one total hides where the refusals are, and they are not even.
+
+    The dinucleotide walk dead-ends more often on short low-complexity sequence, so the
+    bands a lower floor adds are the bands whose nulls lose the most contigs -- and
+    repetitive contigs are precisely what throws a chance alignment, so losing them biases
+    those bars LOW and their calibrated shares up. This asserts the per-band census exists
+    and sums to the total, because a bias nobody can read is a bias nobody can weigh.
+    """
+    import random
+
+    contigs = {"short": "AT" * 110, "long": _gc_rich_nt(1500, 13)}
+    arm = family_sort.shuffle_arm_counting_refusals(contigs, random.Random(5), 2)
+    by_band = arm["refused_by_contig_length_band"]
+    assert set(by_band) == set(family_sort.band_order(family_sort.NT_BAND_EDGES))
+    assert sum(b["offered"] for b in by_band.values()) == arm["offered"]
+    assert (sum(b["refused"] for b in by_band.values())
+            == arm["refused_by_the_walk"])
+    # The contigs this test built land in the bands it chose, so the census is indexed by
+    # length and not by arrival order.
+    assert by_band["<=299"]["offered"] == 2
+    assert by_band["1000-1999"]["offered"] == 2
+    assert by_band["500-749"]["offered"] == 0

@@ -1004,10 +1004,31 @@ def shuffle_arm_counting_refusals(contigs: dict[str, str], rng: random.Random,
             # it, in the direction that makes every bar looser.
             suffix = "" if replicates == 1 else f"__r{rep}"
             out.update({k + suffix: v for k, v in one["shuffled"].items()})
+    # REFUSALS BY CONTIG-LENGTH BAND, because they are not spread evenly and the bands
+    # they concentrate in are the ones the lower floor added. A dead-ended Eulerian walk
+    # is likelier on a short, low-complexity contig, so a refusal census given only as a
+    # total hides a null that is both thinner AND drawn from different sequence in the
+    # short bands than the real arm it calibrates. There is no control that removes this;
+    # the direction is that a short band's null under-represents the repetitive contigs,
+    # which are the ones that throw chance alignments, so the bar there is biased LOW and
+    # the calibrated share biased up.
+    refused_by_band: dict[str, int] = collections.Counter()
+    offered_by_band: dict[str, int] = collections.Counter()
+    for name, seq in contigs.items():
+        offered_by_band[band_label(len(seq), NT_BAND_EDGES)] += replicates
+    for r in refused:
+        refused_by_band[band_label(int(r["nt"]), NT_BAND_EDGES)] += 1
     return {
         "shuffled": out,
         "replicates": replicates,
         "offered": len(contigs) * replicates,
+        "refused_by_contig_length_band": {
+            label: {"offered": offered_by_band.get(label, 0),
+                    "refused": refused_by_band.get(label, 0),
+                    "refusal_rate": (round(refused_by_band.get(label, 0)
+                                           / offered_by_band[label], 4)
+                                     if offered_by_band.get(label) else None)}
+            for label in band_order(NT_BAND_EDGES)},
         "shuffled_count": len(out),
         "refused_by_the_walk": len(refused),
         "refused_examples": refused[:10],
@@ -1301,6 +1322,16 @@ def main() -> None:
                                    "row so it can be read."),
                 "dropped_identical": shuffled["dropped_identical"],
                 "refused_by_the_walk": shuffled["refused_by_the_walk"],
+                "refused_by_contig_length_band":
+                    shuffled["refused_by_contig_length_band"],
+                "why_by_band": ("a refusal is likelier on a short low-complexity contig, "
+                                "so a total hides a null that is thinner and drawn from "
+                                "different sequence in exactly the bands a lower floor "
+                                "adds. The direction is that those bands' nulls "
+                                "under-represent repetitive contigs, which are what "
+                                "throws a chance alignment, so their bars are biased LOW "
+                                "and their calibrated shares biased up. No control "
+                                "removes it."),
                 "refused_examples": shuffled["refused_examples"],
                 "reading": shuffled["reading"],
                 "census_note": ("a drop rate is not a perturbation to ignore: 2.85% of "
