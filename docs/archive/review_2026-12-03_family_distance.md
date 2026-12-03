@@ -1,3 +1,11 @@
+> **Archived 2026-12-03, same day it was written, and its headline number is withdrawn.**
+> This review reads the family-sort stage against `main` at `2aea071` plus PR #67. PR #69
+> then carried out its own experiment 1: half the pile it is written about was identifiable
+> by an index the run never opened, which takes the 81.74% placement rate quoted throughout
+> below to 35.79% on the redefined pile. The three biases it names are what led to that
+> re-run, so it is kept for the argument and not for the figures. For the current numbers
+> read `results/family_sort/`, `results/redefine_pile/` and `results/known_positive/`.
+
 # Review — hapax's science, read against "pfamming contigs with degree of distance is the whole product"
 
 Imo, 2026-12-03: *"it seems to me that pfamming contigs with degree of distance is the whole
