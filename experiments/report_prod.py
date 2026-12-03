@@ -116,6 +116,24 @@ def _find(res: Path, runs: list[Path], *names: str):
     return None
 
 
+def _per_seed(res: Path, runs: list[Path], name: str) -> list[tuple[str, dict]]:
+    """Every seed's copy of one file, named, for a table whose spread is over seeds.
+
+    `_find` answers "is this section's input anywhere", which is the right question for a
+    file written once per run. The arms added in PR #66 are written once per SEED, and a
+    spread over five seeds cannot come from the first one that exists. A seed missing the
+    file is left out and named by the caller rather than averaged over.
+    """
+    out = []
+    for r in runs:
+        d = load(r / name)
+        if d is not None:
+            out.append((r.name.removeprefix("run_"), d))
+    if not out:
+        _NOT_FOUND.append(f"{name}, looked for in each of {len(runs)} seed directories")
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--seed", type=int, default=1, help="recorded; inputs are fixed files")
@@ -349,6 +367,202 @@ def main() -> int:
                   f"`{'`, `'.join(dict.fromkeys(observed))}`. Matching sequence nobody has "
                   f"named is recorded against the read and does not remove it.")
                 w("")
+
+    # ---- the ladder, the field arms and the cross-plant stage: the arms a default pass
+    # ---- did not used to run, so this generator had no section for any of them. A run
+    # ---- that produces a measurement no table prints is the same fault as a table with
+    # ---- no measurement behind it, one layer out.
+    lad = _per_seed(res, runs, "calibration_ladder.json")
+    if lad:
+        w("## The ladder: what tier 1 removes at a known distance")
+        w("")
+        first = lad[0][1]
+        pick = first.get("genome_pick") or {}
+        taken = [c for c in (pick.get("candidates") or [])
+                 if "rejected_because" not in c]
+        inst = first.get("instrument") or {}
+        w("| field | value |")
+        w("|---|---|")
+        w(f"| genomes spiked | `{'`, `'.join(sorted(first.get('genomes') or []))}` |")
+        w(f"| chosen from | {len(pick.get('candidates') or [])} candidates in the "
+          f"nucleotide release, one record per organism, each cut into windows and mapped "
+          f"against this run's own assembly |")
+        w(f"| candidates rejected as already resident | "
+          f"{len((pick.get('candidates') or [])) - len(taken)} |")
+        w(f"| simulated read lengths | {inst.get('read_len', '-')} |")
+        w(f"| simulated error rates | {inst.get('error_rates', '-')} |")
+        w(f"| pairs per rung per genome | {first.get('spike_pairs_per_rung', '-')} |")
+        w(f"| seeds | {len(lad)} |")
+        w("")
+        w("Removal is of spiked pairs, by the run's OWN tier 1: the same Kraken2 "
+          "databases, the same protein indexes and this sample's own contigs as the "
+          "cascade above. Spread is the observed range over seeds.")
+        w("")
+        genomes = sorted(first.get("genomes") or [])
+        w("| divergence | " + " | ".join(f"`{g}` removed" for g in genomes) + " |")
+        w("|---|" + "---|" * len(genomes))
+        rungs = [r.get("divergence") for r in first.get("rungs") or []]
+        for div in rungs:
+            cells = []
+            for g in genomes:
+                xs = []
+                for _sd, d in lad:
+                    for r in d.get("rungs") or []:
+                        if r.get("divergence") == div:
+                            s = ((r.get("genomes") or {}).get(g) or {}).get("survival") or {}
+                            if s.get("tier1_removed") is not None:
+                                xs.append(s["tier1_removed"])
+                cells.append(spread(xs))
+            w(f"| {div:.0%} | " + " | ".join(cells) + " |")
+        w("")
+        # THE SPREAD BETWEEN GENOMES IS THE READING, NOT THE MEAN OF IT. One genome's
+        # recognition decay is that genome's: a phage with a short well-represented gene
+        # set and an RNA virus with a long polyprotein do not fall off the same rung, and
+        # at 10% here the three differ by more than 20 points. A single-genome ladder
+        # would have printed one of those three numbers as the tool's sensitivity.
+        w("Each column is one genome walked away from itself at that distance. The "
+          "columns are not replicates of each other and must not be averaged: one "
+          "genome's recognition decay is that genome's, which is why three are spiked.")
+        w("")
+        rec = first.get("cross_sample_recurrence_state")
+        if rec:
+            w(f"Cross-sample recurrence of the spiked material: {rec}")
+            w("")
+
+    fld = _per_seed(res, runs, "fields.json")
+    if fld:
+        w("## Every field with its null and its known-positive arm")
+        w("")
+        w("A null says what a field reads on sequence carrying no information; the "
+          "subtracted-read arm says whether it reads differently on sequence the cascade "
+          "did identify. A field that reads the same on both carries nothing about the "
+          "residue, and that is its calibration rather than a reason to leave it out.")
+        w("")
+        w("| field | residue | shuffled null | subtracted reads | null |")
+        w("|---|---|---|---|---|")
+
+        #: What each arm is called, in the order a field may spell it. A search field
+        #: reports a hit FRACTION and a composition field a distribution, and reading
+        #: only the second printed a dash for the two fields whose missing null was the
+        #: reason this section exists.
+        ARMS = {"residue": ("residue", "any_hit_frac"),
+                "shuffled_null": ("shuffled_null", "shuffled_null_any_hit_frac"),
+                "subtracted_reads": ("subtracted_reads",
+                                     "subtracted_reads_any_hit_frac")}
+
+        def arm(d, key):
+            for spelling in ARMS[key]:
+                v = d.get(spelling)
+                if isinstance(v, dict):
+                    return v.get("mean")
+                if v is not None:
+                    return v
+            return None
+
+        names = list((fld[0][1].get("fields") or {}))
+        for name in names:
+            cols = []
+            for key in ("residue", "shuffled_null", "subtracted_reads"):
+                xs = [arm((d.get("fields") or {}).get(name) or {}, key) for _s, d in fld]
+                xs = [x for x in xs if x is not None]
+                cols.append(spread(xs, False, 4) if xs else "-")
+            one = (fld[0][1].get("fields") or {}).get(name) or {}
+            if one.get("shuffled_null_absent_because"):
+                note = "none exists for this field"
+            elif any(k.startswith("shuffled_null") for k in one):
+                note = one.get("null_kind", "shuffled")
+            else:
+                note = "-"
+            # A HIT FRACTION WITH NO FLOOR IS NOT A FIELD READING, and the three arms of
+            # these two fields sit within a point of each other because of it: the
+            # shuffled null hits as often as the residue when any hit counts. The label
+            # travels with the row so the number cannot be read as discrimination; the
+            # sweep below is where the field becomes readable.
+            label = (f"{name} (any hit, no floor)"
+                     if "any_hit_frac" in one else name)
+            w(f"| {label} | {cols[0]} | {cols[1]} | {cols[2]} | {note} |")
+        w("")
+        gc = (fld[0][1].get("fields") or {}).get("gc") or {}
+        if gc.get("shuffled_null_absent_because"):
+            w(f"`gc` carries no null, and that is not the same as an uninformative one: "
+              f"{gc['shuffled_null_absent_because']}")
+            w("")
+        # The search fields' own arms are a sweep rather than one number, because a hit
+        # with no significance floor is the trap this project has already published once:
+        # the null hits as often as the residue at the bottom of the sweep.
+        sweeps = [(n, d) for n, d in ((n, (fld[0][1].get("fields") or {}).get(n) or {})
+                                     for n in names)
+                  if "shuffled_null_bitscore_sweep" in d]
+        if sweeps:
+            w("### The significance floor, with the shuffled arm beside it")
+            w("")
+            thresholds = list(sweeps[0][1]["bitscore_sweep"])
+            w("| field | arm | " + " | ".join(f"bitscore ≥ {b}" for b in thresholds) + " |")
+            w("|---|---|" + "---|" * len(thresholds))
+            for name, _one in sweeps:
+                for label, key in (("residue", "bitscore_sweep"),
+                                   ("shuffled null", "shuffled_null_bitscore_sweep")):
+                    cells = []
+                    for b in thresholds:
+                        xs = [((d.get("fields") or {}).get(name) or {}).get(key, {}).get(b)
+                              for _s, d in fld]
+                        xs = [x for x in xs if x is not None]
+                        cells.append(spread(xs) if xs else "-")
+                    w(f"| {name} | {label} | " + " | ".join(cells) + " |")
+            w("")
+            w("Read this table from the left: at the bottom of the sweep the null hits "
+              "about as often as the residue, which is what a hit with no floor is worth. "
+              "A fraction quoted from this field without its bitscore is unreadable.")
+            w("")
+        cen = fld[0][1].get("search_null_census") or {}
+        if cen:
+            w(f"Null census (seed {fld[0][0]}): `{json.dumps(cen)}`. A shuffle that hands "
+              f"back its input is real sequence wearing a null's label, so the pairs the "
+              f"shuffle could not take are dropped and counted rather than searched.")
+            w("")
+        st_ = fld[0][1].get("field_state") or {}
+        if st_:
+            w("Fields not searched on this run, with the reason each one records: "
+              + "; ".join(f"`{k}` {v}" for k, v in st_.items() if "not" in str(v)) + ".")
+            w("")
+
+    cp = _per_seed(res, runs, "crossplant_stage.json")
+    if cp:
+        w("## The cross-plant panel: what it answered and what it declined")
+        w("")
+        one = cp[0][1]
+        panel = one.get("panel") or {}
+        within = panel.get("within_plant_stratum") or {}
+        w("| field | value |")
+        w("|---|---|")
+        w(f"| status | {one.get('status', '-')} |")
+        w(f"| panel | {panel.get('name', '-')}, {panel.get('rows', '-')} rows, "
+          f"{panel.get('plants', '-')} plants |")
+        w(f"| subjects at the fixed depth | {panel.get('eligible_subjects_at_depth', '-')} "
+          f"at {panel.get('subject_depth_pairs', '-')} pairs each |")
+        w(f"| within-plant stratum | "
+          f"{'available' if within.get('available') else 'not available'} |")
+        w(f"| what that costs | {within.get('consequence', '-')} |")
+        for stage, s in (one.get("stages") or {}).items():
+            extra = s.get("rows")
+            w(f"| the {stage} arm | {s.get('state', '-')}"
+              + (f", {extra:,} windows" if isinstance(extra, int) else "")
+              + (f" ({s.get('why')})" if s.get("why") else "") + " |")
+        w("")
+        # THE SCAN IS NOT PART OF THIS PASS AND SAYING SO IS THE POINT. `hapax run` builds
+        # the query windows and reads a completed pass; the 530-library scan is its own
+        # launch, for this library as for every other, so a reader who finds no saturation
+        # curve here is looking at a stated boundary of the one-command path rather than
+        # at a stage that failed.
+        w("This stage builds the query windows and reads a scan that has already run. "
+          "The scan itself is a separate launch (`experiments/ec2_crossplant.py`) over "
+          "530 libraries, for this library as for every other, so the saturation curve "
+          "is not an output of this pass.")
+        w("")
+        cannot = one.get("what_this_panel_cannot_say")
+        if cannot:
+            w(f"What this panel cannot say: {cannot}")
+            w("")
 
     # ---- what every stage did, and what it refused: for this sample that IS the result
     # THE STAGE CENSUS IS COLLAPSED ACROSS SEEDS, AND WHY. Every stage has to appear, because

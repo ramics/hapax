@@ -235,7 +235,9 @@ def test_the_report_build_passes_its_seed_to_the_descriptor(tmp_path):
 def test_the_descriptor_carries_what_the_run_measured_off_the_reads(tmp_path):
     """The registry answers what was supplied; only the file answers what the reads are.
 
-    The registry holds SRR34217566 at 150 nt and the file is 151. Separately the linkage
+    The registry held SRR34217566 at 150 nt from ENA's mean while the file reads 151,
+    and the entry now carries the measured mode with that arithmetic beside it.
+    Separately the linkage
     stage wrote its mate-asymmetry clause with one library's post-trim lengths inside it,
     and every library's output carried the string, so a 2x151 library was told its mates
     were 93 and 107 nt. The page prints the measured answer beside either, and it comes

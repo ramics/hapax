@@ -171,10 +171,10 @@
       "pairs": 11589124,
       "pairs_basis": "ENA filereport read_count for SRR34217566, 3,478,969,814 bases. It is the count before the run, used only to size the block; the run counts the pairs it actually reads and asserts the arithmetic against that.",
       "read_length": [
-        150,
-        150
+        151,
+        151
       ],
-      "read_length_basis": "base_count / read_count from ENA is 300.2 bases per pair, so 2 x 150 before any trim. Read length is the one recognition wall this project has measured moving (SPEC 4.2), so a figure from this library is not comparable to Berlin's 107/93 at matched length. It is also the first library here on which SPEC 4.3's mate merge is testable: at 2 x 150 a large share of pairs overlap, where the holdout library is single-end and Berlin's mates are shorter.",
+      "read_length_basis": "MEASURED OFF THE READS, 151 nt modal in each mate, by experiments/measure_library.py over the first 100,000 records of two separate passes (i-0f8592e17deb54980, i-0b6c1ca1a19e01219). The earlier entry said 150 from ENA arithmetic - 3,478,969,814 bases over 11,589,124 pairs is 300.19 per pair - and that is the MEAN, which sits below the mode because some reads are shorter; the two are not in conflict and the mode is what a simulated read length has to be. Stated here because the ladder simulates the spike at this length, so a registry holding 150 beside a run using 151 is two statements of one quantity. Read length is the one recognition wall this project has measured moving (SPEC 4.2), so a figure from this library is not comparable to Berlin's 107/93 at matched length. It is also the first library here on which SPEC 4.3's mate merge is testable: at 2 x 151 a large share of pairs overlap, where the holdout library is single-end and Berlin's mates are shorter.",
       "instrument": "Illumina NextSeq 550",
       "instrument_basis": "ENA filereport instrument_model. A third platform for this repo, after Berlin's NovaSeq 6000 and the panel's HiSeq runs, so an error profile measured on one does not transfer.",
       "r1": "data/reads/SRR34217566_1.fastq.gz",
