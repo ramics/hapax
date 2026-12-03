@@ -675,8 +675,13 @@ AA_BAND_EDGES = (100, 150, 250, 400)
 #: same units the floor is stated in. The lowest edge is 499 and not the floor itself
 #: because the floor is an argument: a run at a different floor must still produce a
 #: census whose first band holds everything below the second edge, rather than a band
-#: labelled after a parameter and silently holding sequence from outside it.
-NT_BAND_EDGES = (499, 749, 999, 1999)
+#: labelled after a parameter and silently holding sequence from outside it. 299 is an
+#: edge rather than a floor because a contig-length floor turns out to be redundant with
+#: the amino-acid one: 176 of the 327 contigs in this pile under 300 nt carry a gene of at
+#: least 60 residues, so a 300 nt floor discards 176 genes for a reason that is about the
+#: contig and not about the query the search actually sees. The band boundary keeps the
+#: question "what is below 300 nt" answerable without making it a refusal.
+NT_BAND_EDGES = (299, 499, 749, 999, 1999)
 
 #: The fewest null genes a band's threshold may be read from. Below it the band is
 #: recorded as UNCALIBRATED and its calls are left out of the calibrated census rather

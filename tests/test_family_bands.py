@@ -264,7 +264,7 @@ def test_the_contig_census_counts_contigs_that_produced_no_gene_at_all():
     family_sort.apply_band_calibration(real, bars, "gathering")
     census = family_sort.contig_band_census(
         real, {"ctg_placed": 400, "ctg_unplaced": 450, "ctg_silent": 320})
-    band = next(b for b in census if b["nt_band"] == "<=499")
+    band = next(b for b in census if b["nt_band"] == "300-499")
     assert band["contigs_scored"] == 3
     assert band["contigs_with_a_gene"] == 2
     assert band["contigs_with_a_calibrated_call"] == 1
@@ -280,10 +280,12 @@ def test_the_contig_census_sums_to_the_pile_across_bands():
     """
     null = [row(120)] * 40
     bars = family_sort.band_thresholds(null, "gathering", min_null=10)
-    nt = {f"c{i}": n for i, n in enumerate([310, 480, 499, 500, 749, 750, 999, 1000, 5000])}
+    nt = {f"c{i}": n for i, n in
+          enumerate([210, 299, 310, 480, 499, 500, 749, 750, 999, 1000, 5000])}
     census = family_sort.contig_band_census([], nt)
     assert sum(b["contigs_scored"] for b in census) == len(nt)
-    assert next(b for b in census if b["nt_band"] == "<=499")["contigs_scored"] == 3
+    assert next(b for b in census if b["nt_band"] == "<=299")["contigs_scored"] == 2
+    assert next(b for b in census if b["nt_band"] == "300-499")["contigs_scored"] == 3
     assert next(b for b in census if b["nt_band"] == "500-749")["contigs_scored"] == 2
     assert next(b for b in census if b["nt_band"] == "1000-1999")["contigs_scored"] == 1
     assert next(b for b in census if b["nt_band"] == "2000+")["contigs_scored"] == 1
