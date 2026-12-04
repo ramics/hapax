@@ -35,6 +35,21 @@ has failed. Moving a pin is a provenance change: re-run what it describes.
 | Node.js | 22 | `environment.yml`, `.github/workflows/end_to_end.yml` | `experiments/make_web.py`'s render check | The page is one HTML file with its data inlined, and the check that it DREW is a browser loading it. A section can resolve from its file and render nothing, which no file test can see. |
 | Playwright (node) | 1.49.1 | `.github/workflows/end_to_end.yml` | the same render check | Installed with its chromium in the end-to-end job. Without the module the check returns nothing and the build records that it did not run, so the job would pass while asserting less than it appears to. Separate from `playwright` in `requirements.txt`, which nothing in the report path uses. |
 
+## Benchmarked against — the published virus identifiers
+
+Installed only to be measured in `results/opensource_bench/`. Nothing in the pipeline calls
+them, so they are pinned here by what was run rather than by a path in a script. **Each
+tool's database and its own flags are the operating point**, and the benchmark's whole
+finding is that the flags dominate: a version without its database and its length floor or
+marker set is not a pin.
+
+| Tool | Pinned | Database | Notes |
+|---|---|---|---|
+| geNomad | 1.9.0 (the bioconda build reports 1.9.9), `python=3.11` pinned | 1.7, 1.4 GB, `genomad_db.index` `sha256 0a34d3ec…` on both machines | A bare `genomad` solve on python 3.13 silently resolves to **1.1.0**, two years old. The full 227,897-profile index does not allocate in 15 GB (`mmseqs prefilter` dies in `IndexTable::initMemory`; `--split` does not help, mmseqs does not split a profile target), so there are two columns: `--use-minimal-db` (42,098 profiles), which exists only on `genomad annotate` and so forces the six modules by hand, and the full set on a 64 GB instance. |
+| VirSorter2 | 2.2.2, `python=3.8`, `scikit-learn=0.22.1`, **`numpy<1.20`** | 1.5 GB compressed from `osf.io/v46sc/download`, 9.8 GB extracted | Three defects before it runs: it drives snakemake with `--use-conda` and needs `--use-conda-off` here; its pinned sklearn needs python 3.8; and that sklearn imports `np.float`, removed in numpy 1.20, which kills every classify step *after* eight minutes of real work. Its default `--include-groups` is `dsDNAphage,ssDNA` — on wastewater the RNA viruses are the point, so the headline run passes all five. |
+| Jaeger | 1.26.5, `pip install 'jaeger-bio[cpu]'` | none — weights bundled | **`--min-len` below `--fsize` (default 2,000) is silently overridden** and the run proceeds, so a caller who lowers only `--min-len` gets a table covering 1.5% of this assembly that looks complete; the two runs' tables were byte-identical, which is how it was caught. Lower the window too: `--fsize 500 --stride 400 --min-len 500`. |
+| DIAMOND | as pinned above | `viral.1.protein.faa.gz`, 722,823 proteins | The cascade's own protein tier re-run as a benchmark column. The other three parts of that RefSeq release path do not exist and answer with an HTML 404 that `gzip` rejects, so a loop fetching four parts would have built a different index and said nothing. |
+
 ## Recorded, not pinned
 
 Versions the committed manifests record but no code enforces. A run with another version

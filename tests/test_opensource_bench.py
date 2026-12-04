@@ -117,6 +117,20 @@ def test_virsorter2_and_genomad_suffixes_resolve_to_the_contig(tmp_path):
     assert res["scored"] == {"NODE_1", "NODE_3"}
 
 
+def test_virsorter2_reads_its_refusal_census_from_the_feature_table(tmp_path):
+    """Half the arm never reaches the classifier, and that is a refusal, not a negative."""
+    (tmp_path / "final-viral-score.tsv").write_text(
+        "seqname\tmax_score\n" "NODE_1||full\t0.9\n")
+    assert osr.parse_virsorter2(tmp_path)["scored"] is None
+    (tmp_path / "iter-0").mkdir()
+    (tmp_path / "iter-0/all.pdg.gff.ftr").write_text(
+        "seqname\tcontig_size\n" "NODE_1||rbs:common\t2500\n"
+        "NODE_1||rbs:common\t2500\n" "NODE_2||rbs:common\t1800\n")
+    res = osr.parse_virsorter2(tmp_path)
+    assert res["scored"] == {"NODE_1", "NODE_2"}
+    assert res["calls"] == {"NODE_1"}
+
+
 def test_the_ladder_puts_one_sequence_on_its_control_rung(tmp_path):
     """Rate 0 is one sequence per genome, not five.
 
@@ -149,3 +163,79 @@ def test_the_ladder_is_reproducible_across_processes(tmp_path):
     assert first == second
     assert ((tmp_path / "a/panel_ladder.fa").read_text()
             == (tmp_path / "b/panel_ladder.fa").read_text())
+
+
+def test_the_known_positive_denominator_is_the_withheld_contigs():
+    """A tool that mentions one of the two contigs has read one of TWO.
+
+    The known positive is the arm where a tool is SUPPOSED to fire, so the defect runs the
+    other way from the pile's: a census taken over the tool's own output would divide one
+    call by one mention and report a perfect score for a tool that saw half the genome.
+    """
+    kp = {"candidate_withheld": 3990, "leak_already_referenced": 6383}
+    res = _result(["candidate_withheld"], ["candidate_withheld"])
+    c = osr.census(res, {"holdout": sorted(kp)}, kp)["holdout"]
+    assert (c["asked"], c["called"], c["scored"]) == (2, 1, 1)
+    assert c["called_frac"] == pytest.approx(0.5)
+
+
+def _bench(tmp_path):
+    """The smallest tree the timings collector will read: one artefact per tool."""
+    (tmp_path / "jaeger_all_default/default").mkdir(parents=True)
+    (tmp_path / "jaeger_all_default/default/all_jaeger.log").write_text(
+        "[jaeger] CPU time(s) : 3.79\n[jaeger] wall time(s) : 4.99\n"
+        "[jaeger] CPU time(s) : 36.36\n[jaeger] wall time(s) : 33.38\n")
+    # `set -x` echoes the echo itself, so each TIMING line appears twice in a real log.
+    (tmp_path / "genomad_mini.log").write_text(
+        "+ echo 'TIMING gn_all_mini 1049s'\nTIMING gn_all_mini 1049s\n")
+    (tmp_path / "vs2_runs.log").write_text(
+        "+ echo 'TIMING vs2_panel 1043s FAILED'\nTIMING vs2_panel 1043s FAILED\n")
+    (tmp_path / "ec2").mkdir()
+    (tmp_path / "ec2/timings.jsonl").write_text(
+        '{"arm": "all", "seconds": 864, "status": "ok"}\n')
+    for name in ("protein_tier", "protein_tier_heldout"):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "protein_tier_s1.json").write_text(
+            '{"arms": {"all": {"seconds": 265.0}}}')
+    return tmp_path
+
+
+def _timings(bench, out, *extra):
+    import subprocess
+    return subprocess.run(
+        [sys.executable, str(ROOT / "experiments/opensource_bench_timings.py"),
+         "--bench", str(bench), "--out", str(out), *extra],
+        capture_output=True, text=True)
+
+
+def test_a_traced_runner_log_is_not_counted_twice(tmp_path):
+    """`set -x` prints the `echo TIMING ...` command before running it.
+
+    A grep for TIMING reads every arm twice and the second copy carries the same seconds,
+    so nothing in the table looks wrong - there are just twice as many rows as runs.
+    """
+    bench = _bench(tmp_path / "b")
+    res = _timings(bench, tmp_path / "out")
+    assert res.returncode == 0, res.stderr
+    rows = (tmp_path / "out/timings.tsv").read_text().splitlines()[1:]
+    arms = [r.split("\t")[1] for r in rows]
+    assert arms.count("gn_all_mini") == 1
+    assert arms.count("vs2_panel") == 1
+    assert [r for r in rows if "vs2_panel" in r][0].split("\t")[3] == "FAILED"
+
+
+def test_a_timing_note_must_name_an_arm_that_ran(tmp_path):
+    """`FAILED` in a runner log does not distinguish a crash from an operator's kill.
+
+    The note that says which it was is hand-written - it is the one thing in the benchmark
+    no log records - so it is checked against the arms that exist, because a note whose
+    label is a typo would silently annotate nothing and leave the row reading as an
+    unexplained tool failure.
+    """
+    bench = _bench(tmp_path / "b")
+    bad = _timings(bench, tmp_path / "o1", "--note", "no_such_arm=whatever")
+    assert bad.returncode != 0
+    assert "no_such_arm" in bad.stdout + bad.stderr
+    good = _timings(bench, tmp_path / "o2", "--note", "vs2_panel=killed by the operator")
+    assert good.returncode == 0, good.stderr
+    assert "killed by the operator" in (tmp_path / "o2/timings.tsv").read_text()

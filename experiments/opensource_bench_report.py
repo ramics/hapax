@@ -85,17 +85,66 @@ def parse_genomad(outdir: Path) -> dict:
 
 
 def parse_virsorter2(workdir: Path) -> dict:
+    """Calls from `final-viral-score.tsv`; the refusal census from the feature table.
+
+    `final-viral-score.tsv` holds only what cleared `--min-score`, so on its own it cannot
+    say how much of the arm VirSorter2 was willing to score. The intermediate
+    `iter-0/all.pdg.gff.ftr` can: it is one row per sequence that got through gene calling
+    and featurisation, and on this assembly that is about half of what was handed in - the
+    rest produced too little gene structure to featurise, which is a refusal and not a
+    negative. Where that file is absent the count stays unknown rather than being filled
+    in from the calls.
+    """
     score = workdir / "final-viral-score.tsv"
     rows = _tsv(score)
-    # VirSorter2 renames sequences with ||full or ||partial suffixes.
-    calls = {r["seqname"].split("||")[0] for r in rows}
-    return {"tool": "virsorter2", "table": str(score), "scored": None, "calls": calls,
+    # VirSorter2 renames sequences with ||full, ||partial or ||rbs:... suffixes.
+    def base(name: str) -> str:
+        return name.split("||")[0]
+
+    ftr = workdir / "iter-0/all.pdg.gff.ftr"
+    scored = {base(r["seqname"]) for r in _tsv(ftr)} if ftr.exists() else None
+    calls = {base(r["seqname"]) for r in rows}
+    return {"tool": "virsorter2", "table": str(score), "scored": scored, "calls": calls,
             "rows": len(rows),
-            "score": {r["seqname"].split("||")[0]: float(r["max_score"]) for r in rows}}
+            "score": {base(r["seqname"]): float(r["max_score"]) for r in rows}}
+
+
+#: `scored` for a tool that imposes no length floor at all. DIAMOND blastx searches every
+#: sequence it is handed, so "how many did it score" is "all of them" - which is a
+#: different statement from VirSorter2's `None`, where the output simply does not say, and
+#: the two must not collapse into one value.
+SCORED_EVERYTHING = "all"
+
+
+def parse_protein_tier(outdir: Path, label: str = "all") -> dict:
+    """The cascade's protein route, from `opensource_bench_protein_tier.py`'s call list."""
+    calls = outdir / f"calls_{label}.txt"
+    manifest = sorted(outdir.glob("protein_tier_s*.json"))
+    if not calls.exists() or not manifest:
+        raise ToolOutputMissing(
+            f"{calls} or a protein_tier manifest is missing under {outdir}: the search did "
+            f"not run. An empty call list and a search that never ran are not the same.")
+    return {"tool": "protein_tier", "table": str(calls),
+            "scored": SCORED_EVERYTHING,
+            "calls": {l.strip() for l in calls.open() if l.strip()},
+            "rows": sum(1 for _ in calls.open()), "score": {}}
 
 
 PARSERS = {"jaeger": parse_jaeger, "genomad": parse_genomad,
-           "virsorter2": parse_virsorter2}
+           "virsorter2": parse_virsorter2, "protein_tier": parse_protein_tier}
+
+
+def _parse(tool: str, path: str) -> dict:
+    """`PATH` or `PATH#NAME`, where the name picks one output inside a directory.
+
+    The protein tier writes one call list per arm into a single directory rather than one
+    directory per arm, so its spec needs to say which. Nothing else does, and a spec with
+    no `#` behaves as it did.
+    """
+    if "#" in path:
+        head, name = path.split("#", 1)
+        return PARSERS[tool](Path(head), name)
+    return PARSERS[tool](Path(path))
 
 
 def arm_members(work: Path) -> dict[str, list[str]]:
@@ -109,21 +158,31 @@ def arm_members(work: Path) -> dict[str, list[str]]:
 
 def census(result: dict, arms: dict[str, list[str]], lengths: dict[str, int]) -> dict:
     """Calls over contigs ASKED, per arm and per length band, plus the refusal census."""
+    everything = result["scored"] == SCORED_EVERYTHING
     out = {}
     for arm, members in arms.items():
         asked = len(members)
         called = sum(1 for m in members if m in result["calls"])
-        scored = (None if result["scored"] is None
-                  else sum(1 for m in members if m in result["scored"]))
+        if everything:
+            scored = asked
+        elif result["scored"] is None:
+            scored = None
+        else:
+            scored = sum(1 for m in members if m in result["scored"])
         bands = {}
         for lo, hi in BANDS:
             key = f"{lo}-{hi}" if hi < 10**9 else f"{lo}+"
             in_band = [m for m in members if lo <= lengths[m] < hi]
+            if everything:
+                band_scored = len(in_band)
+            elif result["scored"] is None:
+                band_scored = None
+            else:
+                band_scored = sum(1 for m in in_band if m in result["scored"])
             bands[key] = {
                 "asked": len(in_band),
                 "called": sum(1 for m in in_band if m in result["calls"]),
-                "scored": (None if result["scored"] is None
-                           else sum(1 for m in in_band if m in result["scored"])),
+                "scored": band_scored,
             }
         out[arm] = {"asked": asked, "called": called, "scored": scored,
                     "called_frac": called / asked if asked else None,
@@ -140,6 +199,7 @@ def panel_census(result: dict, work: Path) -> dict:
     there is misconfigured and the rungs below it say nothing.
     """
     rows = _tsv(work / "panel_rows.tsv")
+    everything = result["scored"] == SCORED_EVERYTHING
     out: dict[str, dict] = {}
     for row in rows:
         key = "shuffled" if row["arm"] == "shuffled" else f"r{int(float(row['rate'])*100):02d}"
@@ -148,7 +208,8 @@ def panel_census(result: dict, work: Path) -> dict:
         cell["asked"] += 1
         called = row["name"] in result["calls"]
         cell["called"] += int(called)
-        if result["scored"] is not None and row["name"] in result["scored"]:
+        if everything or (result["scored"] is not None
+                          and row["name"] in result["scored"]):
             cell["scored"] += 1
         acc = cell["by_accession"].setdefault(row["accession"], {"asked": 0, "called": 0})
         acc["asked"] += 1
@@ -185,8 +246,29 @@ def write_tables(path: Path, report: dict) -> None:
         c = block["census"]
         scored = "-" if c["scored"] is None else f"{c['scored']:,}"
         of_scored = "-" if not c["scored"] else f"{c['called']/c['scored']*100:.2f}%"
-        out.append(f"| {label} | **shuffled null** | {c['asked']:,} | {scored} | "
+        out.append(f"| {label} | **shuffled {block['mirrors']}** | {c['asked']:,} | {scored} | "
                    f"{c['called']:,} | {c['called_frac']*100:.2f}% | {of_scored} |")
+
+    if report.get("known_positive"):
+        out += ["", "## The known positive", "",
+                "The withheld genome's contigs, which are viral by construction. A tool",
+                "that reads nothing here has not earned its zero on the shuffled arm.",
+                "A dash for a score is a contig the tool's output does not mention.",
+                ""]
+        contigs = sorted({c for b in report["known_positive"].values() for c in b["score"]})
+        out += ["| run | asked | scored | called | "
+                + " | ".join(f"score {c[:28]}" for c in contigs) + " |",
+                "|---|---:|---:|---:|" + "---:|" * len(contigs)]
+        for label, block in report["known_positive"].items():
+            c = block["census"]
+            scored = "-" if c["scored"] is None else f"{c['scored']}"
+            cells = []
+            for contig in contigs:
+                val = block["score"].get(contig)
+                cells.append("-" if val is None else f"{float(val):.3f}")
+            out.append(f"| {label} | {c['asked']} | {scored} | {c['called']} | "
+                       + " | ".join(cells) + " |")
+        out.append("")
 
     if report["panel"]:
         out += ["", "## The divergence ladder", "",
@@ -223,36 +305,77 @@ def main() -> None:
                     help="the same tool over the divergence ladder")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--covers", action="append", default=[], metavar="LABEL=ARM,ARM",
+                    help="the arms this run actually searched. A run not given an arm gets "
+                         "no row for it: a count of its calls that happen to fall inside "
+                         "an arm it never searched is not a result about that arm, and "
+                         "VirSorter2 is only ever handed two of them")
     ap.add_argument("--run", action="append", default=[], metavar="LABEL:TOOL:PATH",
                     help="a tool run over the `all` arm, e.g. jaeger_default:jaeger:/path")
     ap.add_argument("--null", action="append", default=[], metavar="LABEL:TOOL:PATH",
                     help="the same tool over the shuffled arm")
+    ap.add_argument("--known-positive", action="append", default=[],
+                    metavar="LABEL:TOOL:PATH",
+                    help="the same tool over the withheld genome's contigs. A null says "
+                         "what a tool reads on sequence carrying no information; this says "
+                         "whether it reads anything on sequence known to be viral, and a "
+                         "tool that misses it has not earned its zero on the pile")
+    ap.add_argument("--known-positive-fasta", type=Path,
+                    default=Path(__file__).resolve().parents[1]
+                    / "results/holdout_cascade/holdout_contigs.fa")
     args = ap.parse_args()
 
     arms = arm_members(args.work)
+    covers = {}
+    for spec in args.covers:
+        label, names = spec.split("=", 1)
+        missing = [n for n in names.split(",") if n not in arms]
+        if missing:
+            raise SystemExit(f"--covers {label} names arms that do not exist: {missing}")
+        covers[label] = {n: arms[n] for n in names.split(",")}
     lengths = {k: len(v) for k, v in read_fasta(args.work / "all.fa").items()}
-    report = {"seed": args.seed, "real": {}, "null": {}, "panel": {}}
+    report = {"seed": args.seed, "real": {}, "null": {}, "panel": {},
+              "known_positive": {}}
 
     for spec in args.run:
         label, tool, path = spec.split(":", 2)
-        res = PARSERS[tool](Path(path))
+        res = _parse(tool, path)
         report["real"][label] = {"tool": tool, "table": res["table"],
                                  "rows": res["rows"],
-                                 "census": census(res, arms, lengths)}
+                                 "searched": sorted(covers.get(label, arms)),
+                                 "census": census(res, covers.get(label, arms), lengths)}
     for spec in args.null:
         label, tool, path = spec.split(":", 2)
-        res = PARSERS[tool](Path(path))
-        # The null is the same 45,180 names, so the `all` arm is the whole census.
+        res = _parse(tool, path)
+        # The null carries the SAME contig names as the arm it mirrors, so its census is
+        # that arm's membership - `all` only when the run searched the whole library.
+        # Using `all` for a run that was handed 1,416 contigs would divide no false calls
+        # by 45,180 and report a floor thirty times better than the one measured.
+        null_arms = covers.get(label) or {"all": arms["all"]}
+        name = sorted(null_arms)[0]
         report["null"][label] = {
             "tool": tool, "table": res["table"], "rows": res["rows"],
-            "census": census(res, {"all": arms["all"]}, lengths)["all"]}
+            "mirrors": name,
+            "census": census(res, {name: null_arms[name]}, lengths)[name]}
 
     for spec in args.panel:
         label, tool, path = spec.split(":", 2)
-        res = PARSERS[tool](Path(path))
+        res = _parse(tool, path)
         report["panel"][label] = {"tool": tool, "table": res["table"],
                                   "rows": res["rows"],
                                   "rungs": panel_census(res, args.work)}
+
+    if args.known_positive:
+        kp = read_fasta(args.known_positive_fasta)
+        kp_lengths = {k: len(v) for k, v in kp.items()}
+        for spec in args.known_positive:
+            label, tool, path = spec.split(":", 2)
+            res = _parse(tool, path)
+            report["known_positive"][label] = {
+                "tool": tool, "table": res["table"], "rows": res["rows"],
+                "fasta": str(args.known_positive_fasta),
+                "census": census(res, {"holdout": sorted(kp)}, kp_lengths)["holdout"],
+                "score": {k: res["score"].get(k) for k in sorted(kp)}}
 
     args.out.mkdir(parents=True, exist_ok=True)
     write_tables(args.out / "TABLES.md", report)
@@ -269,7 +392,7 @@ def main() -> None:
     for label, block in report["null"].items():
         c = block["census"]
         pct = f"{c['called_frac']*100:6.2f}%"
-        print(f"{label+' [NULL]':24} {'shuffled(all)':17} {c['asked']:7} "
+        print(f"{label+' [NULL]':24} {('shuffled:'+block['mirrors']):17} {c['asked']:7} "
               f"{str(c['scored']):>7} {c['called']:7} {pct:>7}")
     for label, block in report["panel"].items():
         print(f"\n{label} on the divergence ladder")
