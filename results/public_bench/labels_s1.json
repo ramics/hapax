@@ -8,14 +8,14 @@
   "families_represented": 76,
   "how_the_label_was_made": "taxid -> NCBI taxonomy family -> ICTV VMR genome composition. Neither step is this repo's judgement, and an unresolved query is counted as `unlabelled` in every table rather than dropped, because dropping it reshapes the panel's composition and composition is what the RNA claim rests on.",
   "provenance": {
-    "code_sha256": "d0e78f2d3d8e1f78",
-    "git_sha": "0489ec1c54e9a6cbbc6501896efe10f91638f292",
+    "code_sha256": "9e2fbe838dd2606e",
+    "git_sha": "c8407e52b3e881ad35d2a92d972e881ba919a15f",
     "git_sha_source": "repo",
     "modules_sha256": {
       "experiments/provenance.py": "392798d6f6b2b2f4",
       "experiments/public_benchmarks.py": "5b9b7068a15916f5"
     },
-    "script_sha256": "db242f2963c5287d",
+    "script_sha256": "eae8773f8b1d2dfc",
     "tree_dirty": false
   },
   "queries": 934,

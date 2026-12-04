@@ -418,7 +418,7 @@
   "leak_refusals_overridden": [],
   "provenance": {
     "code_sha256": "04463e7e539b76f1",
-    "git_sha": "f2909fb8ccfee5198c334cb0b6575fcb3ac577a9",
+    "git_sha": "c8407e52b3e881ad35d2a92d972e881ba919a15f",
     "git_sha_source": "repo",
     "modules_sha256": {
       "experiments/provenance.py": "392798d6f6b2b2f4",
@@ -2973,7 +2973,7 @@
         "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
         "rate_of_answered": "84.3%",
         "rate_of_asked": "84.3%",
-        "seconds": 0.0,
+        "seconds": 0.1,
         "tool": "protein_tier"
       },
       {

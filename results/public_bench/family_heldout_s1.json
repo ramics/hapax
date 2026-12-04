@@ -10,12 +10,12 @@
   "protein_accessions_dropped": 184176,
   "protein_accessions_kept": 499056,
   "provenance": {
-    "code_sha256": "6dde85636f1a4c99",
-    "git_sha": "0489ec1c54e9a6cbbc6501896efe10f91638f292",
+    "code_sha256": "b7e5b7990222ba1f",
+    "git_sha": "c8407e52b3e881ad35d2a92d972e881ba919a15f",
     "git_sha_source": "repo",
     "modules_sha256": {
       "experiments/provenance.py": "392798d6f6b2b2f4",
-      "experiments/public_bench_labels.py": "db242f2963c5287d",
+      "experiments/public_bench_labels.py": "eae8773f8b1d2dfc",
       "experiments/public_bench_sets.py": "f137aaaeb2e61fa5",
       "experiments/public_benchmarks.py": "5b9b7068a15916f5",
       "experiments/shuffle_control.py": "1185d0c48296a803"

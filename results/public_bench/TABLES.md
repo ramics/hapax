@@ -141,7 +141,7 @@ Computed from timesplit_whole against index r222. a bin is a property of the gen
 | genomad | r222 (label) | `timesplit_b500` | 934 | 934 | 153 | 16.4% | 16.4% | 0.0 |
 | jaeger_default | r222 (label) | `timesplit_b500` | 934 | 0 | 0 | 0.0% | 0/0 | 0.0 |
 | jaeger_relaxed | r222 (label) | `timesplit_b500` | 934 | 933 | 438 | 46.9% | 46.9% | 0.0 |
-| protein_tier | r222 | `timesplit_b500` | 934 | 934 | 787 | 84.3% | 84.3% | 0.0 |
+| protein_tier | r222 | `timesplit_b500` | 934 | 934 | 787 | 84.3% | 84.3% | 0.1 |
 | genomad | r222 (label) | `timesplit_b5000` | 934 | 934 | 751 | 80.4% | 80.4% | 0.0 |
 | jaeger_default | r222 (label) | `timesplit_b5000` | 934 | 848 | 557 | 59.6% | 65.7% | 0.0 |
 | jaeger_relaxed | r222 (label) | `timesplit_b5000` | 934 | 933 | 459 | 49.1% | 49.2% | 0.0 |

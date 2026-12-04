@@ -201,6 +201,24 @@ retention *against* them; it never uses a search score to decide whether somethi
 `SPEC.md`'s non-negotiable stands — searching removes background, and the bins here are
 calibration, in the same role a shuffled null plays.
 
+## It has actually been reproduced
+
+CLAUDE.md's convention gives reproducibility as a *property of the design* — a committed
+script plus a seed — and notes that almost nothing in this repo can make the stronger claim
+of having been re-run from clean and got the same numbers. This directory can.
+
+The whole runner was re-run end to end after each fix, four times, the last two from a clean
+tree at `0489ec1` and then at `c8407e5`. Between those two runs **every measured number is
+byte-identical**: the only lines that move in any manifest are the provenance fields
+themselves and one timing (`protein_tier` on `timesplit_b500`, 0.0 s to 0.1 s). Each manifest
+carries `tree_dirty: false`, one git SHA, and a `script_sha256` that is the same across all
+seven tool manifests because they are the same script.
+
+That re-run was not planned as a reproduction. It was forced by the rule that a provenance
+change forces a re-run — pinning the spreadsheet engine in `public_bench_labels.py` changed
+that script's hash — which is exactly the mechanism CLAUDE.md describes as the cheap way
+reproductions get done here.
+
 ## Reproduce
 
 `experiments/public_bench_run.sh`, which carries the staging facts and the four install traps

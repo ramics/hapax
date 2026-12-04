@@ -133,7 +133,7 @@
   "operating_bitscore": 50.0,
   "provenance": {
     "code_sha256": "1637382f2a09a711",
-    "git_sha": "0489ec1c54e9a6cbbc6501896efe10f91638f292",
+    "git_sha": "c8407e52b3e881ad35d2a92d972e881ba919a15f",
     "git_sha_source": "repo",
     "modules_sha256": {
       "experiments/berlin_io.py": "2357f8fa390b9b2a",
@@ -904,7 +904,7 @@
       "hit_rows": 9125,
       "hits_reused": true,
       "index": "r222",
-      "seconds": 0.0,
+      "seconds": 0.1,
       "tool": "protein_tier"
     },
     "protein_tier@r222/nonrefseq_RNA_b1500": {
@@ -1024,7 +1024,7 @@
       "hit_rows": 16120,
       "hits_reused": true,
       "index": "r222",
-      "seconds": 0.0,
+      "seconds": 0.1,
       "tool": "protein_tier"
     },
     "protein_tier@r222/timesplit_b5000": {
