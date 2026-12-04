@@ -219,6 +219,35 @@ def panel_census(result: dict, work: Path) -> dict:
     return out
 
 
+def agreement(report: dict, arms: dict[str, list[str]], arm: str) -> list[dict]:
+    """Do two tools call the SAME contigs, against what independence would give?
+
+    AN OVERLAP COUNT ON ITS OWN SAYS NOTHING. Two tools that each call 6% of an arm share
+    contigs by arithmetic, and the share rises with either one's rate, so a raw
+    intersection reads as agreement for a reason that is not agreement. The control is the
+    count independence predicts at the two measured rates - |A||B|/N - and the ratio to it
+    is the only readable number here. A ratio near 1 is two instruments finding unrelated
+    things; well above 1 is two instruments finding the same things.
+
+    Only runs that searched this arm are paired. A tool that was never handed the arm would
+    otherwise contribute an intersection of zero and read as maximal disagreement.
+    """
+    members = set(arms[arm])
+    runs = {label: set(block["call_ids"]) & members
+            for label, block in report["real"].items() if arm in block["census"]}
+    rows = []
+    for i, a in enumerate(sorted(runs)):
+        for b in sorted(runs)[i + 1:]:
+            both, n = len(runs[a] & runs[b]), len(members)
+            expected = len(runs[a]) * len(runs[b]) / n if n else 0.0
+            union = len(runs[a] | runs[b])
+            rows.append({"a": a, "b": b, "a_calls": len(runs[a]), "b_calls": len(runs[b]),
+                         "both": both, "expected_if_independent": round(expected, 2),
+                         "ratio": round(both / expected, 2) if expected else None,
+                         "jaccard": round(both / union, 4) if union else None})
+    return rows
+
+
 def write_tables(path: Path, report: dict) -> None:
     """Every table in the report, generated from this run's own census.
 
@@ -248,6 +277,23 @@ def write_tables(path: Path, report: dict) -> None:
         of_scored = "-" if not c["scored"] else f"{c['called']/c['scored']*100:.2f}%"
         out.append(f"| {label} | **shuffled {block['mirrors']}** | {c['asked']:,} | {scored} | "
                    f"{c['called']:,} | {c['called_frac']*100:.2f}% | {of_scored} |")
+
+    if report.get("agreement"):
+        for arm, rows in report["agreement"].items():
+            out += ["", f"## Do two tools call the same contigs? (`{arm}`)", "",
+                    "`expected` is what independence gives at the two measured rates,",
+                    "|A||B|/N, which is the only thing a raw intersection can be read",
+                    "against. `ratio` near 1 is two instruments finding unrelated things.",
+                    "",
+                    "| a | b | a calls | b calls | both | expected | ratio | Jaccard |",
+                    "|---|---|---:|---:|---:|---:|---:|---:|"]
+            for r in rows:
+                rat = "-" if r["ratio"] is None else f"{r['ratio']:.2f}"
+                jac = "-" if r["jaccard"] is None else f"{r['jaccard']:.4f}"
+                out.append(f"| {r['a']} | {r['b']} | {r['a_calls']:,} | {r['b_calls']:,} | "
+                           f"{r['both']:,} | {r['expected_if_independent']:,} | {rat} | "
+                           f"{jac} |")
+            out.append("")
 
     if report.get("known_positive"):
         out += ["", "## The known positive", "",
@@ -384,12 +430,14 @@ def main() -> None:
     # The contig names behind each call rate, so the obvious next question - do two tools
     # call the SAME residue contigs - can be asked of committed files rather than of a
     # scratch tree that does not outlive the container.
+    report["agreement"] = {arm: agreement(report, arms, arm)
+                           for arm in ("pile_redefined", "all")}
+    write_tables(args.out / "TABLES.md", report)
     calls_dir = args.out / "calls"
     calls_dir.mkdir(exist_ok=True)
     for label, block in report["real"].items():
         ids = block.pop("call_ids")
         (calls_dir / f"{label}.txt").write_text("".join(f"{c}\n" for c in ids))
-    write_tables(args.out / "TABLES.md", report)
     report["provenance"] = provenance.provenance(__file__)
     (args.out / f"calls_s{args.seed}.json").write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n")

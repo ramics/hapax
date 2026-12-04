@@ -239,3 +239,23 @@ def test_a_timing_note_must_name_an_arm_that_ran(tmp_path):
     good = _timings(bench, tmp_path / "o2", "--note", "vs2_panel=killed by the operator")
     assert good.returncode == 0, good.stderr
     assert "killed by the operator" in (tmp_path / "o2/timings.tsv").read_text()
+
+
+def test_agreement_is_read_against_independence_not_against_zero():
+    """Two tools that each call a lot of an arm share contigs by arithmetic.
+
+    Constructed so the raw intersection looks like agreement and is not: each tool calls
+    half of a four-contig arm and they share one, which is exactly what independence gives.
+    A ratio of 1.0 is the answer; the intersection of 1 is not.
+    """
+    arms = {"pile_redefined": ["c1", "c2", "c3", "c4"]}
+    report = {"real": {
+        "a": {"call_ids": ["c1", "c2"], "census": {"pile_redefined": {}}},
+        "b": {"call_ids": ["c2", "c3"], "census": {"pile_redefined": {}}},
+        "elsewhere": {"call_ids": ["c9"], "census": {"ge1500": {}}}}}
+    rows = osr.agreement(report, arms, "pile_redefined")
+    assert len(rows) == 1, "a run that never searched the arm must not be paired"
+    assert rows[0]["both"] == 1
+    assert rows[0]["expected_if_independent"] == pytest.approx(1.0)
+    assert rows[0]["ratio"] == pytest.approx(1.0)
+    assert rows[0]["jaccard"] == pytest.approx(1 / 3, abs=1e-4)
