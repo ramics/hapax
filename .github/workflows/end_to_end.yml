@@ -7,12 +7,13 @@
 # drives and runs the whole command on a fixture, then asserts that every section of the
 # produced report was filled from a file the run wrote.
 #
-# IT IS RED ON PURPOSE UNTIL PLAN.md STEP 6. The driver today starts after assembly and
-# three report sections have no stage behind them, so this job fails, and its failure
-# message names the plan step that lands each phase. That visibility is the point: the
-# alternative is a plan in a document agreeing with itself while a user gets an empty
-# page. Do not mark it `continue-on-error` to make the checks look green; the thing it is
-# measuring is how much of the rebuild is left.
+# IT WAS RED ON PURPOSE UNTIL PLAN.md STEP 6, which has landed: the test walks the plan's
+# phases and each failure named the step that would land it, so the job measured how much
+# of the rebuild was left rather than agreeing with a document. It is green from step 6
+# on, and the rule that made it useful still holds: do not mark it `continue-on-error` to
+# make the checks look green.
+#
+# A SECOND JOB, `image`, runs the same test inside the shipped container. See its comment.
 name: end-to-end
 on:
   # `push:` on its own ran this twice for every commit on a branch with a pull request
@@ -63,11 +64,12 @@ jobs:
           npm install --no-save playwright@1.49.1
           npx --yes playwright@1.49.1 install --with-deps chromium
       - name: install the package
-        # `pip install .` is the whole install in PLAN.md 4. Until the package skeleton
-        # lands (step 3) there is no pyproject.toml, so this step is allowed to fail and
-        # the test below is what reports it: a missing entry point is a finding, not an
-        # infrastructure error.
-        continue-on-error: true
+        # `pip install .` is the whole install in PLAN.md 4. This step used to be allowed
+        # to fail, because before the package skeleton (step 3) there was no
+        # pyproject.toml and a missing entry point was a finding rather than an
+        # infrastructure error. The skeleton landed, so a failed install is now an
+        # infrastructure error and says so here instead of surfacing as a test assertion
+        # about a missing entry point two steps later.
         run: pip install .
       - name: reads to report
         env:
@@ -84,5 +86,114 @@ jobs:
           name: end-to-end-run
           path: |
             /tmp/pytest-of-runner/**/run/**
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # THE SAME FIXTURE, IN THE IMAGE THAT IS SHIPPED.
+  #
+  # The job above proves the pipeline runs when a runner has been told what to install.
+  # That is not the same claim as "a user can run this", and the gap is measurable: the
+  # installed package does not carry the stage scripts, so it has to be told where a
+  # checkout is, and a `pip install hapax` leaves someone with a command that refuses.
+  # The image closes that gap by carrying the checkout, the pinned binaries and the
+  # package together, and this job is what keeps the claim true: it builds the image from
+  # the Dockerfile and runs the same end-to-end test inside it, with no setup step of its
+  # own beyond the build.
+  #
+  # IT RUNS BESIDE THE JOB ABOVE RATHER THAN AFTER IT, on purpose. If the image broke the
+  # run, a serialised pair would report the first failure and leave open whether the
+  # environment or the image was at fault. Side by side, a red image against a green
+  # conda environment says the image, and both red says the pipeline.
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: build the image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: hapax:ci
+          # No HAPAX_GIT_SHA build argument, on purpose. The image carries `.git`, so
+          # the commit and whether the tree is dirty both come from git in the checkout,
+          # the same way they do on every other machine; the build argument exists for a
+          # build from an exported tree and stating it here would put a second answer
+          # beside the one the tool actually reads. The build proves the commit can be
+          # named either way before it finishes.
+          # The conda solve and the chromium download are most of the build and neither
+          # changes between commits that do not touch environment.yml, so the layers are
+          # cached across runs. A cache miss costs time and nothing else, which is the
+          # expected case rather than a fault: the image is large enough that GitHub's
+          # cache will evict it, so this is an optimisation and never a dependency.
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: one command, no arguments of ours
+        # The entry point is the tool, which is the whole claim of the image: this is a
+        # user's first command and it takes no host setup, no PATH, no environment
+        # variable and no checkout.
+        run: docker run --rm hapax:ci --help
+
+      - name: the suite, inside the image
+        # Not a duplicate of the `tests` workflow, which runs on a checkout: this asks
+        # whether the IMAGE is a complete checkout, and the suite is the only thing that
+        # answers it. Two tests assert what the provenance modules do on a machine with a
+        # checkout, and several check a committed number against the files that produced
+        # it, so a file left out of the image fails here rather than at the stage that
+        # reads it. Half a minute, against twenty minutes for the fixture below — and the
+        # first version of this image failed it, for a file the fixture found the slow way.
+        run: |
+          docker run --rm \
+            --entrypoint /usr/local/bin/_entrypoint.sh \
+            -w /opt/hapax \
+            hapax:ci python -m pytest -q
+
+      - name: reads to report, inside the image
+        # --basetemp into a mounted directory so the run directory survives the container
+        # and can be uploaded below; 777 because the image runs as its own unprivileged
+        # user and the runner's uid is not it.
+        #
+        # A SUBDIRECTORY OF THE MOUNT, not the mount itself. pytest removes its basetemp
+        # before using it, and removing a directory needs write permission on the parent
+        # — which for a mount point is the container's `/`, owned by root. Pointing it at
+        # the mount failed at setup with "Permission denied: '/out'" before any stage
+        # ran, which read as the run failing rather than as the directory it was told to
+        # use. One level in, the removal is inside the 777 mount and the parent is ours.
+        run: |
+          mkdir -p "${{ runner.temp }}/image-run" && chmod 777 "${{ runner.temp }}/image-run"
+          docker run --rm \
+            --entrypoint /usr/local/bin/_entrypoint.sh \
+            -e HAPAX_E2E=1 \
+            -v "${{ runner.temp }}/image-run:/out" \
+            -w /opt/hapax \
+            hapax:ci python -m pytest tests/test_end_to_end.py -v --basetemp=/out/pytest
+
+      - name: what the image weighs, recorded in the log
+        # Printed rather than asserted. The image is large because it carries a conda
+        # environment, a browser and a C toolchain, and the number belongs in the log of
+        # the build that produced it so that a jump in it is visible rather than
+        # discovered when a registry push times out.
+        if: always()
+        run: docker image ls hapax:ci --format '{{.Repository}}:{{.Tag}} {{.Size}}'
+
+      - name: let the runner read the run directory
+        # pytest creates its directories 0700 and the container runs as its own user, so
+        # the tree on the mount belongs to a uid the runner is not and the upload below
+        # fails with EACCES while the run itself was green. Read permission only, and
+        # tolerated if there is nothing there, because this step must not be what turns a
+        # failed run into a failed job.
+        if: always()
+        run: sudo chmod -R a+rX "${{ runner.temp }}/image-run" || true
+
+      - name: keep the run directory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-end-to-end-run
+          path: ${{ runner.temp }}/image-run/**/run/**
           if-no-files-found: ignore
           retention-days: 7

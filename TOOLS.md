@@ -35,6 +35,21 @@ has failed. Moving a pin is a provenance change: re-run what it describes.
 | Node.js | 22 | `environment.yml`, `.github/workflows/end_to_end.yml` | `experiments/make_web.py`'s render check | The page is one HTML file with its data inlined, and the check that it DREW is a browser loading it. A section can resolve from its file and render nothing, which no file test can see. |
 | Playwright (node) | 1.49.1 | `.github/workflows/end_to_end.yml` | the same render check | Installed with its chromium in the end-to-end job. Without the module the check returns nothing and the build records that it did not run, so the job would pass while asserting less than it appears to. Separate from `playwright` in `requirements.txt`, which nothing in the report path uses. |
 
+## What the install needs besides these
+
+A **C toolchain**, measured on 2026-12-03 while building the container image. `mappy==2.31`
+publishes no wheel for CPython 3.13, so pip compiles minimap2's sources for it and the
+compile needs `gcc`. The GitHub runner has one already, which is why neither CI job ever
+showed this; a fresh container does not, and the environment solve fails on the pinned
+version of the library the whole nucleotide cascade runs through. `Dockerfile` installs
+`build-essential` before the solve for that reason. Moving the pin to a version with a
+wheel would be the other fix and is not available: fifteen committed manifests record
+mappy 2.31, so moving it is a provenance change and forces a re-run of what it describes.
+
+So PLAN.md 4's "`conda env create -f environment.yml && pip install .` is the whole
+install" holds on a machine with a compiler, and the image is where that stops being a
+condition on the reader's machine.
+
 ## Recorded, not pinned
 
 Versions the committed manifests record but no code enforces. A run with another version
