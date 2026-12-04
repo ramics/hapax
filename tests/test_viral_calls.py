@@ -1,0 +1,267 @@
+"""The viral-call route: the fix for the defect `results/holdout_cascade/` measured.
+
+WHAT IS ASSERTED HERE AND WHY EACH CASE EXISTS. Every one of these is a defect that was
+either in the committed code or in the first cut of this change, with a synthetic case whose
+answer is known in advance rather than a check of real data against its own output:
+
+  1. An index nobody declared RAISES. Defaulting an undeclared index to background is
+     literally how the holdout virus was lost, so the refusal is the feature.
+  2. A hit against a viral index at the operating point becomes a call; the same hit against
+     a cellular index does not. One index name is the whole difference, which is the fact
+     that was available and uncarried.
+  3. A contig whose viral hit scores LOWER than its cellular hit is still called. That is
+     the second drop: the evidence table kept one row per contig by maximum bitscore over
+     every index, so the viral row vanished whenever anything outscored it.
+  4. A hit below the operating point is not a call. The route reports what the removal
+     removed; it does not lower the bar.
+  5. Zero calls from a table with no viral index reads differently from zero calls from a
+     table that had one. An empty table and a search that never ran look identical, which is
+     this repo's standing rule.
+  6. The band is a reading with the identity beside it, and the ladder's boundaries are the
+     ones SPEC 5.1 fixed.
+  7. The committed holdout evidence yields the withheld genome at its published numbers.
+     That is the regression test for the whole change: before it, that contig appeared in no
+     output at all.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "experiments"))
+
+import reference_classes  # noqa: E402
+import viral_calls  # noqa: E402
+
+HOLDOUT_EVIDENCE = ROOT / "results/holdout_cascade/removal_evidence.tsv"
+PROD_EVIDENCE = ROOT / "results/prod_SRR34217566/run_s1/removal_evidence.tsv"
+
+
+def row(contig, index, bitscore, pident, route="protein", **kw):
+    base = {"contig": contig, "contig_nt": "1000", "route": route, "index": index,
+            "subject_or_taxon": "SUBJ", "pident": str(pident), "aln_aa": "200",
+            "evalue": "1e-40", "bitscore": str(bitscore), "query_coverage": "0.5",
+            "tier": "identified_norrna"}
+    base.update(kw)
+    return base
+
+
+# ---------------------------------------------------------------- 1. the refusal
+def test_an_undeclared_index_raises_rather_than_defaulting_to_background():
+    with pytest.raises(reference_classes.UnknownReference) as exc:
+        reference_classes.reference_class("some_new_index_nobody_declared")
+    assert "reference_classes.json" in str(exc.value)
+    # The message has to say what to add, because the cheap answer arriving after the
+    # expensive part is the failure mode this refusal is placed early to avoid.
+    assert "Add an entry" in str(exc.value)
+
+
+def test_the_declared_classes_are_the_ones_the_module_reads():
+    assert reference_classes.is_viral_reference("viral")
+    assert reference_classes.is_viral_reference("viral_holdout")
+    assert not reference_classes.is_viral_reference("sprot")
+    assert not reference_classes.is_viral_reference("silva")
+    # Kraken2 is deliberately NOT a viral class even on a viral database: its row carries a
+    # taxid and a confidence, not an identity and a coverage, so it cannot populate a
+    # distance. Understating sensitivity is the direction this errs in on purpose.
+    assert not reference_classes.is_viral_reference("k2_viral_20210517.d")
+    assert reference_classes.reference_class("k2_viral_20210517.d") == "taxonomic_mixed"
+
+
+# ------------------------------------------------- 2. the index name is the difference
+def test_the_same_hit_is_a_call_against_viral_and_not_against_cellular():
+    viral, _ = viral_calls.calls_from_rows([row("c1", "viral", 812, 66.5)],
+                                           operating_bitscore=50.0)
+    cellular, _ = viral_calls.calls_from_rows([row("c1", "sprot", 812, 66.5)],
+                                              operating_bitscore=50.0)
+    assert [c["contig"] for c in viral] == ["c1"]
+    assert cellular == []
+
+
+# ----------------------------- 3. a lower-scoring viral hit survives a higher cellular one
+def test_a_viral_hit_outscored_by_a_cellular_one_is_still_called():
+    """The second drop, as its own case.
+
+    Before this change the evidence table kept one row per contig by maximum bitscore over
+    every index, so for a contig matching both Swiss-Prot and RefSeq viral the viral row did
+    not leave `classify_contigs.py` at all - and declaring the index's class would not have
+    recovered it, because there was nothing left to classify. Measured on the real library:
+    4,850 of 5,804 viral calls have a higher-scoring Swiss-Prot hit.
+    """
+    rows = [row("c1", "sprot", 900, 82.0), row("c1", "viral", 300, 44.0)]
+    calls, census = viral_calls.calls_from_rows(rows, operating_bitscore=50.0)
+    assert [c["contig"] for c in calls] == ["c1"]
+    assert calls[0]["index"] == "viral"
+    assert calls[0]["bitscore"] == 300.0
+    assert census["protein_rows"] == 2
+
+
+def test_two_viral_indexes_yield_one_call_at_the_better_score():
+    rows = [row("c1", "viral", 300, 44.0), row("c1", "viral_holdout", 500, 61.0)]
+    calls, census = viral_calls.calls_from_rows(rows, operating_bitscore=50.0)
+    assert len(calls) == 1
+    assert calls[0]["index"] == "viral_holdout"
+    assert census["rows_before_one_per_contig"] == 2
+    assert census["contigs_called_viral"] == 1
+
+
+# ------------------------------------------------- 4. the operating point is not lowered
+def test_a_hit_below_the_operating_point_is_not_a_call():
+    rows = [row("c1", "viral", 49.9, 66.5)]
+    calls, census = viral_calls.calls_from_rows(rows, operating_bitscore=50.0)
+    assert calls == []
+    assert census["contigs_called_viral"] == 0
+    # And it IS reportable one point lower, so the floor is doing the work rather than
+    # some other condition.
+    calls, _ = viral_calls.calls_from_rows(rows, operating_bitscore=40.0)
+    assert len(calls) == 1
+
+
+def test_a_nucleotide_route_row_is_never_a_call():
+    rows = [row("c1", "k2_viral_20210517.d", 0, 0, route="kraken2", confidence="0.3"),
+            row("c2", "silva", 0, 0, route="rrna", matching_bases="400")]
+    calls, census = viral_calls.calls_from_rows(rows, operating_bitscore=50.0)
+    assert calls == []
+    assert census["protein_rows"] == 0
+    assert census["contigs_identified"] == 2
+
+
+# -------------------------------- 5. zero is a census, not an empty table
+def test_zero_calls_says_whether_a_call_was_possible_at_all():
+    no_viral_index, census = viral_calls.calls_from_rows(
+        [row("c1", "sprot", 900, 82.0)], operating_bitscore=50.0)
+    assert no_viral_index == []
+    assert census["no_viral_index_in_this_table"] is True
+    assert census["indexes_a_call_could_come_from"] == []
+
+    had_one, census = viral_calls.calls_from_rows(
+        [row("c1", "viral", 10, 30.0)], operating_bitscore=50.0)
+    assert had_one == []
+    assert census["no_viral_index_in_this_table"] is False
+    assert census["indexes_a_call_could_come_from"] == ["viral"]
+
+
+# -------------------------------- 6. the band is a reading, at SPEC 5.1's boundaries
+@pytest.mark.parametrize("identity,label", [
+    (100.0, "reference or near-reference"),
+    (97.0, "reference or near-reference"),
+    (96.9, "divergent strain of the named taxon"),
+    (90.0, "divergent strain of the named taxon"),
+    (89.9, "same genus or thereabouts"),
+    (70.0, "same genus or thereabouts"),
+    (66.5, "family-level or looser - the subject is a nearest neighbour, "
+           "not an identification"),
+    (40.0, "family-level or looser - the subject is a nearest neighbour, "
+           "not an identification"),
+    (39.9, "below any band a name survives"),
+    (0.0, "below any band a name survives"),
+])
+def test_the_band_ladder_is_the_one_spec_51_fixed(identity, label):
+    assert reference_classes.band(identity) == label
+
+
+def test_the_band_warning_travels_with_the_ladder():
+    """A reading at 30-45% is a BIGGER claim than a strain, not a smaller one (SPEC 5.1).
+
+    Asserted because the band labels get narrower-sounding as the identity drops, and a
+    reader who stops at the word "looser" has read the opposite of what it means.
+    """
+    assert "BIGGER" in reference_classes.band_warning().upper()
+
+
+def test_an_identity_with_no_number_under_it_is_not_a_band():
+    with pytest.raises(ValueError):
+        reference_classes.band(None)
+
+
+# -------------------------------- 7. the regression: the withheld genome is reported
+@pytest.mark.skipif(not HOLDOUT_EVIDENCE.exists(),
+                    reason="the holdout evidence is not in this tree")
+def test_the_withheld_genome_is_now_a_reported_call_at_its_published_numbers():
+    """The whole change, against the one positive this project has.
+
+    `results/holdout_cascade/` measured this contig being removed in tier 1 at 66.5%
+    identity over 620 aa at bitscore 812 and appearing in NO output. These are the
+    published numbers from that report's own table, and the assertion is that the call
+    carries them rather than that some call exists.
+    """
+    rows = list(csv.DictReader(HOLDOUT_EVIDENCE.open(), delimiter="\t"))
+    calls, census = viral_calls.calls_from_rows(rows, operating_bitscore=50.0)
+    hit = [c for c in calls if c["contig_nt"] == 3990 and c["subject"] == "YP_010771404.1"]
+    assert len(hit) == 1, "the withheld genome's 3,990 nt contig is not in the call list"
+    call = hit[0]
+    assert call["pident"] == 66.5
+    assert call["aln_aa"] == "620"
+    assert call["bitscore"] == 812.0
+    assert call["query_coverage"] == 0.4624
+    assert call["index"] == "viral_holdout"
+    assert call["band"].startswith("family-level or looser")
+    # Swiss-Prot independently removed the same contig at 36.6% over 456 aa, and that row
+    # must NOT be a call: the removal was doubly determined and only one of the two indexes
+    # says anything about kind.
+    assert census["index_classes"]["sprot"] == "cellular"
+    assert census["indexes_a_call_could_come_from"] == ["viral_holdout"]
+
+
+@pytest.mark.skipif(not PROD_EVIDENCE.exists(),
+                    reason="the production run is not in this tree")
+def test_the_production_run_had_5804_calls_it_never_reported():
+    """The size of the silence, on the run this repo ships as its production pass.
+
+    5,804 is the count `results/opensource_bench/` records for the protein tier over this
+    library (5,806 on its own re-run, a two-contig difference out of 45,180), and
+    `results/prod_SRR34217566/` reported none of them as anything but background.
+    """
+    rows = list(csv.DictReader(PROD_EVIDENCE.open(), delimiter="\t"))
+    calls, census = viral_calls.calls_from_rows(rows, operating_bitscore=50.0)
+    assert census["contigs_called_viral"] == 5804
+    assert census["contigs_identified"] == 20738
+    # The distance distribution is the point of reporting them: this is not a pile of
+    # near-reference material being announced, it is a pile at family-level distance.
+    q1, med, q3 = census["identity_percent_quartiles"]
+    assert 33.0 < q1 < 35.0 and 40.0 < med < 42.0 and 49.0 < q3 < 52.0
+    assert census["by_band"]["family-level or looser - the subject is a nearest "
+                             "neighbour, not an identification"] == 2902
+    assert census["by_band"]["reference or near-reference"] == 52
+
+
+@pytest.mark.skipif(not PROD_EVIDENCE.exists(),
+                    reason="the production run is not in this tree")
+def test_the_cli_writes_the_three_outputs_and_its_provenance(tmp_path):
+    out = tmp_path / "vc"
+    code = subprocess.run(
+        [sys.executable, "-I", str(ROOT / "experiments/viral_calls.py"),
+         "--evidence", str(PROD_EVIDENCE), "--out", str(out)],
+        capture_output=True, text=True)
+    assert code.returncode == 0, code.stderr
+    census = json.loads((out / "viral_calls.json").read_text())
+    assert census["contigs_called_viral"] == 5804
+    rows = list(csv.DictReader((out / "viral_calls.tsv").open(), delimiter="\t"))
+    assert len(rows) == 5804
+    assert set(rows[0]) == set(viral_calls.CALL_COLUMNS)
+    # The vocabulary this run's words came from is pinned by content, not by name: the
+    # same argument `script_sha256` is in every manifest for.
+    assert census["reference_class_provenance"]["reference_classes_sha256"]
+    assert census["provenance"]["script_sha256"]
+
+
+def test_an_evidence_table_with_an_undeclared_index_refuses_at_preflight(tmp_path):
+    ev = tmp_path / "removal_evidence.tsv"
+    cols = list(viral_calls.CALL_COLUMNS)
+    with ev.open("w") as fh:
+        fh.write("contig\tcontig_nt\troute\tindex\tsubject_or_taxon\tpident\taln_aa\t"
+                 "evalue\tbitscore\tquery_coverage\ttier\n")
+        fh.write("c1\t1000\tprotein\tmystery_index\tS\t66.5\t620\t1e-40\t812\t0.46\tx\n")
+    res = subprocess.run(
+        [sys.executable, "-I", str(ROOT / "experiments/viral_calls.py"),
+         "--evidence", str(ev), "--out", str(tmp_path / "out"), "--preflight"],
+        capture_output=True, text=True)
+    assert res.returncode != 0, res.stdout
+    assert "mystery_index" in (res.stdout + res.stderr)
+    assert cols  # the column list is a real list, not an accidentally empty one

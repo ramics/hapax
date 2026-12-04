@@ -52,6 +52,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import loud
+import reference_classes
+import viral_calls
 
 from subtract_known import dir_bytes, git_sha, kraken2
 
@@ -127,7 +129,30 @@ def main() -> None:
                 "name, so an unnamed index is an unreadable pile")
     for db in args.dmnd:
         pre.file(db, "DIAMOND protein index (declared on --dmnd)")
+    # EVERY INDEX'S CLASS IS RESOLVED BEFORE ANY SEARCH RUNS, and an undeclared one is a
+    # refusal here rather than a background assumption later. Checked in the preflight and
+    # not at the point of use, because by then two hours of DIAMOND have already run and the
+    # cheap answer - "add an entry" - arrives after the expensive part. The classes that
+    # follow decide what this run REPORTS, so a run whose index nobody classed would still
+    # subtract correctly and still report nothing, which is the failure being fixed.
+    classed = {}
+    for db in [*args.dmnd, args.k2_db, Path("silva")]:
+        try:
+            classed[db.stem if db.suffix else db.name] = \
+                reference_classes.reference_class(db.stem if db.suffix else db.name)
+        except reference_classes.UnknownReference as exc:
+            pre.require(False, str(exc))
     pre.done(args.preflight)
+    # A RUN WITH NO VIRAL INDEX CANNOT REPORT A VIRAL CALL, and that is a legitimate
+    # configuration said out loud rather than refused. It is printed and carried into the
+    # manifest because zero calls from a run that searched a viral index and zero calls
+    # from a run that could not make one look identical in the output - the same rule as
+    # "record no significant hits as an explicit census".
+    can_call_viral = sorted(k for k, c in classed.items()
+                            if c in reference_classes.VIRAL_CLASSES)
+    print(f"reference classes: {json.dumps(classed, sort_keys=True)}; "
+          f"viral calls can come from: {can_call_viral or 'NOTHING ON THIS RUN'}",
+          flush=True)
 
     args.work.mkdir(parents=True, exist_ok=True)
     args.out.mkdir(parents=True, exist_ok=True)
@@ -206,8 +231,21 @@ def main() -> None:
         out.unlink(missing_ok=True)
 
     # ---- protein identification
-    # evidence[contig] is the removal's own justification, carried out of this script
-    # so that nothing downstream has to re-derive it from a boolean. SPEC 2.1(i), 5.
+    # evidence[(contig, index)] is the removal's own justification, carried out of this
+    # script so that nothing downstream has to re-derive it from a boolean. SPEC 2.1(i), 5.
+    #
+    # THE KEY IS THE PAIR, AND IT USED TO BE THE CONTIG ALONE. One row per contig, kept by
+    # maximum bitscore across every index, means the index that happened to score highest is
+    # the only one that leaves this script - so a contig with a viral hit AND a higher-scoring
+    # cellular hit is recorded as cellular and its viral evidence does not exist downstream.
+    # That is the second half of the defect `results/holdout_cascade/` found: the first half
+    # was that no output said which class the index was, and this half is that for a contig
+    # matching two indexes the viral row could be gone before anyone asked. Keeping the best
+    # row PER INDEX costs one row per contig per matching index and loses nothing.
+    #
+    # The identification decision is UNCHANGED: still the maximum bitscore over all indexes
+    # against --operating-bitscore. Widening what is recorded must not widen what is
+    # subtracted, which is the same rule the column widening above was made under.
     prot_sweep, prot_hit, evidence = {}, {}, {}
     for db in args.dmnd:
         # NO SKIP HERE. It used to read `if not db.exists(): continue`, and that one line
@@ -247,10 +285,11 @@ def main() -> None:
                 if bits > best.get(q, 0):
                     best[q] = bits
                 # The evidence table is keyed on the same comparison the decision uses, so
-                # the row kept is the row that caused (or would have caused) the removal.
-                prev = evidence.get(q)
+                # the row kept is the row that caused (or would have caused) the removal -
+                # per index, so that one index's best row never deletes another's.
+                prev = evidence.get((q, db.stem))
                 if prev is None or bits > prev["bitscore"]:
-                    evidence[q] = {
+                    evidence[(q, db.stem)] = {
                         "contig": q, "contig_nt": qlen, "index": db.stem, "level": "protein",
                         "subject": subj, "pident": pid, "aln_aa": aln, "evalue": ev,
                         "bitscore": bits,
@@ -325,11 +364,17 @@ def main() -> None:
     # database proximity, which is the one thing this project does not do: measured on the
     # holdout, identity ordering puts the known-novel genome at the 93.46th percentile of the
     # removed pile. The file is emitted in input order and the consumer joins coverage to it.
+    # EVERY ROW CARRIES THE CLASS OF THE INDEX IT CAME FROM. `index` alone made a reader
+    # join a database name to background knowledge that lived nowhere, and every consumer
+    # downstream skipped that join and treated all of them alike. `reference_classes.py`
+    # refuses for an index nobody declared, so a run that searches a new index says so here
+    # rather than classing it as background by omission.
     ev_path = args.out / "removal_evidence.tsv"
-    cols = ["contig", "contig_nt", "route", "index", "subject_or_taxon", "pident",
-            "aln_aa", "evalue", "bitscore", "query_coverage", "matching_bases",
+    cols = ["contig", "contig_nt", "route", "index", "index_class", "subject_or_taxon",
+            "pident", "aln_aa", "evalue", "bitscore", "query_coverage", "matching_bases",
             "confidence", "tier"]
     n_rows = 0
+    ev_rows: list[dict] = []
     with open(ev_path, "w") as h:
         h.write("\t".join(cols) + "\n")
         for k in contigs:
@@ -337,8 +382,10 @@ def main() -> None:
                 continue
             tier = "rrna" if k in rrna_hit else "identified_norrna"
             rows = []
-            e = evidence.get(k)
-            if e is not None and e["bitscore"] >= args.operating_bitscore:
+            for db in args.dmnd:
+                e = evidence.get((k, db.stem))
+                if e is None or e["bitscore"] < args.operating_bitscore:
+                    continue
                 rows.append({"route": "protein", "index": e["index"],
                              "subject_or_taxon": e["subject"], "pident": e["pident"],
                              "aln_aa": e["aln_aa"], "evalue": e["evalue"],
@@ -363,9 +410,32 @@ def main() -> None:
                              "subject_or_taxon": "ROUTE DID NOT RECORD ITS EVIDENCE"})
             for r in rows:
                 r.update({"contig": k, "contig_nt": lens[k], "tier": tier})
+                r["index_class"] = (reference_classes.reference_class(r["index"])
+                                    if r["index"] else "")
                 h.write("\t".join("" if r.get(c) is None else str(r.get(c, ""))
                                    for c in cols) + "\n")
                 n_rows += 1
+                ev_rows.append(dict(r))
+
+    # ---- the viral calls: the 'like X' half of 'new AND like X' --------------------------
+    #
+    # WHY THIS IS AN OUTPUT AND NOT A FILTER ON THE ONE ABOVE. A reader of a run looks at
+    # what the run reports, and `removal_evidence.tsv` is the subtrahend's receipt - the
+    # three published tools in `results/opensource_bench/` all emit a call list and hapax
+    # emitted none, which is why all three report the withheld genome and hapax did not.
+    # This file is that list, on SPEC 5.1's continuum: a subject, a distance, a coverage,
+    # and a band label that is a reading beside the number rather than a call.
+    #
+    # NO THRESHOLD IS ADDED AND NO CODE IS RE-TYPED. A row is a call because it already
+    # cleared --operating-bitscore, the same floor that removed the contig, and the reading
+    # is `viral_calls.calls_from_rows` - the one implementation, shared with the
+    # `viralcalls` stage that re-reads a committed evidence table. Two copies of this rule
+    # is the shape of the two bugs `experiments/SHARED.md` records.
+    vc_path = args.out / "viral_calls.tsv"
+    viral_rows, viral_census = viral_calls.calls_from_rows(
+        ev_rows, operating_bitscore=args.operating_bitscore)
+    viral_calls.write_calls(vc_path, viral_rows)
+    viral_contigs = {r["contig"] for r in viral_rows}
 
     result = {
         "contigs_file": str(args.contigs),
@@ -383,6 +453,22 @@ def main() -> None:
                             "protein_dbs_declared": [str(d) for d in args.dmnd]},
         "kraken2_confidence_sweep": k2_sweep,
         "protein_bitscore_sweep": prot_sweep,
+        # ---- the viral calls, as an explicit census ----------------------------------
+        # An empty call list and a run that could not make a call look identical, so the
+        # denominator, the classes in play and the indexes that could have produced one
+        # are all here beside the count. `results/known_positive/` exists because a
+        # hit-only denominator read 0.707 where the asked-for denominator read 0.097.
+        # ---- the viral calls, as an explicit census ----------------------------------
+        # An empty call list and a run that could not make a call look identical, so the
+        # denominator, the classes in play and the indexes that could have produced one
+        # are all here beside the count. `results/known_positive/` exists because a
+        # hit-only denominator read 0.707 where the asked-for denominator read 0.097.
+        "viral_calls": {**viral_census,
+                        "contigs_asked": len(contigs),
+                        "frac_of_library": len(viral_contigs) / len(contigs),
+                        "indexes_declared_on_this_run": classed,
+                        "file": str(vc_path)},
+        "reference_class_provenance": reference_classes.provenance_fields(),
         "identified_frac": len(identified) / len(contigs),
         "identified_bases_frac": sum(lens[k] for k in identified) / sum(lens.values()),
         "route_nucleotide_only": len(k2_hit - set().union(*prot_hit.values())) / len(contigs)
@@ -413,7 +499,9 @@ def main() -> None:
         "files": {"identified": str(id_fa),
                   "identified_excluding_rrna": str(idnr_fa),
                   "rrna_contigs": str(rr_fa),
-                  "unidentified_tier2": str(un_fa)},
+                  "unidentified_tier2": str(un_fa),
+                  "removal_evidence": str(ev_path),
+                  "viral_calls": str(vc_path)},
         "index_bytes": {"kraken2": dir_bytes(args.k2_db / "hash.k2d"),
                         **{d.stem: dir_bytes(d) for d in args.dmnd}},
         "timings_seconds": timings,

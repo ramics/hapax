@@ -140,6 +140,20 @@ R.add(Stage(
 ))
 
 R.add(Stage(
+    name="viralcalls",
+    why="The 'like X' half of 'new AND like X'. Tier 1 removed the withheld genome of "
+        "results/holdout_cascade/ at 66.5% identity over 620 aa against a RefSeq VIRAL "
+        "protein and reported it nowhere, because every index was pooled into one "
+        "`identified` set: the three published tools in results/opensource_bench/ all "
+        "emit a call list and this pipeline emitted none, which is the whole reason all "
+        "three report that genome and this one did not. The removal was right and the "
+        "silence was the defect.",
+    script="viral_calls.py",
+    needs=("cascade",),
+    outputs=(Output("viral_calls.json", "viral_calls"),),
+))
+
+R.add(Stage(
     name="crossplant",
     why="Whether the residue recurs in other plants' background. Depth decides and the "
         "pile label almost nothing: at depth 1 residue survives 79.0% of a 512-library "

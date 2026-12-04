@@ -95,6 +95,18 @@ SCHEMAS: dict[str, dict] = {
     },
     "divergent": {"type": "object"},
     "shortlist": {"type": "object"},
+    # The three required fields are the census, not the calls. An empty call list, a run
+    # whose indexes were all cellular, and a stage that never ran produce the same empty
+    # table, so a payload that cannot say which of the three it is fails the contract.
+    "viral_calls": {
+        "type": "object",
+        "required": ["contigs_called_viral", "contigs_identified",
+                     "no_viral_index_in_this_table"],
+        "properties": {"contigs_called_viral": {"type": "integer", "minimum": 0},
+                       "contigs_identified": {"type": "integer", "minimum": 0},
+                       "no_viral_index_in_this_table": {"type": "boolean"},
+                       "indexes_a_call_could_come_from": {"type": "array"}},
+    },
     "crossplant": {"type": "object"},
     "profile": {"type": "object", "minProperties": 1},
     "taxa": {"type": "object", "minProperties": 1},

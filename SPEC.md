@@ -787,6 +787,9 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | 81.74% of the genes on unidentified contigs land in a curated Pfam family at the gathering cutoff; 86.63% at E<1e-3, where the shuffled null goes 0.00% -> 3.32% | `results/family_sort/` |
 | The profile rescues 81.49% of what pairwise misses on real contigs, against 83.5% predicted on surrogate relatives | `results/family_sort/` |
 | 3 of 2,722 unidentified-contig genes carry a viral structural role; the largest block is 435 ribosomal-protein genes | `results/family_sort/` |
+| The cascade removed 5,804 contigs of 45,180 on the evidence of a viral protein hit and reported none of them; median identity 41.1%, median coverage 0.80, 2,902 at family-level distance | `results/viral_calls/` |
+| 4,850 of those 5,804 have a higher-scoring Swiss-Prot hit, so one evidence row per contig deleted the viral evidence before any class could be read off it | `results/viral_calls/` |
+| The viral route's false-call rate on real non-viral sequence from the same water: 0.25% on 10,906 ribosomal contigs, 17.4% on the 7,037 contigs Kraken2 placed outside Viruses | `results/viral_calls/` |
 | Which committed claims rest on a null that did not shuffle, and which way it points | `results/fail_loudly_audit/SHUFFLES.md` |
 | Half the pile was identifiable by a declared index the run never opened: 24,442 -> 11,491 contigs, 52.99% at median 56.1% identity over 87.9% of the contig | `results/redefine_pile/` |
 | A declared protein index absent from disk was skipped and the stage exited 0; `protein_dbs` recorded what existed, not what was asked | `results/redefine_pile/`, fixed in `tests/test_contig_indexes.py` |
@@ -896,12 +899,22 @@ section exists to prevent.
     denominator also doubles with mutation, non-monotonically, so it cannot be corrected.
     Read `family_bits_per_pos` as *how well this ORF matches the family it matched*
     (`results/divergence_calibration/`).
-19. **Tetranucleotide composition across a contig's halves as a chimaera flag.** With its bar
+19. **A viral call read as a novelty call, or as a claim about what the thing infects.** Not
+    a dead idea but a dead *reading*, and it is here because item 1 above makes it easy to
+    make in reverse: `viralcalls` (§13.1) reports that a removal's evidence came from a
+    viral index, which is the "like X" half of the combined signal and an identification
+    statement. It is not a novelty score, it carries no threshold on distance, and the
+    subject is a nearest **named** relative in a name test. The complement of a viral call
+    is *nothing named this as viral*, never *this is not viral* — and what a record IS stays
+    a different axis from what it INFECTS (§5.2). geNomad calls 98.3% of contigs over 3 kb
+    viral; *is it viral* on its own carries almost nothing, and the distance beside it is
+    what carries.
+20. **Tetranucleotide composition across a contig's halves as a chimaera flag.** With its bar
     fitted at the 95th percentile of intact named contigs — a 5.0% false-flag rate by
     construction — it reads **9.0% on constructed joins**. It cannot separate a join from
     intact sequence, because a real genome's internal composition variation reads the same way
     and no control here removes it (`results/unknown_census/`).
-20. **"The two halves hit different families or taxa" as a chimaera flag on this pile.** Not a
+21. **"The two halves hit different families or taxa" as a chimaera flag on this pile.** Not a
     weak result, an unanswerable test: 162 of the 8,130 unnamed contigs carry two or more
     genes and **0 carry two genes that point anywhere at all**. On the pile's *called* contigs
     it is answerable for 2.4% and fires on 89% of those — two Pfam families on one contig is
@@ -1082,8 +1095,8 @@ the run directory comes from the `experiments/` script that already measures it,
 script's own seed and manifest, because a parallel implementation would be a second
 instrument and this project does not compare two. Stages: `cascade`, `contigs`, `reads`,
 `linkage`, `census`, `calibration`, `intervals`, `layers`, `strains`, `divergent`,
-`shortlist`, `panel`, `crossplant` — where `divergent` reads the continuum of §5 over the
-removed pile.
+`shortlist`, `viralcalls`, `panel`, `crossplant` — where `divergent` reads the continuum of
+§5 over the removed pile.
 
 **The last three are measurements that used to exist only as reports over one directory**,
 and a new sample now gets them without anyone re-deriving them. Nothing about what they
@@ -1099,6 +1112,32 @@ cell from the committed rows, and `tests/test_truth_panel.py` and
   carries the sentence that qualifies it — it was drawn where the one known positive sits, on
   a positive set of size one — rather than quoting a tuned cut as a property of the method.
   The null is supplied or dropped **by name**; absent and unstated is a refusal.
+- **`viralcalls`** reports what tier 1 removed on the evidence of an index that is *viral*,
+  with the distance that removed it, and emits `viral_calls.json` and `viral_calls.tsv`.
+  **This is the half of §4.5 that was missing, and `results/holdout_cascade/` is the
+  measurement of its absence**: the withheld genome was removed at 66.5% identity over 620
+  aa against a RefSeq viral RdRp at bitscore 812, and appeared in no output, because
+  `identified` was a union over every index and nothing downstream carried which index had
+  fired. §4.5 made the removal state its distance; it did not make the removal state its
+  *kind*, and without the kind a reader cannot tell a bacterial protein hit from a viral
+  one. The three published tools benchmarked in `results/opensource_bench/` all emit a call
+  list and all three report that genome; the only thing they had that this pipeline did not
+  is this file.
+
+  What a call is: a protein-route row, at the run's own `--operating-bitscore`, against an
+  index `experiments/reference_classes.json` declares of class `viral`. **Nothing is
+  searched, no threshold is added, and nothing extra is subtracted** — the contig is still
+  removed, because the reads really are explained by it. What changes is that the removal
+  stops being silent about kind as well as distance. An index that file does not declare
+  **raises**, for the reason `library_facts.py` raises for an unknown library: defaulting an
+  undeclared index to background is exactly the behaviour that lost the holdout virus. The
+  nucleotide taxonomic route is declared `taxonomic_mixed` and is deliberately **not** a
+  call, because its row carries a taxid and a confidence rather than an identity and a
+  coverage and so cannot populate a distance — which understates sensitivity rather than
+  overstating it. Band labels are §5.1's, as data rather than as prose, printed beside the
+  identity they came from. **The call's own false-call rate on real non-viral sequence from
+  the same water ships with it** (§8, `results/viral_calls/`); a shuffled null alone is not
+  a bias statement.
 - **`panel`** scores the run's assembly against the depositors' own genomes from the same
   water, with the 53 zero-read genomes of the same committed panel as the false-join control,
   and carries what that panel cannot test into its own output: not sub-3.8% fusion, because

@@ -32,7 +32,7 @@ from legacy import driver  # noqa: E402
 
 hapax = driver()
 
-NEW = ("shortlist", "panel", "crossplant")
+NEW = ("shortlist", "viralcalls", "panel", "crossplant")
 
 
 def test_the_new_stages_are_registered_everywhere_they_have_to_be():
@@ -41,7 +41,8 @@ def test_the_new_stages_are_registered_everywhere_they_have_to_be():
         assert name in hapax.SCRIPT_STAGES, (
             f"{name} runs a script, so it must be preflighted by calling that script")
         assert hasattr(hapax.Run, name)
-    for script in ("removal_shortlist.py", "truth_panel.py", "crossplant_stage.py"):
+    for script in ("removal_shortlist.py", "viral_calls.py", "truth_panel.py",
+                   "crossplant_stage.py"):
         assert script in hapax.PREFLIGHT_SCRIPTS
         assert script in hapax.SAMPLE_SPECIFIC, (
             "each of these resolves sample-specific reference data, so the flag that "
@@ -497,3 +498,37 @@ def test_a_stage_whose_script_reads_the_stride_is_passed_one(tmp_path):
                 f"library_facts, and does not pass --block: it will read another "
                 f"library's stride or refuse")
     assert checked, "no stage was checked, so this test proves nothing"
+
+
+@pytest.mark.skipif(not ROWS.exists(), reason="the holdout rows are not in this tree")
+def test_the_viral_calls_arrive_in_the_run_directory(tmp_path):
+    """The stage that ends the silence results/holdout_cascade/ measured.
+
+    It reads the same `removal_evidence.tsv` the shortlist does, so a run directory gets
+    both the cell and the call list off one input.
+    """
+    ev = tmp_path / "removal_evidence.tsv"
+    evidence_from_committed_rows(ev)
+    code, manifest, log = run_hapax(tmp_path, "--library", "SRR23973193",
+                                    "--removal-evidence", str(ev),
+                                    "--stages", "viralcalls")
+    assert code == 0, log
+    s = stage(manifest, "viralcalls")
+    assert s["status"] == "ok", s.get("reason")
+    assert "viral_calls.json" in s["outputs"]
+    assert "viral_calls.tsv" in s["outputs"]
+    payload = json.loads((tmp_path / "run" / "viral_calls.json").read_text())
+    # The fixture's evidence is the holdout arm, whose protein index IS a viral one, so a
+    # call is possible and the census has to say so.
+    assert payload["no_viral_index_in_this_table"] is False
+    assert payload["contigs_called_viral"] > 0
+    assert s["provenance"]["script_sha256"]
+
+
+def test_the_viral_calls_stage_is_skipped_without_its_input(tmp_path):
+    code, manifest, log = run_hapax(tmp_path, "--library", "SRR23973193",
+                                    "--stages", "viralcalls")
+    assert code == 0, log
+    s = stage(manifest, "viralcalls")
+    assert s["status"] == "skipped"
+    assert "removal-evidence" in s["reason"]
