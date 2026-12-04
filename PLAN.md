@@ -79,6 +79,8 @@ Nothing below changes a pipeline number. Each step is one PR.
 - **Archive and delete.** Move the shell runners and `ec2_*.py` launchers either into the
   package as one `hapax cloud` helper or into `experiments/archive/`. Delete driver code
   paths that exist only to accept hand-made piles once the assembly stage lands.
+  *Outcome (2026-12-03): the move was attempted and refused, for the reasons under step 7;
+  the archive is a label in `experiments/LAYOUT.md` rather than a directory.*
 
 ## 3. Steps, one PR each
 
@@ -109,6 +111,17 @@ Nothing below changes a pipeline number. Each step is one PR.
    #64), because the process boundary scopes each stage's `code_sha256` to its own code.
    Nothing was archived: every script with no other caller is the producer of a committed
    number.
+
+   Re-checked on 2026-12-03 with a reference graph rather than by eye, and the conclusion
+   holds in the stronger form. Nine files have no textual reference anywhere in the tree;
+   eight of them wrote a committed output and the ninth ran under its former name, so the
+   removable set is empty. The eleven shell runners and six `ec2_*.py` launchers cannot be
+   moved either: four are live fixtures that `src/hapax/` and four tests read to keep the
+   package and the launcher from drifting apart, and the rest import `ec2_common` and ship
+   their payload by repo-relative path, so a move costs either a test, a hash or the
+   re-run. The boundary is therefore drawn as a label rather than a directory:
+   `experiments/LAYOUT.md`, derived by `experiments/layout_census.py` and held true by
+   `tests/test_layout_census.py`.
 
 ## 4. Definition of done
 
