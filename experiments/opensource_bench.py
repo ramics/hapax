@@ -131,12 +131,22 @@ def build_arms(out: Path, seed: int) -> dict:
     identified = [k for k in seqs if k not in set(pile_committed)]
 
     write_fasta(out / "all.fa", seqs)
+    # VirSorter2 costs 8m45s per 500 contigs on four threads here, so the whole library is
+    # thirteen hours and the shuffled twin another thirteen. Two arms instead, both of them
+    # a length regime rather than a budget: `ge1500` is every contig at or above the 1,500
+    # nt VirSorter2's own paper works at, and `short1500` is a seeded sample of the same
+    # size from BELOW it, so "would it have found anything in the short pile" is answered
+    # rather than assumed. The sample is the reason this takes a seed.
+    rng_sample = random.Random(f"short1500|{seed}")
+    short = sorted(k for k in seqs if len(seqs[k]) < 1500)
     arms = {
         "all": list(seqs),
         "identified": identified,
         "pile_committed": pile_committed,
         "pile_redefined": pile_redefined,
         "newly_identified": sorted(set(pile_committed) - set(pile_redefined)),
+        "ge1500": sorted(k for k in seqs if len(seqs[k]) >= 1500),
+        "short1500": sorted(rng_sample.sample(short, 1500)),
     }
     for name, members in arms.items():
         (out / f"members_{name}.txt").write_text("".join(f"{m}\n" for m in members))
@@ -153,6 +163,12 @@ def build_arms(out: Path, seed: int) -> dict:
     if failed:
         raise ShuffleFailed(f"{len(failed)} of {len(seqs)} contigs could not be shuffled")
     write_fasta(out / "shuffled.fa", shuffled)
+    # The two VirSorter2 arms get their own FASTAs, real and null, because that tool reads
+    # a file rather than a membership list. The null is the SAME contigs shuffled, not a
+    # fresh sample, so the two differ in sequence order and nothing else.
+    for arm in ("ge1500", "short1500"):
+        write_fasta(out / f"{arm}.fa", seqs, arms[arm])
+        write_fasta(out / f"{arm}_shuffled.fa", shuffled, arms[arm])
 
     census = {
         "arms": {k: len(v) for k, v in arms.items()},
