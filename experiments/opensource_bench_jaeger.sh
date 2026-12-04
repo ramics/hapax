@@ -17,7 +17,7 @@ cd "$BENCH"
 run () {  # run <label> <fasta> [extra flags...]
   local label=$1 fa=$2; shift 2
   rm -rf "jaeger_$label"
-  $J run -i "$fa" -o "jaeger_$label" "$@"
+  $J predict -i "$fa" -o "jaeger_$label" "$@"
 }
 RELAXED=(--fsize 500 --stride 400 --min-len 500)
 run panel          $W/panel_ladder.fa
