@@ -98,19 +98,40 @@ the answer.
 
 Full table in [`TABLES.md`](TABLES.md) §5. Read at **r20, the operating point**:
 
-| run | r20 (≈50.4% aa identity) | r30 (≈35.0%) | r40 (≈27.3%) |
-|---|---:|---:|---:|
-| **hapax, reported viral calls** | **100%** | **100%** | **91.7%** |
-| the same, ladder genomes held out of the index | 93.3% | 91.7% | 76.7% |
-| geNomad 1.9, reduced markers | 50.0% | 21.7% | 10.0% |
-| geNomad 1.9, full markers (published) | 78.3% | 53.3% | 16.7% |
-| Jaeger 1.26.5, relaxed floor | 8.3% | 0% | 0% |
+| run | r20 (≈50.4% aa identity) | of which RNA | of which DNA | r30 (≈35.0%) | r40 (≈27.3%) |
+|---|---:|---:|---:|---:|---:|
+| **hapax, reported viral calls** | **100%** | **100%** | **100%** | **100%** | **91.7%** |
+| the same, ladder genomes held out of the index | 93.3% | 91.1% | 100% | 91.7% | 76.7% |
+| geNomad 1.9, reduced markers | 50.0% | 35.6% | 93.3% | 21.7% | 10.0% |
+| geNomad 1.9, full markers (published) | 78.3% | *not split* | *not split* | 53.3% | 16.7% |
+| VirSorter2 2.2.2, all five groups | 45.0% | 31.1% | 86.7% | 25.0% | 6.7% |
+| Jaeger 1.26.5, defaults | 16.7% | **0%** | 66.7% | 11.7% | 0% |
+| Jaeger 1.26.5, relaxed window | 8.3% | **0%** | 33.3% | 0% | 0% |
 
 Every shuffled rung is 0% for every tool.
 
+**The split is where the margin actually is.** At r20 hapax keeps all 45 RNA sequences and
+all 15 DNA ones. geNomad and VirSorter2 both keep about 90% of the DNA genomes and lose
+roughly two thirds of the RNA ones — 93.3% against 35.6%, and 86.7% against 31.1%. Jaeger
+recognises **zero** RNA viruses at r20 at either setting while keeping a third to two thirds
+of the DNA ones. The aggregate column understates how one-sided this is, because the panel is
+RNA-dominated and so is the sample: the discriminating library is wastewater, and the thing
+the project is pointed at is a novel virus that might infect humans, which is overwhelmingly
+an RNA question. Even with its own ladder genomes removed from its index, hapax keeps 91.1%
+of the RNA sequences at r20 — more than twice geNomad's best RNA number at that rung with
+nothing held out.
+
 **Read r00 before any of it.** Jaeger calls 4 of 12 unmutated published genomes, because it
 is a phage classifier and the panel is not all phage, so its rungs below r00 are about four
-genomes. geNomad misses two at r00 on the reduced set.
+genomes — and the split says which four: 66.7% of the DNA genomes, 22.2% of the RNA ones.
+geNomad misses two at r00 on the reduced set, both RNA.
+
+**One non-monotonic tail, named rather than smoothed.** geNomad reads 1.7% at r60 and 6.7%
+at r70, above its 3.3% at r50, on 60 sequences a rung — 4 calls at r70, which is inside
+sampling noise at that count, and §6 says nothing aligns to its own proteins past r50 anyway.
+Its shuffled rung is 0.0%, so this is not the field reading composition; it is a small count.
+It is in the table because a tail that goes the wrong way is the kind of thing a report
+should not quietly drop.
 
 ## 2. The control the benchmark did not have
 
@@ -121,15 +142,25 @@ fail.
 
 Full table in [`TABLES.md`](TABLES.md) §3.
 
-| arm | hapax | Jaeger relaxed | geNomad reduced | VirSorter2 |
-|---|---:|---:|---:|---:|
-| `background_rrna`, 10,906 real ribosomal contigs | **0.25%** | 1.52% | *see TABLES.md* | *≥1,500 nt regime only* |
-| `background_taxonomic`, 7,046 real Kraken2-named contigs | 17.5% | **3.48%** | *see TABLES.md* | *≥1,500 nt regime only* |
+| arm | hapax | Jaeger relaxed | Jaeger defaults | geNomad reduced | VirSorter2 |
+|---|---:|---:|---:|---:|---:|
+| `background_rrna`, 10,906 real ribosomal contigs | 0.25% | 1.52% | 0.04% *(scored 128)* | **0.00%** *(scored all)* | 0.00% *(≥1,500 nt only: 0 of 363)* |
+| `background_taxonomic`, 7,046 real Kraken2-named contigs | 17.53% | 3.48% | 0.09% *(scored 126)* | **0.16%** *(scored all)* | 4.46% *(≥1,500 nt only: 12 of 269)* |
 
 **Denominators are what each tool was asked**, never the rows it wrote, with the refusal
-count beside each rate: Jaeger scores 5,338 of the 10,906 ribosomal contigs and 2,797 of the
-7,046 Kraken2-named ones, so its rate over what it *answered* is 3.11% and 8.76%. Both
-numbers are in the table because only the first is comparable across tools.
+count beside each rate: Jaeger relaxed scores 5,338 of the 10,906 ribosomal contigs and 2,797
+of the 7,046 Kraken2-named ones, so its rate over what it *answered* is 3.11% and 8.76%; at
+defaults it scores 128 and 126, and over those its rates are 3.12% and 4.76%. Both
+denominators are in the table because only the first is comparable across tools — and in
+Jaeger's case the gap between them is a factor of 35 to 56.
+
+**geNomad is the one that cannot be discounted.** It scores every contig in both arms, down
+to 200 nt, and calls **0 of 10,906** on the ribosomal arm and **11 of 7,046** on the
+Kraken2 arm. That is hapax beaten on specificity by two orders of magnitude on the arm that
+matters, with no abstention and no length floor behind it. VirSorter2 is run at the
+≥1,500 nt regime of each arm for cost, which is 363 and 269 contigs, so its rates are not
+over the same population and §7 declines the match rather than taking it over a different
+one.
 
 ## 3. Matched specificity — the only reading of "beats" that survives §3 above
 
@@ -139,10 +170,29 @@ reaches it, the comparison is **refused** rather than approximated with the near
 
 | competitor and arm | its rate | the hapax point that matches | hapax's rate there | hapax r20 / r30 / r40 | the competitor's r20 / r30 / r40 |
 |---|---:|---|---:|---|---|
-| Jaeger on `background_rrna` | 1.52% | bitscore 40, no coverage floor | **0.25%** | 100% / 100% / **95.0%** | 8.3% / 0% / 0% |
-| Jaeger on `background_taxonomic` | 3.48% | **no point on the grid reaches it** | — | — | — |
+| Jaeger relaxed on `background_rrna` | 1.52% | bitscore 40, no coverage floor | **0.25%** | 100% / 100% / **95.0%** | 8.3% / 0% / 0% |
+| Jaeger defaults on `background_rrna` | 0.04% | bitscore 80, coverage 0.9 | 0.02% | 0% / 0% / 0% | 33.3% / 11.7% / 0% |
+| Jaeger relaxed on `background_taxonomic` | 3.48% | **no point on the grid reaches it** | — | — | — |
+| Jaeger defaults on `background_taxonomic` | 0.09% | **no point on the grid reaches it** | — | — | — |
+| geNomad on `background_rrna` | 0.00% | **no point on the grid reaches it** | — | — | — |
+| geNomad on `background_taxonomic` | 0.16% | **no point on the grid reaches it** | — | — | — |
+| VirSorter2 on `background_rrna_ge1500` | 0.00% | **no shared denominator — match declined** | — | — | — |
+| VirSorter2 on `background_taxonomic_ge1500` | 4.46% | **no shared denominator — match declined** | — | — | — |
 
-**hapax dominates Jaeger on the ribosomal arm outright**: at Jaeger's own false-call rate it
+Four of the eight rows are refusals and two are declined, which is the honest shape of this
+comparison: hapax can be read at Jaeger's relaxed specificity on one arm and nowhere else.
+The two declined rows are an explicit census rather than an absence — VirSorter2's arms are
+the ≥1,500 nt regime, 363 and 269 contigs, so its rate is real but not over the same
+population, and matching across them would be the hit-only denominator defect in a new
+costume.
+
+**The one match that goes the other way.** At Jaeger's *default* rate on the ribosomal arm,
+0.04%, hapax can reach 0.02% — at bitscore 80 and a coverage floor of 0.9, where the ladder
+reads **0% at every rung**. The point exists and is worthless, exactly as on the other arm,
+and it is in the table because a matched point that buys nothing is the clearest statement of
+what the trade costs.
+
+**hapax dominates Jaeger's relaxed setting on the ribosomal arm outright**: at Jaeger's own false-call rate it
 can run *more* sensitive than its production setting — r40 goes 91.7% → 95.0% and r50
 26.7% → 41.7% — while still being six times more specific. That is not a trade; it is one
 tool inside the other's envelope on this arm.
@@ -159,7 +209,8 @@ contig carrying a prophage genuinely contains viral protein, so a share of those
 correct; and Kraken2 at confidence 0.1 is conservative on contigs, so a contig it placed
 outside Viruses is not established as non-viral. The honest statement is the one in the
 table: **on real protein-coding background hapax's viral route fires five times as often as
-Jaeger's CNN, and this benchmark cannot say how much of that is prophage.** The experiment
+Jaeger's relaxed CNN and a hundred times as often as geNomad, and this benchmark cannot say
+how much of that is prophage.** The experiment
 that would say is a per-gene viral-against-cellular census on the same contigs, named as open
 in `results/viral_calls/`.
 
@@ -170,7 +221,19 @@ from §5 is my scheduling decision, not a property of the tool."* It is run here
 552-sequence extended panel, with all five groups and `--min-score 0.5`. See
 [`TABLES.md`](TABLES.md) §5 for the row and §3 for its two background arms, which are its own
 ≥1,500 nt length regime rather than the whole arm — 8m45s per 500 contigs makes 10,906
-contigs a six-hour run and its null another six.
+contigs a six-hour run and its null another six. The panel run took **1,775 s** on 4 vCPUs.
+
+The column, now that it exists: **83.3% at r00, 81.7% at r05, 80.0% at r10, 45.0% at r20,
+25.0% at r30, 6.7% at r40, 0% from r50 on, and 0% shuffled.** It tracks geNomad closely at
+every rung — 45.0% against 50.0% at r20 — which is the result that matters most about it: two
+tools built on different principles, marker profiles plus per-group classifiers against
+marker profiles plus a CNN, land within five points of each other across the whole ladder and
+both lose two thirds of the RNA genomes at r20 (31.1% and 35.6%). The split is in §5. Their
+agreement is a stronger statement than either number alone: this is where the published
+state of the art sits at this distance, and it is about half of what a protein search keeps.
+
+It also scores **471 of the 552** panel sequences and declines 81, so its ladder is over what
+it was asked and its refusal count is beside it, same as every other tool here.
 
 ## 5. What this settles and what it does not
 

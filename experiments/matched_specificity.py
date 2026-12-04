@@ -320,10 +320,26 @@ def main() -> None:
     # competitor's. "Most sensitive" is decided by r40 ladder retention, which is the
     # rung the published report's conclusions rest on; the whole sweep ships beside it so
     # another rung can be read instead.
+    # A tool whose background arms are not the arms hapax was swept on cannot be matched at
+    # all, and that has to be an explicit row rather than an absence: an empty table and a
+    # comparison that never ran look identical. VirSorter2 is the case - it is two orders of
+    # magnitude per contig slower than anything else here, so it was run on the >= 1,500 nt
+    # length regime of each background arm, which is 269 of 7,046 contigs. Its specificity
+    # is real and is reported in the census; it is simply not a rate over the same
+    # denominator, and averaging the two would be the hit-only denominator defect again.
     matches = {}
     for tool, entry in competitors.items():
-        for arm in ("background_rrna", "background_taxonomic"):
-            if arm not in entry:
+        for arm in sorted(a for a in entry if a.startswith("background")):
+            if arm not in ("background_rrna", "background_taxonomic"):
+                matches[f"{tool}|{arm}"] = {
+                    "competitor_rate": entry[arm]["rate"],
+                    "state": f"this tool was run on {arm!r}, which is not one of the arms "
+                             f"hapax was swept on, so there is no shared denominator to "
+                             f"match at. Its rate is in the census; the match is declined "
+                             f"rather than taken over a different population.",
+                    "competitor_asked": entry[arm]["asked"],
+                    "competitor_scored": entry[arm]["scored"],
+                }
                 continue
             target = entry[arm]["rate"]
             eligible = [p for p in sweep

@@ -117,8 +117,11 @@ def match_table(ms: dict) -> list[str]:
     for key, m in sorted(ms["matched_specificity"].items()):
         tool, arm = key.split("|", 1)
         if "hapax_point" not in m:
+            why = ("**no shared denominator — match declined**"
+                   if "not one of the arms" in m.get("state", "")
+                   else "**no point on the grid reaches it**")
             out.append(f"| {tool} on `{arm}` | {100 * m['competitor_rate']:.2f}% | "
-                       f"**no point on the grid reaches it** | — | — | — | — | — |")
+                       f"{why} | — | — | — | — | — |")
             continue
         p, lad, comp = m["hapax_point"], m["hapax_ladder_there"], m["competitor_ladder"]
         out.append(

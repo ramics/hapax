@@ -1,0 +1,7678 @@
+{
+  "arms_asked": {
+    "all": 45180,
+    "background_rrna": 10906,
+    "background_rrna_ge1500": 363,
+    "background_taxonomic": 7046,
+    "background_taxonomic_ge1500": 269,
+    "ge1500": 1416,
+    "identified": 20738,
+    "newly_identified": 12951,
+    "pile_committed": 24442,
+    "pile_redefined": 11491,
+    "short1500": 1500
+  },
+  "competitors": {
+    "genomad": {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 0,
+        "rate": 0.0,
+        "rate_over_scored": 0.0,
+        "scored": 10906
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 11,
+        "rate": 0.001561,
+        "rate_over_scored": 0.001561,
+        "scored": 7046
+      },
+      "ladder": {
+        "r00": {
+          "called": 10,
+          "percent": 83.3,
+          "percent_DNA": 100.0,
+          "percent_RNA": 77.8,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 48,
+          "percent": 80.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 73.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 48,
+          "percent": 80.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 73.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 93.3,
+          "percent_RNA": 35.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 13,
+          "percent": 21.7,
+          "percent_DNA": 73.3,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 6,
+          "percent": 10.0,
+          "percent_DNA": 26.7,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 2,
+          "percent": 3.3,
+          "percent_DNA": 6.7,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 4,
+          "percent": 6.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 8.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      },
+      "ladder_scored": 552
+    },
+    "jaeger_defaults": {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 4,
+        "rate": 0.000367,
+        "rate_over_scored": 0.03125,
+        "scored": 128
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 6,
+        "rate": 0.000852,
+        "rate_over_scored": 0.047619,
+        "scored": 126
+      },
+      "ladder": {
+        "r00": {
+          "called": 4,
+          "percent": 33.3,
+          "percent_DNA": 66.7,
+          "percent_RNA": 22.2,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 22,
+          "percent": 36.7,
+          "percent_DNA": 66.7,
+          "percent_RNA": 26.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 17,
+          "percent": 28.3,
+          "percent_DNA": 66.7,
+          "percent_RNA": 15.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 66.7,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 7,
+          "percent": 11.7,
+          "percent_DNA": 46.7,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      },
+      "ladder_scored": 460
+    },
+    "jaeger_relaxed": {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 166,
+        "rate": 0.015221,
+        "rate_over_scored": 0.031098,
+        "scored": 5338
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 245,
+        "rate": 0.034772,
+        "rate_over_scored": 0.087594,
+        "scored": 2797
+      },
+      "ladder": {
+        "r00": {
+          "called": 4,
+          "percent": 33.3,
+          "percent_DNA": 66.7,
+          "percent_RNA": 22.2,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 13,
+          "percent": 21.7,
+          "percent_DNA": 66.7,
+          "percent_RNA": 6.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 66.7,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 5,
+          "percent": 8.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      },
+      "ladder_scored": 552
+    },
+    "protein_tier_heldout": {
+      "ladder": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 56,
+          "percent": 93.3,
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 58,
+          "percent": 96.7,
+          "percent_DNA": 100.0,
+          "percent_RNA": 95.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 56,
+          "percent": 93.3,
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 55,
+          "percent": 91.7,
+          "percent_DNA": 100.0,
+          "percent_RNA": 88.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 46,
+          "percent": 76.7,
+          "percent_DNA": 100.0,
+          "percent_RNA": 68.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 12,
+          "percent": 20.0,
+          "percent_DNA": 33.3,
+          "percent_RNA": 15.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      },
+      "ladder_scored": "all"
+    },
+    "virsorter2": {
+      "background_rrna_ge1500": {
+        "asked": 363,
+        "called": 0,
+        "rate": 0.0,
+        "rate_over_scored": 0.0,
+        "scored": 103
+      },
+      "background_taxonomic_ge1500": {
+        "asked": 269,
+        "called": 12,
+        "rate": 0.04461,
+        "rate_over_scored": 0.072727,
+        "scored": 165
+      },
+      "ladder": {
+        "r00": {
+          "called": 10,
+          "percent": 83.3,
+          "percent_DNA": 100.0,
+          "percent_RNA": 77.8,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 49,
+          "percent": 81.7,
+          "percent_DNA": 100.0,
+          "percent_RNA": 75.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 48,
+          "percent": 80.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 73.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 27,
+          "percent": 45.0,
+          "percent_DNA": 86.7,
+          "percent_RNA": 31.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 15,
+          "percent": 25.0,
+          "percent_DNA": 86.7,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 4,
+          "percent": 6.7,
+          "percent_DNA": 20.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      },
+      "ladder_scored": 471
+    }
+  },
+  "grid": {
+    "bitscores": [
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      80.0,
+      100.0
+    ],
+    "coverages": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "declared_before_any_result_was_read": true,
+    "production_point": {
+      "bitscore": 50.0,
+      "coverage": 0.0
+    }
+  },
+  "hapax_sweep": [
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 1092,
+        "rate": 0.100128
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 2670,
+        "rate": 0.378938
+      },
+      "bitscore": 30.0,
+      "coverage": 0.0,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 58,
+          "percent": 96.7,
+          "percent_DNA": 100.0,
+          "percent_RNA": 95.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 28,
+          "percent": 46.7,
+          "percent_DNA": 66.7,
+          "percent_RNA": 40.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 4,
+          "percent": 6.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 8.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 6,
+          "percent": 10.0,
+          "percent_DNA": 6.7,
+          "percent_RNA": 11.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 5,
+          "percent": 8.3,
+          "percent_DNA": 13.3,
+          "percent_RNA": 6.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 1036,
+        "rate": 0.094994
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 2615,
+        "rate": 0.371133
+      },
+      "bitscore": 30.0,
+      "coverage": 0.1,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 56,
+          "percent": 93.3,
+          "percent_DNA": 80.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 56,
+          "percent": 93.3,
+          "percent_DNA": 73.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 47,
+          "percent": 78.3,
+          "percent_DNA": 46.7,
+          "percent_RNA": 88.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 4,
+          "percent": 6.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 8.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 776,
+        "rate": 0.071153
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 2376,
+        "rate": 0.337213
+      },
+      "bitscore": 30.0,
+      "coverage": 0.2,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 10,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 50,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 50,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 49,
+          "percent": 81.7,
+          "percent_DNA": 33.3,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 48,
+          "percent": 80.0,
+          "percent_DNA": 20.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 33,
+          "percent": 55.0,
+          "percent_DNA": 6.7,
+          "percent_RNA": 71.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 3,
+          "percent": 5.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 6.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 472,
+        "rate": 0.043279
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 2055,
+        "rate": 0.291655
+      },
+      "bitscore": 30.0,
+      "coverage": 0.3,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 9,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 45,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 45,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 43,
+          "percent": 71.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 95.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 41,
+          "percent": 68.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 91.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 22,
+          "percent": 36.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 48.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 239,
+        "rate": 0.021915
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1697,
+        "rate": 0.240846
+      },
+      "bitscore": 30.0,
+      "coverage": 0.4,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 9,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 34,
+          "percent": 56.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 75.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 36,
+          "percent": 60.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 80.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 17,
+          "percent": 28.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 37.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 125,
+        "rate": 0.011462
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1397,
+        "rate": 0.198269
+      },
+      "bitscore": 30.0,
+      "coverage": 0.5,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 6,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 27,
+          "percent": 45.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 60.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 25,
+          "percent": 41.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 55.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 12,
+          "percent": 20.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 26.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 57,
+        "rate": 0.005226
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1153,
+        "rate": 0.163639
+      },
+      "bitscore": 30.0,
+      "coverage": 0.6,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 6,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 24,
+          "percent": 40.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 53.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 6,
+          "percent": 10.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 13.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 33,
+        "rate": 0.003026
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 925,
+        "rate": 0.13128
+      },
+      "bitscore": 30.0,
+      "coverage": 0.7,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 5,
+          "percent": 41.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 55.6,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 16,
+          "percent": 26.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 35.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 12,
+          "percent": 20.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 26.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 2,
+          "percent": 3.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 18,
+        "rate": 0.00165
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 710,
+        "rate": 0.100766
+      },
+      "bitscore": 30.0,
+      "coverage": 0.8,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 2,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 8,
+          "percent": 13.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 17.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 6,
+          "percent": 10.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 13.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 8,
+        "rate": 0.000734
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 470,
+        "rate": 0.066705
+      },
+      "bitscore": 30.0,
+      "coverage": 0.9,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 1,
+          "percent": 8.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 11.1,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 2,
+          "percent": 3.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 27,
+        "rate": 0.002476
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1438,
+        "rate": 0.204087
+      },
+      "bitscore": 40.0,
+      "coverage": 0.0,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 57,
+          "percent": 95.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 93.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 25,
+          "percent": 41.7,
+          "percent_DNA": 66.7,
+          "percent_RNA": 33.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 26,
+        "rate": 0.002384
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1428,
+        "rate": 0.202668
+      },
+      "bitscore": 40.0,
+      "coverage": 0.1,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 56,
+          "percent": 93.3,
+          "percent_DNA": 80.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 56,
+          "percent": 93.3,
+          "percent_DNA": 73.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 46,
+          "percent": 76.7,
+          "percent_DNA": 46.7,
+          "percent_RNA": 86.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 4,
+          "percent": 6.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 8.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 25,
+        "rate": 0.002292
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1382,
+        "rate": 0.19614
+      },
+      "bitscore": 40.0,
+      "coverage": 0.2,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 10,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 50,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 50,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 49,
+          "percent": 81.7,
+          "percent_DNA": 33.3,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 48,
+          "percent": 80.0,
+          "percent_DNA": 20.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 32,
+          "percent": 53.3,
+          "percent_DNA": 6.7,
+          "percent_RNA": 68.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 3,
+          "percent": 5.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 6.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 25,
+        "rate": 0.002292
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1323,
+        "rate": 0.187766
+      },
+      "bitscore": 40.0,
+      "coverage": 0.3,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 9,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 45,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 45,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 43,
+          "percent": 71.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 95.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 41,
+          "percent": 68.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 91.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 22,
+          "percent": 36.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 48.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 23,
+        "rate": 0.002109
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1223,
+        "rate": 0.173574
+      },
+      "bitscore": 40.0,
+      "coverage": 0.4,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 9,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 34,
+          "percent": 56.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 75.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 36,
+          "percent": 60.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 80.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 17,
+          "percent": 28.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 37.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 22,
+        "rate": 0.002017
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1111,
+        "rate": 0.157678
+      },
+      "bitscore": 40.0,
+      "coverage": 0.5,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 6,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 27,
+          "percent": 45.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 60.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 25,
+          "percent": 41.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 55.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 12,
+          "percent": 20.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 26.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 21,
+        "rate": 0.001926
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 985,
+        "rate": 0.139796
+      },
+      "bitscore": 40.0,
+      "coverage": 0.6,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 6,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 24,
+          "percent": 40.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 53.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 6,
+          "percent": 10.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 13.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 18,
+        "rate": 0.00165
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 841,
+        "rate": 0.119359
+      },
+      "bitscore": 40.0,
+      "coverage": 0.7,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 5,
+          "percent": 41.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 55.6,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 16,
+          "percent": 26.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 35.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 12,
+          "percent": 20.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 26.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 2,
+          "percent": 3.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 14,
+        "rate": 0.001284
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 673,
+        "rate": 0.095515
+      },
+      "bitscore": 40.0,
+      "coverage": 0.8,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 2,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 8,
+          "percent": 13.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 17.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 6,
+          "percent": 10.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 13.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 6,
+        "rate": 0.00055
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 457,
+        "rate": 0.064859
+      },
+      "bitscore": 40.0,
+      "coverage": 0.9,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 1,
+          "percent": 8.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 11.1,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 2,
+          "percent": 3.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 27,
+        "rate": 0.002476
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1235,
+        "rate": 0.175277
+      },
+      "bitscore": 50.0,
+      "coverage": 0.0,
+      "is_production_point": true,
+      "ladder": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 55,
+          "percent": 91.7,
+          "percent_DNA": 100.0,
+          "percent_RNA": 88.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 16,
+          "percent": 26.7,
+          "percent_DNA": 46.7,
+          "percent_RNA": 20.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 26,
+        "rate": 0.002384
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1232,
+        "rate": 0.174851
+      },
+      "bitscore": 50.0,
+      "coverage": 0.1,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 56,
+          "percent": 93.3,
+          "percent_DNA": 80.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 56,
+          "percent": 93.3,
+          "percent_DNA": 73.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 46.7,
+          "percent_RNA": 82.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 4,
+          "percent": 6.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 8.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 25,
+        "rate": 0.002292
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1210,
+        "rate": 0.171729
+      },
+      "bitscore": 50.0,
+      "coverage": 0.2,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 10,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 50,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 50,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 49,
+          "percent": 81.7,
+          "percent_DNA": 33.3,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 48,
+          "percent": 80.0,
+          "percent_DNA": 20.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 31,
+          "percent": 51.7,
+          "percent_DNA": 6.7,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 3,
+          "percent": 5.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 6.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 25,
+        "rate": 0.002292
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1170,
+        "rate": 0.166052
+      },
+      "bitscore": 50.0,
+      "coverage": 0.3,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 9,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 45,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 45,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 43,
+          "percent": 71.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 95.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 41,
+          "percent": 68.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 91.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 22,
+          "percent": 36.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 48.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 23,
+        "rate": 0.002109
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1099,
+        "rate": 0.155975
+      },
+      "bitscore": 50.0,
+      "coverage": 0.4,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 9,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 34,
+          "percent": 56.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 75.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 36,
+          "percent": 60.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 80.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 17,
+          "percent": 28.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 37.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 22,
+        "rate": 0.002017
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1011,
+        "rate": 0.143486
+      },
+      "bitscore": 50.0,
+      "coverage": 0.5,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 6,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 27,
+          "percent": 45.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 60.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 25,
+          "percent": 41.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 55.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 12,
+          "percent": 20.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 26.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 21,
+        "rate": 0.001926
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 913,
+        "rate": 0.129577
+      },
+      "bitscore": 50.0,
+      "coverage": 0.6,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 6,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 24,
+          "percent": 40.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 53.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 6,
+          "percent": 10.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 13.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 18,
+        "rate": 0.00165
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 788,
+        "rate": 0.111837
+      },
+      "bitscore": 50.0,
+      "coverage": 0.7,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 5,
+          "percent": 41.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 55.6,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 16,
+          "percent": 26.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 35.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 12,
+          "percent": 20.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 26.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 2,
+          "percent": 3.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 14,
+        "rate": 0.001284
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 644,
+        "rate": 0.091399
+      },
+      "bitscore": 50.0,
+      "coverage": 0.8,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 2,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 8,
+          "percent": 13.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 17.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 6,
+          "percent": 10.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 13.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 6,
+        "rate": 0.00055
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 441,
+        "rate": 0.062589
+      },
+      "bitscore": 50.0,
+      "coverage": 0.9,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 1,
+          "percent": 8.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 11.1,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 2,
+          "percent": 3.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 24,
+        "rate": 0.002201
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1051,
+        "rate": 0.149163
+      },
+      "bitscore": 60.0,
+      "coverage": 0.0,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 59,
+          "percent": 98.3,
+          "percent_DNA": 100.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 55,
+          "percent": 91.7,
+          "percent_DNA": 100.0,
+          "percent_RNA": 88.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 46.7,
+          "percent_RNA": 6.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 23,
+        "rate": 0.002109
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1050,
+        "rate": 0.149021
+      },
+      "bitscore": 60.0,
+      "coverage": 0.1,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 56,
+          "percent": 93.3,
+          "percent_DNA": 80.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 56,
+          "percent": 93.3,
+          "percent_DNA": 73.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 46.7,
+          "percent_RNA": 82.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 2,
+          "percent": 3.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 22,
+        "rate": 0.002017
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1035,
+        "rate": 0.146892
+      },
+      "bitscore": 60.0,
+      "coverage": 0.2,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 10,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 50,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 50,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 49,
+          "percent": 81.7,
+          "percent_DNA": 33.3,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 48,
+          "percent": 80.0,
+          "percent_DNA": 20.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 31,
+          "percent": 51.7,
+          "percent_DNA": 6.7,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 22,
+        "rate": 0.002017
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 1006,
+        "rate": 0.142776
+      },
+      "bitscore": 60.0,
+      "coverage": 0.3,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 9,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 45,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 45,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 43,
+          "percent": 71.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 95.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 41,
+          "percent": 68.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 91.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 22,
+          "percent": 36.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 48.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 20,
+        "rate": 0.001834
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 954,
+        "rate": 0.135396
+      },
+      "bitscore": 60.0,
+      "coverage": 0.4,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 9,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 34,
+          "percent": 56.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 75.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 36,
+          "percent": 60.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 80.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 17,
+          "percent": 28.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 37.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 19,
+        "rate": 0.001742
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 885,
+        "rate": 0.125603
+      },
+      "bitscore": 60.0,
+      "coverage": 0.5,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 6,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 27,
+          "percent": 45.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 60.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 25,
+          "percent": 41.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 55.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 12,
+          "percent": 20.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 26.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 18,
+        "rate": 0.00165
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 808,
+        "rate": 0.114675
+      },
+      "bitscore": 60.0,
+      "coverage": 0.6,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 6,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 24,
+          "percent": 40.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 53.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 6,
+          "percent": 10.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 13.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 16,
+        "rate": 0.001467
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 708,
+        "rate": 0.100483
+      },
+      "bitscore": 60.0,
+      "coverage": 0.7,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 5,
+          "percent": 41.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 55.6,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 16,
+          "percent": 26.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 35.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 12,
+          "percent": 20.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 26.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 2,
+          "percent": 3.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 12,
+        "rate": 0.0011
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 590,
+        "rate": 0.083735
+      },
+      "bitscore": 60.0,
+      "coverage": 0.8,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 2,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 8,
+          "percent": 13.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 17.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 6,
+          "percent": 10.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 13.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 5,
+        "rate": 0.000458
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 410,
+        "rate": 0.058189
+      },
+      "bitscore": 60.0,
+      "coverage": 0.9,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 1,
+          "percent": 8.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 11.1,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 2,
+          "percent": 3.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 15,
+        "rate": 0.001375
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 767,
+        "rate": 0.108856
+      },
+      "bitscore": 80.0,
+      "coverage": 0.0,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 59,
+          "percent": 98.3,
+          "percent_DNA": 100.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 47,
+          "percent": 78.3,
+          "percent_DNA": 100.0,
+          "percent_RNA": 71.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 6.7,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 14,
+        "rate": 0.001284
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 767,
+        "rate": 0.108856
+      },
+      "bitscore": 80.0,
+      "coverage": 0.1,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 56,
+          "percent": 93.3,
+          "percent_DNA": 80.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 56,
+          "percent": 93.3,
+          "percent_DNA": 73.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 38,
+          "percent": 63.3,
+          "percent_DNA": 46.7,
+          "percent_RNA": 68.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 13,
+        "rate": 0.001192
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 760,
+        "rate": 0.107863
+      },
+      "bitscore": 80.0,
+      "coverage": 0.2,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 10,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 50,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 50,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 49,
+          "percent": 81.7,
+          "percent_DNA": 33.3,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 48,
+          "percent": 80.0,
+          "percent_DNA": 20.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 26,
+          "percent": 43.3,
+          "percent_DNA": 6.7,
+          "percent_RNA": 55.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 13,
+        "rate": 0.001192
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 744,
+        "rate": 0.105592
+      },
+      "bitscore": 80.0,
+      "coverage": 0.3,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 9,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 45,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 45,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 43,
+          "percent": 71.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 95.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 41,
+          "percent": 68.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 91.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 19,
+          "percent": 31.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 42.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 12,
+        "rate": 0.0011
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 713,
+        "rate": 0.101192
+      },
+      "bitscore": 80.0,
+      "coverage": 0.4,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 9,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 34,
+          "percent": 56.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 75.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 36,
+          "percent": 60.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 80.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 14,
+          "percent": 23.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 31.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 12,
+        "rate": 0.0011
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 673,
+        "rate": 0.095515
+      },
+      "bitscore": 80.0,
+      "coverage": 0.5,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 6,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 27,
+          "percent": 45.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 60.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 25,
+          "percent": 41.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 55.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 11,
+          "percent": 18.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 24.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 11,
+        "rate": 0.001009
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 627,
+        "rate": 0.088987
+      },
+      "bitscore": 80.0,
+      "coverage": 0.6,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 6,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 24,
+          "percent": 40.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 53.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 5,
+          "percent": 8.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 11.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 10,
+        "rate": 0.000917
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 555,
+        "rate": 0.078768
+      },
+      "bitscore": 80.0,
+      "coverage": 0.7,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 5,
+          "percent": 41.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 55.6,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 16,
+          "percent": 26.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 35.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 12,
+          "percent": 20.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 26.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 2,
+          "percent": 3.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 8,
+        "rate": 0.000734
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 473,
+        "rate": 0.06713
+      },
+      "bitscore": 80.0,
+      "coverage": 0.8,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 2,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 8,
+          "percent": 13.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 17.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 6,
+          "percent": 10.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 13.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 2,
+        "rate": 0.000183
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 344,
+        "rate": 0.048822
+      },
+      "bitscore": 80.0,
+      "coverage": 0.9,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 1,
+          "percent": 8.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 11.1,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 2,
+          "percent": 3.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 12,
+        "rate": 0.0011
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 563,
+        "rate": 0.079903
+      },
+      "bitscore": 100.0,
+      "coverage": 0.0,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 59,
+          "percent": 98.3,
+          "percent_DNA": 100.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 58,
+          "percent": 96.7,
+          "percent_DNA": 100.0,
+          "percent_RNA": 95.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 93.3,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 11,
+        "rate": 0.001009
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 563,
+        "rate": 0.079903
+      },
+      "bitscore": 100.0,
+      "coverage": 0.1,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 56,
+          "percent": 93.3,
+          "percent_DNA": 80.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 54,
+          "percent": 90.0,
+          "percent_DNA": 73.3,
+          "percent_RNA": 95.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 36,
+          "percent": 60.0,
+          "percent_DNA": 46.7,
+          "percent_RNA": 64.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 10,
+        "rate": 0.000917
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 560,
+        "rate": 0.079478
+      },
+      "bitscore": 100.0,
+      "coverage": 0.2,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 10,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 50,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 50,
+          "percent": 83.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 49,
+          "percent": 81.7,
+          "percent_DNA": 33.3,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 46,
+          "percent": 76.7,
+          "percent_DNA": 20.0,
+          "percent_RNA": 95.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 25,
+          "percent": 41.7,
+          "percent_DNA": 6.7,
+          "percent_RNA": 53.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 10,
+        "rate": 0.000917
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 549,
+        "rate": 0.077917
+      },
+      "bitscore": 100.0,
+      "coverage": 0.3,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 9,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 45,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 45,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 43,
+          "percent": 71.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 95.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 40,
+          "percent": 66.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 88.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 18,
+          "percent": 30.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 40.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 9,
+        "rate": 0.000825
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 533,
+        "rate": 0.075646
+      },
+      "bitscore": 100.0,
+      "coverage": 0.4,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 9,
+          "percent": 75.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 44,
+          "percent": 73.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 97.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 34,
+          "percent": 56.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 75.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 35,
+          "percent": 58.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 77.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 13,
+          "percent": 21.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 28.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 9,
+        "rate": 0.000825
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 504,
+        "rate": 0.07153
+      },
+      "bitscore": 100.0,
+      "coverage": 0.5,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 6,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 27,
+          "percent": 45.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 60.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 25,
+          "percent": 41.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 55.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 8,
+        "rate": 0.000734
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 478,
+        "rate": 0.06784
+      },
+      "bitscore": 100.0,
+      "coverage": 0.6,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 6,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 30,
+          "percent": 50.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 66.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 24,
+          "percent": 40.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 53.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 4,
+          "percent": 6.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 8.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 7,
+        "rate": 0.000642
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 425,
+        "rate": 0.060318
+      },
+      "bitscore": 100.0,
+      "coverage": 0.7,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 5,
+          "percent": 41.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 55.6,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 23,
+          "percent": 38.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 51.1,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 16,
+          "percent": 26.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 35.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 12,
+          "percent": 20.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 26.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 6,
+        "rate": 0.00055
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 369,
+        "rate": 0.05237
+      },
+      "bitscore": 100.0,
+      "coverage": 0.8,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 2,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 22.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 8,
+          "percent": 13.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 17.8,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 6,
+          "percent": 10.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 13.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    },
+    {
+      "background_rrna": {
+        "asked": 10906,
+        "called": 1,
+        "rate": 9.2e-05
+      },
+      "background_taxonomic": {
+        "asked": 7046,
+        "called": 278,
+        "rate": 0.039455
+      },
+      "bitscore": 100.0,
+      "coverage": 0.9,
+      "is_production_point": false,
+      "ladder": {
+        "r00": {
+          "called": 1,
+          "percent": 8.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 11.1,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 2,
+          "percent": 3.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      }
+    }
+  ],
+  "matched_specificity": {
+    "genomad|background_rrna": {
+      "competitor_rate": 0.0,
+      "state": "no hapax operating point on the declared grid reaches this false-call rate, so hapax cannot be read at this tool's specificity and the comparison is refused rather than approximated"
+    },
+    "genomad|background_taxonomic": {
+      "competitor_rate": 0.001561,
+      "state": "no hapax operating point on the declared grid reaches this false-call rate, so hapax cannot be read at this tool's specificity and the comparison is refused rather than approximated"
+    },
+    "jaeger_defaults|background_rrna": {
+      "competitor_ladder": {
+        "r00": {
+          "called": 4,
+          "percent": 33.3,
+          "percent_DNA": 66.7,
+          "percent_RNA": 22.2,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 22,
+          "percent": 36.7,
+          "percent_DNA": 66.7,
+          "percent_RNA": 26.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 17,
+          "percent": 28.3,
+          "percent_DNA": 66.7,
+          "percent_RNA": 15.6,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 66.7,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 7,
+          "percent": 11.7,
+          "percent_DNA": 46.7,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 1,
+          "percent": 1.7,
+          "percent_DNA": 0.0,
+          "percent_RNA": 2.2,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      },
+      "competitor_rate": 0.000367,
+      "hapax_ladder_at_production_point": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 55,
+          "percent": 91.7,
+          "percent_DNA": 100.0,
+          "percent_RNA": 88.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 16,
+          "percent": 26.7,
+          "percent_DNA": 46.7,
+          "percent_RNA": 20.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      },
+      "hapax_ladder_there": {
+        "r00": {
+          "called": 1,
+          "percent": 8.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 11.1,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 2,
+          "percent": 3.3,
+          "percent_DNA": 0.0,
+          "percent_RNA": 4.4,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      },
+      "hapax_point": {
+        "bitscore": 80.0,
+        "coverage": 0.9
+      },
+      "hapax_rate_there": 0.000183
+    },
+    "jaeger_defaults|background_taxonomic": {
+      "competitor_rate": 0.000852,
+      "state": "no hapax operating point on the declared grid reaches this false-call rate, so hapax cannot be read at this tool's specificity and the comparison is refused rather than approximated"
+    },
+    "jaeger_relaxed|background_rrna": {
+      "competitor_ladder": {
+        "r00": {
+          "called": 4,
+          "percent": 33.3,
+          "percent_DNA": 66.7,
+          "percent_RNA": 22.2,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 13,
+          "percent": 21.7,
+          "percent_DNA": 66.7,
+          "percent_RNA": 6.7,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 10,
+          "percent": 16.7,
+          "percent_DNA": 66.7,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 5,
+          "percent": 8.3,
+          "percent_DNA": 33.3,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      },
+      "competitor_rate": 0.015221,
+      "hapax_ladder_at_production_point": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 55,
+          "percent": 91.7,
+          "percent_DNA": 100.0,
+          "percent_RNA": 88.9,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 16,
+          "percent": 26.7,
+          "percent_DNA": 46.7,
+          "percent_RNA": 20.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      },
+      "hapax_ladder_there": {
+        "r00": {
+          "called": 12,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 12,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9
+        },
+        "r05": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r10": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r20": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r30": {
+          "called": 60,
+          "percent": 100.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r40": {
+          "called": 57,
+          "percent": 95.0,
+          "percent_DNA": 100.0,
+          "percent_RNA": 93.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r50": {
+          "called": 25,
+          "percent": 41.7,
+          "percent_DNA": 66.7,
+          "percent_RNA": 33.3,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r60": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "r70": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        },
+        "shuffled": {
+          "called": 0,
+          "percent": 0.0,
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "sequences": 60,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45
+        }
+      },
+      "hapax_point": {
+        "bitscore": 40.0,
+        "coverage": 0.0
+      },
+      "hapax_rate_there": 0.002476
+    },
+    "jaeger_relaxed|background_taxonomic": {
+      "competitor_rate": 0.034772,
+      "state": "no hapax operating point on the declared grid reaches this false-call rate, so hapax cannot be read at this tool's specificity and the comparison is refused rather than approximated"
+    },
+    "virsorter2|background_rrna_ge1500": {
+      "competitor_asked": 363,
+      "competitor_rate": 0.0,
+      "competitor_scored": 103,
+      "state": "this tool was run on 'background_rrna_ge1500', which is not one of the arms hapax was swept on, so there is no shared denominator to match at. Its rate is in the census; the match is declined rather than taken over a different population."
+    },
+    "virsorter2|background_taxonomic_ge1500": {
+      "competitor_asked": 269,
+      "competitor_rate": 0.04461,
+      "competitor_scored": 165,
+      "state": "this tool was run on 'background_taxonomic_ge1500', which is not one of the arms hapax was swept on, so there is no shared denominator to match at. Its rate is in the census; the match is declined rather than taken over a different population."
+    }
+  },
+  "provenance": {
+    "code_sha256": "d5fa0b8df0475683",
+    "git_sha": "451d6706f8caf1dd0519f8283c67777c0a35acd7-dirty",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/berlin_io.py": "2357f8fa390b9b2a",
+      "experiments/codon_assembler/experiments/common.py": "4fe666dfe8bc5766",
+      "experiments/library_facts.py": "057c46d53c7a3abd",
+      "experiments/loud.py": "f4092b57016034c2",
+      "experiments/opensource_bench.py": "7d82ec47f0c5e3c4",
+      "experiments/opensource_bench_report.py": "ac2192e7ba2daf9d",
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/residue_report.py": "2000082e2ec24120",
+      "experiments/search_hits.py": "bf8df74ed64dbe91",
+      "experiments/shuffle_control.py": "1185d0c48296a803",
+      "experiments/spike_holdout.py": "edb9fe7af6a5d06c",
+      "experiments/subtract_known.py": "8fe97eb5c6c50170"
+    },
+    "script_sha256": "fa76e1cdd6a0ff61",
+    "tree_dirty": true
+  },
+  "realised_identity_per_rung": {
+    "r00": {
+      "max": 100.0,
+      "median_aa_identity_percent": 100.0,
+      "min": 96.7,
+      "sequences_with_any_hit": 12
+    },
+    "r05": {
+      "max": 91.1,
+      "median_aa_identity_percent": 86.9,
+      "min": 69.8,
+      "sequences_with_any_hit": 60
+    },
+    "r10": {
+      "max": 82.4,
+      "median_aa_identity_percent": 72.3,
+      "min": 64.7,
+      "sequences_with_any_hit": 60
+    },
+    "r20": {
+      "max": 62.7,
+      "median_aa_identity_percent": 50.4,
+      "min": 41.8,
+      "sequences_with_any_hit": 60
+    },
+    "r30": {
+      "max": 51.4,
+      "median_aa_identity_percent": 35.0,
+      "min": 27.5,
+      "sequences_with_any_hit": 60
+    },
+    "r40": {
+      "max": 45.4,
+      "median_aa_identity_percent": 27.3,
+      "min": 21.2,
+      "sequences_with_any_hit": 57
+    },
+    "r50": {
+      "max": 34.2,
+      "median_aa_identity_percent": 27.6,
+      "min": 21.4,
+      "sequences_with_any_hit": 23
+    },
+    "r60": {
+      "median_aa_identity_percent": null,
+      "note": "no rung sequence produced any hit against the panel's own proteins, so this rung has no realised identity. That is a census, not a zero",
+      "sequences_with_any_hit": 0
+    },
+    "r70": {
+      "median_aa_identity_percent": null,
+      "note": "no rung sequence produced any hit against the panel's own proteins, so this rung has no realised identity. That is a census, not a zero",
+      "sequences_with_any_hit": 0
+    },
+    "shuffled": {
+      "median_aa_identity_percent": null,
+      "note": "no rung sequence produced any hit against the panel's own proteins, so this rung has no realised identity. That is a census, not a zero",
+      "sequences_with_any_hit": 0
+    }
+  },
+  "seed": 1,
+  "what_a_match_does_not_establish": "both background arms are bounded controls and both bounds are stated in viral_call_arms.py. rRNA is non-coding, the easy case for a homology tool; a contig Kraken2 placed outside Viruses is not established as non-viral, and prophage sequence is genuinely both",
+  "what_this_is": "every tool's false-call rate on real non-viral sequence from the same water, and hapax's divergence-ladder retention read at each competitor's specificity rather than at its own default"
+}

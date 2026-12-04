@@ -1,0 +1,215 @@
+{
+  "arms": {
+    "all": {
+      "asked": 45180,
+      "by_band": {
+        "below any band a name survives": 2668,
+        "divergent strain of the named taxon": 38,
+        "family-level or looser - the subject is a nearest neighbour, not an identification": 2902,
+        "reference or near-reference": 52,
+        "same genus or thereabouts": 144
+      },
+      "coverage_median": 0.8045,
+      "frac_after": 0.128464,
+      "hidden_by_max_bitscore": 4850,
+      "identity_median": 41.1,
+      "reported_viral_after": 5804,
+      "reported_viral_before": 0
+    },
+    "background_rrna": {
+      "asked": 10906,
+      "by_band": {
+        "below any band a name survives": 19,
+        "divergent strain of the named taxon": 1,
+        "family-level or looser - the subject is a nearest neighbour, not an identification": 5,
+        "reference or near-reference": 2
+      },
+      "coverage_median": 0.8195,
+      "frac_after": 0.002476,
+      "hidden_by_max_bitscore": 23,
+      "identity_median": 34.1,
+      "reported_viral_after": 27,
+      "reported_viral_before": 0
+    },
+    "background_taxonomic": {
+      "asked": 7046,
+      "by_band": {
+        "below any band a name survives": 609,
+        "divergent strain of the named taxon": 4,
+        "family-level or looser - the subject is a nearest neighbour, not an identification": 582,
+        "reference or near-reference": 10,
+        "same genus or thereabouts": 29
+      },
+      "coverage_median": 0.8223,
+      "frac_after": 0.175135,
+      "hidden_by_max_bitscore": 1162,
+      "identity_median": 40.2,
+      "reported_viral_after": 1234,
+      "reported_viral_before": 0
+    },
+    "ge1500": {
+      "asked": 1416,
+      "by_band": {
+        "below any band a name survives": 265,
+        "divergent strain of the named taxon": 7,
+        "family-level or looser - the subject is a nearest neighbour, not an identification": 115,
+        "reference or near-reference": 8,
+        "same genus or thereabouts": 6
+      },
+      "coverage_median": 0.4238,
+      "frac_after": 0.283192,
+      "hidden_by_max_bitscore": 310,
+      "identity_median": 34.4,
+      "reported_viral_after": 401,
+      "reported_viral_before": 0
+    },
+    "identified": {
+      "asked": 20738,
+      "by_band": {
+        "below any band a name survives": 2668,
+        "divergent strain of the named taxon": 38,
+        "family-level or looser - the subject is a nearest neighbour, not an identification": 2902,
+        "reference or near-reference": 52,
+        "same genus or thereabouts": 144
+      },
+      "coverage_median": 0.8045,
+      "frac_after": 0.279873,
+      "hidden_by_max_bitscore": 4850,
+      "identity_median": 41.1,
+      "reported_viral_after": 5804,
+      "reported_viral_before": 0
+    },
+    "newly_identified": {
+      "asked": 12951,
+      "by_band": {},
+      "coverage_median": null,
+      "frac_after": 0.0,
+      "hidden_by_max_bitscore": 0,
+      "identity_median": null,
+      "reported_viral_after": 0,
+      "reported_viral_before": 0
+    },
+    "pile_committed": {
+      "asked": 24442,
+      "by_band": {},
+      "coverage_median": null,
+      "frac_after": 0.0,
+      "hidden_by_max_bitscore": 0,
+      "identity_median": null,
+      "reported_viral_after": 0,
+      "reported_viral_before": 0
+    },
+    "pile_redefined": {
+      "asked": 11491,
+      "by_band": {},
+      "coverage_median": null,
+      "frac_after": 0.0,
+      "hidden_by_max_bitscore": 0,
+      "identity_median": null,
+      "reported_viral_after": 0,
+      "reported_viral_before": 0
+    },
+    "short1500": {
+      "asked": 1500,
+      "by_band": {
+        "below any band a name survives": 70,
+        "divergent strain of the named taxon": 4,
+        "family-level or looser - the subject is a nearest neighbour, not an identification": 100,
+        "same genus or thereabouts": 4
+      },
+      "coverage_median": 0.8189,
+      "frac_after": 0.118667,
+      "hidden_by_max_bitscore": 138,
+      "identity_median": 43.2,
+      "reported_viral_after": 178,
+      "reported_viral_before": 0
+    }
+  },
+  "background_taxonomic_split": {
+    "false_call_rate_on_kraken2_cellular": 0.17408,
+    "kraken2_cellular_and_protein_silent": 5812,
+    "kraken2_cellular_and_protein_viral": 1225,
+    "kraken2_viral_and_protein_silent": 0,
+    "kraken2_viral_and_protein_viral": 9,
+    "nodes_dmp": "/home/user/stage/taxdump/nodes.dmp",
+    "state": "measured",
+    "the_bias_that_remains": "Kraken2 at confidence 0.1 is itself conservative on contigs - results/public_health_view/ measured its viral calls collapsing from 1,021 to 11 at that setting, and the survivors being the SHORT ones - so a contig it placed outside Viruses is not established as non-viral and this rate is an upper bound too, just a much tighter one",
+    "viral_taxids_in_taxonomy": 293438,
+    "what_the_cells_mean": "row 1 is two instruments agreeing, which is not a false call. Only the third cell is a false call, and its denominator is the contigs Kraken2 placed OUTSIDE Viruses"
+  },
+  "band_warning": "A reading at 30-45% amino-acid identity is a new species or genus borrowing a named relative's name - a BIGGER claim than a strain, not a smaller one (SPEC 5.1).",
+  "hidden_by_max_bitscore": {
+    "contigs": 4850,
+    "sample": [
+      "SRR34217566_NODE_10009_length_724_cov_3.0000_megahit_k141_1260",
+      "SRR34217566_NODE_10011_length_436_cov_1.0000_megahit_k141_19036",
+      "SRR34217566_NODE_10017_length_459_cov_2.0000_megahit_k141_13195",
+      "SRR34217566_NODE_10025_length_491_cov_2.0000_megahit_k141_7195",
+      "SRR34217566_NODE_10026_length_727_cov_2.0000_megahit_k141_1262",
+      "SRR34217566_NODE_10028_length_426_cov_2.0000_megahit_k141_30811",
+      "SRR34217566_NODE_10039_length_612_cov_1.0000_megahit_k141_42611",
+      "SRR34217566_NODE_10053_length_1179_cov_3.0000_megahit_k141_42613",
+      "SRR34217566_NODE_1005_length_1301_cov_5.0000_megahit_k141_41431",
+      "SRR34217566_NODE_10066_length_576_cov_2.0000_megahit_k141_13204",
+      "SRR34217566_NODE_10067_length_737_cov_1.0000_megahit_k141_7203",
+      "SRR34217566_NODE_10074_length_477_cov_3.0000_megahit_k141_24896",
+      "SRR34217566_NODE_10096_length_383_cov_2.0000_megahit_k141_30819",
+      "SRR34217566_NODE_10118_length_334_cov_2.0000_megahit_k141_30824",
+      "SRR34217566_NODE_10122_length_496_cov_3.0000_megahit_k141_13215",
+      "SRR34217566_NODE_10136_length_478_cov_2.0000_megahit_k141_13217",
+      "SRR34217566_NODE_10150_length_1168_cov_3.0000_megahit_k141_1276",
+      "SRR34217566_NODE_10161_length_1060_cov_5.0566_megahit_k141_30833",
+      "SRR34217566_NODE_10186_length_496_cov_2.0000_megahit_k141_1283",
+      "SRR34217566_NODE_10187_length_428_cov_3.0000_megahit_k141_30837"
+    ],
+    "what_it_means": "a viral hit at the operating point whose best row across all indexes came from a non-viral index. Before the evidence key became (contig, index) these contigs' viral evidence did not leave classify_contigs.py at all, so declaring the index's class would not have recovered them"
+  },
+  "indexes": {
+    "sprot": "cellular",
+    "viral": "viral"
+  },
+  "library_called_viral": 5804,
+  "operating_bitscore": 50.0,
+  "provenance": {
+    "code_sha256": "3224e99a59f48896",
+    "git_sha": "47c425fe88ffabe4bf41ebfa55d56bac9cc2e89d-dirty",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/reference_classes.py": "703ce8eaee3ad9ad",
+      "experiments/search_hits.py": "bf8df74ed64dbe91"
+    },
+    "script_sha256": "218fcf23e4717b64",
+    "tree_dirty": true
+  },
+  "queries_with_any_hit": {
+    "sprot": 29414,
+    "viral": 17026
+  },
+  "reference_class_provenance": {
+    "declared_indexes": [
+      "k2_pluspf16",
+      "k2_pluspf_16_GB_20261022.d",
+      "k2_viral_20210517.d",
+      "silva",
+      "sprot",
+      "uniref50_10pct",
+      "viral",
+      "viral_holdout",
+      "viral_self_removed"
+    ],
+    "reference_classes": "experiments/reference_classes.json",
+    "reference_classes_sha256": "7fd1501508bd9b20b71c01b3c78b1966c950d22fd3286c4ec15d9dfd69941542",
+    "viral_classes": [
+      "viral"
+    ]
+  },
+  "reported_before_anywhere": 0,
+  "seed": 1,
+  "viral_indexes": [
+    "viral"
+  ],
+  "what_a_call_does_not_claim": "the subject is the nearest NAMED relative in a name test. No host, no threat, no importance (SPEC 5.2)",
+  "what_this_is": "what the cascade reports as a viral call, per arm, before and after the reference-class fix",
+  "why_before_is_zero": "tier 1 emitted no call list. The count is zero by construction and is written as an explicit census because an empty table and an output that was never produced look identical"
+}
