@@ -241,6 +241,49 @@ def _protein_indexes(cfg: Config) -> list[Path]:
     """
     return [cfg.database(name) for name in ("protein", "sprot") if name in cfg.databases]
 
+def _witness_args(cfg: Config) -> list:
+    """Arm B's two inputs, or the flag that records it as not run.
+
+    THE RULE. `results/false_call_cut/` refuses a viral call whose SUBJECT has a better
+    cellular explanation over the subject's own matched span: 1.56% -> 0.45% false viral
+    calls on real protein-coding background, with every divergence-ladder rung identical to
+    the region contest, the withheld genome kept and the shuffled null at 0. It needs the
+    FASTA the viral index was built from - already declared as `protein_fasta`, because the
+    record the rule reasons about has to be the record DIAMOND scored - and a cellular
+    comparator, which is the new `witness` key.
+
+    WHY AN OMISSION IS RECORDED RATHER THAN REFUSED HERE. It is the convention
+    `nonviral_control` already sets: a control left out means the stage records the arm as
+    not run, with its reason, and the number ships with its direction stated. The direction
+    here is known and is the whole point - without the rule the rate is 1.56%, not 0.45% -
+    and both this stage's manifest and `viral_calls`' census say which happened, because a
+    run that skipped the rule and a run where it removed nothing look identical otherwise.
+    `experiments/prod_run.sh` and the EC2 template take the stricter line and refuse,
+    because an unattended paid run has nobody to read a reason.
+
+    `witness` ALONE DECIDES, and that asymmetry is deliberate. `protein_fasta` predates
+    this rule and has its own reader (the per-gene name map in `enrich.py`), so its
+    presence says nothing about whether the witness was intended. `witness` says so and
+    nothing else does. Declaring `witness` without `protein_fasta` is therefore asking for
+    a rule that cannot run, and is refused rather than quietly downgraded - which is the
+    one case a recorded reason would be read past, since the config says the rule was
+    wanted.
+    """
+    witness = cfg.databases.get("witness")
+    if not witness:
+        return ["--no-subject-witness"]
+    fasta = cfg.databases.get("protein_fasta")
+    if not fasta:
+        raise PrepareError(
+            "[databases] declares 'witness' and not 'protein_fasta'. The subject witness "
+            "reads the viral records a call names out of the FASTA the index was BUILT "
+            "from, so this config asks for a rule it cannot run. Declare 'protein_fasta', "
+            "or remove 'witness' to run without the rule at results/region_contest/'s "
+            "1.56% false-call rate instead of results/false_call_cut/'s 0.45%.")
+    return ["--viral-index-fasta", f"{cfg.database('protein').stem}={fasta}",
+            "--witness-db", witness]
+
+
 def split(cfg: Config, contigs: Path, work: Path, out: Path, repo: Path) -> dict:
     """Identify the contigs, and split them by that and never by assembly.
 
@@ -283,7 +326,8 @@ def split(cfg: Config, contigs: Path, work: Path, out: Path, repo: Path) -> dict
               # Always passed, never left to the script's default, which is the layout of
               # one container written where a parameter goes. See hapax.tools.
               "--classify-bin", tools.resolve(cfg, "classify"),
-              "--diamond-bin", tools.resolve(cfg, "diamond")],
+              "--diamond-bin", tools.resolve(cfg, "diamond"),
+              *_witness_args(cfg)],
              "identifying the contigs", out)
 
     asm_dir = contigs.parent

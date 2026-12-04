@@ -639,11 +639,6 @@ def main() -> None:
         # denominator, the classes in play and the indexes that could have produced one
         # are all here beside the count. `results/known_positive/` exists because a
         # hit-only denominator read 0.707 where the asked-for denominator read 0.097.
-        # ---- the viral calls, as an explicit census ----------------------------------
-        # An empty call list and a run that could not make a call look identical, so the
-        # denominator, the classes in play and the indexes that could have produced one
-        # are all here beside the count. `results/known_positive/` exists because a
-        # hit-only denominator read 0.707 where the asked-for denominator read 0.097.
         "subject_witness_search": witness_census,
         "viral_calls": {**viral_census,
                         "contigs_asked": len(contigs),

@@ -35,6 +35,7 @@ and looking like an oversight.
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import shutil
@@ -100,6 +101,12 @@ class RefSet:
     #: is deliberate: a second SILVA cleaner would be a second instrument reading a
     #: different thing by the same name.
     silva_to_dna: bool = False
+    #: Filter Swiss-Prot's viral entries out before `diamond makedb`, with
+    #: `experiments/sprot_nonviral.py`'s own function. Same rule as `silva_to_dna`: the
+    #: filter decides what counts as viral, so a second copy here would be a second
+    #: instrument answering under one name, and this one's answer is the one the region
+    #: contest and the subject witness were measured against.
+    sprot_nonviral: bool = False
     #: Several directories rather than one path: `--k2-dbs` is the cascade's tier list
     #: and its ORDER is the tier order.
     many: bool = False
@@ -187,6 +194,25 @@ INVENTORY: tuple[RefSet, ...] = (
                         "uniprot_sprot.fasta.gz", rolling=True),),
         fills="prot/sprot.dmnd",
         diamond_makedb=True,
+    ),
+    RefSet(
+        key="witness",
+        what="UniProt Swiss-Prot with its viral entries removed, as a DIAMOND index",
+        why="the subject witness's CELLULAR comparator, and a separate set from `sprot` "
+            "rather than the same file because Swiss-Prot as shipped is 3.14% viral by "
+            "entry: on the twelve ladder genomes 5,982 of 5,982 of its significant rows "
+            "hit one of those entries. A comparator that can answer with a virus turns "
+            "the rule into virus-against-virus on exactly the material it must not "
+            "reject, which costs 58 points of r20 RNA retention "
+            "(`results/region_contest/`'s control arm). With this index the false viral "
+            "call rate on real protein-coding background is 0.45% against the region "
+            "contest's 1.56% at no measured recognition cost "
+            "(`results/false_call_cut/`).",
+        sources=(Source("https://ftp.uniprot.org/pub/databases/uniprot/current_release/"
+                        "knowledgebase/complete/uniprot_sprot.fasta.gz",
+                        "uniprot_sprot.fasta.gz", rolling=True),),
+        fills="prot/sprot_nonviral.dmnd",
+        sprot_nonviral=True,
     ),
     RefSet(
         key="pfam",
@@ -374,6 +400,51 @@ def _build_silva_dna(refset: RefSet, dest: Path, files: list[Path], repo: Path) 
             "bytes": size, "sha256": digest}
 
 
+def _build_sprot_nonviral(refset: RefSet, dest: Path, files: list[Path], repo: Path,
+                          diamond: Path, threads: int) -> dict:
+    """Filter Swiss-Prot's viral entries out, then build the index from what is left.
+
+    The filter is `experiments/sprot_nonviral.py`'s own `filter_stream`, imported for the
+    reason the SILVA conversion is imported: it is what decides what counts as viral, and
+    the committed false-call numbers are what IT kept. It raises below `MIN_KEPT` rather
+    than building a small index that searches cleanly and removes almost nothing.
+
+    Both halves are written. The viral half is not waste: it is the control comparator
+    (`results/region_contest/`'s control arm), and a control that was never written cannot
+    fail.
+    """
+    import sys
+    experiments = repo / "experiments"
+    if not (experiments / "sprot_nonviral.py").exists():
+        raise FetchError(
+            f"{experiments}/sprot_nonviral.py is not there, and the viral filter is that "
+            f"module's own function rather than a copy of it. Point HAPAX_REPO at the "
+            f"checkout.")
+    if str(experiments) not in sys.path:
+        sys.path.insert(0, str(experiments))
+    import sprot_nonviral
+
+    out = dest / refset.fills
+    out.parent.mkdir(parents=True, exist_ok=True)
+    nonviral = out.with_name("sprot_nonviral.faa")
+    viral = out.with_name("sprot_viral_control.faa")
+    with gzip.open(files[0], "rt") as src, nonviral.open("w") as keep, \
+            viral.open("w") as drop:
+        census = sprot_nonviral.filter_stream(src, keep, viral_out=drop)
+    if census["kept"] < sprot_nonviral.MIN_KEPT:
+        raise FetchError(
+            f"{files[0].name} yielded {census['kept']:,} non-viral entries, under "
+            f"{sprot_nonviral.MIN_KEPT:,}. The release every committed number here was "
+            f"measured against keeps 557,962 of 576,073; this input is truncated or is "
+            f"not Swiss-Prot, and an index built from it would search cleanly while "
+            f"removing almost nothing.")
+    built = _build_diamond(refset, dest, [nonviral], diamond, threads)
+    built["filtered_with"] = "experiments/sprot_nonviral.py:filter_stream"
+    built["census"] = census
+    built["control_comparator"] = str(viral)
+    return built
+
+
 def fetch(keys: list[str], dest: Path, repo: Path, *, threads: int = 4,
           diamond: Path | None = None, dry_run: bool = False) -> dict:
     """Fetch the named reference sets into `dest`, and return the manifest.
@@ -435,7 +506,7 @@ def fetch(keys: list[str], dest: Path, repo: Path, *, threads: int = 4,
 
         built = {}
         target = dest / refset.fills
-        if refset.diamond_makedb:
+        if refset.diamond_makedb or refset.sprot_nonviral:
             if diamond is None:
                 raise FetchError(
                     f"{key} is a DIAMOND index and no diamond binary was resolved. The "
@@ -443,7 +514,10 @@ def fetch(keys: list[str], dest: Path, repo: Path, *, threads: int = 4,
                     f"serves one, and a .dmnd built by another version is not readable "
                     f"by this one.")
             if not target.exists():
-                built = _build_diamond(refset, dest, files, diamond, threads)
+                built = (_build_sprot_nonviral(refset, dest, files, repo, diamond,
+                                               threads)
+                         if refset.sprot_nonviral
+                         else _build_diamond(refset, dest, files, diamond, threads))
         elif refset.silva_to_dna:
             if not target.exists():
                 built = _build_silva_dna(refset, dest, files, repo)

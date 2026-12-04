@@ -293,6 +293,17 @@ fusion — scores 119 bits over the subject's span against the 100 the contig wa
 kept, with no cellular hit at all. A rule that fired on all three or on none of them would
 be a rule whose output does not depend on its input, and that is what this pair rules out.
 
+**Where the comparator comes from.** `hapax fetch-db --only witness` downloads Swiss-Prot,
+runs [`experiments/sprot_nonviral.py`](../../experiments/sprot_nonviral.py)'s own
+`filter_stream` over it and builds `prot/sprot_nonviral.dmnd` from what is left, writing the
+dropped half beside it because that half is the control arm. It is a separate reference set
+from `sprot` rather than the same download used twice: the shipped index is 3.14% viral by
+entry, and `fetch-db` printing one path for both keys is exactly how a run ends up
+comparing a virus against a virus. The filter is imported rather than re-typed, for the
+reason [`experiments/SHARED.md`](../../experiments/SHARED.md) gives — it was a heredoc in
+two recipes before it was a module — and it refuses an input that yields under 100,000
+non-viral entries, because a small index searches cleanly and removes almost nothing.
+
 Turning it off takes `--no-subject-witness`, and then the manifest and the call census both
 say the rule did not run and that the rate reverts to 1.56%. A test asserts that every
 committed runner either feeds the rule or says in a comment why it does not —
