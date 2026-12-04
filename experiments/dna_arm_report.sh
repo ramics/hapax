@@ -32,11 +32,19 @@ python3 -I experiments/dna_arm.py report --out results/dna_arm \
   --tool "genomad_full|genomad:background=$W/gn_full_background" \
   --tool "genomad_full_relaxed|genomad:panel=$W/gn_fullrelax_panel" \
   --tool "genomad_full_relaxed|genomad:background=$W/gn_fullrelax_background" \
+  --tool "genomad_full_s75|genomad:panel=$W/gn_s75_panel" \
+  --tool "genomad_full_s75|genomad:background=$W/gn_s75_background" \
+  --tool "genomad_full_s75_relaxed|genomad:panel=$W/gn_s75relax_panel" \
+  --tool "genomad_full_s75_relaxed|genomad:background=$W/gn_s75relax_background" \
   --tool "virsorter2_default|virsorter2:panel=$W/vs2def_panel" \
   --tool "virsorter2_default|virsorter2:background=$W/vs2def_background" \
   --tool "virsorter2_sensitive|virsorter2:panel=$W/vs2sens_panel" \
   --tool "virsorter2_sensitive|virsorter2:background=$W/vs2sens_background" \
+  --contest "hapax_none=$W/hits_panel_none.tsv,$W/hits_background_none.tsv" \
+  --contest "hapax_self=$W/hits_panel_self.tsv,$W/hits_background_self.tsv" \
+  --contest "hapax_id50=$W/hits_panel_id50.tsv,$W/hits_background_id50.tsv" \
+  --contest-cellular "$W/hits_panel_sprotnv.tsv,$W/hits_background_sprotnv.tsv" \
   --seed 1
 python3 -I experiments/dna_arm_tables.py --result results/dna_arm/dna_arm_s1.json \
   --out results/dna_arm/TABLES.md \
-  --order hapax_none,hapax_self,hapax_id90,hapax_id70,hapax_id50,hapax_id30,hapax_none_vsens,hapax_self_vsens,genomad_full,genomad_full_relaxed,genomad_reduced,genomad_reduced_relaxed,virsorter2_default,virsorter2_sensitive,jaeger_defaults,jaeger_relaxed,jaeger_sensitive
+  --order hapax_none,hapax_self,hapax_id90,hapax_id70,hapax_id50,hapax_id30,hapax_none_vsens,hapax_self_vsens,genomad_full,genomad_full_s75,genomad_full_relaxed,genomad_full_s75_relaxed,genomad_reduced,genomad_reduced_relaxed,virsorter2_default,virsorter2_sensitive,jaeger_defaults,jaeger_relaxed,jaeger_sensitive

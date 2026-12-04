@@ -317,7 +317,9 @@ def length_matched_rows(rows: list[dict]) -> list[dict]:
 
 def report(out: Path, rows_tsv: Path, identity_hits: Path, hapax: list[str],
            tools: list[str], background_members: Path, coverage: dict | None,
-           seed: int, genes_tsv: Path | None = None) -> dict:
+           seed: int, genes_tsv: Path | None = None,
+           contests: list[str] | None = None,
+           contest_cellular: str | None = None) -> dict:
     rows = list(csv.DictReader(rows_tsv.open(), delimiter="\t"))
     types = panel_types()
     bg = [l.strip() for l in background_members.open() if l.strip()]
@@ -411,6 +413,19 @@ def report(out: Path, rows_tsv: Path, identity_hits: Path, hapax: list[str],
         res["index_coverage"] = coverage
     if genes_tsv:
         res["genomad_gene_census_r00"] = genomad_gene_census(genes_tsv)
+    if contests:
+        if not contest_cellular:
+            raise SystemExit("--contest needs --contest-cellular PANEL,BG: the contest is "
+                             "a comparison against a cellular index and cannot run with "
+                             "one side missing")
+        cp, _, cb = str(contest_cellular).partition(",")
+        res["region_contest"] = {}
+        for spec in contests:
+            label, _, paths = spec.partition("=")
+            vp, _, vb = paths.partition(",")
+            res["region_contest"][label] = contested(
+                Path(vp), Path(cp), rows, bg, Path(vb) if vb else None,
+                Path(cb) if cb else None)
     res["provenance"] = provenance.provenance(__file__)
     out.mkdir(parents=True, exist_ok=True)
     (out / f"dna_arm_s{seed}.json").write_text(
@@ -446,6 +461,12 @@ def main() -> None:
     r.add_argument("--hapax", action="append", default=[], metavar="LABEL:BITSCORE=HITS")
     r.add_argument("--tool", action="append", default=[], metavar="LABEL|PARSER:ARM=PATH")
     r.add_argument("--coverage-hits", type=Path, default=None)
+    r.add_argument("--contest", action="append", default=[],
+                   metavar="LABEL=VIRAL_PANEL,VIRAL_BG",
+                   help="apply the shipped region contest to a hapax tier; needs "
+                        "--contest-cellular")
+    r.add_argument("--contest-cellular", type=Path, default=None,
+                   metavar="PANEL,BG")
     r.add_argument("--genes-tsv", type=Path, default=None,
                    help="geNomad's own gene table, for the gene-calling and "
                         "marker-coverage census that separates the three reasons a tool "
@@ -476,7 +497,8 @@ def main() -> None:
                 raise SystemExit("--coverage-hits needs --panel-cds-aa")
             cov = index_coverage(args.coverage_hits, args.panel_cds_aa)
         res = report(args.out, args.panel_rows, args.panel_identity_hits, args.hapax,
-                     args.tool, args.background_members, cov, args.seed, args.genes_tsv)
+                     args.tool, args.background_members, cov, args.seed, args.genes_tsv,
+                     args.contest, args.contest_cellular)
         print(json.dumps({k: v for k, v in res.items()
                           if k not in ("provenance", "index_coverage")}, indent=2)[:4000])
 
@@ -584,4 +606,145 @@ def genomad_gene_census(genes_tsv: Path, rung: str = "r00") -> dict:
         e.update({"type": m["type"], "family": m["family"], "name": m["name"],
                   "length_nt": m["length_nt"],
                   "declared_cds": None})
+    return out
+
+
+#: Weak per-HSP floors for the multi-hit cues. 50 is the production floor; the cues are
+#: asked at floors BELOW it, because a cue only earns its place if evidence too weak to
+#: call on its own becomes callable when several pieces agree.
+CUE_FLOORS = (20.0, 30.0, 40.0, 50.0)
+
+
+def genome_level_cues(hits: Path, rows: list[dict], rung: str) -> list[dict]:
+    """Does agreement across several weak hits beat one strong hit?
+
+    WHY THIS IS ASKED. geNomad and VirSorter2 both decide with a genome-level statistic -
+    marker enrichment over genes, hallmark counts, gene density - while hapax's protein
+    tier decides on ONE number, the best bitscore on the contig. The coordinator's question
+    was whether a cue of that shape would add anything here, and it can be asked for free
+    from the hit tables already written, because every HSP is in them and the production
+    rule simply discards all but the maximum.
+
+    Three rules, each at four per-HSP floors, with the shuffled null of the SAME rule beside
+    it, because a rule that lowers its floor and keeps its retention has only moved the
+    threshold:
+
+      * `best`      - the production rule. One HSP at or above the floor.
+      * `subjects2` - two or more DISTINCT index proteins at or above the floor. The
+                      cheapest genome-level cue there is: two different viral proteins
+                      recognising the same contig.
+      * `coverage`  - the union of HSP query intervals at or above the floor covers at
+                      least 5% of the sequence. Distinct from `subjects2`: one long weak
+                      alignment passes this and fails that.
+
+    WHAT IT CANNOT SAY. These are genome-length sequences. A rule needing two proteins is
+    easy on 330 kb and impossible on a 450 nt contig, which is what this library actually
+    holds, so a gain here is an upper bound on what the same cue would buy in production and
+    the per-type and per-length splits are the only readable form of it.
+    """
+    want = {r["name"] for r in rows if (
+        "shuffled" if r["arm"] == "shuffled" else
+        f"r{int(float(r['rate'])*100):02d}") == rung}
+    null = {r["name"] for r in rows if r["arm"] == "shuffled"}
+    types = panel_types()
+    per: dict[str, list[dict]] = collections.defaultdict(list)
+    for row in search_hits.read_hits(hits, program="diamond_blastx"):
+        if row["qseqid"] in want or row["qseqid"] in null:
+            per[row["qseqid"]].append(row)
+
+    def passes(name: str, floor: float, rule: str) -> bool:
+        rs = [r for r in per.get(name, ()) if r["bitscore"] >= floor]
+        if not rs:
+            return False
+        if rule == "best":
+            return True
+        if rule == "subjects2":
+            return len({r["sseqid"] for r in rs}) >= 2
+        spans = sorted((min(r["qstart"], r["qend"]), max(r["qstart"], r["qend"]))
+                       for r in rs)
+        covered, end = 0, -1
+        for a, b in spans:
+            a = max(a, end + 1)
+            if b >= a:
+                covered += b - a + 1
+                end = b
+        qlen = rs[0]["qlen"]
+        return qlen > 0 and covered / qlen >= 0.05
+
+    out = []
+    for floor in CUE_FLOORS:
+        for rule in ("best", "subjects2", "coverage"):
+            def frac(names, t=None):
+                ns = [n for n in names if t is None or types[genome_of(n)] == t]
+                return (round(100 * sum(passes(n, floor, rule) for n in ns) / len(ns), 1)
+                        if ns else None)
+            out.append({"floor_bitscore": floor, "rule": rule,
+                        f"{rung}_percent": frac(want),
+                        f"{rung}_percent_DNA": frac(want, "DNA"),
+                        f"{rung}_percent_RNA": frac(want, "RNA"),
+                        "shuffled_percent": frac(null)})
+    return out
+
+
+def contested(viral_hits: Path, cellular_hits: Path, rows: list[dict],
+              bg_members: list[str], bg_viral: Path | None,
+              bg_cellular: Path | None) -> dict:
+    """hapax's ladder and background rate AFTER the shipped region contest.
+
+    WHY THIS ARM IS NOT OPTIONAL, AND WHY LEAVING IT OUT WOULD HAVE BEEN THE UNFAIR MOVE.
+    Every hapax row elsewhere in this run is the protein tier's raw rule - best bitscore per
+    sequence over the operating floor - which is what `results/bench_matched/` compared and
+    which reads 18.1% on the real-background arm. But the cascade on `main` does not ship
+    that rule any more: `results/region_contest/` added the test that a region is a viral
+    call only where its best viral HSP beats the best overlapping CELLULAR one, and that
+    takes the same arm to 1.80% at zero measured cost on the ladder. So quoting hapax's
+    18.1% against geNomad's filtered 0.10% compares a pre-filter stage to a post-filter one,
+    in the direction that flatters geNomad, and quoting hapax's raw retention against
+    geNomad's filtered retention flatters hapax. Both halves have to move together or
+    neither does.
+
+    `region_contest.apply_arm` and `region_contest.ladder` are imported at the declaration's
+    production point, which `region_contest.json` carries and the module reads rather than
+    defaulting. Nothing about the rule is re-typed here.
+    """
+    import region_contest as rc
+    overlap, margin = rc.production_point()
+    vl = rc.read_hsps(viral_hits)
+    cl = rc.read_hsps(cellular_hits)
+    out = {"production_point": {"overlap": overlap, "margin": margin},
+           "ladder": rc.ladder(rows, vl, cl, overlap=overlap, margin=margin,
+                               operating_bitscore=OPERATING_BITSCORE,
+                               types=panel_types())}
+    # THE TWO INSTRUMENTS DISAGREE, AND CHASING IT CAME FIRST. `region_contest.read_hsps`
+    # drops every HSP with an e-value above 1e-5; `classify_contigs.py`'s identification
+    # rule is the maximum bitscore against --operating-bitscore with DIAMOND's own
+    # `--evalue 10` and no significance gate at all. So the contest's "before" population
+    # is a SUBSET of the cascade's calls, and the gap is not uniform: it is zero on the
+    # full index and 20 of 881 at the id50 tier, every one of them a long DNA genome
+    # (34 kb to 330 kb) carrying a bitscore of 51-57 at an e-value of 1.1e-5 to 4.8e-4.
+    # That is arithmetic, not coincidence - e-value scales with search space, so on a long
+    # query a bitscore that clears the floor need not clear 1e-5 - and it means the gate
+    # excludes exactly the regime this project is pointed at: long sequence, weak remote
+    # hit. Direction: those calls are never contested, so they ship unexamined. Recorded
+    # here with both counts rather than reconciled, and named as open for the thread that
+    # owns `viral_calls.py`.
+    cascade = {q for q, v in rc.read_hsps(viral_hits, program="diamond_blastx").items()}
+    raw_best = hapax_best(viral_hits)
+    out["significance_gate"] = {
+        "cascade_rule_calls": sum(1 for b in raw_best.values() if b >= OPERATING_BITSCORE),
+        "contest_visible_calls": sum(
+            1 for v in rc.read_hsps(viral_hits).values()
+            if max(h["bits"] for h in v) >= OPERATING_BITSCORE),
+        "contest_significance_evalue": rc.SIGNIFICANCE,
+        "note": ("the contest sees fewer calls than the cascade makes, so the difference "
+                 "ships uncontested; it is zero where hits are strong and appears only on "
+                 "long sequences with weak remote hits"),
+    }
+    del cascade
+    if bg_viral and bg_cellular and bg_viral.exists() and bg_cellular.exists():
+        out["background"] = rc.apply_arm(
+            bg_members, rc.read_hsps(bg_viral), rc.read_hsps(bg_cellular),
+            overlap=overlap, margin=margin, operating_bitscore=OPERATING_BITSCORE)
+        for k in ("kept", "lost"):
+            out["background"].pop(k, None)
     return out

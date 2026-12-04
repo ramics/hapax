@@ -116,7 +116,12 @@ for set_spec in "red:--use-minimal-db" "full:--splits 8"; do
     "$G" summary "$fa" "$o"
     r="$W/gn_${tag}relax_$a"
     cp -r "$o" "$r"
-    mv "$r/${stem}_summary" "$r/summary_default_reading"
+    # The default reading's summary directory is moved OUT of the copied tree, not aside
+    # within it: the shared parser globs `*_virus_summary.tsv` recursively, so a stale copy
+    # anywhere under $r makes it refuse with "expected one virus summary" - which is the
+    # check working, and the reason this line names a destination outside $r.
+    mkdir -p "$W/stale"
+    mv "$r/${stem}_summary" "$W/stale/${tag}_${a}_default_summary"
     "$G" summary --relaxed "$fa" "$r"
   done
 done
