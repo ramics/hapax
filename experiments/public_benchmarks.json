@@ -1,0 +1,71 @@
+{
+  "what_this_is": "The external, third-party benchmark data this repo evaluates against, each with its licence, what its labels are, who assigned them, and which tool's training set it leaks into. Hand-written declared facts about public resources, like `experiments/reference_classes.json`: it carries no seed and no run, and every entry's `basis` is where its claim comes from. Read through `experiments/public_benchmarks.py`, which RAISES for a dataset that is not declared here rather than treating an undeclared set as clean - the `library_facts.py` rule, because an undeclared leak is exactly the defect this file exists to stop.",
+  "why_it_exists": "`results/opensource_bench/` and `results/bench_matched/` rank hapax against geNomad, VirSorter2 and Jaeger on a panel this repo built itself: 12 RefSeq genomes mutated by uniform substitution. Both reports say in their own words that this cannot settle the comparison. The missing thing is data somebody else assembled and labelled, and the missing *property* is a statement, per dataset, of which tool has seen it. A benchmark where the evaluated tool's own reference database supplied the answer measures database proximity, which is SPEC 11.1's dead reading arriving through the data instead of through the score.",
+  "the_asymmetry_that_cannot_be_fixed": "hapax's reference index is a file this repo fetches, so it can be truncated to any past date. geNomad's marker set, VirSorter2's classifiers and Jaeger's weights are fixed artefacts and CANNOT be retrained here. So every split in this family is either leak-free for hapax and leaky for them, or the reverse, and no split is clean for all four. The only honest design is to run BOTH directions and report which way each arm leans. Stated here so that no later reader has to reconstruct it.",
+  "a_declared_leak_is_a_hypothesis": "The `leak` field below is what the dataset's own provenance SAYS. It is not a measurement, and on the first arm run it was wrong: `vs2_nonrefseq`'s RNA contigs are the authors' own word 'non-RefSeq', deposited in 2020, and against a RefSeq viral index truncated to 2024-03 **all 365 of them** match a RefSeq viral protein at **100% identity over 355 aa**. They were non-RefSeq when that paper published and they are RefSeq now. So every arm's leak is MEASURED by `experiments/public_bench_report.py`, per index date, as the share of the arm whose best hit is a near-exact protein match; a declared-clean arm that measures leaky refuses rather than being reported. The declaration's job is to be checkable, not to be trusted.",
+  "leak_classes": {
+    "clean_for_hapax": "No sequence in the set is in the RefSeq viral protein release hapax searches, or the index was truncated to a date before the set was deposited. A hapax call on it is not its index returning its own record. CLAIMED, then measured: see `a_declared_leak_is_a_hypothesis`.",
+    "measured_leaky_for_hapax": "Measured, not declared: a large share of the set's sequences have a near-exact protein match in the index at the date in question, so the index contains the answer and a call on it measures database proximity. Which index dates this holds for is recorded per arm, because it is a property of the pair and not of the set.",
+    "leaky_for_hapax": "The set is drawn from RefSeq viral, which IS hapax's index, so a call measures the index containing the answer unless the index is truncated.",
+    "clean_for_published_tools": "Every sequence was deposited after the geNomad database build, the VirSorter2 training download and the Jaeger weights release, so none of the three can have trained on it.",
+    "leaky_for_virsorter2": "The set was used to train VirSorter2's classifiers (its paper's 9:1 train/test split, with the split itself not published), so a VirSorter2 number on it is an upper bound on that tool and not a held-out measurement."
+  },
+  "datasets": {
+    "vs2_nonrefseq": {
+      "what_it_is": "The non-RefSeq viral genomes and environmental contigs VirSorter2's authors assembled, curated and deposited as Additional file 2 of its paper, in four labelled groups: RNA, NCLDV, dsDNAphage and lavidaviridae.",
+      "source": "Zenodo record 4297575, file `non-refseq-genomes.tgz`, 509,012,750 bytes",
+      "url": "https://zenodo.org/records/4297575/files/non-refseq-genomes.tgz",
+      "licence": "CC BY 4.0, as the Zenodo record declares it",
+      "paper": "Guo et al. 2021, Microbiome 9:37, doi:10.1186/s40168-020-00990-y",
+      "labels": "viral, with a group per nucleic-acid class. Assigned by that paper's authors, not by this repo.",
+      "census": "measured by `public_bench_sets.py` and written into its manifest rather than typed here",
+      "leak": ["measured_leaky_for_hapax", "leaky_for_virsorter2"],
+      "leak_declared_was": ["clean_for_hapax"],
+      "leak_correction": "The authors' word `non-RefSeq` was true in 2020 and is false now. Measured 2026-12-04: against the index truncated to RefSeq release 222 (2024-03-09), **365 of 365** RNA contigs are called, and the best hit of the first is YP_010769432.1 at **100% identity over 355 aa**. These environmental contigs were subsequently curated into RefSeq viral, so the set is clean for hapax only against an index that predates that curation - which is what the release-97 (2020-01-09) index is for, and the per-index leak census says whether even that one is clean. This is the whole reason the declaration is checked rather than believed.",
+      "basis": "The deposit's own README names it as the train-and-test genome set, and says non-RefSeq ssDNA genomes are excluded as unpublished. `non-RefSeq` is the authors' own word for it; what it is NOT is a statement about RefSeq six years later.",
+      "what_it_cannot_support": "A ranking of VirSorter2 against anything, because up to nine tenths of it is that tool's training data and the split is not published. And, now, no hapax sensitivity number against an index later than roughly 2020, because the index contains the answer. It supports a geNomad number and a Jaeger number at any index date, a hapax number against the release-97 index if the leak census there is clean, and VirSorter2's own published column as an upper bound rather than as a competitor.",
+      "one_more_limit_on_the_published_anchor": "The deposit's RNA folder holds 365 contigs of which only 2 are at or above 5,000 nt, so VirSorter2's published `RNA-non-refseq*` recall at the 5 kb band (0.988) cannot have been computed on this folder alone. The anchor is therefore usable at the 1.5 kb and 3 kb bands and not at 5 kb, and the asterisk in the published group name is unexplained in the deposit."
+    },
+    "vs2_published_table": {
+      "what_it_is": "VirSorter2's own published per-group recall, precision and F1 for six tools at five contig lengths",
+      "source": "Zenodo record 4297575, files `dsDNAphage-benchmark.tsv` and `non-dsDNAphage-benchmark.tsv`",
+      "licence": "CC BY 4.0",
+      "labels": "not sequence - these are RESULT tables. They are used here as an external anchor on this repo's own harness: running VirSorter2 on the authors' own RNA set should reproduce the authors' own recall, and a large gap is a statement about this harness before it is a statement about any tool.",
+      "leak": [],
+      "basis": "The deposit's README describes both files.",
+      "what_it_cannot_support": "Comparison with any number measured here at a different length band or a different operating point. The published numbers are at that paper's settings on that paper's fragments."
+    },
+    "vs2_plasmids": {
+      "what_it_is": "The plasmid genomes VirSorter2's benchmark used as part of its non-viral negative set",
+      "source": "Zenodo record 4297575, file `genomes-plasmid.fna.gz`, 262,922,783 bytes",
+      "url": "https://zenodo.org/records/4297575/files/genomes-plasmid.fna.gz",
+      "licence": "CC BY 4.0",
+      "labels": "non-viral. Assigned by that paper's authors.",
+      "leak": ["leaky_for_virsorter2"],
+      "basis": "The paper's benchmark design: labels are viral (five groups) against non-viral (archaea/bacteria, fungi/protozoa, plasmids).",
+      "what_it_cannot_support": "A claim that a call on a plasmid is wrong in biology. Plasmids carry phage-derived genes and some are prophage-bearing, so a false-call rate on this arm is an upper bound on error, in the same way the Kraken2 background arm of `results/bench_matched/` is. The reason to use it anyway is that it is the negative set the published precision numbers were computed against, so a rate measured on it is comparable to them."
+    },
+    "refseq_release_catalogs": {
+      "what_it_is": "NCBI's per-release catalogue of every RefSeq accession, from release 1 (2003-07-02) to the current release, each listing the accessions that existed in that release's `viral` directory",
+      "source": "https://ftp.ncbi.nlm.nih.gov/refseq/release/release-catalog/ and its `archive/` subdirectory",
+      "licence": "US Government work, public domain; NCBI data-usage policies apply",
+      "labels": "no biological label - a membership list. It is what makes a real time-split possible: hapax's index restricted to the accessions a past release held is exactly what hapax would have known on that date.",
+      "releases_used": {
+        "97": "2020-01-09, chosen because VirSorter2's paper downloaded its RefSeq reference set on 2020-01-12, three days later, so a hapax index truncated here is time-matched to that tool's knowledge",
+        "222": "2024-03-09, chosen because it postdates the geNomad 1.7 database, the VirSorter2 2.2.2 release and the Jaeger 1.26.5 weights, so viral records absent from it and present now are unseen by ALL FOUR tools",
+        "238": "the current release, which defines the query set"
+      },
+      "leak": [],
+      "basis": "The archive listing's own dates, read 2026-12-04, and the VirSorter2 paper's stated download date."
+    },
+    "ictv_vmr": {
+      "what_it_is": "The ICTV Virus Metadata Resource: one row per exemplar (and some additional) isolates, with ICTV's own ranked taxonomy and its genome-composition call",
+      "source": "https://ictv.global/sites/default/files/VMR/VMR_MSL41.v1.20260729.xlsx",
+      "licence": "CC BY 4.0, as the VMR page declares it",
+      "labels": "taxonomy to family and below, and `Genome` = genome composition (dsDNA, ssRNA(+), ssRNA(-), dsRNA, ssDNA, and the retro-transcribing classes). Assigned by ICTV, not by this repo, which is why it is used in place of this repo's own GenBank `LOCUS` reading for a set this large.",
+      "leak": [],
+      "basis": "The spreadsheet's own `Version` sheet and the VMR download page, read 2026-12-04.",
+      "what_it_cannot_support": "A per-accession RNA/DNA call for a RefSeq record, because the VMR carries GenBank accessions for a curated isolate per species, not every RefSeq record. It is used at FAMILY level: family -> composition, with the per-family homogeneity of that mapping measured and recorded rather than assumed."
+    }
+  }
+}

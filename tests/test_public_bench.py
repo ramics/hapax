@@ -1,0 +1,245 @@
+"""Tests for the public-benchmark arms, one per way this has gone wrong or could.
+
+Run with `python3 -m pytest tests/test_public_bench.py`. Nothing here touches a real
+index: what is under test is whether a set is built, a leak is caught and an undeclared
+dataset is refused. Every synthetic case has an answer known before the code is run,
+because checking a metric against its own output on real data proves nothing.
+
+**The assertions that matter most are the negatives.** An undeclared dataset must raise,
+an undeclared release must raise, an index truncation that removes nothing must raise, and
+an arm declaring itself clean while measuring leaky must stop the report. That last one is
+not hypothetical: VirSorter2's deposited `non-RefSeq` RNA contigs - the authors' own word -
+measure 100% near-exact against a RefSeq viral index truncated to 2024, because they were
+curated into RefSeq after that paper published. The declaration was a hypothesis and it
+was wrong, which is why the check exists.
+"""
+
+from __future__ import annotations
+
+import json
+import random
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "experiments"))
+
+import public_benchmarks  # noqa: E402
+import public_bench_sets as sets  # noqa: E402
+import public_bench_report as report  # noqa: E402
+
+
+# --------------------------------------------------------------------------- declarations
+
+def test_every_declared_dataset_carries_what_a_reader_needs():
+    doc = json.loads((ROOT / "experiments/public_benchmarks.json").read_text())
+    assert doc["datasets"], "the file declares no datasets"
+    for name, entry in doc["datasets"].items():
+        for field in ("source", "licence", "labels", "basis", "leak"):
+            assert field in entry, f"{name} has no {field}"
+        for cls in entry["leak"]:
+            assert cls in doc["leak_classes"], f"{name}: undeclared leak class {cls}"
+
+
+def test_an_undeclared_dataset_raises_rather_than_being_assumed_clean():
+    with pytest.raises(public_benchmarks.UndeclaredDataset):
+        public_benchmarks.dataset("imgvr_v4")
+
+
+def test_an_undeclared_release_raises_because_the_cutoff_is_the_whole_split():
+    with pytest.raises(public_benchmarks.UndeclaredDataset):
+        public_benchmarks.release_used("210")
+    # And the three that ARE used each say why, in the file and not in the code.
+    for rel in ("97", "222", "238"):
+        assert len(public_benchmarks.release_used(rel)) > 30
+
+
+def test_the_corrected_leak_is_on_the_record_not_only_in_a_report():
+    """The one measurement that contradicted a declaration has to live in the declaration.
+
+    If a later session reads only `experiments/public_benchmarks.json`, it must find out
+    that `non-RefSeq` is a 2020 statement. A correction that lives only in a REPORT.md is
+    a correction the next caller of this module will not see.
+    """
+    entry = public_benchmarks.dataset("vs2_nonrefseq")
+    assert "measured_leaky_for_hapax" in entry["leak"]
+    assert entry["leak_declared_was"] == ["clean_for_hapax"]
+    assert "100%" in entry["leak_correction"]
+
+
+# ------------------------------------------------------------------------------- catalogs
+
+def _catalog(tmp_path: Path, name: str, rows: list[tuple[str, str]]) -> Path:
+    p = tmp_path / name
+    p.write_text("".join(f"{acc}\t{tax}\tOrganism\t100\n" for acc, tax in rows))
+    return p
+
+
+def test_a_catalog_with_no_proteins_raises_instead_of_building_an_empty_index():
+    """A filter or a prefix that is wrong gives an empty set, and every downstream arm
+    would then be empty while the directory still looks built."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        p = _catalog(Path(d), "only_genomic.tsv", [("NC_000001.1", "10239")])
+        with pytest.raises(SystemExit):
+            sets.read_catalog(p)
+
+
+def test_versions_are_stripped_so_a_curation_edit_is_not_a_new_virus(tmp_path):
+    """`NC_001417.2` present now and `NC_001417.1` at the cutoff is ONE record.
+
+    Treating the version bump as a new deposition would invent queries out of curation
+    edits, and every one of them would be a near-exact match to its own older version -
+    which is to say the time split would leak, quietly, in the flattering direction.
+    """
+    old = _catalog(tmp_path, "old.tsv",
+                   [("NC_001417.1", "12022"), ("YP_000001.1", "12022")])
+    new = _catalog(tmp_path, "new.tsv",
+                   [("NC_001417.2", "12022"), ("NC_999999.1", "99999"),
+                    ("YP_000001.2", "12022")])
+    g_old, p_old, _ = sets.read_catalog(old)
+    g_new, p_new, _ = sets.read_catalog(new)
+    assert g_new - g_old == {"NC_999999"}, "the version bump leaked in as a new query"
+    assert p_new == p_old | set(), "the protein's version bump made it a new protein"
+
+
+# ------------------------------------------------------------------------ index truncation
+
+def _faa(path: Path, accs: list[str]) -> Path:
+    path.write_text("".join(f">{a} some protein [Virus sp.]\nMKV{'A' * 30}\n" for a in accs))
+    return path
+
+
+def test_truncation_keeps_exactly_the_accessions_the_release_held(tmp_path):
+    src = _faa(tmp_path / "index.faa", ["YP_1.1", "YP_2.1", "YP_3.2"])
+    out = tmp_path / "trunc.faa"
+    stats = sets.truncate_index(src, {"YP_1", "YP_3"}, out)
+    assert (stats["kept"], stats["dropped"]) == (2, 1)
+    kept = {h.split()[0] for h, _ in sets.read_fasta(out)}
+    assert kept == {"YP_1.1", "YP_3.2"}
+
+
+def test_a_truncation_that_removes_nothing_raises(tmp_path):
+    """Otherwise a mis-spelled accession set produces the CURRENT index under a past
+    release's name, and every number measured against it is the leaky number wearing the
+    leak-free label."""
+    src = _faa(tmp_path / "index.faa", ["YP_1.1", "YP_2.1"])
+    with pytest.raises(SystemExit):
+        sets.truncate_index(src, {"YP_1", "YP_2"}, tmp_path / "out.faa")
+
+
+def test_a_truncation_that_removes_everything_raises(tmp_path):
+    src = _faa(tmp_path / "index.faa", ["YP_1.1"])
+    with pytest.raises(SystemExit):
+        sets.truncate_index(src, {"ZZ_9"}, tmp_path / "out.faa")
+
+
+# ----------------------------------------------------------------------------- fragmenting
+
+def test_a_sequence_shorter_than_the_band_is_labelled_whole_not_padded():
+    """A band's denominator must never be a silent mixture of fragments and whole genomes:
+    two of the twelve genomes in the earlier panel were 1-2 kb segments, and a 20 kb band
+    over them is a whole-genome measurement wearing a 20 kb label."""
+    rng = random.Random(1)
+    out = sets.fragment({"short": "ACGT" * 100, "long": "ACGT" * 2000}, 1500, rng)
+    names = sorted(out)
+    assert any("|whole400" in n for n in names)
+    assert all(len(s) <= 1500 for n, s in out.items() if "whole" not in n)
+    assert len(out["long|b1500|" + names[0].split("|")[-1]]
+               if names[0].startswith("long") else next(
+                   s for n, s in out.items() if n.startswith("long"))) == 1500
+
+
+def test_a_fragment_start_is_in_range_and_seeded():
+    long = "".join(random.Random(0).choice("ACGT") for _ in range(10000))
+    a = sets.fragment({"x": long}, 1000, random.Random(5))
+    b = sets.fragment({"x": long}, 1000, random.Random(5))
+    assert a == b, "the same seed gave a different fragment"
+    (name, seq), = a.items()
+    start = int(name.split("|")[-1])
+    assert 0 <= start <= 9000 and seq == long[start:start + 1000]
+
+
+# ----------------------------------------------------------------------------- the leak check
+
+def test_bins_cover_the_whole_range_and_a_missing_hit_gets_its_own_bin():
+    assert report.bin_of(None) == report.NO_HIT
+    for p in (0.0, 19.9, 20.0, 24.9, 47.7, 47.8, 94.9, 95.0, 100.0):
+        assert report.bin_of(p) != report.NO_HIT, p
+    assert report.bin_of(100.0) == report.bin_of(99.0)
+    assert report.bin_of(19.9) != report.bin_of(20.0)
+
+
+def test_leak_census_counts_the_index_holding_the_answer_and_nothing_else():
+    """Known answer: three of five queries are the index's own protein back.
+
+    The fourth is a genuine remote homologue (40% over 300 aa) and the fifth is a long
+    alignment at high identity but only 20 residues - too short to be the same protein,
+    and the kind of hit a bare pident threshold would miscount.
+    """
+    best = {
+        "a": {"pident": 100.0, "length": 355, "bitscore": 700, "sseqid": "YP_1",
+              "called": True},
+        "b": {"pident": 99.1, "length": 120, "bitscore": 240, "sseqid": "YP_2",
+              "called": True},
+        "c": {"pident": 95.0, "length": 50, "bitscore": 100, "sseqid": "YP_3",
+              "called": True},
+        "d": {"pident": 40.0, "length": 300, "bitscore": 220, "sseqid": "YP_4",
+              "called": True},
+        "e": {"pident": 100.0, "length": 20, "bitscore": 55, "sseqid": "YP_5",
+              "called": True},
+    }
+    c = report.leak_census(best, asked=10)
+    assert c["near_exact"] == 3, c
+    assert c["near_exact_share"] == 0.3
+    assert c["with_any_hit"] == 5
+    assert c["pident_median"] == 99.1
+
+
+def test_an_empty_arm_does_not_divide_by_zero_or_report_a_clean_leak():
+    c = report.leak_census({}, asked=0)
+    assert c["near_exact"] == 0 and c["near_exact_share"] is None
+    assert c["pident_median"] is None
+
+
+def test_rate_distinguishes_a_refusal_from_a_zero():
+    """`—` is "the tool's output does not say how much it scored"; `0/0` is "it scored
+    nothing". Collapsing them is how an empty table and a search that never ran come to
+    look identical."""
+    assert report.rate(0, None) == "—"
+    assert report.rate(0, 0) == "0/0"
+    assert report.rate(1, 2) == "50.0%"
+
+
+# ------------------------------------------------------------------- the scripts are runnable
+
+@pytest.mark.parametrize("script", ["public_bench_sets.py", "public_bench_labels.py",
+                                    "public_bench_tools.py", "public_bench_family.py",
+                                    "public_bench_contest.py", "public_bench_report.py"])
+def test_each_script_has_a_working_help(script):
+    """A script whose argparse is broken fails at the end of a staging run, not the start."""
+    p = subprocess.run([sys.executable, str(ROOT / "experiments" / script), "--help"],
+                       capture_output=True, text=True)
+    assert p.returncode == 0, p.stderr[-2000:]
+
+
+def test_the_runner_names_every_script_it_needs():
+    """The shell runner IS the provenance of this directory, so a script added to the
+    family and not wired into it produces results nobody can re-run."""
+    runner = (ROOT / "experiments/public_bench_run.sh").read_text()
+    for script in ("public_bench_sets.py", "public_bench_labels.py",
+                   "public_bench_tools.py", "public_bench_family.py",
+                   "public_bench_contest.py", "public_bench_report.py"):
+        assert script in runner, f"{script} is not in public_bench_run.sh"
+
+
+def test_virsorter_group_variable_is_not_named_GROUPS():
+    """`GROUPS` is a readonly special array in bash: the assignment fails silently, the
+    expansion is `0`, VirSorter2 refuses `--include-groups 0` with one CRITICAL line and
+    then runs anyway to a snakemake error four frames down. It cost two restarts once."""
+    runner = (ROOT / "experiments/public_bench_run.sh").read_text()
+    assert "\nGROUPS=" not in runner
+    assert "VSGROUPS=" in runner
