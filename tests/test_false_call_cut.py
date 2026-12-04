@@ -311,3 +311,35 @@ def test_the_description_groups_are_a_distribution_and_not_a_verdict():
     doc = sc.__doc__
     assert "NOT A VERDICT" in doc
     assert "nothing downstream keys a decision off a word" in doc
+
+
+# ------------------------------------------- 10. the conjunction is a union, not a product
+def test_the_conjunction_is_the_union_of_refusals_and_counts_overlap_once():
+    """Two arms that remove the same class overlap entirely; multiplying their rates would
+    assume an independence nothing here measured."""
+    names = [f"c{i}" for i in range(10)]
+    # Three contigs with a call; D at 0.5 removes the two with a better cellular region
+    # outside, B removes one of the same two via its subject.
+    viral = {"c0": [h(200, 1, 100, subject="v0")],
+             "c1": [h(200, 1, 100, subject="v1")],
+             "c2": [h(200, 1, 100, subject="v2")]}
+    cellular = {"c0": [h(300, 101, 400)], "c1": [h(300, 101, 400)]}
+    subject_cellular = {"v0": [h(900, 1, 40)]}
+    lengths = {n: 600 for n in names}
+    out = fcc.apply_arms(names, viral, cellular, lengths, subject_cellular,
+                         operating_bitscore=50.0, overlap=0.5, margin=0.0,
+                         arms_enabled={"B", "D"},
+                         conjunction=["B_subject_witness", "D_dominance_f0.5"])
+    arms = out["arms"]
+    assert arms["B_subject_witness"]["removed"] == 1
+    assert arms["D_dominance_f0.5"]["removed"] == 2
+    # c0 is removed by both, so the conjunction removes 2 and not 3.
+    assert arms["B_subject_witness+D_dominance_f0.5"]["removed"] == 2
+
+
+def test_a_conjunction_naming_an_arm_that_did_not_run_refuses():
+    """It would otherwise read as that arm removing nothing."""
+    with pytest.raises(SystemExit):
+        fcc.apply_arms(["c0"], {}, {}, {}, {}, operating_bitscore=50.0, overlap=0.5,
+                       margin=0.0, arms_enabled={"D"},
+                       conjunction=["B_subject_witness"])

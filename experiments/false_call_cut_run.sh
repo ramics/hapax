@@ -64,6 +64,11 @@ wait $FPID
 # contest reads the best overlapping bitscore and the best of two unions is the union's best
 # - so the control costs one small index instead of a second 30 GB one. A control that could
 # not be afforded is a control that does not exist.
+# IT IS AN UPPER BOUND, AND IN THE RIGHT DIRECTION: a genuinely unfiltered search at
+# --max-target-seqs 25 would let viral clusters DISPLACE cellular ones out of the top 25,
+# where the union keeps 25 of each. So the reconstruction gives the control at least as much
+# to reject with as the real unfiltered index would, which makes a control that fires here a
+# conservative demonstration rather than an overstated one.
 python3 -I experiments/uniref_nonviral.py --uniref "$S/uniref50.fasta.gz" \
   --nodes-dmp "$S/taxdump/nodes.dmp" --out /dev/null \
   --out-viral "$S/uniref50_viralhalf.fasta" \
@@ -99,10 +104,40 @@ for arm, members in arms.items():
 PYEOF
 
 # ---- 2. the searches. One whole-library pass per index; the member lists decide the arms.
-for db in viral sprot sprot_nonviral uniref50_nonviral uniref50_viralhalf; do
+for db in viral sprot sprot_nonviral; do
   # shellcheck disable=SC2086
   "$S/diamond" blastx --db "$S/$db" --query "$W/arms/all.fa" --out "$W/h_all_$db.tsv" \
     --threads 4 $OF --max-target-seqs 25 --evalue 10 --sensitive --quiet
+done
+# The two UniRef passes are over the 5,795 contigs that have a viral HSP at the operating
+# point, not over all 45,180. That is not a restriction on the rule: the contest consults a
+# cellular hit only for a contig where a viral HSP already exists, so a cellular hit on any
+# other contig is never read by anything. It takes the query from 28 Mnt to 4.2 Mnt, which is
+# what makes a 30 GB comparator affordable in one container. The count 5,795 is the same
+# "called before the contest" figure results/region_contest/ reports for the library, which
+# is the check that the subset is the right one.
+python3 -I - <<'PYEOF2'
+import sys
+from pathlib import Path
+sys.path.insert(0, "experiments")
+import region_contest as rc
+W = Path("/home/user/wk")
+viral = rc.read_hsps(W / "h_all_viral.tsv")
+want = {n for n, hs in viral.items() if max(h["bits"] for h in hs) >= 50.0}
+print("contigs with a viral hit at the operating point:", len(want))
+with (W / "arms/all.fa").open() as src, (W / "contest_queries.fa").open("w") as dst:
+    keep = False
+    for line in src:
+        if line.startswith(">"):
+            keep = line[1:].split()[0] in want
+        if keep:
+            dst.write(line)
+PYEOF2
+for db in uniref50_nonviral uniref50_viralhalf; do
+  # shellcheck disable=SC2086
+  "$S/diamond" blastx --db "$S/$db" --query "$W/contest_queries.fa" \
+    --out "$W/h_all_$db.tsv" --threads 4 $OF --max-target-seqs 25 --evalue 10 \
+    --sensitive --quiet
 done
 for db in viral sprot sprot_nonviral uniref50_nonviral uniref50_viralhalf; do
   # shellcheck disable=SC2086
@@ -183,46 +218,15 @@ python3 -I experiments/region_contest.py --out "$W/rc_wide" --seed 1 \
   --panel-control-cellular-hits "$W/h_panel_uniref50.tsv" \
   --heldout-viral-hits "$W/pt_heldout/hits_panel.tsv"
 
-# ---- 5b. THE POSITIVE CONTROL FOR THE LENGTH-DEPENDENT ARMS, which arm C needs and the
+# ---- 5b. THE POSITIVE CONTROLS FOR THE LENGTH-DEPENDENT ARMS, which arm C needs and the
 #          ladder cannot supply. Every ladder sequence is a whole published genome of 1,027
 #          to 97,065 nt carrying many genes, so a corroboration requirement is nearly free
 #          there by construction while the sequence this tool is pointed at is a 634 nt
-#          contig carrying one. The positive set here is real sequence from the same water:
-#          the production assembly's NEAR-REFERENCE viral calls, the contigs whose best viral
-#          protein hit is at or above the 97% identity of reference_classes.json's top band.
-#          Those are viruses that are in this sample, on contigs of the lengths this sample
-#          actually produces, so an arm's retention over them is a real sensitivity number
-#          at real contig lengths.
-#          CHOSEN AFTER a census showed all 110 survivors carry exactly ONE surviving viral
-#          region, which makes every length-floored corroboration rule a 100% cut above its
-#          floor and makes "what does it cost on real short viral contigs" the only question
-#          left. That ordering is stated in the report rather than hidden: the arm is a
-#          post-hoc positive control, not a pre-declared one.
-python3 -I - <<'PYEOF2'
-import sys
-from pathlib import Path
-sys.path.insert(0, "experiments")
-import region_contest as rc
-W = Path("/home/user/wk")
-NEAR = 97.0
-viral = rc.read_hsps(W / "h_all_viral.tsv")
-out = []
-for name, hsps in viral.items():
-    best = max(hsps, key=lambda h: h["bits"])
-    if best["bits"] >= 50.0 and best["pident"] >= NEAR:
-        out.append(name)
-(W / "arms/members_known_viral_near_reference.txt").write_text("\n".join(sorted(out)) + "\n")
-seqs, nm = {}, None
-for line in (W / "arms/all.fa").open():
-    if line.startswith(">"):
-        nm = line[1:].split()[0]; seqs[nm] = []
-    else:
-        seqs[nm].append(line.strip())
-with (W / "arms/known_viral_near_reference.fa").open("w") as h:
-    for m in sorted(out):
-        h.write(f">{m}\n{''.join(seqs[m])}\n")
-print("near-reference viral contigs:", len(out))
-PYEOF2
+#          contig carrying one. Three sets, each wrong in a different direction, all
+#          reported: experiments/viral_positive_sets.py has the reasoning.
+python3 -I experiments/viral_positive_sets.py --viral-hits "$W/h_all_viral.tsv" \
+  --nodes-dmp "$S/taxdump/nodes.dmp" --library-fasta "$W/arms/all.fa" \
+  --out "$W/arms" --census "$W/positive_sets.json"
 
 # ---- 6. ARMS B, C, D, on top of the contest, against each comparator in turn. The
 #         withheld genome is passed on every pass: it is the kill switch, and an arm that
@@ -232,13 +236,19 @@ for cmp in sprot_nonviral uniref50_nonviral; do
     --members "$W/arms" --cellular-index "$cmp" \
     --viral-hits background_taxonomic="$W/h_all_viral.tsv" \
     --viral-hits background_rrna="$W/h_all_viral.tsv" \
-    --viral-hits known_viral_near_reference="$W/h_all_viral.tsv" \
+    --viral-hits kraken2_viral="$W/h_all_viral.tsv" \
+    --viral-hits near_reference_viral="$W/h_all_viral.tsv" \
+    --viral-hits near_reference_viral_clean="$W/h_all_viral.tsv" \
     --cellular-hits background_taxonomic="$W/h_all_$cmp.tsv" \
     --cellular-hits background_rrna="$W/h_all_$cmp.tsv" \
-    --cellular-hits known_viral_near_reference="$W/h_all_$cmp.tsv" \
+    --cellular-hits kraken2_viral="$W/h_all_$cmp.tsv" \
+    --cellular-hits near_reference_viral="$W/h_all_$cmp.tsv" \
+    --cellular-hits near_reference_viral_clean="$W/h_all_$cmp.tsv" \
     --arm-fasta background_taxonomic="$W/arms/background_taxonomic.fa" \
     --arm-fasta background_rrna="$W/arms/background_rrna.fa" \
-    --arm-fasta known_viral_near_reference="$W/arms/known_viral_near_reference.fa" \
+    --arm-fasta kraken2_viral="$W/arms/kraken2_viral.fa" \
+    --arm-fasta near_reference_viral="$W/arms/near_reference_viral.fa" \
+    --arm-fasta near_reference_viral_clean="$W/arms/near_reference_viral_clean.fa" \
     --subject-cellular-hits "$W/h_subj_$cmp.tsv" \
     --panel-rows "$W/arms/panel_rows.tsv" --panel-fasta "$W/arms/panel_ladder.fa" \
     --panel-viral-hits "$W/h_panel_viral.tsv" \

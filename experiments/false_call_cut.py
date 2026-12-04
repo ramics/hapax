@@ -184,7 +184,7 @@ def witness_refuses(call: dict, subject_cellular: dict, *, overlap: float,
 
 # ------------------------------------------------------------------------------ the arm pass
 def apply_arms(names, viral, cellular, lengths, subject_cellular, *, operating_bitscore,
-               overlap, margin, arms_enabled) -> dict:
+               overlap, margin, arms_enabled, conjunction=None) -> dict:
     """Every declared arm over one set of contigs, each on top of the contest, independently.
 
     Each arm is measured ALONE against the contest baseline. A conjunction is measured as a
@@ -230,8 +230,27 @@ def apply_arms(names, viral, cellular, lengths, subject_cellular, *, operating_b
             for f in arm_grid("D_dominance")["f"]:
                 if share is not None and share < f:
                     per_arm_lost[f"D_dominance_f{f}"].append(name)
-            shapes[("share_is_none" if share is None else
-                    f"share_ge_{min(x for x in [0.25,0.5,0.75,1.01] if share < x)}")] += 1
+            # Labelled by the bucket's UPPER bound. A label naming the lower bound reads as
+            # "share at least X" and would be the opposite of what it counts.
+            shapes[("share_is_not_measurable" if share is None else
+                    f"share_under_{min(x for x in [0.25, 0.5, 0.75, 1.01] if share < x)}"
+                    )] += 1
+
+    # Every declared arm gets a row even where it removed nothing. CLAUDE.md's census rule:
+    # an arm that removed nothing and an arm that never ran look identical in a table that
+    # only lists what fired, and on a POSITIVE control "removed nothing" is the result.
+    for key in _arm_keys(arms_enabled):
+        if key != "contest":
+            per_arm_lost.setdefault(key, [])
+    if conjunction:
+        missing = [k for k in conjunction if k not in per_arm_lost]
+        if missing:
+            raise SystemExit(
+                f"--conjunction names {missing}, which are not arms this run measured: "
+                f"{sorted(per_arm_lost)}. A conjunction over an arm that did not run would "
+                f"read as that arm removing nothing.")
+        union = sorted({n for k in conjunction for n in per_arm_lost[k]})
+        per_arm_lost["+".join(conjunction)] = union
 
     asked = len(names)
     out = {
@@ -263,7 +282,7 @@ def apply_arms(names, viral, cellular, lengths, subject_cellular, *, operating_b
 
 
 def ladder_arms(rows, viral, cellular, subject_cellular, lengths, *, operating_bitscore,
-                overlap, margin, arms_enabled) -> dict:
+                overlap, margin, arms_enabled, conjunction=None) -> dict:
     """Retention per rung, per arm, SPLIT BY NUCLEIC-ACID TYPE.
 
     The split is not decoration. `results/bench_matched/` measured that the entire margin over
@@ -294,6 +313,8 @@ def ladder_arms(rows, viral, cellular, subject_cellular, lengths, *, operating_b
         # would make each arm's retention a rate over a different population - the hit-only
         # denominator defect, one level in.
         states = {k: False for k in keys}
+        if conjunction:
+            states["+".join(conjunction)] = False
         if surv:
             states["contest"] = True
             call = max(surv, key=lambda x: x["bits"])
@@ -314,6 +335,8 @@ def ladder_arms(rows, viral, cellular, subject_cellular, lengths, *, operating_b
                     cellular.get(name, []))
                 for f in arm_grid("D_dominance")["f"]:
                     states[f"D_dominance_f{f}"] = share is not None and share >= f
+        if conjunction:
+            states["+".join(conjunction)] = all(states[k] for k in conjunction)
         for arm, ok in states.items():
             for bucket in ("all", t):
                 agg[key][f"{arm}|{bucket}"].append(bool(ok))
@@ -365,6 +388,14 @@ def main() -> None:
     ap.add_argument("--holdout-viral-hits", type=Path)
     ap.add_argument("--holdout-cellular-hits", type=Path)
     ap.add_argument("--holdout-fasta", type=Path)
+    ap.add_argument("--conjunction", default=None,
+                    help="comma-separated arm keys to report as one rule, e.g. "
+                         "'B_subject_witness,D_dominance_f0.75'. The decision rule in the "
+                         "declaration asks for a conjunction to be MEASURED rather than "
+                         "inferred from the parts; it is computed as the union of the arms' "
+                         "own per-contig refusals, which is the conjunction exactly - two "
+                         "arms that remove the same class overlap in that union and the rate "
+                         "accounts for it. Multiplying two rates would not.")
     ap.add_argument("--arms", default="B,C,D",
                     help="which declared arms to run. A needs no code: it is this script "
                          "with --cellular-hits pointing at the wide comparator")
@@ -396,6 +427,8 @@ def main() -> None:
     pre.done(args.preflight)
 
     arms_enabled = {a.strip() for a in args.arms.split(",") if a.strip()}
+    conjunction = ([a.strip() for a in args.conjunction.split(",") if a.strip()]
+                   if args.conjunction else None)
     if "B" in arms_enabled and not args.subject_cellular_hits:
         arms_enabled.discard("B")
         skipped_b = ("skipped: --subject-cellular-hits was not given, so the viral subjects "
@@ -436,7 +469,8 @@ def main() -> None:
                        rc.read_hsps(cellular_paths[arm]),
                        contig_lengths(fasta_paths[arm]), subject_cellular,
                        operating_bitscore=args.operating_bitscore,
-                       overlap=overlap, margin=margin, arms_enabled=arms_enabled)
+                       overlap=overlap, margin=margin, arms_enabled=arms_enabled,
+                       conjunction=conjunction)
         for which in ("baseline_kept",):
             (args.out / f"{arm}_{which}.txt").write_text("\n".join(e.pop(which)) + "\n")
         for a, d in e["arms"].items():
@@ -451,13 +485,13 @@ def main() -> None:
             rows, rc.read_hsps(args.panel_viral_hits),
             rc.read_hsps(args.panel_cellular_hits), subject_cellular, plen,
             operating_bitscore=args.operating_bitscore, overlap=overlap, margin=margin,
-            arms_enabled=arms_enabled)
+            arms_enabled=arms_enabled, conjunction=conjunction)
         if args.heldout_viral_hits:
             panel["heldout_index"] = ladder_arms(
                 rows, rc.read_hsps(args.heldout_viral_hits),
                 rc.read_hsps(args.panel_cellular_hits), subject_cellular, plen,
                 operating_bitscore=args.operating_bitscore, overlap=overlap, margin=margin,
-                arms_enabled=arms_enabled)
+                arms_enabled=arms_enabled, conjunction=conjunction)
 
     holdout = {"state": "not supplied"}
     if args.holdout_viral_hits and args.holdout_cellular_hits:
@@ -477,6 +511,22 @@ def main() -> None:
                 rec["viral_best_share"] = viral_best_share(
                     [h for h in hv[name] if h["bits"] >= args.operating_bitscore],
                     hc.get(name, []))
+                # Every arm's verdict on the kill switch, written out rather than left to be
+                # derived from the two fields above: an arm that rejects the withheld genome
+                # is a negative result whatever the background arms say, and that has to be
+                # readable without a reader recomputing the rule.
+                if "C" in arms_enabled:
+                    need = arm_grid("C_corroboration")["n"][0]
+                    for floor in arm_grid("C_corroboration")["min_nt_for_two_genes"]:
+                        n = rec["contig_nt"]
+                        rec[f"C_corroboration_min{floor}_kept"] = not (
+                            n is not None and n >= floor
+                            and rec["surviving_regions"] < need)
+                if "D" in arms_enabled:
+                    for f in arm_grid("D_dominance")["f"]:
+                        rec[f"D_dominance_f{f}_kept"] = (
+                            rec["viral_best_share"] is not None
+                            and rec["viral_best_share"] >= f)
                 if "B" in arms_enabled:
                     b = arm_grid("B_subject_witness")["production_point"]
                     w = witness_refuses(call, subject_cellular, overlap=float(b["overlap"]),
@@ -497,6 +547,12 @@ def main() -> None:
                           "from": "region_contest.production_point(), imported rather than "
                                   "retyped"},
         "arms_run": sorted(arms_enabled),
+        "conjunction": conjunction,
+        "how_the_conjunction_is_computed": (
+            "the UNION of the named arms' own per-contig refusals, which is the conjunction "
+            "exactly: a contig the conjunction keeps is one every named arm keeps, and two "
+            "arms removing the same contig are counted once. Multiplying two rates would "
+            "assume independence that nothing here measured."),
         "arm_B_state": skipped_b,
         "length_floor": LENGTH_FLOOR,
         "declared_arms": rule(),
