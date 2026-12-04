@@ -173,6 +173,47 @@ def main() -> None:
                      f"{pct(c['median_best_other_pident'])} | "
                      f"{c['distinct_index_subjects']} |")
 
+    if res.get("genomad_gene_census_r00"):
+        L.append("\n## 7. geNomad's gene tables at r00, one per marker set\n")
+    for set_label, census in sorted((res.get("genomad_gene_census_r00") or {}).items()):
+        L.append(f"\n### 7.{set_label}. geNomad's own gene table at r00, "
+                 f"{set_label} marker set\n")
+        L.append("A retention curve cannot tell three failures apart — no genes called, "
+                 "genes with no markers, or markers and the filters discarded the sequence. "
+                 "This is read at r00, where a failure is a property of the tool and not of "
+                 "the ladder. Sorted by markers, so the genomes it has least to work with "
+                 "come first. The two marker sets differ enormously, so each "
+                 "census is labelled with the set it was read on.\n")
+        L.append("| genome | type | nt | genes | with a marker | with a virus hallmark | "
+                 "uscg |")
+        L.append("|---|---|---:|---:|---:|---:|---:|")
+        for acc, c in sorted(census.items(),
+                             key=lambda kv: (kv[1].get("with_marker") or 0,
+                                             kv[1].get("genes") or 0)):
+            L.append(f"| {str(c.get('name', acc))[:34]} | {c.get('type', '?')} | "
+                     f"{(c.get('length_nt') or 0):,} | {c.get('genes')} | "
+                     f"{c.get('with_marker')} | {c.get('virus_hallmark')} | "
+                     f"{c.get('uscg')} |")
+
+    cues = res.get("genome_level_cues")
+    if cues:
+        L.append("\n## 8. The genome-level cue, at each rung it was read at\n")
+        L.append("`best` is the production rule: one HSP at or above the floor. "
+                 "`subjects2` needs two or more DISTINCT index proteins. `coverage` needs "
+                 "the union of HSP query intervals to cover at least 5% of the sequence. "
+                 "The shuffled null is of the SAME rule, because a rule that lowers its "
+                 "floor and keeps its retention has only moved the threshold.\n")
+        for rung in sorted(cues):
+            L.append(f"\n**At {rung}, on the full index.**\n")
+            L.append("| rule | floor | retained | DNA | RNA | shuffled |")
+            L.append("|---|---:|---:|---:|---:|---:|")
+            for row in sorted(cues[rung], key=lambda r: (r["floor_bitscore"], r["rule"])):
+                L.append(f"| {row['rule']} | {row['floor_bitscore']:.0f} | "
+                         f"{pct(row[f'{rung}_percent'])} | "
+                         f"{pct(row[f'{rung}_percent_DNA'])} | "
+                         f"{pct(row[f'{rung}_percent_RNA'])} | "
+                         f"{pct(row['shuffled_percent'])} |")
+
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("\n".join(L) + "\n")
     print(f"{args.out}: {len(L)} lines, {len(order)} runs")

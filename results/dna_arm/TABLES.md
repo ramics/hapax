@@ -168,3 +168,186 @@ The column that matters: `results/bench_matched/` found the aggregate hid a one-
 | Norovirus GII | RNA | Caliciviridae | 3 | 3 | 3 | 66.2% | 855 |
 | Escherichia phage MS2 | RNA | Fiersviridae | 4 | 4 | 3 | 55.2% | 1370 |
 | Rotavirus A | RNA | Sedoreoviridae | 1 | 1 | 1 | 34.5% | 1 |
+
+## 7. geNomad's gene tables at r00, one per marker set
+
+
+### 7.full. geNomad's own gene table at r00, full marker set
+
+A retention curve cannot tell three failures apart — no genes called, genes with no markers, or markers and the filters discarded the sequence. This is read at r00, where a failure is a property of the tool and not of the ladder. Sorted by markers, so the genomes it has least to work with come first. The two marker sets differ enormously, so each census is labelled with the set it was read on.
+
+| genome | type | nt | genes | with a marker | with a virus hallmark | uscg |
+|---|---|---:|---:|---:|---:|---:|
+| Influenza A virus (A/Puerto Rico/8 | RNA | 1,027 | 1 | 0 | 0 | 0 |
+| dengue virus type 1 | RNA | 10,735 | 1 | 1 | 1 | 0 |
+| Hepatovirus A | RNA | 7,478 | 1 | 1 | 1 | 0 |
+| Enterovirus A | RNA | 7,413 | 1 | 1 | 1 | 0 |
+| Rhinovirus A | RNA | 7,152 | 1 | 1 | 1 | 0 |
+| Rotavirus A | RNA | 1,614 | 1 | 1 | 1 | 0 |
+| Hepatitis C virus genotype 1 | RNA | 9,646 | 2 | 1 | 1 | 0 |
+| Human parvovirus B19 | DNA | 5,596 | 2 | 2 | 2 | 0 |
+| Hepatitis E virus | RNA | 7,176 | 2 | 2 | 2 | 0 |
+| Chikungunya virus | RNA | 11,826 | 2 | 2 | 1 | 0 |
+| Porcine circovirus 2 | DNA | 1,768 | 2 | 2 | 1 | 0 |
+| Sapovirus C12 | RNA | 7,476 | 2 | 2 | 2 | 0 |
+| Escherichia phage MS2 | RNA | 3,569 | 3 | 3 | 3 | 0 |
+| Human astrovirus | RNA | 6,813 | 3 | 3 | 2 | 0 |
+| Norovirus GI | RNA | 7,654 | 3 | 3 | 2 | 0 |
+| Norovirus GII | RNA | 7,567 | 3 | 3 | 2 | 0 |
+| Torque teno virus 1 | DNA | 3,852 | 4 | 3 | 2 | 0 |
+| JC polyomavirus | DNA | 5,130 | 4 | 4 | 3 | 0 |
+| Pepper mild mottle virus | RNA | 6,357 | 4 | 4 | 3 | 0 |
+| Lyssavirus rabies | RNA | 11,932 | 5 | 4 | 3 | 0 |
+| Pseudomonas phage phi6 | RNA | 6,374 | 5 | 4 | 2 | 0 |
+| Human papillomavirus 16 | DNA | 7,906 | 6 | 6 | 6 | 0 |
+| Escherichia phage phiX174 | DNA | 5,386 | 8 | 6 | 2 | 0 |
+| Measles morbillivirus | RNA | 15,894 | 8 | 6 | 6 | 0 |
+| Inovirus M13 | DNA | 6,407 | 8 | 6 | 2 | 0 |
+| Severe acute respiratory syndrome  | RNA | 29,903 | 8 | 6 | 5 | 0 |
+| Zaire ebolavirus | RNA | 18,959 | 8 | 8 | 6 | 0 |
+| Human mastadenovirus F | DNA | 34,214 | 30 | 30 | 22 | 0 |
+| Bacteriophage P2 | DNA | 33,593 | 43 | 37 | 18 | 0 |
+| Bacillus phage SPP1 | DNA | 44,010 | 80 | 41 | 13 | 0 |
+| Escherichia phage T7 | DNA | 39,937 | 49 | 48 | 25 | 0 |
+| Escherichia phage Lambda | DNA | 48,502 | 62 | 54 | 21 | 0 |
+| Salmonella phage P22 | DNA | 41,724 | 62 | 58 | 12 | 0 |
+| Human alphaherpesvirus 3 | DNA | 124,884 | 71 | 60 | 46 | 0 |
+| Human alphaherpesvirus 1 | DNA | 152,222 | 84 | 60 | 47 | 0 |
+| Carjivirus communis | DNA | 97,065 | 90 | 73 | 3 | 0 |
+| Escherichia phage P1 | DNA | 94,800 | 100 | 74 | 5 | 0 |
+| Orthopoxvirus vaccinia | DNA | 194,711 | 206 | 131 | 104 | 0 |
+| Paramecium bursaria Chlorella viru | DNA | 330,611 | 382 | 142 | 25 | 0 |
+| Escherichia phage T4 | DNA | 168,903 | 265 | 248 | 84 | 0 |
+
+### 7.full_s7.5. geNomad's own gene table at r00, full_s7.5 marker set
+
+A retention curve cannot tell three failures apart — no genes called, genes with no markers, or markers and the filters discarded the sequence. This is read at r00, where a failure is a property of the tool and not of the ladder. Sorted by markers, so the genomes it has least to work with come first. The two marker sets differ enormously, so each census is labelled with the set it was read on.
+
+| genome | type | nt | genes | with a marker | with a virus hallmark | uscg |
+|---|---|---:|---:|---:|---:|---:|
+| Influenza A virus (A/Puerto Rico/8 | RNA | 1,027 | 1 | 0 | 0 | 0 |
+| dengue virus type 1 | RNA | 10,735 | 1 | 1 | 1 | 0 |
+| Hepatovirus A | RNA | 7,478 | 1 | 1 | 1 | 0 |
+| Enterovirus A | RNA | 7,413 | 1 | 1 | 1 | 0 |
+| Rhinovirus A | RNA | 7,152 | 1 | 1 | 1 | 0 |
+| Rotavirus A | RNA | 1,614 | 1 | 1 | 1 | 0 |
+| Hepatitis C virus genotype 1 | RNA | 9,646 | 2 | 1 | 1 | 0 |
+| Human parvovirus B19 | DNA | 5,596 | 2 | 2 | 2 | 0 |
+| Hepatitis E virus | RNA | 7,176 | 2 | 2 | 2 | 0 |
+| Chikungunya virus | RNA | 11,826 | 2 | 2 | 1 | 0 |
+| Porcine circovirus 2 | DNA | 1,768 | 2 | 2 | 1 | 0 |
+| Sapovirus C12 | RNA | 7,476 | 2 | 2 | 2 | 0 |
+| Escherichia phage MS2 | RNA | 3,569 | 3 | 3 | 3 | 0 |
+| Human astrovirus | RNA | 6,813 | 3 | 3 | 2 | 0 |
+| Norovirus GI | RNA | 7,654 | 3 | 3 | 2 | 0 |
+| Norovirus GII | RNA | 7,567 | 3 | 3 | 2 | 0 |
+| Torque teno virus 1 | DNA | 3,852 | 4 | 3 | 2 | 0 |
+| JC polyomavirus | DNA | 5,130 | 4 | 4 | 3 | 0 |
+| Pepper mild mottle virus | RNA | 6,357 | 4 | 4 | 3 | 0 |
+| Lyssavirus rabies | RNA | 11,932 | 5 | 4 | 3 | 0 |
+| Pseudomonas phage phi6 | RNA | 6,374 | 5 | 4 | 2 | 0 |
+| Human papillomavirus 16 | DNA | 7,906 | 6 | 6 | 6 | 0 |
+| Escherichia phage phiX174 | DNA | 5,386 | 8 | 6 | 2 | 0 |
+| Measles morbillivirus | RNA | 15,894 | 8 | 6 | 6 | 0 |
+| Inovirus M13 | DNA | 6,407 | 8 | 6 | 2 | 0 |
+| Severe acute respiratory syndrome  | RNA | 29,903 | 8 | 6 | 5 | 0 |
+| Zaire ebolavirus | RNA | 18,959 | 8 | 8 | 6 | 0 |
+| Human mastadenovirus F | DNA | 34,214 | 30 | 30 | 22 | 0 |
+| Bacteriophage P2 | DNA | 33,593 | 43 | 38 | 18 | 0 |
+| Bacillus phage SPP1 | DNA | 44,010 | 80 | 45 | 14 | 0 |
+| Escherichia phage T7 | DNA | 39,937 | 49 | 48 | 25 | 0 |
+| Escherichia phage Lambda | DNA | 48,502 | 62 | 55 | 21 | 0 |
+| Salmonella phage P22 | DNA | 41,724 | 62 | 59 | 12 | 0 |
+| Human alphaherpesvirus 3 | DNA | 124,884 | 71 | 60 | 46 | 0 |
+| Human alphaherpesvirus 1 | DNA | 152,222 | 84 | 64 | 48 | 0 |
+| Carjivirus communis | DNA | 97,065 | 90 | 74 | 4 | 0 |
+| Escherichia phage P1 | DNA | 94,800 | 100 | 77 | 6 | 0 |
+| Orthopoxvirus vaccinia | DNA | 194,711 | 206 | 138 | 107 | 0 |
+| Paramecium bursaria Chlorella viru | DNA | 330,611 | 382 | 160 | 29 | 0 |
+| Escherichia phage T4 | DNA | 168,903 | 265 | 252 | 85 | 0 |
+
+### 7.reduced. geNomad's own gene table at r00, reduced marker set
+
+A retention curve cannot tell three failures apart — no genes called, genes with no markers, or markers and the filters discarded the sequence. This is read at r00, where a failure is a property of the tool and not of the ladder. Sorted by markers, so the genomes it has least to work with come first. The two marker sets differ enormously, so each census is labelled with the set it was read on.
+
+| genome | type | nt | genes | with a marker | with a virus hallmark | uscg |
+|---|---|---:|---:|---:|---:|---:|
+| Influenza A virus (A/Puerto Rico/8 | RNA | 1,027 | 1 | 0 | 0 | 0 |
+| Rotavirus A | RNA | 1,614 | 1 | 0 | 0 | 0 |
+| Inovirus M13 | DNA | 6,407 | 8 | 0 | 0 | 0 |
+| dengue virus type 1 | RNA | 10,735 | 1 | 1 | 1 | 0 |
+| Hepatovirus A | RNA | 7,478 | 1 | 1 | 1 | 0 |
+| Enterovirus A | RNA | 7,413 | 1 | 1 | 1 | 0 |
+| Rhinovirus A | RNA | 7,152 | 1 | 1 | 1 | 0 |
+| Hepatitis E virus | RNA | 7,176 | 2 | 1 | 1 | 0 |
+| Hepatitis C virus genotype 1 | RNA | 9,646 | 2 | 1 | 1 | 0 |
+| Chikungunya virus | RNA | 11,826 | 2 | 1 | 1 | 0 |
+| Porcine circovirus 2 | DNA | 1,768 | 2 | 1 | 0 | 0 |
+| Sapovirus C12 | RNA | 7,476 | 2 | 1 | 1 | 0 |
+| Human astrovirus | RNA | 6,813 | 3 | 1 | 1 | 0 |
+| Measles morbillivirus | RNA | 15,894 | 8 | 1 | 1 | 0 |
+| Zaire ebolavirus | RNA | 18,959 | 8 | 1 | 1 | 0 |
+| Severe acute respiratory syndrome  | RNA | 29,903 | 8 | 1 | 1 | 0 |
+| Human parvovirus B19 | DNA | 5,596 | 2 | 2 | 2 | 0 |
+| Norovirus GI | RNA | 7,654 | 3 | 2 | 2 | 0 |
+| Norovirus GII | RNA | 7,567 | 3 | 2 | 2 | 0 |
+| Torque teno virus 1 | DNA | 3,852 | 4 | 2 | 1 | 0 |
+| Pepper mild mottle virus | RNA | 6,357 | 4 | 2 | 1 | 0 |
+| Lyssavirus rabies | RNA | 11,932 | 5 | 2 | 2 | 0 |
+| Pseudomonas phage phi6 | RNA | 6,374 | 5 | 2 | 2 | 0 |
+| Escherichia phage MS2 | RNA | 3,569 | 3 | 3 | 3 | 0 |
+| Escherichia phage phiX174 | DNA | 5,386 | 8 | 3 | 1 | 0 |
+| JC polyomavirus | DNA | 5,130 | 4 | 4 | 3 | 0 |
+| Human papillomavirus 16 | DNA | 7,906 | 6 | 6 | 6 | 0 |
+| Orthopoxvirus vaccinia | DNA | 194,711 | 206 | 14 | 10 | 0 |
+| Human mastadenovirus F | DNA | 34,214 | 30 | 15 | 11 | 0 |
+| Bacillus phage SPP1 | DNA | 44,010 | 80 | 22 | 13 | 0 |
+| Escherichia phage P1 | DNA | 94,800 | 100 | 22 | 6 | 0 |
+| Bacteriophage P2 | DNA | 33,593 | 43 | 24 | 13 | 0 |
+| Human alphaherpesvirus 1 | DNA | 152,222 | 84 | 25 | 16 | 0 |
+| Human alphaherpesvirus 3 | DNA | 124,884 | 71 | 27 | 20 | 0 |
+| Escherichia phage T7 | DNA | 39,937 | 49 | 31 | 17 | 0 |
+| Escherichia phage Lambda | DNA | 48,502 | 62 | 33 | 17 | 0 |
+| Salmonella phage P22 | DNA | 41,724 | 62 | 37 | 8 | 0 |
+| Carjivirus communis | DNA | 97,065 | 90 | 46 | 3 | 0 |
+| Paramecium bursaria Chlorella viru | DNA | 330,611 | 382 | 96 | 17 | 0 |
+| Escherichia phage T4 | DNA | 168,903 | 265 | 102 | 40 | 0 |
+
+## 8. The genome-level cue, at each rung it was read at
+
+`best` is the production rule: one HSP at or above the floor. `subjects2` needs two or more DISTINCT index proteins. `coverage` needs the union of HSP query intervals to cover at least 5% of the sequence. The shuffled null is of the SAME rule, because a rule that lowers its floor and keeps its retention has only moved the threshold.
+
+
+**At r20, on the full index.**
+
+| rule | floor | retained | DNA | RNA | shuffled |
+|---|---:|---:|---:|---:|---:|
+| best | 20 | 100.0% | 100.0% | 100.0% | 6.5% |
+| coverage | 20 | 95.0% | 90.0% | 100.0% | 0.5% |
+| subjects2 | 20 | 98.0% | 100.0% | 96.0% | 1.5% |
+| best | 30 | 100.0% | 100.0% | 100.0% | 6.5% |
+| coverage | 30 | 95.0% | 90.0% | 100.0% | 0.5% |
+| subjects2 | 30 | 98.0% | 100.0% | 96.0% | 1.5% |
+| best | 40 | 100.0% | 100.0% | 100.0% | 1.0% |
+| coverage | 40 | 95.0% | 90.0% | 100.0% | 0.0% |
+| subjects2 | 40 | 98.0% | 100.0% | 96.0% | 0.0% |
+| best | 50 | 100.0% | 100.0% | 100.0% | 0.0% |
+| coverage | 50 | 95.0% | 90.0% | 100.0% | 0.0% |
+| subjects2 | 50 | 98.0% | 100.0% | 96.0% | 0.0% |
+
+**At r40, on the full index.**
+
+| rule | floor | retained | DNA | RNA | shuffled |
+|---|---:|---:|---:|---:|---:|
+| best | 20 | 99.0% | 100.0% | 98.0% | 6.5% |
+| coverage | 20 | 91.0% | 84.0% | 98.0% | 0.5% |
+| subjects2 | 20 | 95.0% | 98.0% | 92.0% | 1.5% |
+| best | 30 | 99.0% | 100.0% | 98.0% | 6.5% |
+| coverage | 30 | 91.0% | 84.0% | 98.0% | 0.5% |
+| subjects2 | 30 | 95.0% | 98.0% | 92.0% | 1.5% |
+| best | 40 | 98.0% | 99.0% | 97.0% | 1.0% |
+| coverage | 40 | 90.0% | 83.0% | 97.0% | 0.0% |
+| subjects2 | 40 | 93.5% | 97.0% | 90.0% | 0.0% |
+| best | 50 | 96.5% | 98.0% | 95.0% | 0.0% |
+| coverage | 50 | 88.5% | 82.0% | 95.0% | 0.0% |
+| subjects2 | 50 | 92.5% | 97.0% | 88.0% | 0.0% |

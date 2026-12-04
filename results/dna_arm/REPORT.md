@@ -212,17 +212,27 @@ somewhere above this row. But the direction is not in doubt, and it is the hones
 A retention curve cannot tell three failures apart — the tool called no genes, it called
 genes with no markers, or it had markers and its filters discarded the sequence — and
 geNomad's gene table records all three. Read at r00, where a failure is a property of the
-tool and not of the ladder (full table in [`TABLES.md`](TABLES.md) §7):
+tool and not of the ladder (the full per-genome tables, one per marker set, are
+[`TABLES.md`](TABLES.md) §7):
 
-| | genes per sequence | carrying a marker | carrying a virus hallmark |
+Both marker sets, because they differ enormously and a census with no label is a number
+without its operating point:
+
+| | genes | carrying a marker, reduced set | carrying a marker, full set |
 |---|---:|---:|---:|
-| RNA genomes, range | 1 – 8 | **0 – 3** | 0 – 3 |
-| DNA genomes, range | 2 – 382 | **0 – 102** | 0 – 40 |
-| *Influenza A segment 7* | 1 | **0** | 0 |
-| *Rotavirus A segment 5* | 1 | **0** | 0 |
-| *Enterovirus A, Hepatovirus A, dengue 1, rhinovirus A* | 1 | 1 | 1 |
-| *Escherichia phage T4* | 265 | 102 | 40 |
-| *Paramecium bursaria Chlorella virus 1* | 382 | 96 | 17 |
+| RNA genomes, range | **1 – 8** | **0 – 3** | 0 – 8 |
+| DNA genomes, range | 2 – 382 | 0 – 102 | 2 – 248 |
+| *Influenza A segment 7* | **1** | **0** | **0** |
+| *Rotavirus A segment 5* | **1** | 0 | 1 |
+| *Enterovirus A, Hepatovirus A, dengue 1, rhinovirus A* | **1** | 1 | 1 |
+| *Escherichia phage T4* | 265 | 102 | 248 |
+| *Paramecium bursaria Chlorella virus 1* | 382 | 96 | 142 |
+
+The column that carries the argument is the first one, and it is the same in both sets: an
+RNA virus hands geNomad **one gene**. Whether that gene has a marker is what the marker set
+decides — and on the full set most of them do, which is exactly why the full set is worth 40
+points of RNA retention. What no marker set changes is that there is one observation to
+compute an enrichment over.
 
 **This is the mechanism of the RNA deficit, and it is structural rather than a threshold.**
 geNomad's decision is marker *enrichment* over genes, with a minimum gene count and hallmark
@@ -233,10 +243,12 @@ null with it. No setting fixes a statistic that has one observation. hapax needs
 hit, so gene count cannot limit it; its protein tier calls no genes at all, DIAMOND blastx
 translating six frames instead, so the first of the three failures cannot reach it either.
 
-**One genuine marker-coverage hole, separate from the gene-count story.** *Inovirus M13* has
-8 genes and **not one marker** in the reduced set, and it is the one DNA genome geNomad
-misses unmutated there. On the full set it is found at r00, so that hole is the reduced set's
-and not the tool's.
+**One genuine marker-coverage hole, separate from the gene-count story.** *Inovirus M13*
+has 8 genes and **not one marker** in the reduced set, and it is the one DNA genome geNomad
+misses unmutated there. On the full set the same 8 genes carry **6** markers and it is found
+at r00, so that hole is the reduced set's and not the tool's. And the one genome with no
+marker on *either* set is *Influenza A segment 7* — 1 gene, 0 markers, 0 hallmarks
+everywhere, which is the gene-count story and the coverage story in the same row.
 
 **VirSorter2 at its most sensitive settings: the same trade as geNomad's, to the point.**
 `--min-score 0 --min-length 0 --viral-gene-enrich-off` lifts r20 from 63.5% to **96.5%** and
@@ -405,8 +417,8 @@ than it does.**
 
 | | prediction | outcome |
 |---|---|---|
-| **P1** | On 20 DNA genomes at r20, hapax and geNomad land within 10 points and hapax is not ahead by more than that. | **REFUTED, but by a margin the prediction nearly caught.** As written, about geNomad: 100% against 74%. Against the best published DNA tool, which is VirSorter2 at 89% and not geNomad, it is **11 points** — one point outside the band the prediction named. The three-genome arm was the whole basis of "not ahead on DNA", so the refutation stands, and quoting 26 points rather than 11 would be picking the weaker competitor. |
-| **P2** | geNomad at full markers and `--relaxed` rises above 35.6% RNA and stays below hapax's self-removed figure. | **Confirmed**, both halves: 84% at full markers with filters on, against hapax's 96%. |
+| **P1** | On 20 DNA genomes at r20, hapax and geNomad land within 10 points and hapax is not ahead by more than that. | **REFUTED, but by a margin the prediction nearly caught.** As written, about geNomad: 100% against **77%** at its best honest configuration (74% at the default `-s`). Against the best published DNA tool, which is VirSorter2 at 89% and not geNomad, it is **11 points** — one point outside the band the prediction named. The three-genome arm was the whole basis of "not ahead on DNA", so the refutation stands, and quoting 26 points rather than 11 would be picking the weaker competitor. |
+| **P2** | geNomad at full markers and `--relaxed` rises above 35.6% RNA and stays below hapax's self-removed figure. | **Confirmed** as to the first half and **refuted as to the second, by `--relaxed` specifically**: at full markers with filters on it reads 84% RNA (86% at `-s 7.5`) against hapax's 96%, but `--relaxed` reaches **100%** RNA — above hapax — at a 76% RNA shuffled null. The prediction should have said "at a usable null" and did not. |
 | **P3** | Jaeger stays at or near 0% on RNA with `--rc 0 --pc 0.01`; its zero is scope. | **Confirmed**, and the mechanism found: `--pc` gates a call that has already won an argmax. |
 | **P4** | hapax falls below geNomad's best setting between the id70 and id50 tiers. | **REFUTED as written and CONFIRMED against the right competitor.** Against geNomad it does not cross even at id30, where 98,396 proteins are gone. Against VirSorter2 **it does cross, on DNA, at id30**: 81% against 89%, and 45.7% against 77.1% length-matched. See §4b. The prediction named the wrong tool, not the wrong effect. |
 | **P5** | The DNA genomes hapax loses first have the fewest proteins in the index and the shortest genomes — index coverage, not thresholds. | **Confirmed.** At r40 on the full index the only DNA genomes below 100% are porcine circovirus 2 (1,768 nt, 2 genes) and torque teno virus 1 (3,852 nt, 4 genes), both at 80%. |

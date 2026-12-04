@@ -346,11 +346,12 @@ def rung_of(row: dict) -> str:
 
 def report(out: Path, rows_tsv: Path, identity_hits: Path, hapax: list[str],
            tools: list[str], background_members: Path, coverage: dict | None,
-           seed: int, genes_tsv: Path | None = None,
+           seed: int, genes_tsv: list[str] | None = None,
            contests: list[str] | None = None,
            contest_cellular: str | None = None,
            tool_queries: list[str] | None = None,
-           upstream_manifests: list[str] | None = None) -> dict:
+           upstream_manifests: list[str] | None = None,
+           cue_hits: list[str] | None = None) -> dict:
     rows = list(csv.DictReader(rows_tsv.open(), delimiter="\t"))
     # The FASTA each tool was actually handed, where that is not the whole ladder.
     tool_asked: dict[str, set[str]] = {}
@@ -463,8 +464,21 @@ def report(out: Path, rows_tsv: Path, identity_hits: Path, hapax: list[str],
                                     "empty curve")
     if coverage:
         res["index_coverage"] = coverage
-    if genes_tsv:
-        res["genomad_gene_census_r00"] = genomad_gene_census(genes_tsv)
+    # One census per marker set, LABELLED. The two differ enormously - T4 carries 248
+    # markers on the full set and 102 on the reduced one - so a census with no label is a
+    # number without its operating point, which is this repo's first rule.
+    for spec in (genes_tsv or []):
+        label, _, path = spec.partition("=")
+        res.setdefault("genomad_gene_census_r00", {})[label] = genomad_gene_census(
+            Path(path))
+    # The genome-level cue, computed here rather than by hand. An earlier draft of
+    # results/dna_arm/REPORT.md carried this table typed into prose and cited a TABLES.md
+    # section that did not exist, which is the thing CLAUDE.md's "figures are generated
+    # from committed result files" rule is about.
+    for spec in (cue_hits or []):
+        rung, _, path = spec.partition("=")
+        res.setdefault("genome_level_cues", {})[rung] = genome_level_cues(
+            Path(path), rows, rung)
     if contests:
         if not contest_cellular:
             raise SystemExit("--contest needs --contest-cellular PANEL,BG: the contest is "
@@ -518,6 +532,8 @@ def main() -> None:
                         "subset for cost (declaration amendment 1), and a rung it never "
                         "saw and a rung it scored nothing on are not the same thing")
     r.add_argument("--coverage-hits", type=Path, default=None)
+    r.add_argument("--cue-hits", action="append", default=[], metavar="RUNG=HITS",
+                   help="a hit table to read the genome-level cue off, at one rung")
     r.add_argument("--upstream-manifest", action="append", default=[], metavar="PATH",
                    help="a manifest an earlier stage wrote. Its recorded declaration "
                         "hash is carried into this report, because the declaration is "
@@ -529,7 +545,8 @@ def main() -> None:
                         "--contest-cellular")
     r.add_argument("--contest-cellular", type=Path, default=None,
                    metavar="PANEL,BG")
-    r.add_argument("--genes-tsv", type=Path, default=None,
+    r.add_argument("--genes-tsv", action="append", default=[],
+                   metavar="LABEL=PATH",
                    help="geNomad's own gene table, for the gene-calling and "
                         "marker-coverage census that separates the three reasons a tool "
                         "loses a genome")
@@ -561,7 +578,7 @@ def main() -> None:
         res = report(args.out, args.panel_rows, args.panel_identity_hits, args.hapax,
                      args.tool, args.background_members, cov, args.seed, args.genes_tsv,
                      args.contest, args.contest_cellular, args.tool_query,
-                     args.upstream_manifest)
+                     args.upstream_manifest, args.cue_hits)
         print(json.dumps({k: v for k, v in res.items()
                           if k not in ("provenance", "index_coverage")}, indent=2)[:4000])
 

@@ -19,7 +19,9 @@ python3 -I experiments/dna_arm.py report --out results/dna_arm \
   --panel-rows "$W/arms/panel_rows.tsv" --panel-identity-hits "$W/h_panel_own.tsv" \
   --background-members "$W/arms/background_members.txt" \
   --coverage-hits "$W/panel_vs_index.tsv" --panel-cds-aa "$W/panel40_cds_aa.fa" \
-  --genes-tsv "$W/gn_full_panel/panel_ladder_annotate/panel_ladder_genes.tsv" \
+  --genes-tsv "full=$W/gn_full_panel/panel_ladder_annotate/panel_ladder_genes.tsv" \
+  --genes-tsv "full_s7.5=$W/gn_full75_panel/panel_ladder_annotate/panel_ladder_genes.tsv" \
+  --genes-tsv "reduced=$W/gn_red_panel/panel_ladder_annotate/panel_ladder_genes.tsv" \
   --hapax "hapax_none:50=$W/hits_panel_none.tsv" \
   --hapax "hapax_self:50=$W/hits_panel_self.tsv" \
   --hapax "hapax_id90:50=$W/hits_panel_id90.tsv" \
@@ -52,6 +54,8 @@ python3 -I experiments/dna_arm.py report --out results/dna_arm \
   --tool "virsorter2_default|virsorter2:background=$W/vs2def_background" \
   --tool "virsorter2_sensitive|virsorter2:panel=$W/vs2sens_panel" \
   --tool "virsorter2_sensitive|virsorter2:background=$W/vs2sens_background" \
+  --cue-hits "r40=$W/hits_panel_none.tsv" \
+  --cue-hits "r20=$W/hits_panel_none.tsv" \
   --upstream-manifest "$W/arms/dna_arm_build_s1.json" \
   --upstream-manifest "$W/idx/dna_arm_tiers_s1.json" \
   --tool-query "virsorter2_default=$W/arms/vs2_subset.fa" \
