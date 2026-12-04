@@ -149,17 +149,33 @@ PATH=$S/mamba/envs/vs2/bin:$PATH python3 -I experiments/public_bench_tools.py \
   --sets "$S/sets" --out "$S/out_vs2" --work "$S/work_vs2" --seed 1 --threads 4 \
   --diamond "$DIAMOND" --index r222="$S/sets/index_r222.faa" --index-for-others r222 \
   --virsorter "$VIRSORTER" --virsorter-db "$S/db/vs2db" --virsorter-min-len 1500 \
-  $(mkarm timesplit_b1500 timesplit_b3000 nonrefseq_RNA neg_plasmid_b1500)
+  $(mkarm timesplit_b1500 timesplit_b3000 nonrefseq_RNA nonrefseq_RNA_b1500 \
+          nonrefseq_RNA_b3000 neg_plasmid_b1500)
+#         The two fragmented nonrefseq bands are here for ONE reason: they are the bands
+#         VirSorter2's own deposited recall is usable at, so they are the only place this
+#         harness can be checked against its authors' number for the same tool on the same
+#         sequences. Without them the anchor compares their 1.5 kb figure to our
+#         unfragmented arm, which is not a disagreement, it is two different questions.
 
 # ---- 8. the report, which refuses an arm whose declared leak is not its measured one.
 #         --record-measured-leak is passed because one arm's declaration IS wrong and the
 #         correction is on the record in experiments/public_benchmarks.json; without the
 #         flag the report stops, which is the behaviour the flag exists to make visible.
+#         The report writes INTO the repository, because `results/public_bench/TABLES.md`
+#         is what REPORT.md quotes and a table living only in a staging directory is a
+#         number without provenance the moment the container is reclaimed.
+RESULTS=${RESULTS:-$HAPAX/results/public_bench}
+mkdir -p "$RESULTS"
 python3 -I experiments/public_bench_report.py \
-  --sets "$S/sets" --labels "$OUT" --out "$OUT" --seed 1 \
+  --sets "$S/sets" --labels "$OUT" --out "$RESULTS" --seed 1 \
   --protein "$S/out_r222" --protein "$S/out_r222b" --protein "$S/out_r97" \
   --protein "$S/out_r238" --protein "$S/out_fam" \
   --tools "$S/out_cmp" --tools "$S/out_vs2" \
   --contest "$S/out_contest" \
   --published-table "$S/work/vs2_non-dsDNAphage-benchmark.tsv" \
   --record-measured-leak
+cp "$S/out_contest/contest_s1.json" "$S/famidx/family_heldout_s1.json" \
+   "$S/pb/labels_s1.json" "$RESULTS/"
+for d in out_r222 out_r222b out_r97 out_r238 out_fam out_cmp out_vs2; do
+  cp "$S/$d/tools_s1.json" "$RESULTS/tools_${d#out_}_s1.json"
+done

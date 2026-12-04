@@ -82,6 +82,32 @@ def bin_of(pident: float | None) -> str:
     return bin_label(*BINS[-1])
 
 
+def published_summary(rows: list[dict]) -> list[dict]:
+    """Pool the deposited benchmark table per (group, length, tool).
+
+    The deposit holds one row per replicate, so the raw table is a sample and not a
+    comparison - dumping all 120 of its RNA rows into a report puts the reader in front of
+    the same condition a dozen times at a dozen values and leaves them to pool it. Pooled
+    as n, median and observed min-max, which is the form the rest of this repo reports a
+    repeated run in; a standard deviation over a handful of replicates estimates nothing.
+    """
+    by: dict[tuple[str, str, str], list[tuple[float, float]]] = collections.defaultdict(list)
+    for r in rows:
+        if r["Tool"] not in ("vs2", "dvf", "vf"):
+            continue
+        by[(r["Group"], r["Length"], r["Tool"])].append(
+            (float(r["Recall"]), float(r["Precision"])))
+    out = []
+    for (group, length, tool), vals in sorted(by.items()):
+        rec = sorted(v[0] for v in vals)
+        prec = sorted(v[1] for v in vals)
+        out.append({"group": group, "length": length, "tool": tool, "n": len(vals),
+                    "recall_median": round(statistics.median(rec), 3),
+                    "recall_min": round(rec[0], 3), "recall_max": round(rec[-1], 3),
+                    "precision_median": round(statistics.median(prec), 3)})
+    return out
+
+
 def load_best_hits(d: Path, index: str, arm: str) -> dict:
     p = d / f"besthit_{index}_{arm}.json"
     if not p.exists():
@@ -352,12 +378,24 @@ def main() -> None:
                             "what this harness measures on the same deposited sequences. A "
                             "large gap is a statement about this harness BEFORE it is a "
                             "statement about any tool.",
+            "the_operating_points_are_not_the_same": "VirSorter2 runs here with all five "
+                "groups included and --min-score 0.5, because an RNA-dominated query set "
+                "handed its two-group default cannot be scored at all. Their published "
+                "figure is their own paper's configuration, which this run does not "
+                "reproduce and did not try to. So a gap in either direction is first a "
+                "difference of operating point, and only after that a difference of "
+                "harness - and never evidence about the tool, whose threshold dominates "
+                "its database by an order of magnitude.",
             "limit": public_benchmarks.dataset(
                 "vs2_nonrefseq")["one_more_limit_on_the_published_anchor"],
-            "published": [{"group": r["Group"], "length": r["Length"], "tool": r["Tool"],
-                           "recall": round(float(r["Recall"]), 3),
-                           "precision": round(float(r["Precision"]), 3)}
-                          for r in pub if r["Tool"] in ("vs2", "dvf", "vf")],
+            "published": published_summary(pub),
+            "how_published_rows_are_pooled":
+                "The deposit carries one row per REPLICATE - up to a dozen per condition - "
+                "so the raw table is not a comparison, it is a sample. Pooled per "
+                "(group, length, tool) as n, median and observed min-max, the same way "
+                "this repo reports a multi-seed run: an observed spread, never a "
+                "standard deviation, because the sampling error of a handful of replicates "
+                "swamps the dispersion it would be estimating.",
             "measured_here": measured}
 
     report["provenance"] = provenance.provenance(__file__)
@@ -465,11 +503,15 @@ def write_tables(path: Path, report: dict) -> None:
     if anchor:
         L += ["## 5. The external anchor on this harness", "",
               anchor["what_this_is"], "", f"**Limit:** {anchor['limit']}", "",
-              "| group | length | tool | published recall | published precision |",
-              "|---|---|---|---:|---:|"]
+              anchor["how_published_rows_are_pooled"], "",
+              f"**Operating point:** {anchor['the_operating_points_are_not_the_same']}", "",
+              "| group | length | tool | n | recall median | recall min-max | "
+              "precision median |",
+              "|---|---|---|---:|---:|---|---:|"]
         for r in anchor["published"]:
-            L.append(f"| {r['group']} | {r['length']} | {r['tool']} | {r['recall']} | "
-                     f"{r['precision']} |")
+            L.append(f"| {r['group']} | {r['length']} | {r['tool']} | {r['n']} | "
+                     f"{r['recall_median']} | {r['recall_min']}-{r['recall_max']} | "
+                     f"{r['precision_median']} |")
         L += ["", "| this harness, same sequences | rate of asked |", "|---|---:|"]
         for k, v in sorted(anchor["measured_here"].items()):
             L.append(f"| {k} | {v} |")
