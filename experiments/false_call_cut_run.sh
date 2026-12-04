@@ -271,21 +271,29 @@ python3 -I experiments/survivor_census.py --out results/false_call_cut --seed 1 
   --arm-fasta "$W/arms/background_taxonomic.fa"
 
 # ---- 8. the whole production assembly, so the change to the 1,133 surviving library calls
-#         is on the record rather than inferred from the arms.
-python3 -I experiments/false_call_cut.py --out "$W/fcc_library" --seed 1 \
-  --members "$W/arms" --cellular-index uniref50_nonviral \
-  --viral-hits all="$W/h_all_viral.tsv" \
-  --cellular-hits all="$W/h_all_uniref50_nonviral.tsv" \
-  --arm-fasta all="$W/arms/all.fa" \
-  --subject-cellular-hits "$W/h_subj_uniref50_nonviral.tsv"
+#         is on the record rather than inferred from the arms. BOTH comparators, and the
+#         sprot_nonviral one is the number that means anything: 1,133 is the figure
+#         results/region_contest/ shipped, so a library count against any other comparator
+#         is not comparable to it. The wide one is kept beside it because arm A's library
+#         count is the other half of SPEC §11.22's exchange rate.
+for cmp in sprot_nonviral uniref50_nonviral; do
+  python3 -I experiments/false_call_cut.py --out "$W/fcc_library_$cmp" --seed 1 \
+    --members "$W/arms" --cellular-index "$cmp" \
+    --viral-hits all="$W/h_all_viral.tsv" \
+    --cellular-hits all="$W/h_all_$cmp.tsv" \
+    --arm-fasta all="$W/arms/all.fa" \
+    --subject-cellular-hits "$W/h_subj_$cmp.tsv"
+done
 
 # ---- 9. what gets committed, copied by this script rather than by hand so the committed
 #         file and the run that produced it cannot come apart. The per-arm kept/lost row
 #         dumps stay in the work directory: they are run_rows.py's audit trail, several
 #         thousand contig names, and the census is the summary of them that belongs in git.
-for n in sprot_nonviral uniref50_nonviral library; do
+for n in sprot_nonviral uniref50_nonviral; do
   cp "$W/fcc_$n/false_call_cut_s1.json" \
      "results/false_call_cut/false_call_cut_${n}_s1.json"
+  cp "$W/fcc_library_$n/false_call_cut_s1.json" \
+     "results/false_call_cut/false_call_cut_library_${n}_s1.json"
 done
 cp "$W/rc_wide/region_contest_s1.json" \
    results/false_call_cut/region_contest_wide_s1.json

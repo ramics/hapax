@@ -36,7 +36,11 @@ def test_the_comparator_is_the_one_the_prose_names():
     """A rate means nothing without its operating point, and the comparator is one."""
     d = _run()
     assert d["cellular_index"] == "sprot_nonviral"
-    assert d["contest_point"] == {"overlap": 0.5, "margin_bits": 0.0}
+    # The point, and the fact that it was imported from region_contest rather than
+    # retyped here - a second copy of a production point is how two runs come to differ.
+    assert d["contest_point"]["overlap"] == 0.5
+    assert d["contest_point"]["margin_bits"] == 0.0
+    assert "imported" in d["contest_point"]["from"]
     assert d["operating_bitscore"] == 50.0
 
 
