@@ -363,3 +363,74 @@ def test_the_per_bin_cache_is_keyed_on_the_index_date_too():
     assert 'calls_cache.get((row["label"], arm)' not in src
     # and a per-bin total above the row's own call count must stop the report
     assert 'if binned > row["called"]:' in src
+
+
+# ------------------------------------------------- the prose must not drift from the outputs
+
+PUBLIC_BENCH = ROOT / "results/public_bench"
+
+#: Every (label, index, arm) -> rate this directory's REPORT.md quotes in prose, with the
+#: rate written exactly as the report writes it. This repo has withdrawn claims whose prose
+#: drifted from its outputs, and a report that quotes a generated table by hand is exactly
+#: where that happens. Asserted against the generated JSON, not against itself.
+REPORT_HEADLINES = [
+    ("protein_tier", "r222", "timesplit_whole", "97.5%"),
+    ("protein_tier", "rFAM", "timesplit_whole", "93.0%"),
+    ("protein_tier", "r238", "timesplit_whole", "99.9%"),
+    ("genomad", "r222", "timesplit_whole", "86.4%"),
+    ("jaeger_default", "r222", "timesplit_whole", "58.0%"),
+    ("jaeger_relaxed", "r222", "timesplit_whole", "48.7%"),
+    ("genomad", "r222", "timesplit_whole_shuffled", "3.2%"),
+    ("protein_tier", "r222", "timesplit_whole_shuffled", "0.0%"),
+    ("protein_tier", "r222", "timesplit_b500", "84.3%"),
+    ("protein_tier", "r222", "timesplit_b1500", "93.7%"),
+    ("protein_tier", "rFAM", "timesplit_b1500", "74.5%"),
+    ("genomad", "r222", "timesplit_b500", "16.4%"),
+    ("genomad", "r222", "neg_plasmid_b1500", "0.6%"),
+    ("protein_tier", "r222", "neg_plasmid_b1500", "38.1%"),
+    ("jaeger_relaxed", "r222", "neg_plasmid_b1500", "21.2%"),
+    ("virsorter2", "r222", "neg_plasmid_b1500", "11.6%"),
+]
+
+
+@pytest.mark.skipif(not (PUBLIC_BENCH / "report_s1.json").exists(),
+                    reason="results/public_bench/ not generated in this tree")
+@pytest.mark.parametrize("label,index,arm,quoted", REPORT_HEADLINES)
+def test_every_rate_report_md_quotes_is_the_one_the_run_produced(label, index, arm, quoted):
+    rep = json.loads((PUBLIC_BENCH / "report_s1.json").read_text())
+    match = [r for r in rep["tables"]["tool_arm"]
+             if r["label"] == label and str(r["index"]) == index and r["arm"] == arm]
+    assert len(match) == 1, f"{label}@{index}/{arm}: {len(match)} rows"
+    assert match[0]["rate_of_asked"] == quoted
+    assert quoted in (PUBLIC_BENCH / "REPORT.md").read_text()
+
+
+@pytest.mark.skipif(not (PUBLIC_BENCH / "report_s1.json").exists(),
+                    reason="results/public_bench/ not generated in this tree")
+def test_the_leak_census_report_md_quotes_is_the_measured_one():
+    """The near-exact shares are the directory's most important caveat - a quarter of the
+    "unseen" query set is not unseen - so they are the numbers least allowed to drift."""
+    rep = json.loads((PUBLIC_BENCH / "report_s1.json").read_text())
+    per = rep["leak"]["timesplit_whole"]["per_index"]
+    prose = (PUBLIC_BENCH / "REPORT.md").read_text()
+    for idx, share, median in (("r238", "98.8%", "100.0"), ("r222", "26.3%", "68.6"),
+                               ("r97", "18.7%", "64.5"), ("rFAM", "4.1%", "44.8")):
+        assert f"{per[idx]['near_exact_share'] * 100:.1f}%" == share, idx
+        assert f"{per[idx]['pident_median']:.1f}" == median, idx
+        assert share in prose and median in prose, idx
+    # and the arm whose declaration was wrong
+    rna = rep["leak"]["nonrefseq_RNA"]["per_index"]
+    assert f"{rna['r222']['near_exact_share'] * 100:.1f}%" == "85.5%"
+    assert rna["r97"]["near_exact_share"] == 0.0
+    assert f"{rna['r97']['pident_median']:.1f}" == "36.1"
+
+
+@pytest.mark.skipif(not (PUBLIC_BENCH / "report_s1.json").exists(),
+                    reason="results/public_bench/ not generated in this tree")
+def test_the_report_carries_a_claims_section_in_both_directions():
+    """The deliverable was a plain statement of what may and may not be claimed. A report
+    with only the first half is the overclaim it was written to prevent."""
+    prose = (PUBLIC_BENCH / "REPORT.md").read_text()
+    assert "## Claims we can make" in prose
+    assert "## Claims we cannot make" in prose
+    assert prose.index("## Claims we cannot make") > prose.index("## Claims we can make")

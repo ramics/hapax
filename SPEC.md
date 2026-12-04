@@ -791,7 +791,10 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | 4,850 of those 5,804 have a higher-scoring Swiss-Prot hit, so one evidence row per contig deleted the viral evidence before any class could be read off it | `results/viral_calls/` |
 | The viral route's false-call rate on real non-viral sequence from the same water: 0.25% on 10,906 ribosomal contigs, 17.4% on the 7,037 contigs Kraken2 placed outside Viruses | `results/viral_calls/` |
 | At the project's own operating point (r20, ~50% aa identity) the protein tier keeps **100%** of a twelve-genome panel and **93.3%** with those genomes held out of its index, against geNomad 50.0%, VirSorter2 45.0% and Jaeger 16.7% at best; every tool's shuffled rung is 0.0% | `results/bench_matched/` |
-| **The margin is an RNA margin.** The panel is 9 RNA genomes to 3 DNA, and at r20 geNomad keeps 93.3% of the DNA and 35.6% of the RNA, VirSorter2 86.7% and 31.1%, Jaeger 66.7% and **0.0%** at either flag setting; hapax keeps 100% of both and 91.1% of the RNA with the genomes held out | `results/bench_matched/`, panel declared in `experiments/panel_genomes.json` |
+| ~~**The margin is an RNA margin.** At r20 geNomad keeps 35.6% of the RNA, Jaeger **0.0%**~~ — **WITHDRAWN 2026-12-04.** Both figures were artefacts of uniform random substitution. On 934 RefSeq genomes deposited after every tool's database snapshot, geNomad reads **88.1%** on RNA against 83.7% on DNA — slightly better on RNA, the opposite sign — and Jaeger 13.0–23.0%, low but not zero. The overall margin survives (hapax 97.5% against geNomad 86.4%); the "far better on distant RNA" framing does not | **`results/public_bench/`** supersedes `results/bench_matched/` here; the panel declaration in `experiments/panel_genomes.json` stands for the ladder's other columns |
+| On real post-snapshot divergence hapax calls **97.5%** of 934 genomes (RNA 93.8, DNA 100.0) with its index truncated to the same date, and **93.0%** (RNA 85.6) with all 76 of the query set's ICTV families removed, shuffled flat at 0.0% at every index date. A time split is **not** a divergence split: 26.3% of that query set still has a ≥95% identity hit at the leak-free date, and only the family holdout reaches this project's 47.8% operating point (median 44.8) | `results/public_bench/` |
+| geNomad's **shuffled null is not zero** — 3.2% of 934 shuffled genomes, 6.6% at the 3 kb band — where hapax's is 0.0% on every arm at every index date. Any geNomad sensitivity number is read beside it | `results/public_bench/` |
+| The region contest reproduces on a negative set `results/region_contest/` never used: **189 of 377** plasmid false calls removed at **0 of 911** whole-genome sensitivity cost, 38.1% → **18.9%**. geNomad's **0.6%** on the same arm still beats it ~30x | `results/public_bench/` |
 | **hapax loses on specificity, worst to geNomad: 17.53% against 0.16%** on the 7,046 Kraken2-named contigs, and no point on a declared 6x10 grid reaches any competitor's rate on that arm, so six of eight matched comparisons are refused | `results/bench_matched/` |
 | Jaeger at its defaults scores **126 of 7,046** contigs on that arm, shortest 2,000 nt, so it answers for 0 of the 6,777 under 1,500 nt and its published 3.48% describes 1.8% of the arm; relaxed it reaches 2,797 and still declines everything under 500 nt. geNomad scores all 7,046 down to 200 nt | `results/bench_matched/` |
 | The arm is what the library looks like: **median contig 450 nt, 96.2% under 1,500 nt**. hapax makes 178 viral calls on the 1,500 shortest contigs of the production assembly, at higher median identity (43.2% vs 34.4%) and coverage (0.82 vs 0.42) than the long arm | `results/viral_calls/` |
@@ -1363,3 +1366,41 @@ those scripts run. Until then, read citations through this table.
 | §7 (declared blind spots) | §9 |
 | §8.1 / §8.2 / §8.3 (CLI, figures, web view) | §13.1 / §13.2 / §13.2 |
 | §9 (what this is not) | §14 |
+
+### 12.11 The far regime has no positive set, and this is now the binding gap
+
+`results/public_bench/` built the closest thing to a public benchmark that exists and the
+honest conclusion is that **it does not reach the regime this tool is pointed at**. Of 934
+RefSeq genomes deposited after every tool's database snapshot, **2 sit below 25% identity to
+the leak-free index and 35 in 25–35%** — against a real operating point of 47.8% median
+identity to anything published. The time split is not a divergence split either: 26.3% of
+that query set still has a ≥95% identity hit at the leak-free date. The family holdout gets
+to a 44.8% median and is the only arm in that directory at the operating point, but it is
+**one index rather than 76 leave-one-outs**, so its 93.0% is a lower bound and no margin from
+it is attributable to a family.
+
+So every comparison this project has made against the published tools — the substitution
+ladder in `results/bench_matched/`, whose RNA headline is now withdrawn (§10), and the
+time split and family holdout in `results/public_bench/` — is measured **above** the band
+that matters. The ladder's rungs were unlabelled on the identity axis until
+`results/bench_matched/` relabelled them; the new arms are labelled and still land in the
+wrong place, for the opposite reason: real deposition does not produce deep novelty on
+demand.
+
+**The experiment.** Not another split of RefSeq, which has no more far-regime members to
+give. Two candidates, in order of what they would settle:
+
+1. **Per-family leave-one-out over the 35 families whose queries sit below 35% identity**,
+   which converts the one lower bound into 35 attributable numbers and costs 35 DIAMOND
+   databases — the trade `experiments/public_bench_family.py` records taking the other way,
+   and cheap enough to reverse now that the arms exist.
+2. **A positive set from IMG/VR or the Serratus RdRp catalogue restricted to members with no
+   RefSeq relative above 30% identity**, which is the only route to a *populated* far bin.
+   Neither source is in `experiments/public_benchmarks.json` yet, and both need the same
+   thing declaring first: whether their own membership was decided by a search against the
+   databases hapax indexes, because a positive set selected for recognisability is a leak
+   that no index date can remove.
+
+Until one of those runs, **no claim about this tool below 35% identity is supported by a
+positive set**, and the directory says so in its own words rather than leaving the reader to
+notice the bins are empty.

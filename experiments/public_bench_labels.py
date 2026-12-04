@@ -90,14 +90,21 @@ def lineage_family(taxid: str, parent: dict[str, str], rank: dict[str, str]) -> 
 def vmr_family_composition(xlsx: Path) -> tuple[dict[str, str], dict]:
     """family -> RNA/DNA/RT from ICTV's own call, with the disagreeing families named."""
     public_benchmarks.dataset("ictv_vmr")  # raises if undeclared
+    import openpyxl  # noqa: F401 - named so a missing package reports itself as one
     import pandas as pd
-    sheets = pd.ExcelFile(xlsx).sheet_names
+    # The engine is stated rather than inferred. pandas picks an .xlsx reader from
+    # whatever is installed, so two containers can read the same VMR through two readers
+    # and a cell that one coerces and the other does not becomes a label difference with
+    # nothing in the manifest to explain it. Importing openpyxl directly also means a
+    # container without it fails saying `openpyxl`, not "missing optional dependency for
+    # an engine", which is the error that sends a reader looking at the file.
+    sheets = pd.ExcelFile(xlsx, engine="openpyxl").sheet_names
     data = [s for s in sheets if s.lower().startswith("vmr")]
     if len(data) != 1:
         raise SystemExit(f"{xlsx} has {data} candidate data sheets; expected exactly one. "
                          f"The VMR's sheet naming changes between releases and picking "
                          f"the first would silently read the version sheet.")
-    df = pd.read_excel(xlsx, sheet_name=data[0])
+    df = pd.read_excel(xlsx, sheet_name=data[0], engine="openpyxl")
     for col in ("Family", "Genome"):
         if col not in df.columns:
             raise SystemExit(f"{xlsx} sheet {data[0]!r} has no {col!r} column; columns are "
