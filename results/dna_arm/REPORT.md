@@ -1,0 +1,324 @@
+# DNA viruses, and whether the RNA margin was settings
+
+**Run:** [`experiments/dna_arm_run.sh`](../../experiments/dna_arm_run.sh), then
+[`experiments/dna_arm_report.sh`](../../experiments/dna_arm_report.sh). Every table is
+generated into [`TABLES.md`](TABLES.md) by
+[`experiments/dna_arm_tables.py`](../../experiments/dna_arm_tables.py); nothing here is
+typed except the prose. The declaration is
+[`experiments/dna_arm.json`](../../experiments/dna_arm.json), committed before any arm ran,
+with its three amendments and the five predictions it can be wrong about. The panel is
+[`experiments/dna_panel.json`](../../experiments/dna_panel.json). Both files' sha256 are in
+the manifest.
+
+## What was asked
+
+Imo, 2026-12-04, two messages: *"can we maybe look at DNA viruses?"* and, about
+`results/bench_matched/`'s headline, *"100% vs 36% feels like a huge difference... not
+settings?"*
+
+They are one measurement read twice, so they are one arm. And the second question deserved
+a better answer than the first version of this report would have given, because **the
+published comparison ran every competitor below its own ceiling**, and the DNA side of its
+split was three genomes.
+
+## The short answer
+
+**On DNA, hapax is ahead, and the published claim that it is not was an artefact of a
+three-genome arm.** `results/bench_matched/` reported geNomad keeping 93.3% of the DNA
+genomes at r20 against hapax's 100%, from phiX174, one mastadenovirus and one crAss-like
+phage — 14 of 15 rung sequences, where one genome moves the figure 6.7 points. On 20 DNA
+genomes across 17 families, at r20, hapax reads **100%** with its own genomes removed from
+its index and geNomad reads **74%** with nothing removed.
+
+**On RNA, Imo was right that settings were doing work, and the headline is withdrawn.**
+geNomad's published RNA number came from its *reduced* 42,098-profile marker set. On its
+full 227,897-profile set the same search, same database build and same filters read **84%**
+at r20, not 44%. hapax's comparable figure is 96%. So the right statement is **96 against
+84**, and "100 against 36" is withdrawn rather than reconciled.
+
+**What is not settings: the filters, and the reason.** `--relaxed` — the one flag that
+closes the remaining gap — lifts r20 retention to 95.5% and simultaneously calls **60.5% of
+dinucleotide-shuffled sequence** and **47.2% of real background** viral. The declaration
+said before the run that a setting lifting retention and its null together bought nothing.
+And geNomad's own gene table says why no threshold could have done better: its decision is
+a statistic over genes, and an RNA virus hands it one.
+
+## 1. The panel, and the confound it exposed
+
+40 genomes, 20 DNA and 20 RNA, read from GenBank's `LOCUS` and `ORGANISM` blocks with that
+as the declared basis, a superset of the published 12 with the carried-over ones flagged.
+The DNA side spans 17 declared families from a 1,768 nt circovirus to a 330,611 nt
+chlorovirus, ssDNA and dsDNA, seven tailed phages and thirteen eukaryotic or ssDNA viruses —
+because geNomad's markers and VirSorter2's groups are strongest on dsDNA phage, and a panel
+of only phage would ask them the question they are built for while a panel of none would ask
+the one they are not.
+
+**r20 is still the operating point.** Searched against the panel's own CDS translations, the
+grown ladder's rungs read a median **49.8%** amino-acid identity at r20 (the 12-genome panel
+read 50.4%), against hapax's measured 47.8% operating point on real wastewater contigs.
+
+**And the grown panel exposed a confound the 12-genome one could not.** The DNA panel's
+median genome is **41,724 nt** and the RNA panel's **7,478 nt**, because that is what these
+viruses are. Every tool here benefits from length: hapax calls a sequence viral on *one*
+protein hit, so a 330 kb chlorovirus offers it hundreds of chances and a 1,768 nt circovirus
+offers it two; geNomad's marker enrichment and gene-count floors lean the same way. So a
+bare DNA-against-RNA split confounds nucleic-acid type with genome size, **in the direction
+that flatters DNA retention for every tool**. The length-matched column restricts both sides
+to genomes at or under 10,000 nt — 7 DNA and 14 RNA — and it is the only column quotable
+about type where the two disagree. They disagree in one place, named in §4.
+
+## 2. Where the competitors were run below their ceiling
+
+Stated first, because five of the six are defects in the benchmark rather than in the tools.
+
+| what was left on the table | what it was worth |
+|---|---|
+| `genomad summary` ran at defaults: `--min-score 0.7`, `--max-fdr 0.1` and seven marker and hallmark floors. `--relaxed` turns all of them off and was never passed. | r20 54.0% → 89.5% on the reduced set, and the shuffled null 1.0% → 60.5%. The gain is not usable; measuring it is how we know. |
+| geNomad ran on `--use-minimal-db`, 42,098 of 227,897 profiles, because the full index was recorded as not fitting in 15 GB. Its per-type split had **never** been measured on the full set. | **r20 RNA 44% → 84%.** The single biggest correction in this report. |
+| `genomad annotate -s` sat at its default 4.2. | Refused on the full set — see §6. |
+| Jaeger's published settings move only its window. `--rc` (default 0.1) and `--pc` (default 0.5) are its actual decision thresholds and no run here had touched them. | Nothing. §5. |
+| VirSorter2 ran at its default `--min-score 0.5` when 0 is available. | §5. |
+| hapax's held-out index removes the panel genomes and leaves their relatives in — which `self_removed_fasta`'s own docstring says. | §3, and it is the arm that could have refused the whole result. |
+
+The first five flatter hapax and the sixth flatters it further. Fixing all six is what this
+run is.
+
+## 3. hapax with the neighbourhood removed, not just the genomes
+
+The index tiers compose: each removes everything the tier above it removed, plus every
+RefSeq viral protein that any panel protein reaches at the stated identity. `self` is the
+published operation, re-run on the wider panel so the columns are comparable.
+
+| removed from the index | proteins dropped | r20 | r30 | r40 | shuffled |
+|---|---:|---|---|---|---:|
+| nothing | 0 | 100 / 100 / 100 | 100 / 100 / 100 | 96.5 / 98 / 95 | 0 |
+| the genomes' own proteins (`self`) | 5,655 | 98.0 / 100 / 96 | 97.0 / 99 / 95 | 90.0 / 94 / 86 | 0 |
+| plus ≥90% identity | 25,697 | 97.5 / 100 / 95 | 95.5 / 98 / 93 | 84.5 / 86 / 83 | 0 |
+| plus ≥70% | 37,095 | 96.0 / 100 / 92 | 93.0 / 96 / 90 | 72.5 / 77 / 68 | 0 |
+| plus ≥50% | 57,009 | 96.0 / 100 / 92 | 87.0 / 91 / 83 | 41.0 / 50 / 32 | 0 |
+| plus ≥30% | 98,396 | 72.5 / 81 / 64 | 37.5 / 54 / 21 | 8.5 / 15 / 2 | 0 |
+
+All / DNA / RNA. The shuffled null is 0.0% on every row.
+
+**Strip every relative down to 50% identity — past hapax's own operating point — and r20
+retention is still 96%, against geNomad's 79% with its entire training intact.** Strip the
+whole recognisable neighbourhood at 30%, removing 13.6% of the index, and r20 reads 72.5%,
+still above geNomad. So the margin at the operating point is not the index holding the
+answer. r40 is where the tiers bite, and that is the honest place to look for the limit: it
+falls 96.5 → 41.0 → 8.5 as the neighbourhood goes, which is a homology search behaving
+exactly as a homology search must.
+
+**This arm is one-sided and the comparison must be labelled as such.** geNomad's markers,
+VirSorter2's classifiers and Jaeger's weights were all trained on public viral sequence that
+includes these genomes, and no equivalent removal is possible for any of them. A row
+comparing hapax-at-id50 to geNomad-with-everything stresses hapax and nothing else. It is
+run because it is the direction that could refuse the result, and it did not.
+
+**The removal's own bias, and its direction.** The tiers are built from a DIAMOND hit table,
+so a relative DIAMOND cannot find is not removed. Every tier therefore removes slightly
+*less* than it claims and every retention figure above is an upper bound — and the deeper
+the tier, the more it flatters hapax.
+
+## 4. The split, and the one place the controls bit back
+
+At r20, read with the length-matched control beside the raw split:
+
+| run | r20 all | DNA | RNA | r20 ≤10 kb: DNA | RNA |
+|---|---:|---:|---:|---:|---:|
+| hapax, `self` | 98.0 | 100 | 96 | 100 | 94.3 |
+| hapax, `id50` | 96.0 | 100 | 92 | 100 | 88.6 |
+| hapax, `id30` | 72.5 | 81 | 64 | **45.7** | **57.1** |
+| geNomad, full markers | 79.0 | 74 | 84 | 40.0 | 77.1 |
+
+Down to id50 the length-matched column agrees with the raw one: hapax's DNA retention is
+100% either way, so its DNA result is about the virus and not about its size. **At id30 the
+sign flips** — 45.7% DNA against 57.1% RNA on genomes under 10 kb, where the unrestricted
+reading says 81% DNA against 64% RNA. So part of DNA's apparent advantage at the deepest
+tier is genome length, and **only the length-matched column is quotable about type down
+there**. geNomad's full-marker row shows the same shape from the other side: its DNA
+retention falls from 74% to 40% under length matching, so its DNA strength is substantially
+a length effect too.
+
+## 5. What limits each tool, from its own gene table
+
+A retention curve cannot tell three failures apart — the tool called no genes, it called
+genes with no markers, or it had markers and its filters discarded the sequence — and
+geNomad's gene table records all three. Read at r00, where a failure is a property of the
+tool and not of the ladder (full table in [`TABLES.md`](TABLES.md) §7):
+
+| | genes per sequence | carrying a marker | carrying a virus hallmark |
+|---|---:|---:|---:|
+| RNA genomes, range | 1 – 8 | **0 – 3** | 0 – 3 |
+| DNA genomes, range | 2 – 382 | **0 – 102** | 0 – 40 |
+| *Influenza A segment 7* | 1 | **0** | 0 |
+| *Rotavirus A segment 5* | 1 | **0** | 0 |
+| *Enterovirus A, Hepatovirus A, dengue 1, rhinovirus A* | 1 | 1 | 1 |
+| *Escherichia phage T4* | 265 | 102 | 40 |
+| *Paramecium bursaria Chlorella virus 1* | 382 | 96 | 17 |
+
+**This is the mechanism of the RNA deficit, and it is structural rather than a threshold.**
+geNomad's decision is marker *enrichment* over genes, with a minimum gene count and hallmark
+counts beside it. An RNA virus is frequently a single polyprotein: one gene, one marker,
+nothing to compute an enrichment over. That is why the only flag that closes the gap closes
+it by falling back on the neural network's read of composition — and takes a 60.5% shuffled
+null with it. No setting fixes a statistic that has one observation. hapax needs one protein
+hit, so gene count cannot limit it; its protein tier calls no genes at all, DIAMOND blastx
+translating six frames instead, so the first of the three failures cannot reach it either.
+
+**One genuine marker-coverage hole, separate from the gene-count story.** *Inovirus M13* has
+8 genes and **not one marker** in the reduced set, and it is the one DNA genome geNomad
+misses unmutated there. On the full set it is found at r00, so that hole is the reduced set's
+and not the tool's.
+
+**Jaeger: its RNA zero is scope, not threshold.** Prediction P3, confirmed. At r20 Jaeger
+reads 0.0% on RNA at its defaults, at the relaxed window, and at `--rc 0 --pc 0.01`, where
+its two decision thresholds are as low as they go. The panel calls at the relaxed window and
+at the relaxed thresholds are **identical**, which is the useful detail: Jaeger's prediction
+is an argmax over its classes, and `--pc` only gates a call that has already won the argmax,
+so lowering it cannot add a call where another class won. Its r00 RNA is 15% — it misses 17
+of 20 unmutated published RNA genomes — so its RNA rungs below r00 are not readable at all.
+This is a classifier trained to separate phage from host, asked about a question it does not
+have a class for, and no flag changes that.
+
+## 6. The refusals
+
+**`genomad annotate -s 7.5` on the full marker set: refused, with its cause.** mmseqs was
+OOM-killed at **13.6 GB resident** on both arms, including the 1.3 MB background one, so it
+is the target index that does not fit and `--splits` cannot help — splitting the query does
+not shrink the profile index. One knob past where the full set fits at all.
+
+**And the failure produced a complete-looking number first, which is the part worth
+recording.** The run did not stop: `find-proviruses` and `marker-classification` each logged
+*"genes.tsv was not found … please execute the annotate module"* and exited, the four modules
+after them ran, and `genomad summary` printed **"Using scores from nn-classification.
+Gene-based filters will not be applied"** and reported 1,098 viruses. A summary table from
+the neural network alone, with every marker-based filter silently absent, indistinguishable
+from a real run unless the module logs are read. What caught it was the shared parser
+refusing for want of an aggregated classification table. That is this repo's rule — a table
+that cannot exist and a table that is empty must not look the same — catching a defect in
+somebody else's tool, and it is the argument for a parser that raises rather than returning
+an empty frame.
+
+`-s 7.5` is therefore reported against the **reduced** marker set, which fits, so the
+sensitivity knob and the marker set are separated rather than confounded.
+
+**VirSorter2 has no r05, r10, r30 or r40 column on this panel.** Amendment 1 of the
+declaration: its cost scales with sequence at ~273 s per Mbp and the grown ladder is 49 MB,
+so six rungs at two settings is about 7.5 h on four shared vCPUs. It gets r00, r20 and the
+shuffled null; its deeper rungs stay as `results/bench_matched/` measured them on the
+12-genome panel and are not re-measured here.
+
+**No specificity engineering.** A sibling thread owns the cascade's false-call rate. This arm
+measures sensitivity, and reports a false-call rate only so that a sensitivity number can be
+read at all.
+
+## 7. hapax's own false-call rate, before and after the stage that ships
+
+Every hapax retention figure above is the protein tier's raw rule, which reads **18.10%** on
+the 2,000-contig background sample — reproducing the 17.5% `results/bench_matched/` measured
+on the full arm. geNomad at its default reads **0.10%**. Setting those side by side compares
+a pre-filter stage to a post-filter one, so the region contest that landed on `main` this
+morning (`results/region_contest/`) is applied here too, at the production point its own
+declaration carries:
+
+| | background | r20 | r30 | r40 |
+|---|---:|---|---|---|
+| hapax `self`, before the contest | 18.10% | 98.0 / 100 / 96 | 96.5 / 99 / 94 | 89.0 / 92 / 86 |
+| hapax `self`, after the contest | **2.05%** | 98.0 / 100 / 96 | 96.5 / 99 / 94 | 89.0 / 92 / 86 |
+| hapax `id50`, before the contest | 18.05% | 96.0 / 100 / 92 | 86.0 / 89 / 83 | 32.0 / 36 / 28 |
+| hapax `id50`, after the contest | **2.05%** | 95.0 / 98 / 92 | 85.5 / 88 / 83 | 32.0 / 36 / 28 |
+
+The ladder cells here are the contest's **own** population and they differ from §3's: 96.5
+against 97.0 at r30 and 89.0 against 90.0 at r40 on `self`, and **32.0 against 41.0** at r40
+on `id50`. Nine points is not rounding, and chasing it came before believing either number.
+The next subsection is what it turned out to be.
+
+**The contest reproduces independently, on an arm it was not built from**: 362 calls to 41,
+18.10% to 2.05%, at zero cost on the `self` ladder and one point at r20 on `id50`. That is a
+reproduction in the sense CLAUDE.md asks for and almost nothing in this repo can claim — a
+different arm, a different panel, a different container, the same rule, the same direction
+and the same order of magnitude.
+
+### And two instruments disagreed about it, which came before any result
+
+`region_contest.read_hsps` drops every HSP above an e-value of 1e-5.
+`classify_contigs.py`'s identification rule is the maximum bitscore against
+`--operating-bitscore` under DIAMOND's own `--evalue 10`, with no significance gate at all.
+So the contest's "before" population is a **subset** of the cascade's calls, and the two
+instruments read the same tier differently: 881 calls by the cascade's rule against 861
+visible to the contest at `id50`, and 41.0% against 32.0% at r40.
+
+The gap is not uniform. It is **zero** on the full index and **20 of 881** at `id50`, and
+every one of those 20 is a long DNA genome — 34 kb to 330 kb — carrying a bitscore of 51 to
+57 at an e-value between 1.1e-5 and 4.8e-4. That is arithmetic rather than coincidence:
+e-value scales with search space, so on a long query a bitscore that clears the floor need
+not clear 1e-5. **The gate therefore excludes exactly the regime this project is pointed at
+— long sequence, weak remote hit — and those calls ship uncontested.** Recorded with both
+counts rather than reconciled, and named as open for the thread that owns `viral_calls.py`:
+whether the contest should inherit the cascade's gate or the cascade should inherit the
+contest's is a decision about the production rule, not about this arm.
+
+## 8. The predictions, and the two that were wrong
+
+Written into the declaration before the run so they could be refused. Both failures are in
+the same direction, which is worth saying out loud: **I predicted hapax would look worse
+than it does.**
+
+| | prediction | outcome |
+|---|---|---|
+| **P1** | On 20 DNA genomes at r20, hapax and geNomad land within 10 points and hapax is not ahead by more than that. | **REFUTED.** 100% against 74%. The three-genome arm was the whole basis of "not ahead on DNA". |
+| **P2** | geNomad at full markers and `--relaxed` rises above 35.6% RNA and stays below hapax's self-removed figure. | **Confirmed**, both halves: 84% at full markers with filters on, against hapax's 96%. |
+| **P3** | Jaeger stays at or near 0% on RNA with `--rc 0 --pc 0.01`; its zero is scope. | **Confirmed**, and the mechanism found: `--pc` gates a call that has already won an argmax. |
+| **P4** | hapax falls below geNomad's best setting between the id70 and id50 tiers. | **REFUTED.** It does not cross even at id30, where 98,396 proteins are gone. |
+| **P5** | The DNA genomes hapax loses first have the fewest proteins in the index and the shortest genomes — index coverage, not thresholds. | **Confirmed.** At r40 on the full index the only DNA genomes below 100% are porcine circovirus 2 (1,768 nt, 2 genes) and torque teno virus 1 (3,852 nt, 4 genes), both at 80%. |
+
+## 9. A genome-level cue, asked and closed
+
+geNomad and VirSorter2 both decide with a statistic over genes while hapax's protein tier
+decides on one number, the best bitscore on the sequence. Whether a cue of that shape would
+add anything here was asked and can be answered for free from the hit tables already
+written, because every HSP is in them and the production rule discards all but the maximum.
+
+Three rules at four per-HSP floors, each with the shuffled null of the *same* rule beside it
+([`TABLES.md`](TABLES.md) §8). At r40 on the full index:
+
+| rule | floor | r40 | DNA | RNA | shuffled |
+|---|---:|---:|---:|---:|---:|
+| best bitscore (production) | 40 | 98.0 | 99 | 97 | 1.0 |
+| ≥2 distinct index proteins | 20 | 95.0 | 98 | 92 | 1.5 |
+| best bitscore (production) | 50 | 96.5 | 98 | 95 | **0.0** |
+| ≥2 distinct index proteins | 40 | 93.5 | 97 | 90 | **0.0** |
+| ≥5% of the sequence covered | 40 | 90.0 | 83 | 97 | 0.0 |
+
+**At every matched null the single best hit wins.** At a null of zero it is 96.5% against
+93.5%; at a null near 1% it is 98.0% against 95.0%. Agreement between two weak hits is
+dominated by one strong hit, so there is nothing here for a genome-level cue to buy, and the
+route is closed rather than left open.
+
+**Its bound, stated.** These are genome-length sequences. A rule needing two proteins is easy
+on 330 kb and impossible on the 450 nt contigs this library is actually made of, so the
+figures above are an upper bound on what the cue could buy in production — and it is already
+losing at the upper bound.
+
+## 10. What this does not settle
+
+- **The ladder is substitution, not evolution.** No indels, no selection, uniform
+  substitution, so every rung is an upper bound on what any tool retains at that distance.
+  Unchanged from `results/bench_matched/`, and the realised-identity axis makes a rung
+  readable without making the mutation process realistic.
+- **40 genomes are not 40 independent draws.** Norovirus GI and GII are one declared species
+  and Enterovirus A and Rhinovirus A one genus. They are in on purpose — a tool keeping one
+  of a pair and losing the other at the same rung is reading something other than the family
+  — and they mean any binomial interval quoted here is optimistic.
+- **Nothing over 350 kb.** Mimivirus and human cytomegalovirus were both candidates and are
+  out for VirSorter2's cost. This panel says nothing about giant viruses.
+- **The background arm is 2,000 of 7,046 contigs, and an upper bound by name.** A contig
+  Kraken2 placed outside Viruses is not established as non-viral, and a bacterial contig
+  carrying a prophage genuinely contains viral protein.
+- **The removal tiers exist for hapax and for nobody else.** Stated in §3 and worth
+  restating: this is a one-sided stress test, not a symmetric comparison.
+- **Whether gene order or genome-level synteny would add anything is not answered**, only the
+  two-hit agreement cue of §9. Gene order needs a gene-order model and there is none here.
+- **No cloud spend.** Everything ran in one 4-vCPU, 15 GB container, including the full
+  marker set, which `TOOLS.md` recorded as impossible there. That correction is §6's
+  companion and is made in `TOOLS.md` by this change.

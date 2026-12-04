@@ -930,6 +930,29 @@ section exists to prevent.
     it is answerable for 2.4% and fires on 89% of those — two Pfam families on one contig is
     what a genome looks like, which is what `results/divergent_contigs/` found by another route
     (46.3% against a 39.3% control) (`results/unknown_census/`).
+22. **geNomad's score threshold, and `--relaxed`, as the answer to its RNA sensitivity.**
+    Imo's question — "100% vs 36% feels like a huge difference... not settings?" — was half
+    right and the half that is right is item 2 of §10, not this. What the marker set is worth
+    is real and large (the reduced 42,098-profile set costs **40 points** of r20 RNA
+    retention, 44% against 84%, and the published comparison ran the reduced one). What the
+    *filters* are worth is not: `--relaxed` lifts r20 retention to 95.5% and calls **60.5% of
+    dinucleotide-shuffled sequence** and **47.2% of real background** viral in the same run,
+    and its r40 reads above its r20, which no sensitivity curve does. The declaration said
+    in advance that a setting lifting retention and its null together bought nothing. The
+    mechanism is structural, not a threshold: geNomad's decision is a statistic over genes —
+    marker enrichment, minimum gene count, hallmark counts — and an RNA virus hands it one
+    polyprotein (`results/dna_arm/`).
+23. **Genome-level agreement as an addition to the best hit.** Requiring two distinct
+    subjects, or 5% of the sequence covered by the union of HSP intervals, in place of or
+    beside the best bitscore: measured at four floors on the grown panel, agreement between
+    two weak hits is dominated by one strong hit at every matched null. This is the
+    gene-order / genome-structure cue the published tools use, asked of this cascade and
+    answered no (`results/dna_arm/`).
+24. **Jaeger's `--rc` and `--pc` as sensitivity knobs.** Moving them to 0 and 0.01 changes
+    nothing, because the prediction is an argmax over classes and `--pc` only gates a call
+    that has already won. Its published settings move the window and nothing else, so
+    Jaeger's RNA reading is a property of its training classes, not of how it was run
+    (`results/dna_arm/`, `TOOLS.md`).
 
 ---
 
@@ -1069,6 +1092,21 @@ every member of the thirteen groups — 5,042 genes, about 14 hours of ProstT5 a
 12.76 ms per residue, or an hour on one GPU — and report the share of each group that lands
 in its representative's superfamily. A group that scatters was a chain, and the number of
 distinct unknowns in `results/unknown_census/` moves with it.
+
+### 12.11 Two instruments disagree about which hits the cascade may use
+
+`classify_contigs.py`'s rule has **no significance gate**: a contig is called where its best
+viral bitscore reaches `--operating-bitscore`, with `--evalue 10`. `region_contest.read_hsps`
+drops every HSP above E = 1e-5 before the contest runs. On the grown panel at the id50 tier
+that is 881 cascade calls against 861 contest-visible ones, and 41.0% against 32.0% at r40.
+The 20 cascade-only calls are **all** long DNA genomes — 34 kb to 330 kb — at bitscore 51–57
+and E = 1.06e-5 to 4.79e-4, i.e. exactly the alignments a length-dependent E-value penalises
+and a bitscore floor does not, and there is **zero** discrepancy against the full index. Two
+instruments disagreeing about a control is this repo's own stop condition, so it is recorded
+with both counts rather than reconciled by picking one. **The experiment**: decide whether
+`viral_calls.py` reports the gated or the ungated rule, and state it in §13.1 — the choice
+changes a published fraction on long contigs only, which is also why neither number is wrong
+so far (`results/dna_arm/` §7).
 
 ---
 

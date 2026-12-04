@@ -33,17 +33,30 @@ def rate(entry):
     return s
 
 
-def ladder_row(name: str, lad: dict, bg, rungs) -> str:
+def ladder_row(name: str, lad: dict, bg, rungs, not_asked=()) -> str:
+    """One run's row. A rung the tool was never handed reads `n/a`, never 0.0%.
+
+    WHY: VirSorter2 gets a three-rung subset for cost (declaration amendment 1), and the
+    first version of this table printed 0.0% for the three rungs it never saw - a decay
+    curve that collapsed to zero either side of the operating point, which is the shape of
+    a tool that fails, not of a tool that was not asked. Same rule as `--order` raising on
+    an absent run: an absent cell and a cell of zeros are not the same thing.
+    """
     cells = []
     for r in rungs:
         c = lad.get(r)
-        cells.append("—" if c is None else pct(c["percent"]))
+        if r in not_asked:
+            cells.append("n/a")
+        else:
+            cells.append("—" if c is None else pct(c["percent"]))
     sh = lad.get("shuffled")
     return (f"| {name} | " + " | ".join(cells) + " | "
             + ("—" if sh is None else pct(sh["percent"])) + " | " + rate(bg) + " |")
 
 
-def split_row(name: str, lad: dict, rung: str, bg) -> str:
+def split_row(name: str, lad: dict, rung: str, bg, not_asked=()) -> str:
+    if rung in not_asked:
+        return f"| {name} | n/a | n/a | n/a | n/a | n/a | {rate(bg)} |"
     c = lad.get(rung) or {}
     sh = lad.get("shuffled") or {}
     return (f"| {name} | {pct(c.get('percent'))} | {pct(c.get('percent_DNA'))} | "
@@ -97,7 +110,8 @@ def main() -> None:
     L.append("| run | " + " | ".join(rungs) + " | shuffled | background |")
     L.append("|---|" + "---:|" * (len(rungs) + 2))
     for o in order:
-        L.append(ladder_row(o, runs[o].get("ladder", {}), runs[o].get("background"), rungs))
+        L.append(ladder_row(o, runs[o].get("ladder", {}), runs[o].get("background"), rungs,
+                           runs[o].get("rungs_not_asked", ())))
 
     L.append("\n## 4. The split at r20, the declared operating point\n")
     L.append("The column that matters: `results/bench_matched/` found the aggregate hid a "
@@ -106,7 +120,8 @@ def main() -> None:
              "background |")
     L.append("|---|---:|---:|---:|---:|---:|---:|")
     for o in order:
-        L.append(split_row(o, runs[o].get("ladder", {}), "r20", runs[o].get("background")))
+        L.append(split_row(o, runs[o].get("ladder", {}), "r20", runs[o].get("background"),
+                          runs[o].get("rungs_not_asked", ())))
 
     L.append("\n## 5. Which genome each run loses at r20\n")
     accs = sorted({a for r in runs.values() for a in r.get("per_genome_r20", {})},

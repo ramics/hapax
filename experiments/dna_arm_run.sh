@@ -43,6 +43,15 @@ cd "$HAPAX"
 VSGROUPS=dsDNAphage,ssDNA,RNA,NCLDV,lavidaviridae
 OF=$(python3 -c "import sys;sys.path.insert(0,'experiments');import search_hits;print(' '.join(search_hits.outfmt_args(diamond=True)))")
 
+# ---- 0. the panel's sequence, fetched from the accessions experiments/dna_panel.json
+#         declares, so the forty genomes are a function of the declaration and not of a
+#         list in a work directory. Checked: this writes both files byte-identical to the
+#         ones every arm below was run against (md5 424851a998d4 and 095fc3ce37d8), which
+#         is the cheap reproduction CLAUDE.md asks for rather than a claim of one.
+python3 -I experiments/dna_panel_fetch.py \
+  --out-genomes "$W/panel40.fa" --out-cds-aa "$W/panel40_cds_aa.fa" \
+  --manifest "$W/panel40_fetch.json"
+
 # ---- 1. the arms: the ladder, the shuffled null, the VirSorter2 rung subset, and the
 #         2,000-contig real-background sample. The background arm's membership comes from
 #         viral_call_arms.background_arms, imported, so it is decided by the NUCLEOTIDE
@@ -124,6 +133,49 @@ for set_spec in "red:--use-minimal-db" "full:--splits 8"; do
     mv "$r/${stem}_summary" "$W/stale/${tag}_${a}_default_summary"
     "$G" summary --relaxed "$fa" "$r"
   done
+done
+
+# ---- 5b. geNomad at its sensitivity knob, `annotate -s`, which the published comparison
+#          never moved. The default is 4.2; 7.5 is the highest value geNomad's own
+#          documentation names. This is its genuinely best documented configuration and
+#          nothing in this repo had measured it.
+#
+#          THE SPLITS ARE NOT A PERFORMANCE SETTING HERE. `-s 7.5` widens mmseqs' candidate
+#          set, so memory scales with the query pass: on the full marker set at
+#          `--splits 8` mmseqs was OOM-killed at 13.6 GB resident, and on the reduced set
+#          at `--split 0` it asked for 26.8 GB. The run did not stop. `find-proviruses`
+#          and `marker-classification` logged "genes.tsv was not found" and exited, the
+#          four modules after them ran, and `genomad summary` printed "Using scores from
+#          nn-classification. Gene-based filters will not be applied" and reported 1,098
+#          viruses from the neural network alone - a complete, plausible, gene-free result
+#          with no non-zero exit anywhere. What caught it was `parse_genomad` refusing for
+#          want of an aggregated table. Those first directories are in `$W/stale/` and no
+#          label in dna_arm_report.sh points at them. `--splits 48` completes.
+for set_spec in "red75s:--use-minimal-db --splits 8" "full75:--splits 48"; do
+  tag=${set_spec%%:*}; flag=${set_spec#*:}
+  for a in background panel; do
+    fa="$W/arms/panel_ladder.fa"; stem=panel_ladder
+    if [ "$a" = background ]; then fa="$W/arms/background.fa"; stem=background; fi
+    o="$W/gn_${tag}_$a"; mkdir -p "$o"
+    "$G" annotate $flag -s 7.5 -t 4 "$fa" "$o" "$DB"
+    # The guard the first attempt did not have: no genes table means the four modules
+    # below would run and summarise from the neural network alone.
+    test -f "$o/${stem}_annotate/${stem}_genes.tsv" || { echo "NO_GENES $tag $a"; continue; }
+    "$G" find-proviruses -t 4 "$fa" "$o" "$DB"
+    "$G" marker-classification -t 4 "$fa" "$o" "$DB"
+    "$G" nn-classification "$fa" "$o"
+    "$G" aggregated-classification "$fa" "$o"
+    "$G" summary "$fa" "$o"
+  done
+done
+# and the relaxed reading of the full set at -s 7.5, reusing those modules (summary is a
+# preset over work already done), with the default summary moved outside the copied tree.
+for a in background panel; do
+  fa="$W/arms/panel_ladder.fa"; stem=panel_ladder
+  if [ "$a" = background ]; then fa="$W/arms/background.fa"; stem=background; fi
+  r="$W/gn_full75relax_$a"; rm -rf "$r"; cp -r "$W/gn_full75_$a" "$r"
+  mkdir -p "$W/stale"; mv "$r/${stem}_summary" "$W/stale/full75relax_${a}_default_summary"
+  "$G" summary --relaxed "$fa" "$r"
 done
 
 # ---- 6. VirSorter2, r00 + r20 + the shuffled null only. Amendment 1 of the declaration:

@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
 # The report and the tables, split out of dna_arm_run.sh so a re-read of finished arms does
 # not re-run them. Every label here is a row in results/dna_arm/TABLES.md.
+#
+# WHAT IS NOT HERE. `gn_s75_*` and `gn_s75relax_*` were the first attempt at `-s 7.5` on the
+# full marker set with too few query splits: mmseqs was OOM-killed, `marker-classification`
+# logged "genes.tsv was not found" and exited, the four modules after it ran anyway, and
+# `summary` printed "Using scores from nn-classification. Gene-based filters will not be
+# applied" and reported from the neural network alone. The run did not fail; only
+# `parse_genomad` refusing for want of an aggregated table caught it. Those directories are
+# in `$W/stale/` and no label points at them. `gn_full75_*` is the same configuration at
+# `--splits 48`, which completes, and `gn_red75s_*` is `-s 7.5` on the reduced set at
+# `--splits 8`.
 set -euo pipefail
 W=${WORK:-/home/user/wk/dna}
 HAPAX=${HAPAX:-/home/user/hapax}
@@ -32,14 +42,18 @@ python3 -I experiments/dna_arm.py report --out results/dna_arm \
   --tool "genomad_full|genomad:background=$W/gn_full_background" \
   --tool "genomad_full_relaxed|genomad:panel=$W/gn_fullrelax_panel" \
   --tool "genomad_full_relaxed|genomad:background=$W/gn_fullrelax_background" \
-  --tool "genomad_full_s75|genomad:panel=$W/gn_s75_panel" \
-  --tool "genomad_full_s75|genomad:background=$W/gn_s75_background" \
-  --tool "genomad_full_s75_relaxed|genomad:panel=$W/gn_s75relax_panel" \
-  --tool "genomad_full_s75_relaxed|genomad:background=$W/gn_s75relax_background" \
+  --tool "genomad_reduced_s75|genomad:panel=$W/gn_red75s_panel" \
+  --tool "genomad_reduced_s75|genomad:background=$W/gn_red75s_background" \
+  --tool "genomad_full_s75|genomad:panel=$W/gn_full75_panel" \
+  --tool "genomad_full_s75|genomad:background=$W/gn_full75_background" \
+  --tool "genomad_full_s75_relaxed|genomad:panel=$W/gn_full75relax_panel" \
+  --tool "genomad_full_s75_relaxed|genomad:background=$W/gn_full75relax_background" \
   --tool "virsorter2_default|virsorter2:panel=$W/vs2def_panel" \
   --tool "virsorter2_default|virsorter2:background=$W/vs2def_background" \
   --tool "virsorter2_sensitive|virsorter2:panel=$W/vs2sens_panel" \
   --tool "virsorter2_sensitive|virsorter2:background=$W/vs2sens_background" \
+  --tool-query "virsorter2_default=$W/arms/vs2_subset.fa" \
+  --tool-query "virsorter2_sensitive=$W/arms/vs2_subset.fa" \
   --contest "hapax_none=$W/hits_panel_none.tsv,$W/hits_background_none.tsv" \
   --contest "hapax_self=$W/hits_panel_self.tsv,$W/hits_background_self.tsv" \
   --contest "hapax_id50=$W/hits_panel_id50.tsv,$W/hits_background_id50.tsv" \
@@ -47,4 +61,4 @@ python3 -I experiments/dna_arm.py report --out results/dna_arm \
   --seed 1
 python3 -I experiments/dna_arm_tables.py --result results/dna_arm/dna_arm_s1.json \
   --out results/dna_arm/TABLES.md \
-  --order hapax_none,hapax_self,hapax_id90,hapax_id70,hapax_id50,hapax_id30,hapax_none_vsens,hapax_self_vsens,genomad_full,genomad_full_s75,genomad_full_relaxed,genomad_full_s75_relaxed,genomad_reduced,genomad_reduced_relaxed,virsorter2_default,virsorter2_sensitive,jaeger_defaults,jaeger_relaxed,jaeger_sensitive
+  --order hapax_none,hapax_self,hapax_id90,hapax_id70,hapax_id50,hapax_id30,hapax_none_vsens,hapax_self_vsens,genomad_full,genomad_full_s75,genomad_full_relaxed,genomad_full_s75_relaxed,genomad_reduced,genomad_reduced_s75,genomad_reduced_relaxed,virsorter2_default,virsorter2_sensitive,jaeger_defaults,jaeger_relaxed,jaeger_sensitive

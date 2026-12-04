@@ -315,12 +315,25 @@ def length_matched_rows(rows: list[dict]) -> list[dict]:
             if meta[genome_of(r["name"])]["length_nt"] <= LENGTH_MATCHED_MAX_NT]
 
 
+def rung_of(row: dict) -> str:
+    """The rung key for a ladder row, in `ladder_retention`'s own spelling."""
+    if row["arm"] == "shuffled":
+        return "shuffled"
+    return f"r{int(float(row['rate']) * 100):02d}"
+
+
 def report(out: Path, rows_tsv: Path, identity_hits: Path, hapax: list[str],
            tools: list[str], background_members: Path, coverage: dict | None,
            seed: int, genes_tsv: Path | None = None,
            contests: list[str] | None = None,
-           contest_cellular: str | None = None) -> dict:
+           contest_cellular: str | None = None,
+           tool_queries: list[str] | None = None) -> dict:
     rows = list(csv.DictReader(rows_tsv.open(), delimiter="\t"))
+    # The FASTA each tool was actually handed, where that is not the whole ladder.
+    tool_asked: dict[str, set[str]] = {}
+    for spec in (tool_queries or []):
+        label, _, path = spec.partition("=")
+        tool_asked[label] = set(read_fasta(Path(path)))
     types = panel_types()
     bg = [l.strip() for l in background_members.open() if l.strip()]
     res: dict = {
@@ -367,7 +380,14 @@ def report(out: Path, rows_tsv: Path, identity_hits: Path, hapax: list[str],
                 asked=len(bg), called=len(parsed["calls"] & set(bg)), scored=n_scored)
             entry["_bg_scores"] = parsed.get("score") or {}
         else:
-            entry["ladder"] = ladder_retention(parsed["calls"], rows, types=types)
+            asked = tool_asked.get(label)
+            entry["ladder"] = ladder_retention(
+                parsed["calls"], rows if asked is None
+                else [r for r in rows if r["name"] in asked], types=types)
+            if asked is not None:
+                entry["rungs_not_asked"] = sorted(
+                    {rung_of(r) for r in rows} - {rung_of(r) for r in rows
+                                                  if r["name"] in asked})
             entry["_calls"] = parsed["calls"]
             entry["_scores"] = parsed.get("score") or {}
             entry["scored_on_ladder"] = "all" if scored in (None, "all") else len(scored)
@@ -397,8 +417,10 @@ def report(out: Path, rows_tsv: Path, identity_hits: Path, hapax: list[str],
     }
     for label, entry in res["runs"].items():
         if "_calls" in entry:
+            asked = tool_asked.get(label)
             entry["ladder_length_matched"] = ladder_retention(
-                entry["_calls"], lm, types=types)
+                entry["_calls"], lm if asked is None
+                else [r for r in lm if r["name"] in asked], types=types)
             entry["per_genome_r20"] = per_genome(entry.pop("_calls"), rows, "r20")
         scores = entry.pop("_scores", None)
         bg_scores = entry.pop("_bg_scores", None) or {}
@@ -460,6 +482,11 @@ def main() -> None:
     r.add_argument("--background-members", type=Path, required=True)
     r.add_argument("--hapax", action="append", default=[], metavar="LABEL:BITSCORE=HITS")
     r.add_argument("--tool", action="append", default=[], metavar="LABEL|PARSER:ARM=PATH")
+    r.add_argument("--tool-query", action="append", default=[], metavar="LABEL=FASTA",
+                   help="the FASTA a tool was actually handed. A rung absent from it is "
+                        "reported as not asked rather than as 0%%: VirSorter2 gets a rung "
+                        "subset for cost (declaration amendment 1), and a rung it never "
+                        "saw and a rung it scored nothing on are not the same thing")
     r.add_argument("--coverage-hits", type=Path, default=None)
     r.add_argument("--contest", action="append", default=[],
                    metavar="LABEL=VIRAL_PANEL,VIRAL_BG",
@@ -498,13 +525,10 @@ def main() -> None:
             cov = index_coverage(args.coverage_hits, args.panel_cds_aa)
         res = report(args.out, args.panel_rows, args.panel_identity_hits, args.hapax,
                      args.tool, args.background_members, cov, args.seed, args.genes_tsv,
-                     args.contest, args.contest_cellular)
+                     args.contest, args.contest_cellular, args.tool_query)
         print(json.dumps({k: v for k, v in res.items()
                           if k not in ("provenance", "index_coverage")}, indent=2)[:4000])
 
-
-if __name__ == "__main__":
-    main()
 
 
 #: The score-curve grid, as fractions of each tool's own range. geNomad, Jaeger and
@@ -748,3 +772,7 @@ def contested(viral_hits: Path, cellular_hits: Path, rows: list[dict],
         for k in ("kept", "lost"):
             out["background"].pop(k, None)
     return out
+
+
+if __name__ == "__main__":
+    main()
