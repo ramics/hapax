@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Every table in `results/dna_arm/` , generated from the run's own JSON.
+
+WHY THIS FILE EXISTS. The repo's convention, and the reason for it: a number typed into a
+table is a number without provenance, and this repo has had to withdraw claims whose prose
+drifted from its outputs. So `results/dna_arm/REPORT.md` holds prose and points at
+`TABLES.md`, and `TABLES.md` is only ever written by this script.
+
+THE ONE RULE EVERY TABLE HERE OBEYS. A retention figure is printed beside its shuffled null
+and its background false-call rate at the SAME setting. This arm deliberately runs tools
+past their defaults, and a tool at `--min-score 0` reaches 100% retention by calling
+everything, so a sensitivity column alone is unreadable. Where a setting has no background
+arm the cell says so rather than being left blank.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+
+def pct(v):
+    return "—" if v is None else f"{v:.1f}%"
+
+
+def rate(entry):
+    """A false-call rate with both denominators, or an explicit absence."""
+    if not entry:
+        return "*not run*"
+    s = f"{100 * entry['rate']:.2f}%"
+    if entry["scored"] != "all":
+        s += f" *(scored {entry['scored']})*"
+    return s
+
+
+def ladder_row(name: str, lad: dict, bg, rungs) -> str:
+    cells = []
+    for r in rungs:
+        c = lad.get(r)
+        cells.append("—" if c is None else pct(c["percent"]))
+    sh = lad.get("shuffled")
+    return (f"| {name} | " + " | ".join(cells) + " | "
+            + ("—" if sh is None else pct(sh["percent"])) + " | " + rate(bg) + " |")
+
+
+def split_row(name: str, lad: dict, rung: str, bg) -> str:
+    c = lad.get(rung) or {}
+    sh = lad.get("shuffled") or {}
+    return (f"| {name} | {pct(c.get('percent'))} | {pct(c.get('percent_DNA'))} | "
+            f"{pct(c.get('percent_RNA'))} | {pct(sh.get('percent_DNA'))} | "
+            f"{pct(sh.get('percent_RNA'))} | {rate(bg)} |")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--result", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--order", default="", help="comma-separated run labels, in table order")
+    args = ap.parse_args()
+    res = json.loads(args.result.read_text())
+    runs = res["runs"]
+    order = [o for o in args.order.split(",") if o] or sorted(runs)
+    missing = [o for o in order if o not in runs]
+    if missing:
+        raise SystemExit(f"--order names runs that are not in {args.result}: {missing}. An "
+                         f"absent row and a row of zeros are not the same thing.")
+    rungs = [k for k in ("r00", "r05", "r10", "r20", "r30", "r40") if
+             any(k in r.get("ladder", {}) for r in runs.values())]
+
+    L = []
+    L.append("# `results/dna_arm/` — generated tables\n")
+    L.append(f"Written by `experiments/dna_arm_tables.py` from "
+             f"`{args.result.name}`. Nothing here is typed.\n")
+    L.append(f"Declaration `experiments/dna_arm.json` sha256 "
+             f"`{res['declaration_sha256'][:16]}…`, panel `experiments/dna_panel.json` "
+             f"sha256 `{res['panel_sha256'][:16]}…`.\n")
+
+    p = res["panel"]
+    L.append(f"\n## 1. The panel\n")
+    L.append(f"{p['genomes']} genomes, {p['DNA']} DNA and {p['RNA']} RNA, "
+             f"{p['ladder_rows']} ladder rows including the shuffled null.\n")
+
+    L.append("\n## 2. The rung axis, as realised amino-acid identity\n")
+    L.append("| rung | median aa identity achieved | sequences with any hit to their own "
+             "proteins |\n|---|---:|---:|")
+    for k, v in res["realised_identity"].items():
+        if k == "shuffled":
+            continue
+        L.append(f"| {k} | {pct(v.get('median_aa_identity_percent'))} | "
+                 f"{v['sequences_with_any_hit']} |")
+
+    L.append("\n## 3. Retention down the ladder, with the null and the false-call rate\n")
+    L.append("Every row is one tool at one setting. The last two columns are the same "
+             "setting's shuffled null and its rate on 2,000 real Kraken2-named contigs — "
+             "an upper bound by name, not a false-call rate.\n")
+    L.append("| run | " + " | ".join(rungs) + " | shuffled | background |")
+    L.append("|---|" + "---:|" * (len(rungs) + 2))
+    for o in order:
+        L.append(ladder_row(o, runs[o].get("ladder", {}), runs[o].get("background"), rungs))
+
+    L.append("\n## 4. The split at r20, the declared operating point\n")
+    L.append("The column that matters: `results/bench_matched/` found the aggregate hid a "
+             "one-sided split, and its DNA side was three genomes.\n")
+    L.append("| run | r20 all | r20 DNA | r20 RNA | shuffled DNA | shuffled RNA | "
+             "background |")
+    L.append("|---|---:|---:|---:|---:|---:|---:|")
+    for o in order:
+        L.append(split_row(o, runs[o].get("ladder", {}), "r20", runs[o].get("background")))
+
+    L.append("\n## 5. Which genome each run loses at r20\n")
+    accs = sorted({a for r in runs.values() for a in r.get("per_genome_r20", {})},
+                  key=lambda a: next(r["per_genome_r20"][a]["length_nt"]
+                                     for r in runs.values() if a in r.get("per_genome_r20", {})))
+    if accs:
+        any_run = next(r for r in runs.values() if r.get("per_genome_r20"))
+        L.append("| genome | type | family | nt | "
+                 + " | ".join(o for o in order if runs[o].get("per_genome_r20")) + " |")
+        L.append("|---|---|---|---:|" + "---:|" * sum(
+            1 for o in order if runs[o].get("per_genome_r20")))
+        for a in accs:
+            m = any_run["per_genome_r20"].get(a) or next(
+                r["per_genome_r20"][a] for r in runs.values() if a in r.get("per_genome_r20", {}))
+            cells = [pct((runs[o]["per_genome_r20"].get(a) or {}).get("percent"))
+                     for o in order if runs[o].get("per_genome_r20")]
+            L.append(f"| {m['name'][:34]} | {m['type']} | {m['family'] or '*none declared*'} "
+                     f"| {m['length_nt']:,} | " + " | ".join(cells) + " |")
+
+    if "index_coverage" in res:
+        L.append("\n## 6. What the index holds for each genome\n")
+        L.append("`median_best_other_pident` is the per-genome median, over that genome's "
+                 "proteins, of the best identity to an index protein that is NOT a byte copy "
+                 "of it — the retention a self-removed index could possibly deliver. A "
+                 "per-genome median, not a maximum: a genome's own genes differ by a median "
+                 "17.4 points (SPEC §2.2) and a maximum reads the most conserved gene and "
+                 "calls it the genome's distance.\n")
+        L.append("| genome | type | family | proteins | verbatim in index | with any other "
+                 "relative | median best other % | distinct subjects |")
+        L.append("|---|---|---|---:|---:|---:|---:|---:|")
+        for a, c in sorted(res["index_coverage"].items(),
+                           key=lambda kv: (kv[1]["type"], -(kv[1]["median_best_other_pident"] or 0))):
+            L.append(f"| {c['name'][:34]} | {c['type']} | {c['family'] or '*none*'} | "
+                     f"{c['proteins']} | {c['proteins_in_index_verbatim']} | "
+                     f"{c['proteins_with_any_other_relative']} | "
+                     f"{pct(c['median_best_other_pident'])} | "
+                     f"{c['distinct_index_subjects']} |")
+
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text("\n".join(L) + "\n")
+    print(f"{args.out}: {len(L)} lines, {len(order)} runs")
+
+
+if __name__ == "__main__":
+    main()

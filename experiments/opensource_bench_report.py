@@ -70,7 +70,20 @@ def parse_jaeger(outdir: Path) -> dict:
 
 
 def parse_genomad(outdir: Path) -> dict:
-    agg = [p for p in outdir.rglob("*_aggregated_classification.tsv")]
+    """geNomad's calls, from the virus summary, and its census, from the aggregated table.
+
+    THE `_provirus_` EXCLUSION IS LOAD-BEARING. `find-proviruses` writes a SECOND
+    aggregated table, `*_provirus_aggregated_classification.tsv`, one row per excised
+    provirus region rather than per input sequence - so on any arm where geNomad excises a
+    provirus there are two tables, and this function's "expected one" check fires. That
+    never happened on `results/bench_matched/`'s panel because 9 of its 12 genomes are RNA
+    and the three DNA ones yielded none; it fires immediately on a panel with tailed
+    phage in it. The region table is not a census of what geNomad was ASKED, and counting
+    its rows as `scored` would inflate the denominator with regions instead of sequences,
+    so it is excluded by name and the check is kept rather than loosened.
+    """
+    agg = [p for p in outdir.rglob("*_aggregated_classification.tsv")
+           if "_provirus_" not in p.name]
     summ = [p for p in outdir.rglob("*_virus_summary.tsv")]
     if len(agg) != 1:
         raise ToolOutputMissing(f"expected one aggregated table under {outdir}: {agg}")
