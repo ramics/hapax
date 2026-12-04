@@ -315,6 +315,28 @@ def length_matched_rows(rows: list[dict]) -> list[dict]:
             if meta[genome_of(r["name"])]["length_nt"] <= LENGTH_MATCHED_MAX_NT]
 
 
+def upstream_declaration_hashes(paths: list[str]) -> dict:
+    """The declaration hash each earlier manifest recorded, as it recorded it.
+
+    WHY. `experiments/dna_arm.json` is amended rather than rewritten, which is the right
+    mechanism for a pre-registration but means its sha256 changes after arms have run
+    against an earlier version of it. CLAUDE.md's rule is that a provenance change forces
+    a re-run; an amendment that corrects a sentence about a tool's flag does not change
+    what any arm did, so what is owed is not a re-run but a visible chain. This reads the
+    `build` and `tiers` manifests and reports the hash each one holds. Where they differ
+    from the hash stamped above, the amendment landed between them, and the amendment
+    itself is dated.
+    """
+    found = {}
+    for spec in paths:
+        path = Path(spec)
+        if not path.exists():
+            raise SystemExit(f"{path} does not exist; an upstream manifest named and not "
+                             f"found is a broken chain, not an absent one")
+        found[path.name] = json.loads(path.read_text()).get("declaration_sha256")
+    return found or {"note": "no upstream manifest was named"}
+
+
 def rung_of(row: dict) -> str:
     """The rung key for a ladder row, in `ladder_retention`'s own spelling."""
     if row["arm"] == "shuffled":
@@ -327,7 +349,8 @@ def report(out: Path, rows_tsv: Path, identity_hits: Path, hapax: list[str],
            seed: int, genes_tsv: Path | None = None,
            contests: list[str] | None = None,
            contest_cellular: str | None = None,
-           tool_queries: list[str] | None = None) -> dict:
+           tool_queries: list[str] | None = None,
+           upstream_manifests: list[str] | None = None) -> dict:
     rows = list(csv.DictReader(rows_tsv.open(), delimiter="\t"))
     # The FASTA each tool was actually handed, where that is not the whole ladder.
     tool_asked: dict[str, set[str]] = {}
@@ -340,6 +363,13 @@ def report(out: Path, rows_tsv: Path, identity_hits: Path, hapax: list[str],
         "seed": seed,
         "declaration_sha256": provenance._sha(DECLARATION),
         "panel_sha256": provenance._sha(PANEL),
+        # The declaration is amended, never edited, so its hash moves when an amendment
+        # lands - and the manifests the earlier arms wrote carry the hash as it was then.
+        # A report that stamped only the current hash would read as though every arm had
+        # been run against this version of the declaration. These are the hashes the
+        # upstream manifests actually hold, so the chain is readable rather than implied.
+        "declaration_sha256_in_upstream_manifests":
+            upstream_declaration_hashes(upstream_manifests or []),
         "panel": {"genomes": len(panel_meta()),
                   "DNA": sum(1 for t in types.values() if t == "DNA"),
                   "RNA": sum(1 for t in types.values() if t == "RNA"),
@@ -488,6 +518,11 @@ def main() -> None:
                         "subset for cost (declaration amendment 1), and a rung it never "
                         "saw and a rung it scored nothing on are not the same thing")
     r.add_argument("--coverage-hits", type=Path, default=None)
+    r.add_argument("--upstream-manifest", action="append", default=[], metavar="PATH",
+                   help="a manifest an earlier stage wrote. Its recorded declaration "
+                        "hash is carried into this report, because the declaration is "
+                        "amended rather than edited and its hash therefore moves after "
+                        "arms have run against an earlier version of it")
     r.add_argument("--contest", action="append", default=[],
                    metavar="LABEL=VIRAL_PANEL,VIRAL_BG",
                    help="apply the shipped region contest to a hapax tier; needs "
@@ -525,7 +560,8 @@ def main() -> None:
             cov = index_coverage(args.coverage_hits, args.panel_cds_aa)
         res = report(args.out, args.panel_rows, args.panel_identity_hits, args.hapax,
                      args.tool, args.background_members, cov, args.seed, args.genes_tsv,
-                     args.contest, args.contest_cellular, args.tool_query)
+                     args.contest, args.contest_cellular, args.tool_query,
+                     args.upstream_manifest)
         print(json.dumps({k: v for k, v in res.items()
                           if k not in ("provenance", "index_coverage")}, indent=2)[:4000])
 

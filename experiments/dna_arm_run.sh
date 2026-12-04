@@ -19,7 +19,9 @@
 # THE THING TOOLS.md GETS WRONG AND THIS RUN CORRECTS. It records that geNomad's full
 # 227,897-profile index "does not allocate in 15 GB" and that `--split` does not help
 # because mmseqs does not split a profile TARGET. Both true, and both about mmseqs's own
-# flag. geNomad's `--splits` splits the QUERY into N passes: at `--splits 8` the full set
+# flag. geNomad's `--splits` reaches the same ceiling from somewhere else - its help
+# says only "split the data for the MMseqs2 search" and does not say which side, so
+# neither does this comment: at `--splits 8` the full set
 # holds at ~6 GB resident in this 15 GB container and writes one prefilter_db_tmp per
 # split. So the full-marker arm - the one geNomad reading the published report never had
 # per nucleic-acid type - runs here, and no instance is launched for it.

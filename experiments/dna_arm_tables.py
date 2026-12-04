@@ -88,6 +88,19 @@ def main() -> None:
     L.append(f"Declaration `experiments/dna_arm.json` sha256 "
              f"`{res['declaration_sha256'][:16]}…`, panel `experiments/dna_panel.json` "
              f"sha256 `{res['panel_sha256'][:16]}…`.\n")
+    up = res.get("declaration_sha256_in_upstream_manifests") or {}
+    stale = {k: v for k, v in up.items()
+             if v and v != res["declaration_sha256"]}
+    if stale:
+        # The declaration is amended, never edited, so its hash moves. An earlier stage's
+        # manifest therefore holds the hash as it was when that stage ran, and printing
+        # only the current one would read as though every arm had been run against this
+        # version of the declaration.
+        L.append("The declaration has been amended since the earlier stages ran, so their "
+                 "manifests hold an earlier hash: "
+                 + ", ".join(f"`{k}` `{v[:16]}…`" for k, v in sorted(stale.items()))
+                 + ". The amendments are dated in the declaration; each says what it "
+                   "corrects and what it cost.\n")
 
     p = res["panel"]
     L.append(f"\n## 1. The panel\n")

@@ -52,6 +52,8 @@ python3 -I experiments/dna_arm.py report --out results/dna_arm \
   --tool "virsorter2_default|virsorter2:background=$W/vs2def_background" \
   --tool "virsorter2_sensitive|virsorter2:panel=$W/vs2sens_panel" \
   --tool "virsorter2_sensitive|virsorter2:background=$W/vs2sens_background" \
+  --upstream-manifest "$W/arms/dna_arm_build_s1.json" \
+  --upstream-manifest "$W/idx/dna_arm_tiers_s1.json" \
   --tool-query "virsorter2_default=$W/arms/vs2_subset.fa" \
   --tool-query "virsorter2_sensitive=$W/arms/vs2_subset.fa" \
   --contest "hapax_none=$W/hits_panel_none.tsv,$W/hits_background_none.tsv" \

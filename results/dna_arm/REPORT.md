@@ -28,7 +28,12 @@ three-genome arm.** `results/bench_matched/` reported geNomad keeping 93.3% of t
 genomes at r20 against hapax's 100%, from phiX174, one mastadenovirus and one crAss-like
 phage — 14 of 15 rung sequences, where one genome moves the figure 6.7 points. On 20 DNA
 genomes across 17 families, at r20, hapax reads **100%** with its own genomes removed from
-its index and geNomad reads **74%** with nothing removed.
+its index, against **89% for VirSorter2** and **74% for geNomad at its full marker set**,
+both with nothing removed. VirSorter2, not geNomad, is the DNA comparator — it is 15 points
+the better of the two there, and the first version of this report quoted the weaker one. So
+hapax's DNA lead over the best published DNA tool is **about 11 points**, not 26. Under the
+length-matched control, which §4 explains why this panel needs, the same comparison is 100%
+against 77.1% and 40.0%.
 
 **On RNA, Imo was right that settings were doing work, and the headline is withdrawn.**
 geNomad's published RNA number came from its *reduced* 42,098-profile marker set. On its
@@ -128,6 +133,7 @@ At r20, read with the length-matched control beside the raw split:
 | hapax, `self` | 98.0 | 100 | 96 | 100 | 94.3 |
 | hapax, `id50` | 96.0 | 100 | 92 | 100 | 88.6 |
 | hapax, `id30` | 72.5 | 81 | 64 | **45.7** | **57.1** |
+| VirSorter2, default | 63.5 | 89 | 38 | 77.1 | 31.4 |
 | geNomad, full markers | 79.0 | 74 | 84 | 40.0 | 77.1 |
 
 Down to id50 the length-matched column agrees with the raw one: hapax's DNA retention is
@@ -170,6 +176,20 @@ translating six frames instead, so the first of the three failures cannot reach 
 misses unmutated there. On the full set it is found at r00, so that hole is the reduced set's
 and not the tool's.
 
+**VirSorter2 at its most sensitive settings: the same trade as geNomad's, to the point.**
+`--min-score 0 --min-length 0 --viral-gene-enrich-off` lifts r20 from 63.5% to **96.5%** and
+its shuffled null from **0.0% to 91.0%** in the same move — on dinucleotide-shuffled sequence
+with no information in it, scored by the same five groups. Its r00 does not move at all
+(95.0% either way), so the setting adds nothing a correct call needed; everything it adds is
+on the rungs where the sequence is hard, which is where a null is indistinguishable from a
+find. That is now **three tools out of three** whose documented sensitivity knob trades
+retention against the null roughly one for one: geNomad's `--relaxed` (95.5% retention,
+60.5% null), VirSorter2's three flags (96.5%, 91.0%), and Jaeger's `--rc`/`--pc`, which move
+neither because the prediction is an argmax. The declaration's rule — a setting that lifts
+retention and its null together has bought nothing — disqualifies both of the first two, and
+it was written before either was run. **So VirSorter2's quotable reading is its default**,
+where its null is clean: 63.5% all, 89% DNA, 38% RNA.
+
 **Jaeger: its RNA zero is scope, not threshold.** Prediction P3, confirmed. At r20 Jaeger
 reads 0.0% on RNA at its defaults, at the relaxed window, and at `--rc 0 --pc 0.01`, where
 its two decision thresholds are as low as they go. The panel calls at the relaxed window and
@@ -182,10 +202,19 @@ have a class for, and no flag changes that.
 
 ## 6. The refusals
 
-**`genomad annotate -s 7.5` on the full marker set: refused, with its cause.** mmseqs was
-OOM-killed at **13.6 GB resident** on both arms, including the 1.3 MB background one, so it
-is the target index that does not fit and `--splits` cannot help — splitting the query does
-not shrink the profile index. One knob past where the full set fits at all.
+**`genomad annotate -s 7.5` on the full marker set: NOT refused, and the first reading of
+this was wrong.** mmseqs was OOM-killed at **13.6 GB resident** at `--splits 8`, and on the
+reduced set at `--split 0` it asked for 26.8 GB, and I wrote that down as the target index
+not fitting and `--splits` being unable to help. That was a conclusion from two failures
+with the splitting at its default-ish end rather than from the knob itself. **At `--splits
+48` it completes in 15 GB**, and `-s 7.5` on the reduced set at `--splits 8` likewise. A
+`-s 7.5` widens the candidate set and the cost is per search pass, so splitting the search
+is exactly the right lever; I had it backwards. One caveat on the correction itself:
+geNomad's help says only *"split the data for the MMseqs2 search"* and does not say which
+side it splits, and the first version of this report asserted the query. That was inferred
+from the flag's effect, not read anywhere, so it is not claimed here either — what is
+measured is the memory and the number of passes. The correction is here rather than in a quiet edit
+because the wrong version was reported to Imo first.
 
 **And the failure produced a complete-looking number first, which is the part worth
 recording.** The run did not stop: `find-proviruses` and `marker-classification` each logged
@@ -199,8 +228,8 @@ that cannot exist and a table that is empty must not look the same — catching 
 somebody else's tool, and it is the argument for a parser that raises rather than returning
 an empty frame.
 
-`-s 7.5` is therefore reported against the **reduced** marker set, which fits, so the
-sensitivity knob and the marker set are separated rather than confounded.
+`-s 7.5` is therefore reported against **both** marker sets, so the sensitivity knob and the
+marker set are separated rather than confounded.
 
 **VirSorter2 has no r05, r10, r30 or r40 column on this panel.** Amendment 1 of the
 declaration: its cost scales with sequence at ~273 s per Mbp and the grown ladder is 49 MB,
