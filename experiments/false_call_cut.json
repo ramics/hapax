@@ -1,0 +1,90 @@
+{
+  "status": "a PRE-DECLARED set of arms, their grids, their decision rule and their predictions, written before any of them had been measured",
+  "declared": "2026-12-04",
+  "declared_after": "results/region_contest/ (PR #77) and results/bench_matched/, and before any arm below was run",
+  "declared_before": "the wider comparator existed as an index at all - the UniRef50 download was in flight when this file was written, and nothing in it had been searched",
+
+  "the_question": {
+    "asked_by": "Imo, 2026-12-04: 'can we get the false calls right down without losing sensitivity?'",
+    "where_it_starts": "results/region_contest/ took the protein tier's false-call rate on real Kraken2-named background from 17.53% to 1.56% measured / 1.80% as the cascade ships it, at zero measured sensitivity cost at every ladder rung in both nucleic-acid types. geNomad 1.9 reads 0.16% on the same arm while scoring every contig down to 200 nt. The gap is therefore ~10x and the question is whether it closes.",
+    "what_is_left_to_cut": "110 survivors of 7,046 on background_taxonomic. Their median contig is 634 nt and 84 of 110 are under 1,500 nt. Length-controlled, 57.7% of the 26 above 1,500 nt carry cellular protein OUTSIDE the called region - a host-contig-with-viral-island shape - against 14.3% of the 84 below it. So part of what is left is probably not error at all, and an arm that cuts the rate by removing that part is cutting correct calls."
+  },
+
+  "why_the_obvious_fixes_are_already_dead": {
+    "a_global_threshold": "results/bench_matched/ measured a 6x10 bitscore-by-coverage grid. No point reaches any competitor's rate on this arm, because a distant real virus and a shared protein domain sit at the same identity; r40 retention falls from 91.7% to 28.3% to buy two points. Not re-proposed here.",
+    "tightening_the_region_contest": "results/region_contest/ measured all twelve points of its own grid giving IDENTICAL sensitivity over a 1.02-1.62% specificity span. The 0.54 points available by moving its margin are already measured, already not claimed, and are not what closes a 10x gap."
+  },
+
+  "the_four_arms": {
+    "_the_shape_of_all_four": "The region contest asks whether anything else explains the called region better. Each arm below either widens WHAT may explain it (A, B) or asks for a second kind of evidence (C, D). None of them moves a bitscore or coverage floor, because that axis is measured dead.",
+
+    "A_wider_comparator": {
+      "the_rule": "The region contest, unchanged, with the cellular comparator widened from sprot_nonviral (557,962 curated Swiss-Prot entries) to uniref50_nonviral (UniRef50 with every cluster whose representative taxon lies under Viruses (10239) removed, by NCBI taxonomy lineage).",
+      "why_it_is_the_first_arm": "The contest removed 92.5% of the false calls by finding a better cellular explanation in a 558k-entry curated index. 25.5% of the survivors have NO significant cellular protein anywhere on the contig and 50% have one only inside the called region that loses to the viral hit. Swiss-Prot is reviewed and model-organism-weighted; wastewater is neither. The repo's own measured lesson is that which index you consult beats how fast you consult it by orders of magnitude (CLAUDE.md), and this is the first place that lesson has been applied to the comparator rather than to the subtraction.",
+      "it_is_not_a_threshold": "The production point stays overlap 0.5, margin 0 - the point results/region_contest/ pre-declared and shipped. The twelve-point grid is re-run only to show the new comparator is insensitive to it in the same way, not to choose a better point.",
+      "a_lineage_test_not_a_name_test": "results/region_contest/ records its own known cost: sprot_nonviral removes what Swiss-Prot CALLS viral, so a prophage protein annotated as a bacterial gene stays in and the rule refuses some genuine prophage-borne calls. UniRef50 carries TaxID on every header, so the filter here walks the taxonomy to 10239 instead of matching four words. Entries with no TaxID are counted and reported rather than assumed either way.",
+      "how_it_could_be_wrong": "UniRef50 clusters all of UniProt, so it contains the cellular homologues of viral proteins - polymerases, helicases, proteases, structural folds. A divergent virus whose gene has drifted further from any viral record than from a conserved cellular homologue of the same fold loses its own region and the call is refused. That is precisely the failure this project exists around, and a 60-fold wider comparator has 60 times the chance of it. The ladder, the held-out ladder and the withheld genome are what decide, not the background arms.",
+      "the_direction_of_its_residual_bias": "A UniRef50 cluster whose representative is cellular may still have viral members, so the filter leaves viral content in. That makes the comparator MORE able to reject a genuine virus, i.e. the bias runs against sensitivity, which is the direction that would be hidden by a background arm alone."
+    },
+
+    "B_subject_witness": {
+      "the_rule": "A surviving call is refused where the VIRAL SUBJECT it names is itself better explained as cellular over the region the contig matched: for the best surviving viral HSP against subject S covering S's residues [sstart, send], refuse if the best cellular HSP against S overlapping at least `overlap` of that span scores more than `margin` bits above the contig's own viral bitscore.",
+      "why_this_arm_exists_at_all": "The region contest cannot fire where the contig is too short to carry the discriminating signal, and 84 of the 110 survivors are under 1,500 nt - a median 634 nt, around 200 codons. The same comparison run on the full-length SUBJECT has the length the contig lacks. It asks whether the viral index is supplying evidence of KIND at that position, or a fold that every domain of life carries.",
+      "it_is_the_same_question_one_level_up": "Not a new score. The contest asks 'does something else explain this region of my contig better'; this asks 'does something else explain the region of the reference my contig matched better'. The second has power the first does not, on exactly the contigs where the first is blind.",
+      "how_it_could_be_wrong": "A genuinely viral protein with a deep cellular homologue - an RdRp against a cellular polymerase, a viral protease against a cellular one - is refused although the contig really is viral. results/holdout_cascade/ measured Swiss-Prot independently removing the withheld virus at 36.6% over 456 aa, which is a cellular index recognising a viral RdRp motif: so this arm's failure mode is documented as REAL in this repo before the arm was declared, and the withheld genome is the test that can kill it.",
+      "grid": {"overlap": [0.5], "margin_bits": [0, 25, 50], "production_point": {"overlap": 0.5, "margin_bits": 0}}
+    },
+
+    "C_corroboration": {
+      "the_rule": "A contig is reported as a viral call only where at least `n` non-overlapping regions survive the contest, for contigs with room for `n` genes; shorter contigs are reported unchanged.",
+      "grid": {"n": [2], "min_nt_for_two_genes": [900, 1500], "production_point": null},
+      "the_prediction_that_makes_this_arm_honest": "The ladder CANNOT validate this arm and a zero cost on it is not evidence of safety. Every ladder sequence is a whole published genome of 1,027 to 97,065 nt carrying many genes, so corroboration is nearly free there by construction, while the sequence this tool is pointed at is a 634 nt contig carrying one. An arm that reads 'no sensitivity cost' on the ladder and removes a class of real short-contig discovery has measured the panel, not the rule. Its sensitivity test is therefore the LENGTH-STRATIFIED real arm and the withheld genome, and its ladder column is reported with this sentence beside it.",
+      "no_production_point_is_declared": "deliberately. This arm is expected to cut the background rate and to be unshippable for the reason above; declaring a point for it in advance would be declaring an intention to ship it."
+    },
+
+    "D_dominance": {
+      "the_rule": "A contig is reported as a viral call only where the viral-best fraction of its protein-explained span - the share of aligned contig positions whose best explanation across both indexes is viral - is at least `f`.",
+      "grid": {"f": [0.25, 0.5, 0.75], "production_point": null},
+      "what_it_will_do_and_why_that_is_the_problem": "It will remove the prophage-shaped class: a host contig carrying one viral island has a low viral share by construction. results/region_contest/ measured that class as the MAJORITY of survivors long enough to show it (57.7% above 1,500 nt). A bacterial contig carrying a prophage genuinely contains viral protein, so this arm buys specificity on the background arm by removing calls that are probably correct, and its number must be read as that trade rather than as an error rate falling.",
+      "why_measure_it_anyway": "Because the trade is the result. 'Report only contigs that are mostly viral' is the shape of what geNomad does, and measuring what it costs here is how the 10x gap gets explained rather than closed by accident."
+    }
+  },
+
+  "what_must_be_measured_before_any_arm_is_reportable": [
+    "Both real-background arms - background_taxonomic (7,046 Kraken2-named) and background_rrna (10,906 ribosomal) - over what was ASKED, never over the rows written.",
+    "The divergence ladder at every rung, SPLIT BY NUCLEIC-ACID TYPE, because the whole margin over the published tools is an RNA margin (results/bench_matched/).",
+    "The HELD-OUT-INDEX ladder, because an arm evaluated only where the answer is in the database is evaluated at the wrong distance.",
+    "The withheld genome of results/holdout_cascade/. It is the kill switch: an arm that rejects it is reported as a negative result whatever the background arms say.",
+    "The shuffled arm, which must stay at 0. An arm that raises calls on dinucleotide-shuffled sequence is reading composition.",
+    "A control comparator that CAN fail, per arm: sprot as shipped (3.14% viral by entry) for the Swiss-Prot arms, and UNFILTERED UniRef50 for arm A. If swapping in a knowingly viral-contaminated comparator costs no sensitivity, the arm's own zero cost is a dead code path and not a finding.",
+    "The false-call rate and the survivor shape SPLIT BY CONTIG LENGTH at 1,500 nt, both denominators, because results/region_contest/ measured the uncontrolled survivor-shape figure to be four-fold wrong in the direction that flatters the rule.",
+    "The production assembly, so what the change does to the 1,133 surviving library calls is on the record rather than inferred from the arms."
+  ],
+
+  "the_decision_rule_declared_in_advance": {
+    "an_arm_ships_only_if_all_of": [
+      "it reduces the false-call rate on background_taxonomic at the production point,",
+      "r20 retention is unchanged - not within noise, unchanged, in all four of {in-index, held-out} x {RNA, DNA} - because results/region_contest/ set that bar at zero sequences lost and a successor rule does not get a looser one,",
+      "the withheld genome of results/holdout_cascade/ is still reported with its published numbers,",
+      "the shuffled arm stays at 0,",
+      "and its control comparator demonstrably CAN cost sensitivity."
+    ],
+    "what_happens_otherwise": "It is reported as a negative result, in this report, with its cut and its cost both stated, and it is not shipped. An arm that cuts the rate while costing r20 RNA retention is the trade this project refuses by construction, and naming it as such is the deliverable.",
+    "if_more_than_one_arm_passes": "The shipped rule is their conjunction, measured as a conjunction rather than inferred from the parts, because two rules that each remove a class can overlap entirely.",
+    "no_arm_is_tuned_on_the_ladder_or_the_withheld_genome": "Those are the sensitivity tests. The only axis any arm is permitted to move after these numbers exist is nothing at all: the production points above are fixed here."
+  },
+
+  "the_predictions": {
+    "why_they_are_written_down": "So that being wrong is on the record rather than reinterpreted afterwards. Each one was written before the arm had been run.",
+    "A_wider_comparator": "the largest cut of the four, and the only one that can act on the 28 survivors with no cellular protein anywhere. Guess: 1.56% falls below 1.0%. Expected sensitivity cost: zero on the ladder, non-zero on the UNFILTERED control.",
+    "B_subject_witness": "a smaller cut, concentrated on the short survivors the contest cannot reach. Guess: a third of the survivors under 1,500 nt. Risk of hitting the withheld genome: real, because its own RdRp is recognised by Swiss-Prot.",
+    "C_corroboration": "a large cut on the background arms, zero cost on the ladder, and unshippable anyway for the length reason above.",
+    "D_dominance": "a large cut that mostly removes the prophage-shaped class, i.e. correct calls."
+  },
+
+  "what_no_arm_here_can_establish": [
+    "That a removed call was wrong. The comparator is still an annotation-derived test and a bacterial contig carrying a prophage genuinely contains viral protein. Separating prophage from error needs an index of prophage regions, which does not exist here; the strata are reported apart rather than pooled.",
+    "That Kraken2 placing a contig outside Viruses makes it non-viral. At confidence 0.1 it is conservative on contigs, so this arm bounds the false-call rate from one side only.",
+    "That a surviving call is novel. A call identifies the nearest named relative. SPEC 11.1 and 11.19 stand unchanged: searching removes background, it does not score novelty."
+  ]
+}
