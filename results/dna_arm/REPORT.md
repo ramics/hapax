@@ -112,10 +112,15 @@ published operation, re-run on the wider panel so the columns are comparable.
 All / DNA / RNA. The shuffled null is 0.0% on every row.
 
 **Strip every relative down to 50% identity — past hapax's own operating point — and r20
-retention is still 96%, against geNomad's 79% with its entire training intact.** Strip the
-whole recognisable neighbourhood at 30%, removing 13.6% of the index, and r20 reads 72.5%,
-still above geNomad. So the margin at the operating point is not the index holding the
-answer. r40 is where the tiers bite, and that is the honest place to look for the limit: it
+retention is still 96%, against geNomad's 79% with its entire training intact.** So the
+margin at the operating point is not the index holding the answer.
+
+**At 30% it stops being above geNomad, and an earlier draft of this paragraph said it
+was.** Removing the whole recognisable neighbourhood — 98,396 proteins, 13.6% of the index —
+takes r20 to **72.5% against geNomad's 79.0%**: below, on the aggregate. The split is 81%
+DNA against geNomad's 74% and 64% RNA against its 84%, so hapax is still ahead on the DNA
+side at that tier and behind on RNA by twenty points, and the aggregate follows the RNA.
+That is the correct reading and the one in SPEC §10. r40 is where the tiers bite, and that is the honest place to look for the limit: it
 falls 96.5 → 41.0 → 8.5 as the neighbourhood goes, which is a homology search behaving
 exactly as a homology search must.
 
@@ -165,14 +170,26 @@ At the `id30` tier — 98,396 index proteins gone, the whole recognisable neighb
 **VirSorter2 is ahead of hapax on DNA**, by 8 points raw and by 31 points on the genomes
 under 10 kb. Its null stays at 0.0% there, so this is not a setting artefact; it is what a
 tool that does not consult a sequence database for its decision looks like when the database
-is taken away. hapax's aggregate still reads higher at id30 (72.5% against 63.5%) because
-VirSorter2 gives up most of the RNA panel, so **the aggregate hides the loss and the split
-is where it shows** — which is the same lesson `results/bench_matched/` recorded about its
-own aggregate, arriving this time against us.
+is taken away. hapax's aggregate still reads higher than VirSorter2's at id30 (72.5%
+against 63.5%) because VirSorter2 gives up most of the RNA panel, so **the aggregate hides
+the loss and the split is where it shows** — which is the same lesson
+`results/bench_matched/` recorded about its own aggregate, arriving this time against us.
+And against geNomad at that tier the aggregate runs the other way (72.5% against 79.0%, §3),
+so at id30 hapax is behind one tool overall and behind the other on DNA.
 
-Two things it does not mean. It is not a statement about hapax at its operating point: at
-`self` and `id50`, the tiers that correspond to "this genome is not published" and "nothing
-above 50% identity to it is", hapax reads 100% DNA. And `id30` is an upper bound on the
+**The comparison is asymmetric, and the asymmetry runs against hapax.** hapax's `id30`
+column has 98,396 index proteins removed; VirSorter2's column has nothing removed, and its
+classifiers were trained on public viral sequence that includes these genomes' relatives —
+there is no equivalent removal for a trained model and none is attempted here (§10). So this
+is not "VirSorter2 is better at divergent DNA viruses". It is the narrower and more useful
+statement: **take hapax's database away and VirSorter2 is ahead of it on DNA**, which is
+exactly the question a reader should ask of a tool whose whole method is a database search.
+Reporting it the other way round — as a fair head-to-head — would overstate it, and leaving
+it out would be worse.
+
+Two further things it does not mean. It is not a statement about hapax at its operating
+point: at `self` and `id50`, the tiers that correspond to "this genome is not published" and
+"nothing above 50% identity to it is", hapax reads 100% DNA. And `id30` is an upper bound on the
 removal, because DIAMOND cannot find every relative to remove, so the real `id30` is
 somewhere above this row. But the direction is not in doubt, and it is the honest answer to
 "what would hapax do on a DNA virus with no measurable relative": less well than VirSorter2.
@@ -288,6 +305,24 @@ declaration carries:
 | hapax `self`, after the contest | **2.05%** | 98.0 / 100 / 96 | 96.5 / 99 / 94 | 89.0 / 92 / 86 |
 | hapax `id50`, before the contest | 18.05% | 96.0 / 100 / 92 | 86.0 / 89 / 83 | 32.0 / 36 / 28 |
 | hapax `id50`, after the contest | **2.05%** | 95.0 / 98 / 92 | 85.5 / 88 / 83 | 32.0 / 36 / 28 |
+
+For the competitors on the same 2,000 contigs, with both denominators, because a tool that
+declines a contig and a tool that passes it are not comparable on one rate:
+
+| | called | of what it was asked (2,000) | of what it scored |
+|---|---:|---:|---:|
+| geNomad, full markers, default | 2 | **0.10%** | 0.10% *(scored 2,000)* |
+| VirSorter2, default | 6 | **0.30%** | **4.38%** *(scored 137)* |
+| Jaeger, defaults | 3 | 0.15% | 9.38% *(scored 32)* |
+| hapax `self`, after the contest | 41 | **2.05%** | 2.05% *(scored 2,000)* |
+
+**VirSorter2's 0.30% and its 4.38% are the same six contigs.** It answered 137 of the 2,000
+and declined 1,863, so its as-asked rate is mostly a refusal rate — and `results/bench_matched/`
+reports 4.46% for it on the full arm, which is the scored denominator and reproduces here to
+within a tenth of a point. Read on what each tool actually answered, the contest puts hapax
+below VirSorter2 and Jaeger and still about twenty-fold above geNomad; read on what each was
+asked, hapax is last. Both are true and neither is the number on its own. geNomad's
+roughly ten-fold lead on specificity, which `results/region_contest/` recorded, stands.
 
 The ladder cells here are the contest's **own** population and they differ from §3's: 96.5
 against 97.0 at r30 and 89.0 against 90.0 at r40 on `self`, and **32.0 against 41.0** at r40
