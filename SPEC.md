@@ -791,6 +791,11 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | 4,850 of those 5,804 have a higher-scoring Swiss-Prot hit, so one evidence row per contig deleted the viral evidence before any class could be read off it | `results/viral_calls/` |
 | The viral route's false-call rate on real non-viral sequence from the same water: 0.25% on 10,906 ribosomal contigs, 17.4% on the 7,037 contigs Kraken2 placed outside Viruses | `results/viral_calls/` |
 | At the project's own operating point (r20, ~50% aa identity) the protein tier keeps **100%** of a twelve-genome panel and **93.3%** with those genomes held out of its index, against geNomad 50.0%, VirSorter2 45.0% and Jaeger 16.7% at best; every tool's shuffled rung is 0.0% | `results/bench_matched/` |
+| **On DNA the margin is real and the comparator is VirSorter2, not geNomad.** On 40 genomes across 33 families, at r20 (realised median 49.8% aa identity), hapax keeps **100%** of the 20 DNA genomes with its own removed from its index against VirSorter2's **89%** and geNomad's **77%** at full markers and its highest documented search sensitivity (`annotate -s 7.5`), both with nothing removed — so ~11 points, not the 26 a geNomad-only comparison gives | `results/dna_arm/`, panel declared in `experiments/dna_panel.json` |
+| **The published RNA headline was partly a marker-set artefact and is withdrawn.** geNomad's reduced 42,098-profile set costs **40 points** of r20 RNA retention (44% against 84% on the full 227,897-profile set, 86% at `-s 7.5`); `100 against 36` becomes **96 against 86** | `results/dna_arm/`, correcting `results/bench_matched/` |
+| **The FILTER presets trade the null one-for-one; the SEARCH knob does not.** geNomad `--relaxed` 95.5% retention / 60.5% shuffled null; VirSorter2 at `--min-score 0 --min-length 0 --viral-gene-enrich-off` 96.5% / **91.0%**, r00 unmoved, and **100.00% of the real background it could score**; Jaeger's `--rc`/`--pc` move nothing (argmax). The exception is `genomad annotate -s 7.5`, never moved in this repo before: r30 54.0% → **62.5%** and r40 16.5% → **29.5%** for a null of 0.5% → 1.0%, so it is free and it is geNomad's number from here on. The mechanism is structural: geNomad's decision is marker enrichment over genes and an RNA virus is one polyprotein — 1 gene, 0–3 markers, against DNA's 2–382 genes and 0–102 markers | `results/dna_arm/` (§11.22, §11.24) |
+| **Where hapax loses: DNA with the neighbourhood gone.** At the `id30` tier — every index protein ≥30% identity to the panel removed, 98,396 of them — VirSorter2 beats hapax on DNA, **89% against 81%** and 77.1% against 45.7% length-matched, with its null still 0.0%. hapax's aggregate at that tier hides it against VirSorter2 (72.5% against 63.5%) because VirSorter2 gives up the RNA panel, while **against geNomad the aggregate goes the other way: 72.5% against 79.0%**, hapax ahead on DNA (81 against 74) and twenty points behind on RNA (64 against 84). At the tiers that match the real question — `self` and `id50` — hapax reads 100% DNA | `results/dna_arm/` §4b |
+| A **length confound** runs through any DNA-against-RNA split on this kind of panel: the 20 DNA genomes' median is 41,724 nt against the RNA panel's 7,478 nt, and every tool benefits from length. Under length matching at ≤10 kb geNomad's DNA retention falls 77% → 48.6% at `-s 7.5` (74% → 40% at the default) and hapax's `id30` split **reverses** (81/64 raw → 45.7/57.1), so only the matched column is quotable about type | `results/dna_arm/` |
 | **The margin is an RNA margin.** The panel is 9 RNA genomes to 3 DNA, and at r20 geNomad keeps 93.3% of the DNA and 35.6% of the RNA, VirSorter2 86.7% and 31.1%, Jaeger 66.7% and **0.0%** at either flag setting; hapax keeps 100% of both and 91.1% of the RNA with the genomes held out | `results/bench_matched/`, panel declared in `experiments/panel_genomes.json` |
 | **hapax loses on specificity, worst to geNomad: 17.53% against 0.16%** on the 7,046 Kraken2-named contigs, and no point on a declared 6x10 grid reaches any competitor's rate on that arm, so six of eight matched comparisons are refused | `results/bench_matched/` |
 | Jaeger at its defaults scores **126 of 7,046** contigs on that arm, shortest 2,000 nt, so it answers for 0 of the 6,777 under 1,500 nt and its published 3.48% describes 1.8% of the arm; relaxed it reaches 2,797 and still declines everything under 500 nt. geNomad scores all 7,046 down to 200 nt | `results/bench_matched/` |
@@ -844,7 +849,7 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | The false viral-call rate on real protein-coding background is **0.454%** at the shipped operating point — 110 calls to 32 on 7,046 contigs, **38.6x** below the 17.53% the protein tier shipped before `results/region_contest/` — reached by refusing a call whose *viral subject* has a better cellular explanation over the subject's own matched span, at **zero** measured cost: every ladder rung identical to the contest, all / RNA / DNA, in-index and held-out, withheld genome kept, shuffled null 0 | `results/false_call_cut/` |
 | All 110 of the contest's survivors carry **exactly one** viral region at a median 637 nt, and 24 of them are mobile-element proteins; the class the cut reaches is **host genes deposited in viral records** — ubiquitin, elongation factor 2, a ribosomal protein L19p in an *E. coli* phage | `results/false_call_cut/` |
 | What is left is **not all error**: 9 of the 32 survivors are at ≥97% identity to a named virus, and excluding that stratum the rate is **23/7,046 = 0.33%**, mostly transposases at 25–50% identity | `results/false_call_cut/` |
-| A **60x wider** cellular comparator (UniRef50, 41,045,899 entries, viral clusters removed by taxonomy lineage) reaches **0.596%** — still worse than the 0.454% above — and costs recognition at **every** rung, including 1 of 3 DNA genomes at zero divergence: roughly **10 points of in-index and 21 points of held-out r20 retention per point of false-call rate** (§11.22) | `results/false_call_cut/` |
+| A **60x wider** cellular comparator (UniRef50, 41,045,899 entries, viral clusters removed by taxonomy lineage) reaches **0.596%** — still worse than the 0.454% above — and costs recognition at **every** rung, including 1 of 3 DNA genomes at zero divergence: roughly **10 points of in-index and 21 points of held-out r20 retention per point of false-call rate** (§11.25) | `results/false_call_cut/` |
 
 ---
 
@@ -934,7 +939,40 @@ section exists to prevent.
     it is answerable for 2.4% and fires on 89% of those — two Pfam families on one contig is
     what a genome looks like, which is what `results/divergent_contigs/` found by another route
     (46.3% against a 39.3% control) (`results/unknown_census/`).
-22. **A wider cellular comparator for the region contest.** The obvious lever, measured:
+22. **geNomad's post-classification FILTERS, and `--relaxed`, as the answer to its RNA
+    sensitivity.** Its *search* sensitivity is not dead and is the opposite: `annotate
+    -s 7.5` buys r30 54.0% → 62.5% and r40 16.5% → 29.5% for a shuffled null of 0.5% →
+    1.0%, so it is free, and every geNomad number this repo reports should be taken there.
+    What is dead is the preset.
+
+    Imo's question — "100% vs 36% feels like a huge difference... not settings?" — was half
+    right and the half that is right is item 2 of §10, not this. What the marker set is worth
+    is real and large (the reduced 42,098-profile set costs **40 points** of r20 RNA
+    retention, 44% against 84%, 86% at `-s 7.5`, and the published comparison ran the
+    reduced one). What the
+    *filters* are worth is not: `--relaxed` lifts r20 retention to 95.5% and calls **60.5% of
+    dinucleotide-shuffled sequence** and **47.2% of real background** viral in the same run,
+    and its r40 reads above its r20, which no sensitivity curve does. The declaration said
+    in advance that a setting lifting retention and its null together bought nothing. The
+    mechanism is structural, not a threshold: geNomad's decision is a statistic over genes —
+    marker enrichment, minimum gene count, hallmark counts — and an RNA virus hands it one
+    polyprotein (`results/dna_arm/`).
+    And **VirSorter2's own sensitive flags are the same kind of dead**: `--min-score 0
+    --min-length 0 --viral-gene-enrich-off` reads 96.5% at r20 with a **91.0%** shuffled
+    null, an unmoved r00, and **100.00% of the real background it could score** called
+    viral (`results/dna_arm/`).
+23. **Genome-level agreement as an addition to the best hit.** Requiring two distinct
+    subjects, or 5% of the sequence covered by the union of HSP intervals, in place of or
+    beside the best bitscore: measured at four floors on the grown panel, agreement between
+    two weak hits is dominated by one strong hit at every matched null. This is the
+    gene-order / genome-structure cue the published tools use, asked of this cascade and
+    answered no (`results/dna_arm/`).
+24. **Jaeger's `--rc` and `--pc` as sensitivity knobs.** Moving them to 0 and 0.01 changes
+    nothing, because the prediction is an argmax over classes and `--pc` only gates a call
+    that has already won. Its published settings move the window and nothing else, so
+    Jaeger's RNA reading is a property of its training classes, not of how it was run
+    (`results/dna_arm/`, `TOOLS.md`).
+25. **A wider cellular comparator for the region contest.** The obvious lever, measured:
     UniRef50 with the viral clusters removed by taxonomy lineage is 60x Swiss-Prot's
     non-viral half and reaches 0.596% on the Kraken2 arm against the shipped rule's 1.561%
     — and it is **dominated** by the subject-witness rule, which reaches 0.454% while
@@ -944,7 +982,7 @@ section exists to prevent.
     rate is ~10 points of in-index and ~21 points of held-out r20 retention per point of
     false-call rate. Widening the comparator further buys the same trade harder
     (`results/false_call_cut/`).
-23. **Requiring a second viral gene on the same contig** — corroboration, in any form
+26. **Requiring a second viral gene on the same contig** — corroboration, in any form
     gated on contig length. It cuts the rate to 0.95–1.19% and deletes **99.8% matches to
     named plant viruses**: 5 of the 9 Kraken2-confirmed viral contigs at a 900 nt floor,
     and the `holdout_cascade/` leak contig at both floors. It also costs **30 to 56 points
@@ -952,7 +990,6 @@ section exists to prevent.
     genomes in the panel are small, so "a genome carries many genes" is false of exactly
     the arm the whole margin lives in. A length filter wearing a corroboration argument
     (`results/false_call_cut/`).
-
 
 ---
 
@@ -1092,6 +1129,21 @@ every member of the thirteen groups — 5,042 genes, about 14 hours of ProstT5 a
 12.76 ms per residue, or an hour on one GPU — and report the share of each group that lands
 in its representative's superfamily. A group that scatters was a chain, and the number of
 distinct unknowns in `results/unknown_census/` moves with it.
+
+### 12.11 Two instruments disagree about which hits the cascade may use
+
+`classify_contigs.py`'s rule has **no significance gate**: a contig is called where its best
+viral bitscore reaches `--operating-bitscore`, with `--evalue 10`. `region_contest.read_hsps`
+drops every HSP above E = 1e-5 before the contest runs. On the grown panel at the id50 tier
+that is 881 cascade calls against 861 contest-visible ones, and 41.0% against 32.0% at r40.
+The 20 cascade-only calls are **all** long DNA genomes — 34 kb to 330 kb — at bitscore 51–57
+and E = 1.06e-5 to 4.79e-4, i.e. exactly the alignments a length-dependent E-value penalises
+and a bitscore floor does not, and there is **zero** discrepancy against the full index. Two
+instruments disagreeing about a control is this repo's own stop condition, so it is recorded
+with both counts rather than reconciled by picking one. **The experiment**: decide whether
+`viral_calls.py` reports the gated or the ungated rule, and state it in §13.1 — the choice
+changes a published fraction on long contigs only, which is also why neither number is wrong
+so far (`results/dna_arm/` §7).
 
 ---
 
