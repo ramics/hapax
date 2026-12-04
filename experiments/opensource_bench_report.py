@@ -340,10 +340,13 @@ def main() -> None:
     for spec in args.run:
         label, tool, path = spec.split(":", 2)
         res = _parse(tool, path)
+        searched = covers.get(label, arms)
+        asked = {c for members in searched.values() for c in members}
         report["real"][label] = {"tool": tool, "table": res["table"],
                                  "rows": res["rows"],
-                                 "searched": sorted(covers.get(label, arms)),
-                                 "census": census(res, covers.get(label, arms), lengths)}
+                                 "searched": sorted(searched),
+                                 "census": census(res, searched, lengths),
+                                 "call_ids": sorted(res["calls"] & asked)}
     for spec in args.null:
         label, tool, path = spec.split(":", 2)
         res = _parse(tool, path)
@@ -378,6 +381,14 @@ def main() -> None:
                 "score": {k: res["score"].get(k) for k in sorted(kp)}}
 
     args.out.mkdir(parents=True, exist_ok=True)
+    # The contig names behind each call rate, so the obvious next question - do two tools
+    # call the SAME residue contigs - can be asked of committed files rather than of a
+    # scratch tree that does not outlive the container.
+    calls_dir = args.out / "calls"
+    calls_dir.mkdir(exist_ok=True)
+    for label, block in report["real"].items():
+        ids = block.pop("call_ids")
+        (calls_dir / f"{label}.txt").write_text("".join(f"{c}\n" for c in ids))
     write_tables(args.out / "TABLES.md", report)
     report["provenance"] = provenance.provenance(__file__)
     (args.out / f"calls_s{args.seed}.json").write_text(
