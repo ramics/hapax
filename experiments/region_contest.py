@@ -89,11 +89,18 @@ def read_hsps(path: Path, *, program: str = "diamond_blastx") -> dict:
         if float(row["evalue"]) > SIGNIFICANCE:
             continue
         qs, qe = int(row["qstart"]), int(row["qend"])
+        ss, se = int(row["sstart"]), int(row["send"])
         out[row["qseqid"]].append({
             "subject": row["sseqid"], "pident": float(row["pident"]),
             "aln": int(row["length"]), "evalue": float(row["evalue"]),
             "bits": float(row["bitscore"]),
             "qs": min(qs, qe), "qe": max(qs, qe),
+            # The SUBJECT span of the same HSP, normalised the same way. Carried because
+            # `false_call_cut.py`'s witness arm asks the contest's question one level up -
+            # whether a cellular protein explains the region OF THE REFERENCE that this
+            # contig matched - and on a 634 nt median contig that is where the length to
+            # answer it lives. Nothing in the contest itself reads these two keys.
+            "ss": min(ss, se), "se": max(ss, se),
         })
     return out
 
@@ -141,7 +148,12 @@ def contest(viral: list[dict], cellular: list[dict], *, overlap: float, margin: 
         else:
             strata["cellular_hit_explains_the_region_better"] += 1
     call = max(survivors, key=lambda x: x["bits"]) if survivors else None
-    return {"call": call, "strata": strata}
+    # `survivors` is every region that passed, not just the best one. The per-contig call is
+    # the best of them, as before; the list is returned because an arm asking for a SECOND
+    # surviving region (`false_call_cut.py`'s corroboration arm) must not re-derive the rule
+    # to find them - the repo's own rule that a control or a shared decision is imported and
+    # never re-typed.
+    return {"call": call, "strata": strata, "survivors": survivors}
 
 
 def apply_arm(names, viral, cellular, *, overlap, margin, operating_bitscore) -> dict:
