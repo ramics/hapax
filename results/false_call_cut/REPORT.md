@@ -94,6 +94,13 @@ cellular part.
 * Zero losses on all three positive sets: `kraken2_viral` 9/9, `near_reference_viral` 40/40,
   `near_reference_viral_clean` 38/38 (TABLES.md §3).
 
+**On the production assembly.** 45,180 contigs, 5,795 with a viral HSP at the operating
+point, **1,133** surviving the contest — which is `results/region_contest/`'s own published
+library figure, reproduced here on a fresh container, and the check that the staging behind
+every other number on this page is the right one. Arm B takes those 1,133 to **742**. The
+corresponding wide-comparator pair is 603 → 341, and the two are not comparable to each other:
+a library count against a different comparator is a different denominator.
+
 **Its control can fail.** The contest it sits on top of is controlled by the unfiltered
 comparator, which costs sensitivity where the filtered one does not (§4 and TABLES.md §6).
 That is what makes a zero cost here a property of the comparator rather than a rule that
@@ -245,7 +252,36 @@ hapax keeping 2x as much of the ladder at r20. Both of those remain comparisons 
 whose own flags dominate every difference between the published identifiers
 (`results/opensource_bench/`).
 
-## 9. What none of this establishes
+## 9. What ships in production, and the one step the pipeline still needs
+
+The rule is wired into the production call path, not only measured:
+
+* `experiments/viral_calls.py` applies arm B to the best surviving region of each contig —
+  the same place `results/false_call_cut/` measures it, so the rule in the code and the rate
+  in this report are the same rule. Its point is imported from the declaration rather than
+  retyped, and a test asserts that no literal copy of it exists in that file.
+* `experiments/classify_contigs.py` now records `sstart`/`send` beside `qstart`/`qend`.
+  DIAMOND already had them and the columns were being discarded; the same was true of
+  `qstart`/`qend` before PR #77.
+* The census says which of three things happened, because they are three different facts
+  and an empty count cannot tell them apart: the witness removed a call, the witness kept
+  it, or **no subject-side search was supplied and the witness did not run**.
+
+**The step that is not done.** The witness needs one extra search the cascade does not yet
+run: the implicated viral subjects, pulled out of the index's own FASTA by
+[`experiments/witness_subjects.py`](../../experiments/witness_subjects.py) — 15,119 of them
+for this library, with 0 absent — searched against the cellular comparator. That is a few
+minutes of `blastp` against `sprot_nonviral`'s 284 MB index and is scripted in
+[`experiments/false_call_cut_run.sh`](../../experiments/false_call_cut_run.sh) §3, but it is
+not a stage of the pipeline driver, so a production run does not call it yet. Until it does,
+`subject_witness.applied` reads `false` and the rate stays at 1.56%. Every committed
+production run also predates `sstart`/`send`, so those rows stand with the reason recorded —
+exactly as they do for the contest, whose columns arrived the same way one PR earlier.
+
+**On the production assembly, when it is supplied:** the library's 1,133 surviving calls
+become **742**.
+
+## 10. What none of this establishes
 
 * **It is one library.** Every background rate here is Berlin wastewater SRR23973193 at its
   own operating point. A different library's protein-coding background would give a different

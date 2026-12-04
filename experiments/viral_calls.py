@@ -56,6 +56,58 @@ def _contest_params() -> tuple[float, float]:
     return region_contest.production_point()
 
 
+#: Arm B's point, from `experiments/false_call_cut.json`'s pre-declared production point.
+#: Imported for the same reason as the contest's: a second copy drifts and only one of them
+#: has a report behind it.
+def _witness_params() -> tuple[float, float]:
+    import false_call_cut
+    g = false_call_cut.arm_grid("B_subject_witness")["production_point"]
+    return float(g["overlap"]), float(g["margin_bits"])
+
+
+def _subject_witnessed(call: dict, subject_cellular: dict) -> dict | None:
+    """Does the matched part OF THE SUBJECT have a better cellular explanation?
+
+    WHY THIS IS A DIFFERENT QUESTION FROM THE CONTEST. The contest asks whether anything
+    explains the called region of the CONTIG better. It cannot see that the viral protein
+    the contig matched is itself a cellular protein carrying a viral accession number -
+    ubiquitin, elongation factor 2, a ribosomal protein L19p deposited in an *E. coli*
+    phage. `results/false_call_cut/` censused the contest's 110 survivors on real
+    Kraken2-named background and found that class is most of what is left, which is what
+    this rule reaches: 1.561% -> 0.454%, 110 calls to 32, with every ladder rung identical
+    to the contest in all / RNA / DNA on both the in-index and held-out arms, the withheld
+    genome of `results/holdout_cascade/` kept at its published numbers, the shuffled null
+    at 0 and no loss on any of three positive sets.
+
+    IT COMPARES AGAINST THE CONTIG'S OWN BITSCORE, not against a database property, so it
+    cannot refuse a whole family outright; and it reads the subject's own span, so a viral
+    protein with one cellular domain and one genuinely viral domain is refused only where
+    the contig matched the cellular part.
+
+    Returns the call annotated with what it survived, or None. A call with no recorded
+    subject span cannot be witnessed and STANDS, recorded as such - the same reasoning as
+    the contest's: an evidence table written before `sstart`/`send` existed must not
+    silently become one where nothing is ever removed. `subject_cellular` being empty is a
+    different thing again and is the caller's to report, because a search that never ran
+    and a search that found nothing look identical.
+    """
+    import false_call_cut
+    overlap, margin = _witness_params()
+    ss, se = call.get("sstart"), call.get("send")
+    if ss is None or se is None:
+        return dict(call, subject_witness="no subject span recorded for this row, so the "
+                                          "subject could not be witnessed and the call "
+                                          "stands")
+    shaped = {"subject": call["subject"], "bits": float(call["bitscore"]),
+              "ss": min(int(ss), int(se)), "se": max(int(ss), int(se))}
+    why = false_call_cut.witness_refuses(shaped, subject_cellular, overlap=overlap,
+                                         margin=margin)
+    if why is not None:
+        return None
+    return dict(call, subject_witness="no better cellular explanation of the subject's own "
+                                      "matched span")
+
+
 def _region_contested(call: dict, rivals: list[dict]) -> dict | None:
     """Does a CELLULAR hit explain this call's region better? If so, it is not a viral call.
 
@@ -108,7 +160,8 @@ def _region_contested(call: dict, rivals: list[dict]) -> dict | None:
 
 
 def calls_from_rows(rows, *, operating_bitscore: float,
-                    region_contest: bool = True) -> tuple[list[dict], dict]:
+                    region_contest: bool = True,
+                    subject_cellular: dict | None = None) -> tuple[list[dict], dict]:
     """Every viral call in an evidence table, with the census that makes zero readable.
 
     `rows` are dicts with at least `contig`, `route`, `index`, `bitscore` and `pident`;
@@ -161,6 +214,8 @@ def calls_from_rows(rows, *, operating_bitscore: float,
             "tier": row.get("tier"),
             "qstart": int(row["qstart"]) if row.get("qstart") not in (None, "") else None,
             "qend": int(row["qend"]) if row.get("qend") not in (None, "") else None,
+            "sstart": int(row["sstart"]) if row.get("sstart") not in (None, "") else None,
+            "send": int(row["send"]) if row.get("send") not in (None, "") else None,
         })
 
     # The region contest, before the one-call-per-contig reduction: a call removed here is
@@ -189,6 +244,25 @@ def calls_from_rows(rows, *, operating_bitscore: float,
             by_contig[call["contig"]] = call
     kept = [by_contig[c] for c in sorted(by_contig)]
 
+    # ARM B, on the best surviving region of each contig - which is exactly where
+    # `results/false_call_cut/` measured it, so the rule here and the rate there are the
+    # same rule. A census either way: "the witness did not run" and "the witness removed
+    # nothing" are different facts and an empty count cannot tell them apart.
+    witness_census = collections.Counter()
+    if subject_cellular is None:
+        witness_census["not applied on this run: no subject-side search was supplied"] = \
+            len(kept)
+    else:
+        witnessed = []
+        for call in kept:
+            k = _subject_witnessed(call, subject_cellular)
+            if k is None:
+                witness_census["removed: the subject has a better cellular explanation"] += 1
+            else:
+                witness_census[k["subject_witness"]] += 1
+                witnessed.append(k)
+        kept = witnessed
+
     viral_indexes = sorted(i for i, c in classes.items()
                            if c in reference_classes.VIRAL_CLASSES)
     bands = collections.Counter(c["band"] for c in kept)
@@ -209,6 +283,22 @@ def calls_from_rows(rows, *, operating_bitscore: float,
                           "17.53% -> 1.56% on real Kraken2-named background with every "
                           "ladder rung unchanged; a row with no recorded span cannot be "
                           "contested and stands, which is why that count is reported",
+        },
+        "subject_witness": {
+            "applied": subject_cellular is not None,
+            "params_from": "experiments/false_call_cut.json, arm B production point",
+            "overlap_and_margin": (list(_witness_params())
+                                   if subject_cellular is not None else None),
+            "subjects_with_a_cellular_search": (len(subject_cellular)
+                                                if subject_cellular is not None else 0),
+            "rows": dict(witness_census),
+            "what_it_is": "a surviving viral call is refused where the best cellular HSP "
+                          "over the SUBJECT's own matched span beats the contig's own "
+                          "viral bitscore. results/false_call_cut/ measures this at "
+                          "1.56% -> 0.45% on real Kraken2-named background with every "
+                          "ladder rung identical to the contest; a row with no recorded "
+                          "subject span cannot be witnessed and stands, which is why that "
+                          "count is reported",
         },
         "operating_bitscore": operating_bitscore,
         "contigs_identified": len(identified),
