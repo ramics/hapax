@@ -215,6 +215,12 @@ def test_the_enrichments_are_optional_and_the_measurements_are_not():
                         # without it and says what that costs: the unidentified pile
                         # reported as a count, a depth and a distance to nothing.
                         "family_sort_s{seed}.json", "family_calls_s{seed}.tsv",
+                        # The shuffled arm's own rows, on the same side of the line as
+                        # the stage that writes them. They are the control's table rather
+                        # than a second measurement: without them the placement shares
+                        # still render and what is lost is the ability to recompute the
+                        # per-length-band bars that decide which of those shares count.
+                        "null_calls_s{seed}.tsv",
                         # The structural sort is optional for the same reason and one
                         # more: besides needing a SCOPe token corpus and ProstT5 weights,
                         # it needs the family sort to have RUN, because the population it

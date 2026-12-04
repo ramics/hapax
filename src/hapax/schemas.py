@@ -197,6 +197,12 @@ SCHEMAS: dict[str, dict] = {
     # than validating it: the contract it has to meet is one row per ORF asked, which is
     # a property of how it was built and is asserted in tests/test_family_sort.py.
     "family_calls": {},
+    # The shuffled arm's own rows, same TSV shape and same reason for not being validated
+    # here. It is declared separately rather than reusing `family_calls` because the two
+    # files are different findings: one is the measurement, the other is the control every
+    # per-length-band bar in the summary is read from, and a report that could not tell
+    # them apart could render the control's numbers as the result's.
+    "family_null_calls": {},
     "names": {"type": "object", "required": ["names"],
               # `names` may be empty: a run whose subjects are all unnamed in the source
               # FASTA has nothing to map, and that is a measured absence rather than a

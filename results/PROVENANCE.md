@@ -238,3 +238,53 @@ public-health stages downstream of them. Re-deriving the pile does not re-run th
 production re-run needs the 16 GB Kraken2 database, which is not on the container this was
 measured on. Until that run exists, a reader comparing a tier-2 figure from
 `prod_SRR34217566/` with one from `redefine_pile/` is comparing two different piles.
+
+## 8. Two discarded runs of `family_sort.py` for `results/family_floor/`
+
+Neither is committed and neither contributed a number; this entry exists because the
+reason the first was discarded is now a guard in the stage and the reason the second was
+discarded is now a test.
+
+**Run 1, discarded for unresolved reference provenance.** A background fetch of the Pfam
+atlas from the InterPro API was believed killed and was not. It completed mid-run at
+17:21 UTC on 2026-12-03 and overwrote `data/db/pfam/Pfam-A.hmm`, replacing the bulk
+release file (`sha256_16 4f86f23f7d673cf6`, first model `023R_N`) with an API-assembled
+atlas (`8918fdb274e52f5d`, first model `7tm_1`) — the same 53,275 families, the same byte
+count, a different order. The stage opens the atlas afresh per arm per operating point,
+six opens in a run, so the real arm and the shuffled arm it is calibrated against read
+different files, and the manifest, which hashed the atlas at the end, stamped the final
+file's identity onto all six. Fixed in the stage: both references are hashed at the start
+AND at the end and a run whose reference moved **raises before writing any manifest**
+(`tests/test_family_bands.py`). The references are now read-only copies under
+`data/db/pfam_pinned/` and `data/db/prot/`, and the committed run's atlas is
+byte-identical to `results/family_sort/`'s.
+
+**Run 2, discarded for a defect in its own control.** The per-band bits-per-position bar
+was read as a band-wide maximum. It is a ratio, so the maximum was set by the shortest
+model the null happened to hit — one 13-position repeat (`CXCXC`, PF03128) at 1.2737 bits
+per position — and it withdrew 1,557 of the 101–150 aa band's 1,758 real calls against
+models of median length 127. The numbers were in hand and were not published. The channel
+now judges a call only against null placements on models within 2× its own and declines
+where there are none, both readings are reported, and the committed run is the third.
+
+## 9. Two discarded runs of `unknown_census.py` for `results/unknown_census/`
+
+Neither is committed and neither contributed a number. Both are recorded because what they
+cost is now a test and a rule rather than a memory.
+
+**Run 1, discarded for a defect in its own test, not in its control.** The join arm split
+each query at its midpoint and asked for a parent per half. A join's junction sits wherever
+its two parents' lengths put it, so one "half" of a constructed join contained sequence from
+both parents and the arm measured **36% sensitivity on 500 joins it should have caught every
+one of**. The breakpoint is a parameter of a split test and is now fitted over every
+position, which took the same arm to 95.4% with its false-flag arm unchanged. What makes
+this an entry rather than a commit message: the number that exposed it was the
+**constructed-positive** arm, and a version of this test shipped without one would have
+read 0.01% on the pile and been believed.
+
+**Run 2, discarded for unresolved provenance.** The first complete run was made against a
+dirty tree and its manifest carried `9a7cb611...-dirty`, which names HEAD and not the code
+that ran (CLAUDE.md). The scripts were committed and the whole run was repeated from
+`2a3d4b7` with every output deleted first; every number is identical across the two, which
+is the cheap reproduction the provenance rule exists to produce. The run is 188 seconds, so
+there was no reason to argue about it.
