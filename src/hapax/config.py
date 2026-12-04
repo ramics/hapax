@@ -73,8 +73,23 @@ SCHEMA = {
                   # as not run with the reason, and the viral-role share then ships with
                   # its direction (up) and no control.
                   "nonviral_control",
+                  # The structural sort's two. `scop_tokens` is a SCOPe ASTRAL-40 3Di
+                  # token corpus, which is the profile library's source: the library side
+                  # runs on token strings rather than on coordinates, which is what lets
+                  # it be built on a machine that holds no structures. `prostt5` is the
+                  # weights directory that writes 3Di from sequence, which is what lets
+                  # the QUERY side need none either. Neither has a default: a token
+                  # corpus from a different SCOPe release and a different ProstT5 build
+                  # are both answers to "which library did this run consult", and that
+                  # question has to be answerable from the config.
+                  # `scop_sccs` is the classification the corpus does not carry: the
+                  # token file is keyed by domain id, and no grouping can be derived from
+                  # an id. Two keys because they are two files that can disagree, and a
+                  # corpus and a classification from different SCOPe releases would build
+                  # a library of the wrong families in silence.
+                  "scop_tokens", "scop_sccs", "prostt5",
                   "spike_genomes"},
-    "tools": {"diamond", "classify", "minimap2", "megahit"},
+    "tools": {"diamond", "classify", "minimap2", "megahit", "foldseek"},
 }
 
 

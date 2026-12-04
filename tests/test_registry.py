@@ -214,7 +214,13 @@ def test_the_enrichments_are_optional_and_the_measurements_are_not():
                         # prevent in the other direction. The remainder panel renders
                         # without it and says what that costs: the unidentified pile
                         # reported as a count, a depth and a distance to nothing.
-                        "family_sort_s{seed}.json", "family_calls_s{seed}.tsv"
+                        "family_sort_s{seed}.json", "family_calls_s{seed}.tsv",
+                        # The structural sort is optional for the same reason and one
+                        # more: besides needing a SCOPe token corpus and ProstT5 weights,
+                        # it needs the family sort to have RUN, because the population it
+                        # is for is that stage's residue. A stage that depends on an
+                        # optional stage cannot be required.
+                        "structure_sort_s{seed}.json", "structure_calls_s{seed}.tsv",
                         }, sorted(optional)
     required_sections = {out.filename for s in R.stages.values() for out in s.outputs
                          if out.section and not out.optional}

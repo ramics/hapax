@@ -801,6 +801,14 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | Family placement ordered against measured divergence is a calibration of **database proximity**: full atlas 0.957 / 0.830 / 0.709 / 0.437 / 0.206 at 100 / 88.8 / 78.3 / 59.6 / 44.2% realised protein identity, adjacent rungs non-overlapping | `results/divergence_calibration/` |
 | With the query's own 182 families held out at scoring time, placement collapses to 0.181 / 0.169 / 0.084 / 0.038 and **5% does not separate from 10%**; `family_bits_per_pos` is flat within spread from 10% on and **rises** above the full-atlas figure at 20-30% by survivorship | `results/divergence_calibration/` |
 | Mutation fragments ORFs, so the placement-share denominator rises to **1.94x and 1.97x** the reference ORF count at 5% and 10% before falling to 1.14x: a share quoted against a divergence needs its arm's ORF-survival ratio | `results/divergence_calibration/` |
+| A calibrated 3Di structure-token profile reads **0.374** of held-out superfamily members below 10% identity at a matched 1e-3 false-positive rate, against **0.082** for a properly served amino-acid profile and 0.293 for the same tokens through HMMER's amino-acid calibration — and **loses above 20% identity** (0.404 against 0.665) | `ramics/cognate` PR 12, `notes/deep_families.md` §9-§10; 1,803 SCOPe ASTRAL-40 superfamily-holdout splits |
+| The calibration is the prior, not the aligner: of the 0.409 gained below 15%, the mat3di emission prior is 0.211, the 3Di-aware training alignment 0.007 and not significant, and a 3Di null with an amino-acid prior is **worse** than the fully amino-acid arm | `ramics/cognate` PR 12, `notes/deep_families.md` §10c |
+| Foldseek's own aligner beats every profile in every identity band (0.645 below 10%) and needs coordinates a contig does not have, which is the only reason the token route exists | `ramics/cognate` PR 12, `notes/deep_families.md` §9 |
+| **65 of the 322 residue genes, 20.19%, place in a SCOPe superfamily** across 32 superfamilies and all six classes, with **0 of 176** length- and composition-matched null ORFs at the same imported threshold (loudest 64.39 bits against 94.85, a 1.47x margin, a third of the headroom a token-space null implied) | `results/structure_sort/` |
+| An imported operating point is an assumption about a population and one of these failed it: at the threshold cognate fitted for the *amino-acid* arm, 28.1% of shuffled ORFs placed, so that arm's 180 placements were not placements | `ramics/cognate` PR 12, `runs/deep_families/hapax_structure_nofilt_s1/` |
+| A fixed bit threshold is a length filter — 1.4% placed at <=150 aa against 40.0% above 400 — and the per-contig matched null is what says that is sensitivity and not false positives | `results/structure_sort/` |
+| ProstT5 writes the query tokens from sequence and agrees with observed 3Di at **0.47** per residue on viral chains against 0.64 on bacterial ones, release date measured to be worth nothing; so the caveat on every structural call here is "viral", not "memorised" | `ramics/cognate` PR 12, `runs/deep_families/prostt5_holdout_s1/` |
+| Of 45,180 contigs, 33,689 are identified and 11,491 are not; of those, **11,015 are under the family sort's 1,000 nt floor and were never asked**, 187 of the 400 asked already had a gene placed, 213 had nothing, the structural profile clears **58** of those, and **155 contigs were asked and nothing resembles them** | `results/structure_sort/`, over `results/redefine_pile/` and `results/family_sort/` |
 
 ---
 
@@ -955,6 +963,27 @@ the 94.2nd percentile of real identified background — a few hundred contigs pe
 correct nulls on two libraries read 0 of 22,110 and 0 of 11,361, which **bounds chance at ~1
 in 11,000–22,000 rather than establishing zero**. **Untested, not killed, and nothing rests on
 it.** As a *second axis* it is dead (§11.15).
+
+### 12.8 The 1,000 nt floor is now the binding constraint, not sensitivity
+
+`results/structure_sort/` leaves 155 asked contigs that nothing resembles and **11,015 that
+were never asked**, because the family sort only looks at contigs of at least 1,000 nt. That
+floor is a property of that stage, not of recognition: 96% of the unidentified pile has never
+been put in front of either instrument. **The experiment**: re-run `family_sort.py` and
+`structure_sort.py` with the floor at 300 nt — one ORF of 60 residues plus a stop needs 183 —
+and read the placement share and the per-contig shuffled null in each length band. The null is
+the whole question, because a short contig gives one short ORF and a bit threshold is a length
+filter in that direction; a band whose null fires is a band the floor was right to exclude.
+Cost is linear in genes asked, so roughly 25x the 766 s of search this stage took.
+
+### 12.9 The structural stage has no panel on the web view
+
+`structure_sort` declares its outputs with no `section`, so `REPORT_INPUTS` carries no entry
+for it and the page does not show it. Wiring one is not rendering: every plain-English claim
+on that page goes through `experiments/virus_vocabulary.json` with its basis, and a
+superfamily placement needs vocabulary entries of its own — including what a SCOPe
+superfamily name is allowed to be said to mean, which is less than it reads like. Until then
+the stage's result is `results/structure_sort/REPORT.md` and its run manifest.
 
 ---
 
