@@ -1,0 +1,275 @@
+{
+  "provenance": {
+    "code_sha256": "4f8d4c7cf20bb7fd",
+    "git_sha": "7305ab9881d2a2f70ad5bf7a94dbda58b2f87519",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/provenance.py": "392798d6f6b2b2f4"
+    },
+    "script_sha256": "82462217f4ad4e33",
+    "tree_dirty": false
+  },
+  "rows": [
+    {
+      "arm": "jaeger_all_default",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 19,
+      "source": "/home/user/bench/jaeger_all_default/default/12042026_122648_all_jaeger.log",
+      "status": "ok",
+      "tool": "jaeger"
+    },
+    {
+      "arm": "jaeger_all_f500",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 137,
+      "source": "/home/user/bench/jaeger_all_f500/default/12042026_122729_all_jaeger.log",
+      "status": "ok",
+      "tool": "jaeger"
+    },
+    {
+      "arm": "jaeger_all_ml500",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 20,
+      "source": "/home/user/bench/jaeger_all_ml500/default/12042026_123210_all_jaeger.log",
+      "status": "ok",
+      "tool": "jaeger"
+    },
+    {
+      "arm": "jaeger_holdout",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 6,
+      "source": "/home/user/bench/jaeger_holdout/default/12042026_122641_holdout_contigs_jaeger.log",
+      "status": "ok",
+      "tool": "jaeger"
+    },
+    {
+      "arm": "jaeger_panel",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 54,
+      "source": "/home/user/bench/jaeger_panel/default/12042026_122547_panel_ladder_jaeger.log",
+      "status": "ok",
+      "tool": "jaeger"
+    },
+    {
+      "arm": "jaeger_shuf_default",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 20,
+      "source": "/home/user/bench/jaeger_shuf_default/default/12042026_122708_shuffled_jaeger.log",
+      "status": "ok",
+      "tool": "jaeger"
+    },
+    {
+      "arm": "jaeger_shuf_f500",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 144,
+      "source": "/home/user/bench/jaeger_shuf_f500/default/12042026_122945_shuffled_jaeger.log",
+      "status": "ok",
+      "tool": "jaeger"
+    },
+    {
+      "arm": "jaeger_shuf_ml500",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 20,
+      "source": "/home/user/bench/jaeger_shuf_ml500/default/12042026_123230_shuffled_jaeger.log",
+      "status": "ok",
+      "tool": "jaeger"
+    },
+    {
+      "arm": "gn_panel_mini",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 125,
+      "source": "/home/user/bench/genomad_mini.log",
+      "status": "ok",
+      "tool": "genomad_reduced"
+    },
+    {
+      "arm": "gn_holdout_mini",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 47,
+      "source": "/home/user/bench/genomad_mini.log",
+      "status": "ok",
+      "tool": "genomad_reduced"
+    },
+    {
+      "arm": "gn_all_mini",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 1049,
+      "source": "/home/user/bench/genomad_mini.log",
+      "status": "ok",
+      "tool": "genomad_reduced"
+    },
+    {
+      "arm": "gn_shuf_mini",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 1930,
+      "source": "/home/user/bench/genomad_mini.log",
+      "status": "ok",
+      "tool": "genomad_reduced"
+    },
+    {
+      "arm": "vs2_holdout",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 268,
+      "source": "/home/user/bench/vs2_runs.log",
+      "status": "ok",
+      "tool": "virsorter2"
+    },
+    {
+      "arm": "vs2_panel",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "stopped by the operator after 1,043 s to free CPU for the two length-regime arms; not a tool failure",
+      "seconds": 1043,
+      "source": "/home/user/bench/vs2_runs.log",
+      "status": "FAILED",
+      "tool": "virsorter2"
+    },
+    {
+      "arm": "vs2_ge1500",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 1147,
+      "source": "/home/user/bench/vs2_runs.log",
+      "status": "ok",
+      "tool": "virsorter2"
+    },
+    {
+      "arm": "vs2_ge1500_shuf",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 302,
+      "source": "/home/user/bench/vs2_runs.log",
+      "status": "ok",
+      "tool": "virsorter2"
+    },
+    {
+      "arm": "vs2_short1500",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 317,
+      "source": "/home/user/bench/vs2_runs.log",
+      "status": "ok",
+      "tool": "virsorter2"
+    },
+    {
+      "arm": "vs2_short1500_shuf",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 225,
+      "source": "/home/user/bench/vs2_runs.log",
+      "status": "ok",
+      "tool": "virsorter2"
+    },
+    {
+      "arm": "vs2_ge1500_defaultgroups",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 625,
+      "source": "/home/user/bench/vs2_runs.log",
+      "status": "ok",
+      "tool": "virsorter2"
+    },
+    {
+      "arm": "gn_full_panel",
+      "machine": "r6i.2xlarge, 8 vCPU / 64 GB",
+      "note": "",
+      "seconds": 194,
+      "source": "/home/user/bench/ec2/timings.jsonl",
+      "status": "ok",
+      "tool": "genomad_full"
+    },
+    {
+      "arm": "gn_full_holdout",
+      "machine": "r6i.2xlarge, 8 vCPU / 64 GB",
+      "note": "",
+      "seconds": 170,
+      "source": "/home/user/bench/ec2/timings.jsonl",
+      "status": "ok",
+      "tool": "genomad_full"
+    },
+    {
+      "arm": "gn_full_all",
+      "machine": "r6i.2xlarge, 8 vCPU / 64 GB",
+      "note": "",
+      "seconds": 864,
+      "source": "/home/user/bench/ec2/timings.jsonl",
+      "status": "ok",
+      "tool": "genomad_full"
+    },
+    {
+      "arm": "gn_full_shuf",
+      "machine": "r6i.2xlarge, 8 vCPU / 64 GB",
+      "note": "",
+      "seconds": 817,
+      "source": "/home/user/bench/ec2/timings.jsonl",
+      "status": "ok",
+      "tool": "genomad_full"
+    },
+    {
+      "arm": "pt_all",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 265,
+      "source": "/home/user/bench/protein_tier/protein_tier_s1.json",
+      "status": "ok",
+      "tool": "protein_tier"
+    },
+    {
+      "arm": "pt_holdout",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 141,
+      "source": "/home/user/bench/protein_tier/protein_tier_s1.json",
+      "status": "ok",
+      "tool": "protein_tier"
+    },
+    {
+      "arm": "pt_panel",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 173,
+      "source": "/home/user/bench/protein_tier/protein_tier_s1.json",
+      "status": "ok",
+      "tool": "protein_tier"
+    },
+    {
+      "arm": "pt_shuffled",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 229,
+      "source": "/home/user/bench/protein_tier/protein_tier_s1.json",
+      "status": "ok",
+      "tool": "protein_tier"
+    },
+    {
+      "arm": "pt_heldout_holdout",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 152,
+      "source": "/home/user/bench/protein_tier_heldout/protein_tier_s1.json",
+      "status": "ok",
+      "tool": "protein_tier_heldout_index"
+    },
+    {
+      "arm": "pt_heldout_panel",
+      "machine": "4 vCPU / 15 GB container",
+      "note": "",
+      "seconds": 192,
+      "source": "/home/user/bench/protein_tier_heldout/protein_tier_s1.json",
+      "status": "ok",
+      "tool": "protein_tier_heldout_index"
+    }
+  ]
+}

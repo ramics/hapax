@@ -1,0 +1,30 @@
+tool	arm	seconds	status	machine	note	source
+jaeger	jaeger_all_default	19	ok	4 vCPU / 15 GB container		/home/user/bench/jaeger_all_default/default/12042026_122648_all_jaeger.log
+jaeger	jaeger_all_f500	137	ok	4 vCPU / 15 GB container		/home/user/bench/jaeger_all_f500/default/12042026_122729_all_jaeger.log
+jaeger	jaeger_all_ml500	20	ok	4 vCPU / 15 GB container		/home/user/bench/jaeger_all_ml500/default/12042026_123210_all_jaeger.log
+jaeger	jaeger_holdout	6	ok	4 vCPU / 15 GB container		/home/user/bench/jaeger_holdout/default/12042026_122641_holdout_contigs_jaeger.log
+jaeger	jaeger_panel	54	ok	4 vCPU / 15 GB container		/home/user/bench/jaeger_panel/default/12042026_122547_panel_ladder_jaeger.log
+jaeger	jaeger_shuf_default	20	ok	4 vCPU / 15 GB container		/home/user/bench/jaeger_shuf_default/default/12042026_122708_shuffled_jaeger.log
+jaeger	jaeger_shuf_f500	144	ok	4 vCPU / 15 GB container		/home/user/bench/jaeger_shuf_f500/default/12042026_122945_shuffled_jaeger.log
+jaeger	jaeger_shuf_ml500	20	ok	4 vCPU / 15 GB container		/home/user/bench/jaeger_shuf_ml500/default/12042026_123230_shuffled_jaeger.log
+genomad_reduced	gn_panel_mini	125	ok	4 vCPU / 15 GB container		/home/user/bench/genomad_mini.log
+genomad_reduced	gn_holdout_mini	47	ok	4 vCPU / 15 GB container		/home/user/bench/genomad_mini.log
+genomad_reduced	gn_all_mini	1049	ok	4 vCPU / 15 GB container		/home/user/bench/genomad_mini.log
+genomad_reduced	gn_shuf_mini	1930	ok	4 vCPU / 15 GB container		/home/user/bench/genomad_mini.log
+virsorter2	vs2_holdout	268	ok	4 vCPU / 15 GB container		/home/user/bench/vs2_runs.log
+virsorter2	vs2_panel	1043	FAILED	4 vCPU / 15 GB container	stopped by the operator after 1,043 s to free CPU for the two length-regime arms; not a tool failure	/home/user/bench/vs2_runs.log
+virsorter2	vs2_ge1500	1147	ok	4 vCPU / 15 GB container		/home/user/bench/vs2_runs.log
+virsorter2	vs2_ge1500_shuf	302	ok	4 vCPU / 15 GB container		/home/user/bench/vs2_runs.log
+virsorter2	vs2_short1500	317	ok	4 vCPU / 15 GB container		/home/user/bench/vs2_runs.log
+virsorter2	vs2_short1500_shuf	225	ok	4 vCPU / 15 GB container		/home/user/bench/vs2_runs.log
+virsorter2	vs2_ge1500_defaultgroups	625	ok	4 vCPU / 15 GB container		/home/user/bench/vs2_runs.log
+genomad_full	gn_full_panel	194	ok	r6i.2xlarge, 8 vCPU / 64 GB		/home/user/bench/ec2/timings.jsonl
+genomad_full	gn_full_holdout	170	ok	r6i.2xlarge, 8 vCPU / 64 GB		/home/user/bench/ec2/timings.jsonl
+genomad_full	gn_full_all	864	ok	r6i.2xlarge, 8 vCPU / 64 GB		/home/user/bench/ec2/timings.jsonl
+genomad_full	gn_full_shuf	817	ok	r6i.2xlarge, 8 vCPU / 64 GB		/home/user/bench/ec2/timings.jsonl
+protein_tier	pt_all	265	ok	4 vCPU / 15 GB container		/home/user/bench/protein_tier/protein_tier_s1.json
+protein_tier	pt_holdout	141	ok	4 vCPU / 15 GB container		/home/user/bench/protein_tier/protein_tier_s1.json
+protein_tier	pt_panel	173	ok	4 vCPU / 15 GB container		/home/user/bench/protein_tier/protein_tier_s1.json
+protein_tier	pt_shuffled	229	ok	4 vCPU / 15 GB container		/home/user/bench/protein_tier/protein_tier_s1.json
+protein_tier_heldout_index	pt_heldout_holdout	152	ok	4 vCPU / 15 GB container		/home/user/bench/protein_tier_heldout/protein_tier_s1.json
+protein_tier_heldout_index	pt_heldout_panel	192	ok	4 vCPU / 15 GB container		/home/user/bench/protein_tier_heldout/protein_tier_s1.json

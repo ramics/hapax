@@ -1,0 +1,107 @@
+{
+  "arms": {
+    "arms": {
+      "all": 45180,
+      "ge1500": 1416,
+      "identified": 20738,
+      "newly_identified": 12951,
+      "pile_committed": 24442,
+      "pile_redefined": 11491,
+      "short1500": 1500
+    },
+    "bands": {
+      "all": {
+        "0-500": 27296,
+        "1000-1500": 2568,
+        "1500-2000": 758,
+        "2000+": 658,
+        "500-1000": 13900
+      },
+      "ge1500": {
+        "1500-2000": 758,
+        "2000+": 658
+      },
+      "identified": {
+        "0-500": 10936,
+        "1000-1500": 1491,
+        "1500-2000": 484,
+        "2000+": 412,
+        "500-1000": 7415
+      },
+      "newly_identified": {
+        "0-500": 7899,
+        "1000-1500": 743,
+        "1500-2000": 187,
+        "2000+": 191,
+        "500-1000": 3931
+      },
+      "pile_committed": {
+        "0-500": 16360,
+        "1000-1500": 1077,
+        "1500-2000": 274,
+        "2000+": 246,
+        "500-1000": 6485
+      },
+      "pile_redefined": {
+        "0-500": 8461,
+        "1000-1500": 334,
+        "1500-2000": 87,
+        "2000+": 55,
+        "500-1000": 2554
+      },
+      "short1500": {
+        "0-500": 949,
+        "1000-1500": 85,
+        "500-1000": 466
+      }
+    },
+    "shuffled": 45180,
+    "total_nt": 25843777
+  },
+  "panel": {
+    "accessions": [
+      "NC_001417.2",
+      "NC_001422.1",
+      "NC_001434.1",
+      "NC_001454.1",
+      "NC_001612.1",
+      "NC_001943.1",
+      "NC_002016.1",
+      "NC_003630.1",
+      "NC_011500.2",
+      "NC_024711.1",
+      "NC_039477.1",
+      "NC_045512.2"
+    ],
+    "genomes": 12,
+    "rates": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "seeds": 5,
+    "sequences": 372
+  },
+  "provenance": {
+    "code_sha256": "1c59920edc55d127",
+    "git_sha": "c61b844dc95705833e2fa6ac0a94d3e609ab24d1-dirty",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/berlin_io.py": "2357f8fa390b9b2a",
+      "experiments/codon_assembler/experiments/common.py": "4fe666dfe8bc5766",
+      "experiments/library_facts.py": "057c46d53c7a3abd",
+      "experiments/loud.py": "f4092b57016034c2",
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/residue_report.py": "2000082e2ec24120",
+      "experiments/shuffle_control.py": "1185d0c48296a803",
+      "experiments/spike_holdout.py": "edb9fe7af6a5d06c",
+      "experiments/subtract_known.py": "8fe97eb5c6c50170"
+    },
+    "script_sha256": "a2f5b3a32c30104a",
+    "tree_dirty": true
+  },
+  "seed": 1
+}

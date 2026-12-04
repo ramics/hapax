@@ -1,0 +1,18 @@
+{
+  "instance_id": "i-07770dd5a55695b82",
+  "commit": "19fdee4bf0286b667fb0b17c29bf0be08dc24408",
+  "shipped_dirty": false,
+  "wider_tree_dirty": false,
+  "instance_type": "r6i.2xlarge",
+  "arms_set": "a1",
+  "seed": 1,
+  "threads": 8,
+  "volume_gb": 60,
+  "spot": false,
+  "hard_stop_minutes": 180,
+  "projected_worst_case_usd": 1.52,
+  "genomad_version": "1.9.0",
+  "launched": "2026-12-04T11:37:03Z",
+  "results_prefix": "s3://amazebio-corpora-897641797669/corpora/results/hapax-bigindex/opensource_bench/a1/s1/",
+  "run_script": "s3://amazebio-corpora-897641797669/corpora/results/hapax-bigindex/code/osbench-run-19fdee4bf028-29989035501f.sh"
+}
