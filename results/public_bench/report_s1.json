@@ -418,7 +418,7 @@
   "leak_refusals_overridden": [],
   "provenance": {
     "code_sha256": "ceb9ebcca32c9534",
-    "git_sha": "934d78ac92572f99d1465502b56322ac406076d0",
+    "git_sha": "0489ec1c54e9a6cbbc6501896efe10f91638f292",
     "git_sha_source": "repo",
     "modules_sha256": {
       "experiments/provenance.py": "392798d6f6b2b2f4",
@@ -477,6 +477,128 @@
       "why_whole_and_not_per_band": "a bin is a property of the genome; binning each fragment lets a tool's length sensitivity move queries between bins"
     },
     "per_bin": {
+      "genomad@r222/timesplit_b1500": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 8,
+            "of": 35,
+            "rate": "22.9%"
+          },
+          "35-47.8%": {
+            "called": 44,
+            "of": 129,
+            "rate": "34.1%"
+          },
+          "47.8-70%": {
+            "called": 116,
+            "of": 310,
+            "rate": "37.4%"
+          },
+          "70-95%": {
+            "called": 67,
+            "of": 194,
+            "rate": "34.5%"
+          },
+          "95-100%": {
+            "called": 69,
+            "of": 246,
+            "rate": "28.0%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 144,
+            "of": 492,
+            "rate": "29.3%"
+          },
+          "RNA": {
+            "called": 145,
+            "of": 369,
+            "rate": "39.3%"
+          },
+          "RT": {
+            "called": 0,
+            "of": 4,
+            "rate": "0.0%"
+          },
+          "unlabelled": {
+            "called": 15,
+            "of": 69,
+            "rate": "21.7%"
+          }
+        }
+      },
+      "genomad@r222/timesplit_b3000": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 24,
+            "of": 35,
+            "rate": "68.6%"
+          },
+          "35-47.8%": {
+            "called": 89,
+            "of": 129,
+            "rate": "69.0%"
+          },
+          "47.8-70%": {
+            "called": 238,
+            "of": 310,
+            "rate": "76.8%"
+          },
+          "70-95%": {
+            "called": 155,
+            "of": 194,
+            "rate": "79.9%"
+          },
+          "95-100%": {
+            "called": 209,
+            "of": 246,
+            "rate": "85.0%"
+          },
+          "no hit": {
+            "called": 2,
+            "of": 18,
+            "rate": "11.1%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 382,
+            "of": 492,
+            "rate": "77.6%"
+          },
+          "RNA": {
+            "called": 276,
+            "of": 369,
+            "rate": "74.8%"
+          },
+          "RT": {
+            "called": 2,
+            "of": 4,
+            "rate": "50.0%"
+          },
+          "unlabelled": {
+            "called": 57,
+            "of": 69,
+            "rate": "82.6%"
+          }
+        }
+      },
       "genomad@r222/timesplit_b500": {
         "by_bin": {
           "20-25%": {
@@ -596,6 +718,189 @@
             "called": 60,
             "of": 69,
             "rate": "87.0%"
+          }
+        }
+      },
+      "genomad@r222/timesplit_whole": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 27,
+            "of": 35,
+            "rate": "77.1%"
+          },
+          "35-47.8%": {
+            "called": 107,
+            "of": 129,
+            "rate": "82.9%"
+          },
+          "47.8-70%": {
+            "called": 258,
+            "of": 310,
+            "rate": "83.2%"
+          },
+          "70-95%": {
+            "called": 180,
+            "of": 194,
+            "rate": "92.8%"
+          },
+          "95-100%": {
+            "called": 234,
+            "of": 246,
+            "rate": "95.1%"
+          },
+          "no hit": {
+            "called": 1,
+            "of": 18,
+            "rate": "5.6%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 412,
+            "of": 492,
+            "rate": "83.7%"
+          },
+          "RNA": {
+            "called": 325,
+            "of": 369,
+            "rate": "88.1%"
+          },
+          "RT": {
+            "called": 1,
+            "of": 4,
+            "rate": "25.0%"
+          },
+          "unlabelled": {
+            "called": 69,
+            "of": 69,
+            "rate": "100.0%"
+          }
+        }
+      },
+      "jaeger_default@r222/timesplit_b1500": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 0,
+            "of": 35,
+            "rate": "0.0%"
+          },
+          "35-47.8%": {
+            "called": 0,
+            "of": 129,
+            "rate": "0.0%"
+          },
+          "47.8-70%": {
+            "called": 0,
+            "of": 310,
+            "rate": "0.0%"
+          },
+          "70-95%": {
+            "called": 0,
+            "of": 194,
+            "rate": "0.0%"
+          },
+          "95-100%": {
+            "called": 0,
+            "of": 246,
+            "rate": "0.0%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 0,
+            "of": 492,
+            "rate": "0.0%"
+          },
+          "RNA": {
+            "called": 0,
+            "of": 369,
+            "rate": "0.0%"
+          },
+          "RT": {
+            "called": 0,
+            "of": 4,
+            "rate": "0.0%"
+          },
+          "unlabelled": {
+            "called": 0,
+            "of": 69,
+            "rate": "0.0%"
+          }
+        }
+      },
+      "jaeger_default@r222/timesplit_b3000": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 8,
+            "of": 35,
+            "rate": "22.9%"
+          },
+          "35-47.8%": {
+            "called": 44,
+            "of": 129,
+            "rate": "34.1%"
+          },
+          "47.8-70%": {
+            "called": 152,
+            "of": 310,
+            "rate": "49.0%"
+          },
+          "70-95%": {
+            "called": 106,
+            "of": 194,
+            "rate": "54.6%"
+          },
+          "95-100%": {
+            "called": 231,
+            "of": 246,
+            "rate": "93.9%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 378,
+            "of": 492,
+            "rate": "76.8%"
+          },
+          "RNA": {
+            "called": 99,
+            "of": 369,
+            "rate": "26.8%"
+          },
+          "RT": {
+            "called": 0,
+            "of": 4,
+            "rate": "0.0%"
+          },
+          "unlabelled": {
+            "called": 64,
+            "of": 69,
+            "rate": "92.8%"
           }
         }
       },
@@ -721,6 +1026,189 @@
           }
         }
       },
+      "jaeger_default@r222/timesplit_whole": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 13,
+            "of": 35,
+            "rate": "37.1%"
+          },
+          "35-47.8%": {
+            "called": 45,
+            "of": 129,
+            "rate": "34.9%"
+          },
+          "47.8-70%": {
+            "called": 147,
+            "of": 310,
+            "rate": "47.4%"
+          },
+          "70-95%": {
+            "called": 102,
+            "of": 194,
+            "rate": "52.6%"
+          },
+          "95-100%": {
+            "called": 235,
+            "of": 246,
+            "rate": "95.5%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 388,
+            "of": 492,
+            "rate": "78.9%"
+          },
+          "RNA": {
+            "called": 85,
+            "of": 369,
+            "rate": "23.0%"
+          },
+          "RT": {
+            "called": 0,
+            "of": 4,
+            "rate": "0.0%"
+          },
+          "unlabelled": {
+            "called": 69,
+            "of": 69,
+            "rate": "100.0%"
+          }
+        }
+      },
+      "jaeger_relaxed@r222/timesplit_b1500": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 9,
+            "of": 35,
+            "rate": "25.7%"
+          },
+          "35-47.8%": {
+            "called": 44,
+            "of": 129,
+            "rate": "34.1%"
+          },
+          "47.8-70%": {
+            "called": 105,
+            "of": 310,
+            "rate": "33.9%"
+          },
+          "70-95%": {
+            "called": 83,
+            "of": 194,
+            "rate": "42.8%"
+          },
+          "95-100%": {
+            "called": 211,
+            "of": 246,
+            "rate": "85.8%"
+          },
+          "no hit": {
+            "called": 1,
+            "of": 18,
+            "rate": "5.6%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 334,
+            "of": 492,
+            "rate": "67.9%"
+          },
+          "RNA": {
+            "called": 64,
+            "of": 369,
+            "rate": "17.3%"
+          },
+          "RT": {
+            "called": 0,
+            "of": 4,
+            "rate": "0.0%"
+          },
+          "unlabelled": {
+            "called": 55,
+            "of": 69,
+            "rate": "79.7%"
+          }
+        }
+      },
+      "jaeger_relaxed@r222/timesplit_b3000": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 8,
+            "of": 35,
+            "rate": "22.9%"
+          },
+          "35-47.8%": {
+            "called": 41,
+            "of": 129,
+            "rate": "31.8%"
+          },
+          "47.8-70%": {
+            "called": 92,
+            "of": 310,
+            "rate": "29.7%"
+          },
+          "70-95%": {
+            "called": 82,
+            "of": 194,
+            "rate": "42.3%"
+          },
+          "95-100%": {
+            "called": 226,
+            "of": 246,
+            "rate": "91.9%"
+          },
+          "no hit": {
+            "called": 1,
+            "of": 18,
+            "rate": "5.6%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 337,
+            "of": 492,
+            "rate": "68.5%"
+          },
+          "RNA": {
+            "called": 51,
+            "of": 369,
+            "rate": "13.8%"
+          },
+          "RT": {
+            "called": 0,
+            "of": 4,
+            "rate": "0.0%"
+          },
+          "unlabelled": {
+            "called": 62,
+            "of": 69,
+            "rate": "89.9%"
+          }
+        }
+      },
       "jaeger_relaxed@r222/timesplit_b500": {
         "by_bin": {
           "20-25%": {
@@ -840,6 +1328,67 @@
             "called": 66,
             "of": 69,
             "rate": "95.7%"
+          }
+        }
+      },
+      "jaeger_relaxed@r222/timesplit_whole": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 6,
+            "of": 35,
+            "rate": "17.1%"
+          },
+          "35-47.8%": {
+            "called": 44,
+            "of": 129,
+            "rate": "34.1%"
+          },
+          "47.8-70%": {
+            "called": 93,
+            "of": 310,
+            "rate": "30.0%"
+          },
+          "70-95%": {
+            "called": 79,
+            "of": 194,
+            "rate": "40.7%"
+          },
+          "95-100%": {
+            "called": 232,
+            "of": 246,
+            "rate": "94.3%"
+          },
+          "no hit": {
+            "called": 1,
+            "of": 18,
+            "rate": "5.6%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 340,
+            "of": 492,
+            "rate": "69.1%"
+          },
+          "RNA": {
+            "called": 48,
+            "of": 369,
+            "rate": "13.0%"
+          },
+          "RT": {
+            "called": 0,
+            "of": 4,
+            "rate": "0.0%"
+          },
+          "unlabelled": {
+            "called": 67,
+            "of": 69,
+            "rate": "97.1%"
           }
         }
       },
@@ -1704,10 +2253,13 @@
       "measured_here": {
         "genomad/1500": "91.2%",
         "genomad/3000": "99.7%",
+        "genomad/whole": "100.0%",
         "jaeger_default/1500": "0.0%",
         "jaeger_default/3000": "83.5%",
+        "jaeger_default/whole": "86.6%",
         "jaeger_relaxed/1500": "51.2%",
         "jaeger_relaxed/3000": "56.2%",
+        "jaeger_relaxed/whole": "58.4%",
         "protein_tier/1500": "100.0%",
         "protein_tier/3000": "99.2%",
         "protein_tier/whole": "100.0%",
@@ -2334,7 +2886,7 @@
         "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
         "rate_of_answered": "84.3%",
         "rate_of_asked": "84.3%",
-        "seconds": 0.1,
+        "seconds": 0.0,
         "tool": "protein_tier"
       },
       {
@@ -2742,7 +3294,7 @@
         "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
         "rate_of_answered": "84.8%",
         "rate_of_asked": "84.8%",
-        "seconds": 0.0,
+        "seconds": 0.1,
         "tool": "protein_tier"
       },
       {
@@ -2778,6 +3330,40 @@
         "rate_of_asked": "0.0%",
         "seconds": 0.0,
         "tool": "protein_tier"
+      },
+      {
+        "answered": 995,
+        "arm": "neg_plasmid_b1500",
+        "asked": 995,
+        "called": 6,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_neg_plasmid_b1500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "0.6%",
+        "rate_of_asked": "0.6%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 995,
+        "arm": "neg_plasmid_b1500_shuffled",
+        "asked": 995,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_neg_plasmid_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "genomad"
       },
       {
         "answered": 1000,
@@ -2844,6 +3430,23 @@
         "note": null,
         "rate_of_answered": "0.0%",
         "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA",
+        "asked": 365,
+        "called": 365,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_nonrefseq_RNA",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "100.0%",
+        "rate_of_asked": "100.0%",
         "seconds": 0.0,
         "tool": "genomad"
       },
@@ -2916,6 +3519,91 @@
         "tool": "genomad"
       },
       {
+        "answered": 365,
+        "arm": "nonrefseq_RNA_shuffled",
+        "asked": 365,
+        "called": 28,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_nonrefseq_RNA_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "7.7%",
+        "rate_of_asked": "7.7%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b1500",
+        "asked": 934,
+        "called": 304,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_timesplit_b1500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "32.5%",
+        "rate_of_asked": "32.5%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b1500_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_timesplit_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b3000",
+        "asked": 934,
+        "called": 717,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_timesplit_b3000",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "76.8%",
+        "rate_of_asked": "76.8%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b3000_shuffled",
+        "asked": 934,
+        "called": 62,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_timesplit_b3000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "6.6%",
+        "rate_of_asked": "6.6%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
         "answered": 934,
         "arm": "timesplit_b500",
         "asked": 934,
@@ -2984,6 +3672,74 @@
         "tool": "genomad"
       },
       {
+        "answered": 934,
+        "arm": "timesplit_whole",
+        "asked": 934,
+        "called": 807,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_timesplit_whole",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "86.4%",
+        "rate_of_asked": "86.4%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_whole_shuffled",
+        "asked": 934,
+        "called": 30,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_timesplit_whole_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "3.2%",
+        "rate_of_asked": "3.2%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 0,
+        "arm": "neg_plasmid_b1500",
+        "asked": 995,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_neg_plasmid_b1500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+        "rate_of_answered": "0/0",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 0,
+        "arm": "neg_plasmid_b1500_shuffled",
+        "asked": 995,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_neg_plasmid_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+        "rate_of_answered": "0/0",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
         "answered": 0,
         "arm": "neg_plasmid_b500",
         "asked": 1000,
@@ -2997,7 +3753,7 @@
         "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
         "rate_of_answered": "0/0",
         "rate_of_asked": "0.0%",
-        "seconds": 4.4,
+        "seconds": 0.0,
         "tool": "jaeger"
       },
       {
@@ -3048,7 +3804,24 @@
         "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
         "rate_of_answered": "0/0",
         "rate_of_asked": "0.0%",
-        "seconds": 4.1,
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA",
+        "asked": 365,
+        "called": 316,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_nonrefseq_RNA",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": null,
+        "rate_of_answered": "86.6%",
+        "rate_of_asked": "86.6%",
+        "seconds": 0.0,
         "tool": "jaeger"
       },
       {
@@ -3065,7 +3838,7 @@
         "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
         "rate_of_answered": "0/0",
         "rate_of_asked": "0.0%",
-        "seconds": 4.2,
+        "seconds": 0.0,
         "tool": "jaeger"
       },
       {
@@ -3082,7 +3855,7 @@
         "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
         "rate_of_answered": "0/0",
         "rate_of_asked": "0.0%",
-        "seconds": 4.1,
+        "seconds": 0.0,
         "tool": "jaeger"
       },
       {
@@ -3120,6 +3893,91 @@
         "tool": "jaeger"
       },
       {
+        "answered": 365,
+        "arm": "nonrefseq_RNA_shuffled",
+        "asked": 365,
+        "called": 2,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_nonrefseq_RNA_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": null,
+        "rate_of_answered": "0.5%",
+        "rate_of_asked": "0.5%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 0,
+        "arm": "timesplit_b1500",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_timesplit_b1500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+        "rate_of_answered": "0/0",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 0,
+        "arm": "timesplit_b1500_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_timesplit_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+        "rate_of_answered": "0/0",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 848,
+        "arm": "timesplit_b3000",
+        "asked": 934,
+        "called": 541,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_timesplit_b3000",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": null,
+        "rate_of_answered": "63.8%",
+        "rate_of_asked": "57.9%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 848,
+        "arm": "timesplit_b3000_shuffled",
+        "asked": 934,
+        "called": 11,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_timesplit_b3000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": null,
+        "rate_of_answered": "1.3%",
+        "rate_of_asked": "1.2%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
         "answered": 0,
         "arm": "timesplit_b500",
         "asked": 934,
@@ -3133,7 +3991,7 @@
         "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
         "rate_of_answered": "0/0",
         "rate_of_asked": "0.0%",
-        "seconds": 4.1,
+        "seconds": 0.0,
         "tool": "jaeger"
       },
       {
@@ -3184,7 +4042,75 @@
         "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
         "rate_of_answered": "0/0",
         "rate_of_asked": "0.0%",
-        "seconds": 4.1,
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 848,
+        "arm": "timesplit_whole",
+        "asked": 934,
+        "called": 542,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_timesplit_whole",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": null,
+        "rate_of_answered": "63.9%",
+        "rate_of_asked": "58.0%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 848,
+        "arm": "timesplit_whole_shuffled",
+        "asked": 934,
+        "called": 5,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_timesplit_whole_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": null,
+        "rate_of_answered": "0.6%",
+        "rate_of_asked": "0.5%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 995,
+        "arm": "neg_plasmid_b1500",
+        "asked": 995,
+        "called": 211,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_neg_plasmid_b1500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "21.2%",
+        "rate_of_asked": "21.2%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 995,
+        "arm": "neg_plasmid_b1500_shuffled",
+        "asked": 995,
+        "called": 1,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_neg_plasmid_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "0.1%",
+        "rate_of_asked": "0.1%",
+        "seconds": 0.0,
         "tool": "jaeger"
       },
       {
@@ -3257,6 +4183,23 @@
       },
       {
         "answered": 365,
+        "arm": "nonrefseq_RNA",
+        "asked": 365,
+        "called": 213,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_nonrefseq_RNA",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "58.4%",
+        "rate_of_asked": "58.4%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 365,
         "arm": "nonrefseq_RNA_b1500",
         "asked": 365,
         "called": 187,
@@ -3320,6 +4263,91 @@
         "note": null,
         "rate_of_answered": "0.0%",
         "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA_shuffled",
+        "asked": 365,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_nonrefseq_RNA_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 933,
+        "arm": "timesplit_b1500",
+        "asked": 934,
+        "called": 453,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_timesplit_b1500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "48.6%",
+        "rate_of_asked": "48.5%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 933,
+        "arm": "timesplit_b1500_shuffled",
+        "asked": 934,
+        "called": 4,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_timesplit_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "0.4%",
+        "rate_of_asked": "0.4%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 933,
+        "arm": "timesplit_b3000",
+        "asked": 934,
+        "called": 450,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_timesplit_b3000",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "48.2%",
+        "rate_of_asked": "48.2%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 933,
+        "arm": "timesplit_b3000_shuffled",
+        "asked": 934,
+        "called": 1,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_timesplit_b3000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "0.1%",
+        "rate_of_asked": "0.1%",
         "seconds": 0.0,
         "tool": "jaeger"
       },
@@ -3392,6 +4420,40 @@
         "tool": "jaeger"
       },
       {
+        "answered": 933,
+        "arm": "timesplit_whole",
+        "asked": 934,
+        "called": 455,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_timesplit_whole",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "48.8%",
+        "rate_of_asked": "48.7%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 933,
+        "arm": "timesplit_whole_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_timesplit_whole_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
         "answered": 584,
         "arm": "neg_plasmid_b1500",
         "asked": 995,
@@ -3456,7 +4518,7 @@
         "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
         "rate_of_answered": "n/a (calls not a subset)",
         "rate_of_asked": "78.6%",
-        "seconds": 457.6,
+        "seconds": 0.0,
         "tool": "virsorter2"
       },
       {
@@ -3473,7 +4535,7 @@
         "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
         "rate_of_answered": "0.0%",
         "rate_of_asked": "0.0%",
-        "seconds": 239.2,
+        "seconds": 0.0,
         "tool": "virsorter2"
       },
       {
@@ -3490,7 +4552,7 @@
         "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
         "rate_of_answered": "98.6%",
         "rate_of_asked": "98.6%",
-        "seconds": 709.6,
+        "seconds": 0.0,
         "tool": "virsorter2"
       },
       {
@@ -3507,7 +4569,7 @@
         "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
         "rate_of_answered": "0.0%",
         "rate_of_asked": "0.0%",
-        "seconds": 278.2,
+        "seconds": 0.0,
         "tool": "virsorter2"
       },
       {

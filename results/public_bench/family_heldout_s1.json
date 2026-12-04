@@ -11,7 +11,7 @@
   "protein_accessions_kept": 499056,
   "provenance": {
     "code_sha256": "6dde85636f1a4c99",
-    "git_sha": "934d78ac92572f99d1465502b56322ac406076d0",
+    "git_sha": "0489ec1c54e9a6cbbc6501896efe10f91638f292",
     "git_sha_source": "repo",
     "modules_sha256": {
       "experiments/provenance.py": "392798d6f6b2b2f4",

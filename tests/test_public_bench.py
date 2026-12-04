@@ -348,3 +348,18 @@ def test_a_second_invocation_cannot_silently_drop_the_first_ones_results(tmp_pat
     runner = (ROOT / "experiments/public_bench_run.sh").read_text()
     assert 'for SET in "$CORE" "$REST"' not in runner
     assert "$(mkarm $CORE $REST)" in runner
+
+
+def test_the_per_bin_cache_is_keyed_on_the_index_date_too():
+    """Without the index in the key, `protein_tier` at r222 and at rFAM collide on the same
+    arm and the later load wins. It did: the family-held-out arm's per-bin table was a copy
+    of r222's, identical to the decimal place, while the two rows' totals differed by 42
+    calls. The arm that was supposed to be the hardest one in the directory was reading the
+    easiest one's numbers.
+    """
+    src = (ROOT / "experiments/public_bench_report.py").read_text()
+    assert 'ck = (rows[-1]["label"], str(rows[-1]["index"]), arm)' in src
+    assert 'calls_cache.get((row["label"], str(row["index"]), arm), set())' in src
+    assert 'calls_cache.get((row["label"], arm)' not in src
+    # and a per-bin total above the row's own call count must stop the report
+    assert 'if binned > row["called"]:' in src

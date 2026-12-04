@@ -44,17 +44,23 @@ Computed from timesplit_whole against index r222. a bin is a property of the gen
 
 | tool | index | arm | asked | answered | called | of asked | of answered | s |
 |---|---|---|---:|---:|---:|---:|---:|---:|
+| genomad | r222 (label) | `neg_plasmid_b1500` | 995 | 995 | 6 | 0.6% | 0.6% | 0.0 |
+| jaeger_default | r222 (label) | `neg_plasmid_b1500` | 995 | 0 | 0 | 0.0% | 0/0 | 0.0 |
+| jaeger_relaxed | r222 (label) | `neg_plasmid_b1500` | 995 | 995 | 211 | 21.2% | 21.2% | 0.0 |
 | protein_tier | r222 | `neg_plasmid_b1500` | 995 | 995 | 379 | 38.1% | 38.1% | 0.0 |
 | protein_tier | r238 | `neg_plasmid_b1500` | 995 | 995 | 379 | 38.1% | 38.1% | 0.0 |
 | protein_tier | r97 | `neg_plasmid_b1500` | 995 | 995 | 340 | 34.2% | 34.2% | 0.0 |
 | protein_tier | rFAM | `neg_plasmid_b1500` | 995 | 995 | 361 | 36.3% | 36.3% | 0.0 |
 | virsorter2 | r222 (label) | `neg_plasmid_b1500` | 995 | 584 | 115 | 11.6% | 19.7% | 0.0 |
+| genomad | r222 (label) | `neg_plasmid_b1500_shuffled` | 995 | 995 | 0 | 0.0% | 0.0% | 0.0 |
+| jaeger_default | r222 (label) | `neg_plasmid_b1500_shuffled` | 995 | 0 | 0 | 0.0% | 0/0 | 0.0 |
+| jaeger_relaxed | r222 (label) | `neg_plasmid_b1500_shuffled` | 995 | 995 | 1 | 0.1% | 0.1% | 0.0 |
 | protein_tier | r222 | `neg_plasmid_b1500_shuffled` | 995 | 995 | 0 | 0.0% | 0.0% | 0.0 |
 | protein_tier | r97 | `neg_plasmid_b1500_shuffled` | 995 | 995 | 0 | 0.0% | 0.0% | 0.0 |
 | protein_tier | rFAM | `neg_plasmid_b1500_shuffled` | 995 | 995 | 0 | 0.0% | 0.0% | 0.0 |
 | virsorter2 | r222 (label) | `neg_plasmid_b1500_shuffled` | 995 | 198 | 0 | 0.0% | 0.0% | 0.0 |
 | genomad | r222 (label) | `neg_plasmid_b500` | 1000 | 1000 | 4 | 0.4% | 0.4% | 0.0 |
-| jaeger_default | r222 (label) | `neg_plasmid_b500` | 1000 | 0 | 0 | 0.0% | 0/0 | 4.4 |
+| jaeger_default | r222 (label) | `neg_plasmid_b500` | 1000 | 0 | 0 | 0.0% | 0/0 | 0.0 |
 | jaeger_relaxed | r222 (label) | `neg_plasmid_b500` | 1000 | 1000 | 250 | 25.0% | 25.0% | 0.0 |
 | protein_tier | r222 | `neg_plasmid_b500` | 1000 | 1000 | 188 | 18.8% | 18.8% | 0.0 |
 | genomad | r222 (label) | `neg_plasmid_b5000` | 899 | 899 | 39 | 4.3% | 4.3% | 0.0 |
@@ -66,58 +72,76 @@ Computed from timesplit_whole against index r222. a bin is a property of the gen
 | jaeger_relaxed | r222 (label) | `neg_plasmid_b5000_shuffled` | 899 | 899 | 0 | 0.0% | 0.0% | 0.0 |
 | protein_tier | r222 | `neg_plasmid_b5000_shuffled` | 899 | 899 | 0 | 0.0% | 0.0% | 0.0 |
 | genomad | r222 (label) | `neg_plasmid_b500_shuffled` | 1000 | 1000 | 0 | 0.0% | 0.0% | 0.0 |
-| jaeger_default | r222 (label) | `neg_plasmid_b500_shuffled` | 1000 | 0 | 0 | 0.0% | 0/0 | 4.1 |
+| jaeger_default | r222 (label) | `neg_plasmid_b500_shuffled` | 1000 | 0 | 0 | 0.0% | 0/0 | 0.0 |
 | jaeger_relaxed | r222 (label) | `neg_plasmid_b500_shuffled` | 1000 | 1000 | 14 | 1.4% | 1.4% | 0.0 |
 | protein_tier | r222 | `neg_plasmid_b500_shuffled` | 1000 | 1000 | 0 | 0.0% | 0.0% | 0.0 |
+| genomad | r222 (label) | `nonrefseq_RNA` | 365 | 365 | 365 | 100.0% | 100.0% | 0.0 |
+| jaeger_default | r222 (label) | `nonrefseq_RNA` | 365 | 365 | 316 | 86.6% | 86.6% | 0.0 |
+| jaeger_relaxed | r222 (label) | `nonrefseq_RNA` | 365 | 365 | 213 | 58.4% | 58.4% | 0.0 |
 | protein_tier | r222 | `nonrefseq_RNA` | 365 | 365 | 365 | 100.0% | 100.0% | 0.0 |
 | protein_tier | r97 | `nonrefseq_RNA` | 365 | 365 | 365 | 100.0% | 100.0% | 0.0 |
 | virsorter2 | r222 (label) | `nonrefseq_RNA` | 365 | 365 | 365 | 100.0% | 100.0% | 0.0 |
 | genomad | r222 (label) | `nonrefseq_RNA_b1500` | 365 | 365 | 333 | 91.2% | 91.2% | 0.0 |
-| jaeger_default | r222 (label) | `nonrefseq_RNA_b1500` | 365 | 0 | 0 | 0.0% | 0/0 | 4.2 |
+| jaeger_default | r222 (label) | `nonrefseq_RNA_b1500` | 365 | 0 | 0 | 0.0% | 0/0 | 0.0 |
 | jaeger_relaxed | r222 (label) | `nonrefseq_RNA_b1500` | 365 | 365 | 187 | 51.2% | 51.2% | 0.0 |
 | protein_tier | r222 | `nonrefseq_RNA_b1500` | 365 | 365 | 365 | 100.0% | 100.0% | 0.0 |
 | protein_tier | r238 | `nonrefseq_RNA_b1500` | 365 | 365 | 365 | 100.0% | 100.0% | 0.0 |
 | protein_tier | r97 | `nonrefseq_RNA_b1500` | 365 | 365 | 304 | 83.3% | 83.3% | 0.0 |
-| virsorter2 | r222 (label) | `nonrefseq_RNA_b1500` | 365 | 182 | 287 | 78.6% | n/a (calls not a subset) | 457.6 |
+| virsorter2 | r222 (label) | `nonrefseq_RNA_b1500` | 365 | 182 | 287 | 78.6% | n/a (calls not a subset) | 0.0 |
 | genomad | r222 (label) | `nonrefseq_RNA_b1500_shuffled` | 365 | 365 | 0 | 0.0% | 0.0% | 0.0 |
-| jaeger_default | r222 (label) | `nonrefseq_RNA_b1500_shuffled` | 365 | 0 | 0 | 0.0% | 0/0 | 4.1 |
+| jaeger_default | r222 (label) | `nonrefseq_RNA_b1500_shuffled` | 365 | 0 | 0 | 0.0% | 0/0 | 0.0 |
 | jaeger_relaxed | r222 (label) | `nonrefseq_RNA_b1500_shuffled` | 365 | 365 | 1 | 0.3% | 0.3% | 0.0 |
 | protein_tier | r222 | `nonrefseq_RNA_b1500_shuffled` | 365 | 365 | 0 | 0.0% | 0.0% | 0.0 |
 | protein_tier | r97 | `nonrefseq_RNA_b1500_shuffled` | 365 | 365 | 0 | 0.0% | 0.0% | 0.0 |
-| virsorter2 | r222 (label) | `nonrefseq_RNA_b1500_shuffled` | 365 | 57 | 0 | 0.0% | 0.0% | 239.2 |
+| virsorter2 | r222 (label) | `nonrefseq_RNA_b1500_shuffled` | 365 | 57 | 0 | 0.0% | 0.0% | 0.0 |
 | genomad | r222 (label) | `nonrefseq_RNA_b3000` | 363 | 363 | 362 | 99.7% | 99.7% | 0.0 |
 | jaeger_default | r222 (label) | `nonrefseq_RNA_b3000` | 363 | 363 | 303 | 83.5% | 83.5% | 0.0 |
 | jaeger_relaxed | r222 (label) | `nonrefseq_RNA_b3000` | 363 | 363 | 204 | 56.2% | 56.2% | 0.0 |
 | protein_tier | r222 | `nonrefseq_RNA_b3000` | 363 | 363 | 363 | 100.0% | 100.0% | 0.0 |
 | protein_tier | r97 | `nonrefseq_RNA_b3000` | 363 | 363 | 360 | 99.2% | 99.2% | 0.0 |
-| virsorter2 | r222 (label) | `nonrefseq_RNA_b3000` | 363 | 363 | 358 | 98.6% | 98.6% | 709.6 |
+| virsorter2 | r222 (label) | `nonrefseq_RNA_b3000` | 363 | 363 | 358 | 98.6% | 98.6% | 0.0 |
 | genomad | r222 (label) | `nonrefseq_RNA_b3000_shuffled` | 363 | 363 | 56 | 15.4% | 15.4% | 0.0 |
 | jaeger_default | r222 (label) | `nonrefseq_RNA_b3000_shuffled` | 363 | 363 | 2 | 0.6% | 0.6% | 0.0 |
 | jaeger_relaxed | r222 (label) | `nonrefseq_RNA_b3000_shuffled` | 363 | 363 | 0 | 0.0% | 0.0% | 0.0 |
 | protein_tier | r222 | `nonrefseq_RNA_b3000_shuffled` | 363 | 363 | 0 | 0.0% | 0.0% | 0.0 |
 | protein_tier | r97 | `nonrefseq_RNA_b3000_shuffled` | 363 | 363 | 0 | 0.0% | 0.0% | 0.0 |
-| virsorter2 | r222 (label) | `nonrefseq_RNA_b3000_shuffled` | 363 | 237 | 0 | 0.0% | 0.0% | 278.2 |
+| virsorter2 | r222 (label) | `nonrefseq_RNA_b3000_shuffled` | 363 | 237 | 0 | 0.0% | 0.0% | 0.0 |
+| genomad | r222 (label) | `nonrefseq_RNA_shuffled` | 365 | 365 | 28 | 7.7% | 7.7% | 0.0 |
+| jaeger_default | r222 (label) | `nonrefseq_RNA_shuffled` | 365 | 365 | 2 | 0.5% | 0.5% | 0.0 |
+| jaeger_relaxed | r222 (label) | `nonrefseq_RNA_shuffled` | 365 | 365 | 0 | 0.0% | 0.0% | 0.0 |
 | protein_tier | r222 | `nonrefseq_RNA_shuffled` | 365 | 365 | 0 | 0.0% | 0.0% | 0.0 |
 | protein_tier | r97 | `nonrefseq_RNA_shuffled` | 365 | 365 | 0 | 0.0% | 0.0% | 0.0 |
 | virsorter2 | r222 (label) | `nonrefseq_RNA_shuffled` | 365 | 290 | 0 | 0.0% | 0.0% | 0.0 |
+| genomad | r222 (label) | `timesplit_b1500` | 934 | 934 | 304 | 32.5% | 32.5% | 0.0 |
+| jaeger_default | r222 (label) | `timesplit_b1500` | 934 | 0 | 0 | 0.0% | 0/0 | 0.0 |
+| jaeger_relaxed | r222 (label) | `timesplit_b1500` | 934 | 933 | 453 | 48.5% | 48.6% | 0.0 |
 | protein_tier | r222 | `timesplit_b1500` | 934 | 934 | 875 | 93.7% | 93.7% | 0.1 |
 | protein_tier | r238 | `timesplit_b1500` | 934 | 934 | 933 | 99.9% | 99.9% | 0.1 |
 | protein_tier | r97 | `timesplit_b1500` | 934 | 934 | 863 | 92.4% | 92.4% | 0.1 |
 | protein_tier | rFAM | `timesplit_b1500` | 934 | 934 | 696 | 74.5% | 74.5% | 0.0 |
 | virsorter2 | r222 (label) | `timesplit_b1500` | 934 | 375 | 535 | 57.3% | n/a (calls not a subset) | 0.0 |
+| genomad | r222 (label) | `timesplit_b1500_shuffled` | 934 | 934 | 0 | 0.0% | 0.0% | 0.0 |
+| jaeger_default | r222 (label) | `timesplit_b1500_shuffled` | 934 | 0 | 0 | 0.0% | 0/0 | 0.0 |
+| jaeger_relaxed | r222 (label) | `timesplit_b1500_shuffled` | 934 | 933 | 4 | 0.4% | 0.4% | 0.0 |
 | protein_tier | r222 | `timesplit_b1500_shuffled` | 934 | 934 | 0 | 0.0% | 0.0% | 0.0 |
 | protein_tier | r97 | `timesplit_b1500_shuffled` | 934 | 934 | 0 | 0.0% | 0.0% | 0.0 |
 | protein_tier | rFAM | `timesplit_b1500_shuffled` | 934 | 934 | 0 | 0.0% | 0.0% | 0.0 |
 | virsorter2 | r222 (label) | `timesplit_b1500_shuffled` | 934 | 155 | 0 | 0.0% | 0.0% | 0.0 |
+| genomad | r222 (label) | `timesplit_b3000` | 934 | 934 | 717 | 76.8% | 76.8% | 0.0 |
+| jaeger_default | r222 (label) | `timesplit_b3000` | 934 | 848 | 541 | 57.9% | 63.8% | 0.0 |
+| jaeger_relaxed | r222 (label) | `timesplit_b3000` | 934 | 933 | 450 | 48.2% | 48.2% | 0.0 |
 | protein_tier | r222 | `timesplit_b3000` | 934 | 934 | 896 | 95.9% | 95.9% | 0.1 |
-| protein_tier | rFAM | `timesplit_b3000` | 934 | 934 | 792 | 84.8% | 84.8% | 0.0 |
+| protein_tier | rFAM | `timesplit_b3000` | 934 | 934 | 792 | 84.8% | 84.8% | 0.1 |
 | virsorter2 | r222 (label) | `timesplit_b3000` | 934 | 714 | 703 | 75.3% | 98.5% | 0.0 |
+| genomad | r222 (label) | `timesplit_b3000_shuffled` | 934 | 934 | 62 | 6.6% | 6.6% | 0.0 |
+| jaeger_default | r222 (label) | `timesplit_b3000_shuffled` | 934 | 848 | 11 | 1.2% | 1.3% | 0.0 |
+| jaeger_relaxed | r222 (label) | `timesplit_b3000_shuffled` | 934 | 933 | 1 | 0.1% | 0.1% | 0.0 |
 | protein_tier | r222 | `timesplit_b3000_shuffled` | 934 | 934 | 0 | 0.0% | 0.0% | 0.0 |
 | virsorter2 | r222 (label) | `timesplit_b3000_shuffled` | 934 | 531 | 0 | 0.0% | 0.0% | 0.0 |
 | genomad | r222 (label) | `timesplit_b500` | 934 | 934 | 153 | 16.4% | 16.4% | 0.0 |
-| jaeger_default | r222 (label) | `timesplit_b500` | 934 | 0 | 0 | 0.0% | 0/0 | 4.1 |
+| jaeger_default | r222 (label) | `timesplit_b500` | 934 | 0 | 0 | 0.0% | 0/0 | 0.0 |
 | jaeger_relaxed | r222 (label) | `timesplit_b500` | 934 | 933 | 438 | 46.9% | 46.9% | 0.0 |
-| protein_tier | r222 | `timesplit_b500` | 934 | 934 | 787 | 84.3% | 84.3% | 0.1 |
+| protein_tier | r222 | `timesplit_b500` | 934 | 934 | 787 | 84.3% | 84.3% | 0.0 |
 | genomad | r222 (label) | `timesplit_b5000` | 934 | 934 | 751 | 80.4% | 80.4% | 0.0 |
 | jaeger_default | r222 (label) | `timesplit_b5000` | 934 | 848 | 557 | 59.6% | 65.7% | 0.0 |
 | jaeger_relaxed | r222 (label) | `timesplit_b5000` | 934 | 933 | 459 | 49.1% | 49.2% | 0.0 |
@@ -127,13 +151,19 @@ Computed from timesplit_whole against index r222. a bin is a property of the gen
 | jaeger_relaxed | r222 (label) | `timesplit_b5000_shuffled` | 934 | 933 | 0 | 0.0% | 0.0% | 0.0 |
 | protein_tier | r222 | `timesplit_b5000_shuffled` | 934 | 934 | 0 | 0.0% | 0.0% | 0.0 |
 | genomad | r222 (label) | `timesplit_b500_shuffled` | 934 | 934 | 0 | 0.0% | 0.0% | 0.0 |
-| jaeger_default | r222 (label) | `timesplit_b500_shuffled` | 934 | 0 | 0 | 0.0% | 0/0 | 4.1 |
+| jaeger_default | r222 (label) | `timesplit_b500_shuffled` | 934 | 0 | 0 | 0.0% | 0/0 | 0.0 |
 | jaeger_relaxed | r222 (label) | `timesplit_b500_shuffled` | 934 | 933 | 28 | 3.0% | 3.0% | 0.0 |
 | protein_tier | r222 | `timesplit_b500_shuffled` | 934 | 934 | 0 | 0.0% | 0.0% | 0.0 |
+| genomad | r222 (label) | `timesplit_whole` | 934 | 934 | 807 | 86.4% | 86.4% | 0.0 |
+| jaeger_default | r222 (label) | `timesplit_whole` | 934 | 848 | 542 | 58.0% | 63.9% | 0.0 |
+| jaeger_relaxed | r222 (label) | `timesplit_whole` | 934 | 933 | 455 | 48.7% | 48.8% | 0.0 |
 | protein_tier | r222 | `timesplit_whole` | 934 | 934 | 911 | 97.5% | 97.5% | 0.1 |
 | protein_tier | r238 | `timesplit_whole` | 934 | 934 | 933 | 99.9% | 99.9% | 0.1 |
 | protein_tier | r97 | `timesplit_whole` | 934 | 934 | 910 | 97.4% | 97.4% | 0.1 |
 | protein_tier | rFAM | `timesplit_whole` | 934 | 934 | 869 | 93.0% | 93.0% | 0.1 |
+| genomad | r222 (label) | `timesplit_whole_shuffled` | 934 | 934 | 30 | 3.2% | 3.2% | 0.0 |
+| jaeger_default | r222 (label) | `timesplit_whole_shuffled` | 934 | 848 | 5 | 0.5% | 0.6% | 0.0 |
+| jaeger_relaxed | r222 (label) | `timesplit_whole_shuffled` | 934 | 933 | 0 | 0.0% | 0.0% | 0.0 |
 | protein_tier | r222 | `timesplit_whole_shuffled` | 934 | 934 | 0 | 0.0% | 0.0% | 0.0 |
 | protein_tier | r97 | `timesplit_whole_shuffled` | 934 | 934 | 0 | 0.0% | 0.0% | 0.0 |
 | protein_tier | rFAM | `timesplit_whole_shuffled` | 934 | 934 | 0 | 0.0% | 0.0% | 0.0 |
@@ -141,6 +171,44 @@ Computed from timesplit_whole against index r222. a bin is a property of the gen
 ## 4. Retention by identity bin and by nucleic-acid class
 
 Bins and classes are per query GENOME, so a fragment counts for the genome it came from. Classes are ICTV's own genome-composition call, joined at family level; `unlabelled` is a query whose family NCBI taxonomy or the VMR could not resolve, and it is counted rather than dropped.
+
+### genomad@r222/timesplit_b1500
+
+| bin | called | of | rate |
+|---|---:|---:|---:|
+| 20-25% | 0 | 2 | 0.0% |
+| 25-35% | 8 | 35 | 22.9% |
+| 35-47.8% | 44 | 129 | 34.1% |
+| 47.8-70% | 116 | 310 | 37.4% |
+| 70-95% | 67 | 194 | 34.5% |
+| 95-100% | 69 | 246 | 28.0% |
+| no hit | 0 | 18 | 0.0% |
+
+| class | called | of | rate |
+|---|---:|---:|---:|
+| DNA | 144 | 492 | 29.3% |
+| RNA | 145 | 369 | 39.3% |
+| RT | 0 | 4 | 0.0% |
+| unlabelled | 15 | 69 | 21.7% |
+
+### genomad@r222/timesplit_b3000
+
+| bin | called | of | rate |
+|---|---:|---:|---:|
+| 20-25% | 0 | 2 | 0.0% |
+| 25-35% | 24 | 35 | 68.6% |
+| 35-47.8% | 89 | 129 | 69.0% |
+| 47.8-70% | 238 | 310 | 76.8% |
+| 70-95% | 155 | 194 | 79.9% |
+| 95-100% | 209 | 246 | 85.0% |
+| no hit | 2 | 18 | 11.1% |
+
+| class | called | of | rate |
+|---|---:|---:|---:|
+| DNA | 382 | 492 | 77.6% |
+| RNA | 276 | 369 | 74.8% |
+| RT | 2 | 4 | 50.0% |
+| unlabelled | 57 | 69 | 82.6% |
 
 ### genomad@r222/timesplit_b500
 
@@ -180,6 +248,63 @@ Bins and classes are per query GENOME, so a fragment counts for the genome it ca
 | RT | 1 | 4 | 25.0% |
 | unlabelled | 60 | 69 | 87.0% |
 
+### genomad@r222/timesplit_whole
+
+| bin | called | of | rate |
+|---|---:|---:|---:|
+| 20-25% | 0 | 2 | 0.0% |
+| 25-35% | 27 | 35 | 77.1% |
+| 35-47.8% | 107 | 129 | 82.9% |
+| 47.8-70% | 258 | 310 | 83.2% |
+| 70-95% | 180 | 194 | 92.8% |
+| 95-100% | 234 | 246 | 95.1% |
+| no hit | 1 | 18 | 5.6% |
+
+| class | called | of | rate |
+|---|---:|---:|---:|
+| DNA | 412 | 492 | 83.7% |
+| RNA | 325 | 369 | 88.1% |
+| RT | 1 | 4 | 25.0% |
+| unlabelled | 69 | 69 | 100.0% |
+
+### jaeger_default@r222/timesplit_b1500
+
+| bin | called | of | rate |
+|---|---:|---:|---:|
+| 20-25% | 0 | 2 | 0.0% |
+| 25-35% | 0 | 35 | 0.0% |
+| 35-47.8% | 0 | 129 | 0.0% |
+| 47.8-70% | 0 | 310 | 0.0% |
+| 70-95% | 0 | 194 | 0.0% |
+| 95-100% | 0 | 246 | 0.0% |
+| no hit | 0 | 18 | 0.0% |
+
+| class | called | of | rate |
+|---|---:|---:|---:|
+| DNA | 0 | 492 | 0.0% |
+| RNA | 0 | 369 | 0.0% |
+| RT | 0 | 4 | 0.0% |
+| unlabelled | 0 | 69 | 0.0% |
+
+### jaeger_default@r222/timesplit_b3000
+
+| bin | called | of | rate |
+|---|---:|---:|---:|
+| 20-25% | 0 | 2 | 0.0% |
+| 25-35% | 8 | 35 | 22.9% |
+| 35-47.8% | 44 | 129 | 34.1% |
+| 47.8-70% | 152 | 310 | 49.0% |
+| 70-95% | 106 | 194 | 54.6% |
+| 95-100% | 231 | 246 | 93.9% |
+| no hit | 0 | 18 | 0.0% |
+
+| class | called | of | rate |
+|---|---:|---:|---:|
+| DNA | 378 | 492 | 76.8% |
+| RNA | 99 | 369 | 26.8% |
+| RT | 0 | 4 | 0.0% |
+| unlabelled | 64 | 69 | 92.8% |
+
 ### jaeger_default@r222/timesplit_b500
 
 | bin | called | of | rate |
@@ -218,6 +343,63 @@ Bins and classes are per query GENOME, so a fragment counts for the genome it ca
 | RT | 0 | 4 | 0.0% |
 | unlabelled | 66 | 69 | 95.7% |
 
+### jaeger_default@r222/timesplit_whole
+
+| bin | called | of | rate |
+|---|---:|---:|---:|
+| 20-25% | 0 | 2 | 0.0% |
+| 25-35% | 13 | 35 | 37.1% |
+| 35-47.8% | 45 | 129 | 34.9% |
+| 47.8-70% | 147 | 310 | 47.4% |
+| 70-95% | 102 | 194 | 52.6% |
+| 95-100% | 235 | 246 | 95.5% |
+| no hit | 0 | 18 | 0.0% |
+
+| class | called | of | rate |
+|---|---:|---:|---:|
+| DNA | 388 | 492 | 78.9% |
+| RNA | 85 | 369 | 23.0% |
+| RT | 0 | 4 | 0.0% |
+| unlabelled | 69 | 69 | 100.0% |
+
+### jaeger_relaxed@r222/timesplit_b1500
+
+| bin | called | of | rate |
+|---|---:|---:|---:|
+| 20-25% | 0 | 2 | 0.0% |
+| 25-35% | 9 | 35 | 25.7% |
+| 35-47.8% | 44 | 129 | 34.1% |
+| 47.8-70% | 105 | 310 | 33.9% |
+| 70-95% | 83 | 194 | 42.8% |
+| 95-100% | 211 | 246 | 85.8% |
+| no hit | 1 | 18 | 5.6% |
+
+| class | called | of | rate |
+|---|---:|---:|---:|
+| DNA | 334 | 492 | 67.9% |
+| RNA | 64 | 369 | 17.3% |
+| RT | 0 | 4 | 0.0% |
+| unlabelled | 55 | 69 | 79.7% |
+
+### jaeger_relaxed@r222/timesplit_b3000
+
+| bin | called | of | rate |
+|---|---:|---:|---:|
+| 20-25% | 0 | 2 | 0.0% |
+| 25-35% | 8 | 35 | 22.9% |
+| 35-47.8% | 41 | 129 | 31.8% |
+| 47.8-70% | 92 | 310 | 29.7% |
+| 70-95% | 82 | 194 | 42.3% |
+| 95-100% | 226 | 246 | 91.9% |
+| no hit | 1 | 18 | 5.6% |
+
+| class | called | of | rate |
+|---|---:|---:|---:|
+| DNA | 337 | 492 | 68.5% |
+| RNA | 51 | 369 | 13.8% |
+| RT | 0 | 4 | 0.0% |
+| unlabelled | 62 | 69 | 89.9% |
+
 ### jaeger_relaxed@r222/timesplit_b500
 
 | bin | called | of | rate |
@@ -255,6 +437,25 @@ Bins and classes are per query GENOME, so a fragment counts for the genome it ca
 | RNA | 53 | 369 | 14.4% |
 | RT | 0 | 4 | 0.0% |
 | unlabelled | 66 | 69 | 95.7% |
+
+### jaeger_relaxed@r222/timesplit_whole
+
+| bin | called | of | rate |
+|---|---:|---:|---:|
+| 20-25% | 0 | 2 | 0.0% |
+| 25-35% | 6 | 35 | 17.1% |
+| 35-47.8% | 44 | 129 | 34.1% |
+| 47.8-70% | 93 | 310 | 30.0% |
+| 70-95% | 79 | 194 | 40.7% |
+| 95-100% | 232 | 246 | 94.3% |
+| no hit | 1 | 18 | 5.6% |
+
+| class | called | of | rate |
+|---|---:|---:|---:|
+| DNA | 340 | 492 | 69.1% |
+| RNA | 48 | 369 | 13.0% |
+| RT | 0 | 4 | 0.0% |
+| unlabelled | 67 | 69 | 97.1% |
 
 ### protein_tier@r222/timesplit_b1500
 
@@ -577,10 +778,13 @@ The deposit carries one row per REPLICATE - up to a dozen per condition - so the
 |---|---:|
 | genomad/1500 | 91.2% |
 | genomad/3000 | 99.7% |
+| genomad/whole | 100.0% |
 | jaeger_default/1500 | 0.0% |
 | jaeger_default/3000 | 83.5% |
+| jaeger_default/whole | 86.6% |
 | jaeger_relaxed/1500 | 51.2% |
 | jaeger_relaxed/3000 | 56.2% |
+| jaeger_relaxed/whole | 58.4% |
 | protein_tier/1500 | 100.0% |
 | protein_tier/3000 | 99.2% |
 | protein_tier/whole | 100.0% |

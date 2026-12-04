@@ -280,7 +280,13 @@ def main() -> None:
         """`NC_012345|b1500|733` -> `NC_012345`. A fragment belongs to its genome."""
         return name.split("|")[0]
 
-    calls_cache: dict[tuple[str, str], set[str]] = {}
+    # Keyed on (label, INDEX, arm). Without the index date, protein_tier at r222 and at
+    # rFAM collide on the same arm and the later load silently wins - which it did: the
+    # family-held-out arm's per-bin table was a copy of r222's, identical to the decimal
+    # place, while the two rows' totals differed by 42 calls. The one place a collision
+    # like this shows up is a per-bin table that disagrees with its own row total, so the
+    # sums are checked below rather than trusted.
+    calls_cache: dict[tuple[str, str, str], set[str]] = {}
 
     def load_calls(d: Path, stem: str) -> set[str] | None:
         p = d / f"calls_{stem}.txt"
@@ -319,7 +325,12 @@ def main() -> None:
                 "seconds": res.get("seconds"),
                 "note": res.get("answered_note"),
                 "calls_dir": str(src), "calls_stem": stem})
-            calls_cache[(rows[-1]["label"], arm)] = load_calls(src, stem) or set()
+            ck = (rows[-1]["label"], str(rows[-1]["index"]), arm)
+            if ck in calls_cache:
+                raise SystemExit(
+                    f"two runs claim {ck}; one would silently replace the other's calls. "
+                    f"Give them different --out directories or drop the duplicate.")
+            calls_cache[ck] = load_calls(src, stem) or set()
     report["tables"]["tool_arm"] = rows
 
     # ---- 4. per-bin and per-class retention, on the arms that have a query identity --
@@ -328,7 +339,7 @@ def main() -> None:
         arm = row["arm"]
         if not arm.startswith("timesplit") or arm.endswith("_shuffled"):
             continue
-        calls = calls_cache.get((row["label"], arm), set())
+        calls = calls_cache.get((row["label"], str(row["index"]), arm), set())
         key = f"{row['label']}@{row['index']}/{arm}"
         buckets = collections.defaultdict(lambda: [0, 0])
         klass = collections.defaultdict(lambda: [0, 0])
@@ -339,11 +350,23 @@ def main() -> None:
             if acc in calls:
                 buckets[b][0] += 1
                 klass[labels[acc]["class"]][0] += 1
+        # The per-bin table counts only calls whose query carries a label and whose
+        # fragments map back to a bin, so its total is at most the row's `called`. It
+        # being LARGER, or a tool's two index dates reading identically while their
+        # totals differ, is the signature of a calls file read for the wrong arm.
+        binned = sum(c for c, _ in buckets.values())
+        if binned > row["called"]:
+            raise SystemExit(
+                f"{key}: {binned} calls land in identity bins but the row records "
+                f"{row['called']}. The calls file read here belongs to another arm or "
+                f"another index date.")
         per_bin[key] = {
             "by_bin": {b: {"called": c, "of": n, "rate": rate(c, n)}
                        for b, (c, n) in sorted(buckets.items())},
             "by_class": {k: {"called": c, "of": n, "rate": rate(c, n)}
-                         for k, (c, n) in sorted(klass.items())}}
+                         for k, (c, n) in sorted(klass.items())},
+            "binned_total": binned, "row_called": row["called"],
+            "calls_without_a_labelled_query": row["called"] - binned}
     report["tables"]["per_bin"] = per_bin
 
     # ---- 4b. the production rule, beside the route it replaced ----------------------

@@ -82,8 +82,8 @@
   },
   "operating_bitscore": 50.0,
   "provenance": {
-    "code_sha256": "b8f29d15dfebdd61",
-    "git_sha": "934d78ac92572f99d1465502b56322ac406076d0",
+    "code_sha256": "1637382f2a09a711",
+    "git_sha": "0489ec1c54e9a6cbbc6501896efe10f91638f292",
     "git_sha_source": "repo",
     "modules_sha256": {
       "experiments/berlin_io.py": "2357f8fa390b9b2a",
@@ -99,7 +99,7 @@
       "experiments/spike_holdout.py": "edb9fe7af6a5d06c",
       "experiments/subtract_known.py": "8fe97eb5c6c50170"
     },
-    "script_sha256": "2db6858842249af7",
+    "script_sha256": "9b2958828504cbde",
     "tree_dirty": false
   },
   "results": {
