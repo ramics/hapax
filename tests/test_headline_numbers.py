@@ -87,6 +87,22 @@ CLAIMS = (
         quoted={"results/subtract_known/REPORT.md": ["89.18%"]},
     ),
     Claim(
+        # THE SAME NUMBER OUT OF A CHANGED CODE BASE IS THE CLAIM HERE. November's pass
+        # over this library and this one differ by the driver moving into the package,
+        # the ladder entering the registry and the trim resolving through it, and the
+        # three figures agree to the digit. That is a reproduction rather than a second
+        # measurement, so both directories are asserted against the same expected values
+        # and a drift in either shows up as a failure of this one claim.
+        label="Szeged SRR34217566 re-run with every arm: 94.10%, residue 5.90%, tier 3 3.05%",
+        files=tuple(f"results/prod_SRR34217566_oneshot/run_s{s}/tiers.json"
+                    for s in range(1, 6)),
+        expect={"seeds": 5, "union": 94.10, "union_low": 92.40, "union_high": 96.54,
+                "residue": 5.90, "tier3": 3.05},
+        quoted={"results/prod_SRR34217566_oneshot/REPORT.md":
+                ["94.10 (92.40-96.54)", "5.90 (3.46-7.60)", "3.05 (2.11-3.74)"],
+                "results/README.md": ["**94.10%**"]},
+    ),
+    Claim(
         label="Yeongdok SRR23702504: 78.42%, residue 21.58%, tier 3 11.74%",
         files=tuple(f"results/prod_SRR23702504/run_s{s}/tiers.json" for s in range(1, 6)),
         expect={"seeds": 5, "union": 78.42, "union_low": 78.31, "union_high": 78.59,

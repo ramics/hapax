@@ -88,7 +88,7 @@
       },
       "rules_that_travel_with_this_panel": [
         "Query reads must come from OUTSIDE the library searched. Own-library reads are abundant by construction: measured at 54% false growth against a 6% swap control, and queries are drawn from spots outside each library's own subject subset for exactly this reason.",
-        "The query library is never a panel member and never enters a union. SRR23973193 is absent from panel.tsv by construction.",
+        "The query library is never a panel member and never enters a union. Each run checks its own accession against panel.tsv and refuses rather than scanning itself (experiments/crossplant_stage.own_library_refusal); the run's answer for its own library travels beside this rule as query_library_is_not_a_member. SRR23973193, the library the panel was built against, is absent from the table by construction.",
         "Report PAIRED per plant, never pooled. Within-plant rates run 0.1530 to 0.9593, a six-fold spread, so a pooled within-minus-between difference compares plants instead of comparing within against between. The paired gap is +0.1432 (most1), positive in 32 of 32 plants.",
         "Contig queries go in 90 nt windows, the same width as the read queries, so the instrument does not change between the two arms.",
         "Read every saturation figure DOWN the depth column, not across the pile row: depth decides and the pile label almost nothing. A union is blind to anything present once, not to novelty."

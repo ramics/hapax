@@ -476,6 +476,11 @@ def main(argv: list[str] | None = None) -> int:
         print("trim_r2 is unmeasured in libraries.json: the instance measures it over "
               f"{len(args.prefix_seeds.split())} seeds and refuses to run if no single "
               "mode holds, which is the intended path for a new library")
+    else:
+        print(f"trim_r2 is committed as {facts['trim_r2']} with its basis: the instance "
+              f"measures it over {len(args.prefix_seeds.split())} seeds anyway and uses "
+              f"what it measures, and falls back to the committed value only if the "
+              f"measurement names none")
 
     cost, cost_note = projected_cost(args.instance_type, args.hard_stop_minutes,
                                      not args.no_spot, args.volume_size)
@@ -629,6 +634,10 @@ def main(argv: list[str] | None = None) -> int:
         "trim_r2": (f"stated as {args.trim_r2} on the command line; the measurement runs "
                     f"and ships beside it but is not used"
                     if args.trim_r2 is not None else
+                    f"measured on the instance; if the measurement names none, this "
+                    f"library's committed {facts.get('trim_r2')!r} is used with its basis, "
+                    f"and the run refuses only when neither names a value"
+                    if facts.get("trim_r2") is not None else
                     "measured on the instance, and the run refuses if no single mode holds"),
         "volume_gb": args.volume_size, "spot": not args.no_spot,
         "hard_stop_minutes": args.hard_stop_minutes, "projected_usd": round(cost, 2),

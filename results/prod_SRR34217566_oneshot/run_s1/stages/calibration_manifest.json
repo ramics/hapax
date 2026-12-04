@@ -1,0 +1,78 @@
+{
+  "script": "experiments/spike_holdout.py",
+  "git_sha": "22bba0792ed1e6eb08b13f3903db4abb8f476fa6",
+  "tree_dirty": false,
+  "script_sha256": "edb9fe7af6a5d06c",
+  "tier1_indexes_consulted": [
+    "k2_pluspf_08_GB_20261022.d",
+    "k2_pluspf_16_GB_20261022.d",
+    "k2_standard_08_GB_20261022.d",
+    "k2_viral_20261022.d",
+    "prot_sprot",
+    "prot_viral",
+    "rrna",
+    "selfasm_identified",
+    "selfasm_unidentified"
+  ],
+  "parameters": {
+    "seed": 1,
+    "block": 2500000,
+    "spike_genome_count": 3,
+    "genome_pool": "/opt/hapax/db/nt/viral.1.1.genomic.fna.gz",
+    "genome": [],
+    "divergence": [
+      "0.0",
+      "0.05",
+      "0.1",
+      "0.2",
+      "0.3"
+    ],
+    "spike_pairs": 2000,
+    "read_len": 151,
+    "read_len2": 151,
+    "err1": 0.0025667182843896836,
+    "err2": 0.0023390919524730546,
+    "instrument_basis": "measured on this run's own reads by experiments/measure_library.py: mate 1 151 nt; mate 2 151 nt (151 less this run's 0 nt trim); error rates from this library's own Q strings, an upper bound conservative by about 2.6x where it has been checked against a reference-free measurement (SRR23973193: 0.00206 implied against 0.00068 measured), so the spike is noisier than the real reads and the bias costs recognition",
+    "background_pairs": 100000,
+    "library_pairs": 400000,
+    "abundance_only": false,
+    "real_rate": 1e-06,
+    "library": "SRR34217566",
+    "trim_r2": 0,
+    "r1": "/opt/hapax/data/reads/SRR34217566_1.fastq.gz",
+    "r2": "/opt/hapax/data/reads/SRR34217566_2.fastq.gz",
+    "silva": "/opt/hapax/out/run_s1/work/cascade_work/silva.fa",
+    "identified": "/opt/hapax/out/run_s1/work/calibration_identified.fa",
+    "unidentified": "/opt/hapax/wk/asm_baseline/sample_contigs_unidentified.fa",
+    "cross_sample_ref": null,
+    "k2_dbs": [
+      "/opt/hapax/db/k2/k2_viral_20261022.d",
+      "/opt/hapax/db/k2/k2_standard_08_GB_20261022.d",
+      "/opt/hapax/db/k2/k2_pluspf_08_GB_20261022.d",
+      "/opt/hapax/db/k2/k2_pluspf_16_GB_20261022.d"
+    ],
+    "classify_bin": "/opt/hapax/mamba/envs/hapax/share/kraken2-2.17.2/libexec/classify",
+    "k2_confidence": 0.1,
+    "dmnd": [
+      "/opt/hapax/db/prot/viral.dmnd",
+      "/opt/hapax/db/prot/sprot.dmnd"
+    ],
+    "diamond_bin": "/opt/hapax/mamba/envs/hapax/bin/diamond",
+    "diamond_bitscore": 50.0,
+    "min_mlen": 40,
+    "threads": 8,
+    "work": "/opt/hapax/out/run_s1/work/calibration_work",
+    "out": "/opt/hapax/out/run_s1/work/calibration",
+    "preflight": false
+  },
+  "wall_seconds": 949.5141410649994,
+  "python": "3.13.18",
+  "platform": "Linux-6.18.62-127.181.amzn2023.x86_64-x86_64-with-glibc2.34",
+  "index_bytes": {
+    "/opt/hapax/out/run_s1/work/cascade_work/silva.fa": 1051728936,
+    "/opt/hapax/out/run_s1/work/calibration_identified.fa": 14305836,
+    "/opt/hapax/wk/asm_baseline/sample_contigs_unidentified.fa": 14506505,
+    "/opt/hapax/db/prot/viral.dmnd": 239074080,
+    "/opt/hapax/db/prot/sprot.dmnd": 294430316
+  }
+}

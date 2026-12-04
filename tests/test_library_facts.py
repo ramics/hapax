@@ -68,6 +68,32 @@ def test_the_holdout_library_is_not_trimmed():
     assert (args.trim_r2, args.block) == (0, 1_000_000)
 
 
+def test_szeged_states_the_trim_the_measurement_refused_to_name():
+    """A measurement that names no prefix is a finding, and the finding is zero.
+
+    The one-command pass of SRR34217566 stopped before the expensive half because
+    trim_from_prefix.py would not name a mate-2 trim: the soft-clip mode is 0 in all five
+    seeds but holds only 21.4-21.9% of anchored reads against a 25% floor, and mate 1's
+    mode is 0 too. That refusal is right as a refusal - a mode at the top of a flat
+    histogram is not a prefix - and it is also evidence that there is nothing to trim, so
+    the value belongs in this file with the measurement as its basis rather than on a
+    launcher flag where only one run can see it. The direction matters and the basis
+    carries it: the test's own bias hides a real 5' excess rather than inventing one, so
+    0 is the conservative reading.
+    """
+    args = parser().parse_args(["--library", "SRR34217566",
+                                "--r1", "reads/SRR34217566_1.fastq.gz",
+                                "--r2", "reads/SRR34217566_2.fastq.gz"])
+    L.resolve_args(args, ["trim_r2"])
+    assert args.trim_r2 == 0
+    basis = L.library("SRR34217566")["trim_r2_basis"]
+    assert "21.4-21.9%" in basis and "25% floor" in basis
+    # And the block stays absent, because the stride is measured off the read count: five
+    # of Berlin's 1.5 M blocks would crowd into the first 7.5 M pairs of 11.6 M.
+    with pytest.raises(L.UnknownLibrary):
+        L.fact("SRR34217566", "block")
+
+
 def test_the_map_back_trim_is_its_own_operating_point():
     """divergent_known trimmed 16 where the measured prefix is 14. Pinned, not reconciled."""
     args = parser().parse_args(BERLIN)

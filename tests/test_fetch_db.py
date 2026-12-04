@@ -136,6 +136,7 @@ def test_a_rolling_set_records_its_identity_instead_of_asserting_it(tmp_path,
 
 def test_a_failed_download_leaves_nothing_a_reader_could_open(tmp_path, monkeypatch):
     """No partial file, because DIAMOND and Kraken2 read a truncated database quietly."""
+    monkeypatch.setattr(fetchdb, "RETRY_WAITS", ())        # one attempt, no waiting
     refset = fetchdb.RefSet(
         key="sprot", what="a URL that is not there", why="tests the partial-file path",
         sources=(fetchdb.Source(_as_url(tmp_path / "absent.gz"), "absent.gz",
@@ -352,3 +353,67 @@ def test_a_configs_sample_facts_are_keys_the_page_can_speak():
     facts = tomllib.loads(ec2_prod._sample_facts_toml({}))
     page_descriptor.check("nothing-known", facts)
     assert "does not know" in facts["basis"]
+
+
+# ------------------------------------------------------------------ transient refusals
+
+def test_a_refused_connection_is_tried_again_and_the_waits_are_recorded(tmp_path,
+                                                                        monkeypatch):
+    """One refused connection must not end a paid pass.
+
+    EBI refused a single Pfam connection 35 minutes into a production run, after the
+    install and the other five reference sets had succeeded, and the instance shut itself
+    down with that as its reason ($0.42, i-05d2a4dd8a5e393d1). A refused or dropped
+    connection is a property of that minute, so it is tried again; an HTTP status is the
+    archive answering and is reported at once.
+    """
+    import urllib.error
+
+    real = tmp_path / "payload.gz"
+    real.write_bytes(b"payload")
+    calls, slept = [], []
+    opener = urllib.request.urlopen
+
+    def flaky(url, *a, **k):
+        calls.append(url)
+        if len(calls) < 3:
+            raise urllib.error.URLError(OSError(111, "Connection refused"))
+        return opener(url, *a, **k)
+
+    monkeypatch.setattr(urllib.request, "urlopen", flaky)
+    dest = tmp_path / "db" / "pfam" / "Pfam-A.hmm.gz"
+    fetchdb._download(_as_url(real), dest, sleep=slept.append)
+
+    assert dest.read_bytes() == b"payload"
+    assert len(calls) == 3 and slept == [5, 20]
+    assert not list(dest.parent.glob("*.part")), "a retry must not leave a partial file"
+
+
+def test_a_404_is_not_retried_because_the_archive_answered(tmp_path, monkeypatch):
+    import urllib.error
+
+    tries, slept = [], []
+
+    def gone(url, *a, **k):
+        tries.append(url)
+        raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+
+    monkeypatch.setattr(urllib.request, "urlopen", gone)
+    with pytest.raises(fetchdb.FetchError) as e:
+        fetchdb._download("https://example.invalid/x.gz", tmp_path / "x.gz",
+                          sleep=slept.append)
+    assert len(tries) == 1 and slept == []
+    assert "404" in str(e.value)
+
+
+def test_a_refusal_that_never_clears_says_how_long_it_was_given(tmp_path, monkeypatch):
+    import urllib.error
+
+    def refused(url, *a, **k):
+        raise urllib.error.URLError(OSError(111, "Connection refused"))
+
+    monkeypatch.setattr(urllib.request, "urlopen", refused)
+    with pytest.raises(fetchdb.FetchError) as e:
+        fetchdb._download("https://example.invalid/x.gz", tmp_path / "x.gz",
+                          sleep=lambda _s: None)
+    assert "4 attempts" in str(e.value) and "85s" in str(e.value)

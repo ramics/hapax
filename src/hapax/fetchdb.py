@@ -238,22 +238,53 @@ def _digest_and_size(path: Path) -> tuple[str, int]:
     return h.hexdigest(), size
 
 
-def _download(url: str, dest: Path) -> None:
+#: Waits between download attempts, in seconds. A reference set is fetched from a public
+#: archive whose availability is nobody's to guarantee, and a refused connection is a
+#: property of that minute rather than of the URL: EBI refused one Pfam connection and
+#: ended a production pass that had already spent 35 minutes on the install and the other
+#: five reference sets ($0.42, instance i-05d2a4dd8a5e393d1). The waits are a stated
+#: operating point, not a measurement, and they are listed rather than computed so a
+#: manifest can record what was tried.
+RETRY_WAITS = (5, 20, 60)
+
+
+def _download(url: str, dest: Path, waits=None, sleep=time.sleep) -> None:
     """Download to a temporary name and rename on success, so no reader can ever open a
     partial index. A truncated DIAMOND database returns fewer hits without erroring, and
-    that arrives as a lower removal fraction that reads as a property of the water."""
+    that arrives as a lower removal fraction that reads as a property of the water.
+
+    A NETWORK REFUSAL IS RETRIED AND A BAD URL IS NOT, as far as the two can be told
+    apart: an HTTP status is the archive answering, so it is reported at once, while a
+    refused or dropped connection is tried again after each of `waits`. Every attempt
+    starts from an empty temporary file, so a retry cannot append to a half-written one.
+    """
+    # Read at call time rather than bound as a default, so a caller - a test, or a run
+    # that cannot wait - can set RETRY_WAITS to () and get one attempt.
+    waits = tuple(RETRY_WAITS if waits is None else waits)
     tmp = dest.with_name(dest.name + ".part")
     tmp.parent.mkdir(parents=True, exist_ok=True)
-    if tmp.exists():
-        tmp.unlink()
-    try:
-        with urllib.request.urlopen(url) as response, tmp.open("wb") as out:
-            shutil.copyfileobj(response, out)
-    except (urllib.error.URLError, OSError) as e:
+    last = None
+    for attempt in range(len(waits) + 1):
         if tmp.exists():
             tmp.unlink()
-        raise FetchError(f"{url} did not download: {e}") from None
-    tmp.replace(dest)
+        try:
+            with urllib.request.urlopen(url) as response, tmp.open("wb") as out:
+                shutil.copyfileobj(response, out)
+            tmp.replace(dest)
+            return
+        except urllib.error.HTTPError as e:
+            if tmp.exists():
+                tmp.unlink()
+            raise FetchError(f"{url} did not download: {e}") from None
+        except (urllib.error.URLError, OSError) as e:
+            last = e
+            if attempt < len(waits):
+                sleep(waits[attempt])
+    if tmp.exists():
+        tmp.unlink()
+    raise FetchError(
+        f"{url} did not download in {len(waits) + 1} attempts over "
+        f"{sum(waits)}s: {last}") from None
 
 
 def _untar(archive: Path, into: Path, requiring: str) -> None:

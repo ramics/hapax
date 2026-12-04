@@ -1,0 +1,229 @@
+{
+ "page": "/opt/hapax/out/run_s5/report.html",
+ "seed": 5,
+ "allow_partial": false,
+ "generator": {
+  "script": "experiments/make_web.py",
+  "script_sha256": "a025800481522ebd4c1315d12dfdccc856ddcbd7b134abc35b8c9e2f182a9bcc",
+  "imports_sha256": {
+   "experiments/berlin_io.py": "2357f8fa390b9b2a60e88d4fc85ea025cce9b83046e3c0580b4220c7525917d2",
+   "experiments/library_facts.py": "057c46d53c7a3abd709917275b9e2ce71d74735bdc769c4bbf17ac16c9f565b4",
+   "experiments/loud.py": "f4092b57016034c2bbf5984604fc43944422cf0592f669f98fa4583d9d110414",
+   "experiments/page_descriptor.py": "83b27812dbad207c1d8992c3c569dff780b79f334fb0a5f03cbc422fa2bafacf",
+   "experiments/provenance.py": "392798d6f6b2b2f43c46b0c34b8f007cad9a57d44ab222d1fcd8dcab560ffbfd",
+   "experiments/run_rows.py": "2017821d208a9f62dff71ec0cf5baa14092091d80174a22810ede09731e5c4e3",
+   "experiments/subtract_known.py": "8fe97eb5c6c501705ab0fdf100d24069af1ab5913dde7c011c9453946521a3b1",
+   "experiments/web_controls.py": "d121d7317fef75cad23f6d44a8f8e53d9f17798ab29818c81fd7c98f958b7fcf"
+  },
+  "imports_note": "read from the source before the process started; a dynamic import is not seen, so this is a floor on what could load",
+  "argv": [
+   "/opt/hapax/out/run_s5/page_descriptor.json",
+   "--rundir",
+   "/opt/hapax/out/run_s5",
+   "--out",
+   "/opt/hapax/out/run_s5/report.html",
+   "--seed",
+   "5"
+  ],
+  "returncode": 0
+ },
+ "sections_declared": [
+  "Watchlist screen",
+  "What this water is",
+  "How far the assembled viruses sit from anything published",
+  "The unnamed remainder",
+  "Methods"
+ ],
+ "sections_not_drawable": [],
+ "enrichments_absent": [],
+ "inputs": [
+  {
+   "stage": "cascade",
+   "file": "tiers.json",
+   "section": null,
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "cascade",
+   "file": "cascade_manifest.json",
+   "section": null,
+   "present": true,
+   "problems": [
+    "(root): 'pairs' is a required property"
+   ],
+   "optional": false
+  },
+  {
+   "stage": "cascade",
+   "file": "cascade_rows.jsonl",
+   "section": null,
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "contigs",
+   "file": "contigs.jsonl",
+   "section": null,
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "reads",
+   "file": "reads.jsonl",
+   "section": null,
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "reads",
+   "file": "fields.json",
+   "section": null,
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "intervals",
+   "file": "tier_table.json",
+   "section": "The unnamed remainder",
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "shortlist",
+   "file": "removal_shortlist.json",
+   "section": null,
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "profile",
+   "file": "public_health_profile_s5.json",
+   "section": "Watchlist screen",
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "profile",
+   "file": "public_health_profile_s5.json",
+   "section": "What this water is",
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "calibration",
+   "file": "calibration_ladder.json",
+   "section": null,
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "linkage",
+   "file": "linkage.json",
+   "section": null,
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "census",
+   "file": "census.json",
+   "section": "Watchlist screen",
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "layers",
+   "file": "layers.json",
+   "section": "Watchlist screen",
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "layers",
+   "file": "layers.jsonl",
+   "section": null,
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "strains",
+   "file": "strains.json",
+   "section": "How far the assembled viruses sit from anything published",
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "divergent",
+   "file": "divergent_known_s5.json",
+   "section": null,
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "crossplant",
+   "file": "crossplant_stage.json",
+   "section": null,
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "taxa",
+   "file": "known_strain_divergence_s5.json",
+   "section": "How far the assembled viruses sit from anything published",
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "ranking",
+   "file": "ranking.json",
+   "section": "The unnamed remainder",
+   "present": true,
+   "problems": [],
+   "optional": false
+  },
+  {
+   "stage": "workup",
+   "file": "divergent_contig_workup_s5.json",
+   "section": "How far the assembled viruses sit from anything published",
+   "present": true,
+   "problems": [],
+   "optional": true
+  },
+  {
+   "stage": "architecture",
+   "file": "architecture_s5.json",
+   "section": "How far the assembled viruses sit from anything published",
+   "present": true,
+   "problems": [],
+   "optional": true
+  },
+  {
+   "stage": "names",
+   "file": "subject_names.json",
+   "section": null,
+   "present": true,
+   "problems": [],
+   "optional": true
+  }
+ ],
+ "top": null,
+ "render_check": "node is installed and its playwright module is not, so the page was not run: `npm install playwright && npx playwright install chromium`."
+}
