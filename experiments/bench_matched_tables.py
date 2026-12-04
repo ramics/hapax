@@ -53,6 +53,19 @@ def ladder_table(ms: dict) -> list[str]:
             continue
         cells = [pct(rows[key].get(r, {}).get("percent")) for r in RUNGS]
         out.append(f"| {LABELS.get(key, key)} | " + " | ".join(cells) + " |")
+    out += ["", "Split by the panel's nucleic-acid type — **9 RNA genomes and 3 DNA** "
+                "(`experiments/panel_genomes.json`), so the aggregate above weights each "
+                "tool by how well this panel matches its training. Reported, not corrected "
+                "for: reweighting would invent a composition nobody measured.", "",
+            "| run | type | " + " | ".join(RUNGS) + " |",
+            "|---|---|" + "---:|" * len(RUNGS)]
+    for key in ["hapax_production", "protein_tier_heldout", "genomad", "jaeger_relaxed",
+                "jaeger_defaults", "virsorter2"]:
+        if key not in rows:
+            continue
+        for t in ("RNA", "DNA"):
+            cells = [pct(rows[key].get(r, {}).get(f"percent_{t}")) for r in RUNGS]
+            out.append(f"| {LABELS.get(key, key)} | {t} | " + " | ".join(cells) + " |")
     return out
 
 

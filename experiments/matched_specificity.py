@@ -80,15 +80,62 @@ def called_at(best: dict[str, dict], bitscore: float, coverage: float) -> set[st
             if r["bitscore"] >= bitscore and r["query_coverage"] >= coverage}
 
 
-def ladder_retention(called: set[str], rows: list[dict]) -> dict:
-    """% of each rung called, and the shuffled rung, from the panel's own row table."""
+PANEL_GENOMES = Path(__file__).resolve().parent / "panel_genomes.json"
+
+
+class UnknownPanelGenome(KeyError):
+    """Raised rather than falling back. Guessing a genome's nucleic-acid type from its name
+    is how a declared fact becomes a default, which is the defect `library_facts.py` exists
+    for."""
+
+
+def genome_types() -> dict:
+    d = json.loads(PANEL_GENOMES.read_text())
+    return {acc: g["type"] for acc, g in d["genomes"].items()}
+
+
+def genome_of(name: str) -> str:
+    """The accession a ladder sequence came from. Names are `<acc>__r20__s3` or `<acc>___s1`
+    (the shuffled rung), so the accession is everything before the first double underscore."""
+    return name.split("__", 1)[0]
+
+
+def ladder_retention(called: set[str], rows: list[dict], *,
+                     types: dict | None = None) -> dict:
+    """% of each rung called, and the shuffled rung, from the panel's own row table.
+
+    SPLIT BY NUCLEIC-ACID TYPE, not only aggregated. The panel is 9 RNA genomes and 3 DNA
+    (`experiments/panel_genomes.json`), and geNomad's markers and VirSorter2's default groups
+    both lean dsDNA phage - so an aggregate percentage weights every tool by how well this
+    particular panel matches its training, and reads low on a tool for a reason that is about
+    the panel. The split is reported rather than corrected for: reweighting would invent a
+    composition nobody measured. It raises on an undeclared accession.
+    """
+    types = genome_types() if types is None else types
     by_rate: dict[str, list[bool]] = collections.defaultdict(list)
+    by_rate_type: dict[tuple[str, str], list[bool]] = collections.defaultdict(list)
     for row in rows:
         key = "shuffled" if row["arm"] == "shuffled" else f"r{int(float(row['rate'])*100):02d}"
-        by_rate[key].append(row["name"] in called)
-    return {k: {"sequences": len(v), "called": sum(v),
+        hit = row["name"] in called
+        by_rate[key].append(hit)
+        acc = genome_of(row["name"])
+        if acc not in types:
+            raise UnknownPanelGenome(
+                f"{acc!r} is not declared in {PANEL_GENOMES.name}, so this rung cannot be "
+                f"split by nucleic-acid type and an aggregate alone would hide which kind of "
+                f"virus a tool lost. Add it with its GenBank LOCUS molecule. Declared: "
+                f"{', '.join(sorted(types))}")
+        by_rate_type[(key, types[acc])].append(hit)
+
+    def cell(v):
+        return {"sequences": len(v), "called": sum(v),
                 "percent": round(100 * sum(v) / len(v), 1)}
-            for k, v in sorted(by_rate.items())}
+
+    out = {k: cell(v) for k, v in sorted(by_rate.items())}
+    for (k, t), v in sorted(by_rate_type.items()):
+        out[k][f"percent_{t}"] = cell(v)["percent"]
+        out[k][f"sequences_{t}"] = len(v)
+    return out
 
 
 def realised_identity(hits: Path, rows: list[dict]) -> dict:

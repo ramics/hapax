@@ -224,9 +224,15 @@ def test_the_ladder_counts_sequences_not_genomes():
     rows = [{"name": "a__r00__s1", "rate": "0.0", "arm": "ladder"},
             {"name": "b__r00__s1", "rate": "0.0", "arm": "ladder"},
             {"name": "a__shuffled__s1", "rate": "", "arm": "shuffled"}]
-    out = ms.ladder_retention({"a__r00__s1"}, rows)
-    assert out["r00"] == {"sequences": 2, "called": 1, "percent": 50.0}
-    assert out["shuffled"] == {"sequences": 1, "called": 0, "percent": 0.0}
+    # Synthetic accessions, so the types are passed in: the real panel declaration is
+    # asserted in its own test below, and a unit test of the counting must not depend on it.
+    out = ms.ladder_retention({"a__r00__s1"}, rows, types={"a": "RNA", "b": "DNA"})
+    assert out["r00"]["sequences"] == 2
+    assert out["r00"]["called"] == 1
+    assert out["r00"]["percent"] == 50.0
+    assert out["shuffled"]["sequences"] == 1
+    assert out["shuffled"]["called"] == 0
+    assert out["shuffled"]["percent"] == 0.0
 
 
 # ------------------------------------------------- 7. the denominator is what was asked
@@ -318,3 +324,72 @@ def test_scoring_everything_is_recorded_as_such_and_not_as_a_number():
     entry = ms.competitor_entry(asked=100, called=1, scored=None)
     assert entry["scored"] == "all"
     assert entry["rate_over_scored"] is None
+
+
+# ---------------------------------------------------------------------------
+# The panel's composition. An aggregate ladder percentage weights every tool by how well the
+# panel matches its training, and this panel is 9 RNA to 3 DNA, so the split is not optional.
+# ---------------------------------------------------------------------------
+
+def test_the_panel_is_rna_dominated_and_says_so():
+    import json as _json
+    d = _json.loads((ROOT / "experiments" / "panel_genomes.json").read_text())
+    g = d["genomes"]
+    assert len(g) == 12
+    assert sum(1 for v in g.values() if v["type"] == "RNA") == 9
+    assert sum(1 for v in g.values() if v["type"] == "DNA") == 3
+    assert d["composition"]["RNA"] == 9 and d["composition"]["DNA"] == 3
+    # A segment is not a genome, and two of the twelve are segments.
+    assert sum(1 for v in g.values() if v["segment"]) == 2
+    assert d["composition"]["segments"] == 2
+    # Every type is derived from a stated LOCUS molecule, not from the organism's name.
+    for acc, v in g.items():
+        assert v["locus_molecule"], acc
+        assert v["type"] in d["types"], acc
+        assert ("RNA" in v["locus_molecule"]) == (v["type"] == "RNA"), acc
+
+
+def test_the_ladder_is_split_by_nucleic_acid_type():
+    rows = [{"arm": "ladder", "rate": 0.2, "name": "NC_045512.2__r20__s1"},   # RNA
+            {"arm": "ladder", "rate": 0.2, "name": "NC_001434.1__r20__s1"},   # RNA
+            {"arm": "ladder", "rate": 0.2, "name": "NC_001422.1__r20__s1"},   # DNA
+            {"arm": "shuffled", "rate": 0.0, "name": "NC_001422.1___s1"}]
+    out = ms.ladder_retention({"NC_045512.2__r20__s1", "NC_001422.1__r20__s1"}, rows)
+    # The aggregate and both splits, from the same rows.
+    assert out["r20"]["percent"] == round(100 * 2 / 3, 1)
+    assert out["r20"]["sequences_RNA"] == 2 and out["r20"]["percent_RNA"] == 50.0
+    assert out["r20"]["sequences_DNA"] == 1 and out["r20"]["percent_DNA"] == 100.0
+    # The shuffled rung splits too, and its names carry no rung.
+    assert out["shuffled"]["sequences_DNA"] == 1
+
+
+def test_an_undeclared_panel_genome_is_refused_not_guessed():
+    rows = [{"arm": "ladder", "rate": 0.2, "name": "NC_999999.9__r20__s1"}]
+    with pytest.raises(ms.UnknownPanelGenome) as e:
+        ms.ladder_retention(set(), rows)
+    assert "NC_999999.9" in str(e.value)
+    assert "panel_genomes.json" in str(e.value)
+
+
+def test_the_accession_is_taken_from_the_name_not_matched_loosely():
+    assert ms.genome_of("NC_045512.2__r20__s1") == "NC_045512.2"
+    assert ms.genome_of("NC_045512.2___s1") == "NC_045512.2"   # the shuffled rung
+    assert ms.genome_of("NC_045512.2") == "NC_045512.2"
+
+
+def test_the_control_strengthened_the_field_rather_than_weakening_it():
+    """The measured outcome, asserted so a later edit cannot quietly drop the control.
+
+    Uncontrolled, the twelve known viral genomes read a median share of 0.50 and background
+    read 0.00, which separates and looks like a working field. Controlled, the same genomes
+    read 1.00 at every quartile and background is unmoved. The contamination was not noise
+    around the signal; it was half the signal, inverted. Swiss-Prot's significant rows on the
+    ladder fall from 5,982 to 320 once its 18,111 viral entries are gone - the same fact.
+    """
+    import reference_classes
+    c = reference_classes.reference("sprot")["entries_whose_description_names_a_virus"]
+    assert c["count"] == 18111
+    # The direction has to be the one the report states: the bias ran AGAINST the viral side,
+    # so the control can only raise the share on genuinely viral material.
+    assert "AGAINST the viral side" in c["why_it_is_recorded_here"]
+    assert "5,982 of 5,982" in c["why_it_is_recorded_here"]

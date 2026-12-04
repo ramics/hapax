@@ -188,7 +188,33 @@ arm says that column is homology to *surviving relatives* rather than memorisati
 reproduces `results/opensource_bench/`'s number exactly.
 
 **Settled: hapax does not beat Jaeger on real protein-coding background, at any operating
-point on the grid.** §3.
+point on the grid.** §3. **Nor geNomad, by a wider margin and with no abstention to discount:
+0.16% against hapax's 17.4%, while scoring all 7,046 contigs including every one of the 6,777
+under 1,500 nt.** geNomad is the fair short-contig competitor; Jaeger is not.
+
+**Settled: the short-contig gap is real, and it is a gap in the competitors, not only in us.**
+The Kraken2-named background arm is 7,046 contigs with a **median length of 450 nt** and
+**6,777 of them — 96.2% — under 1,500 nt**, which is what this library looks like. At its
+defaults Jaeger scores **126** of those 7,046 and its shortest scored contig is 2,000 nt, so
+it answers for **0 of the 6,777** and the 3.48% rate `results/opensource_bench/` published for
+it describes 1.8% of the arm. With the window relaxed it reaches 2,797, still declining
+everything under 500 nt — 60% of the arm. geNomad scores all 7,046 down to 200 nt. VirSorter2
+is run here at the ≥1,500 nt regime only, for cost, which is stated as a limit of this run
+rather than of the tool. hapax scores everything it is handed at every operating point, and
+on the 1,500 shortest contigs of the production assembly it makes **178 viral calls** — 100
+of them at family level or looser, 4 near-strain — at a *higher* median identity than the
+long arm (43.2% against 34.4%) and far higher coverage (0.82 against 0.42), because one
+protein hit covers most of a short contig. Short contigs are not where the calls are weakest;
+they are where most of the competitors decline to look.
+
+**Settled: the ladder is RNA-dominated, and the aggregate hides that.** 9 of the 12 panel
+genomes are RNA and 3 are DNA, two of the twelve are single segments of segmented viruses
+rather than genomes, and that composition is now declared in
+`experiments/panel_genomes.json` with each record's GenBank `LOCUS` molecule as its basis.
+geNomad's markers and VirSorter2's default groups both lean dsDNA phage, so every aggregate
+rung percentage in §5 weights a tool by how well this panel matches its training. §5 prints
+the RNA and DNA rows separately. It is reported and not corrected for: reweighting would
+invent a composition nobody measured.
 
 **Not settled: how much of that 17.4% is prophage.** A contig-level field cannot separate
 them; `viral_share.py` is the contig-level approximation and
@@ -235,6 +261,14 @@ be rediscovered.
 The contamination barely fires on background, which is why the uncontrolled field separated
 at all: 0 of 1,752 significant Swiss-Prot rows on the rRNA arm and 296 of 89,346 on the
 Kraken2 arm, 0.33%.
+
+**And the control did not weaken the field — it doubled it.** With the 18,111 entries removed,
+the twelve known viral genomes read a share of **1.000 at every quartile, all 323 of 323 above
+0.9**, while both real-background arms stay at **0.000** (704 of 731 rRNA contigs and 3,246 of
+4,527 Kraken2 contigs below 0.1). The uncontrolled field was not merely biased; it was
+understating its own separation by half, because the half it lost was Swiss-Prot answering
+with the virus. Swiss-Prot's significant rows on the ladder fall from 5,982 to **320** once
+its viral entries are gone, which is the same fact read from the other side.
 
 ### Jaeger's two operating points, and why `results/opensource_bench/` reads higher
 

@@ -1,0 +1,29 @@
+{
+  "status": "declared reference facts, read from GenBank, not a result",
+  "why_this_file_exists": "A tool's retention on a ladder is an average over whatever the panel happens to contain, and the panels here are not balanced: 9 of the 12 genomes are RNA. geNomad's markers and VirSorter2's default groups both lean dsDNA phage, so an aggregate ladder percentage silently weights a tool by how well the panel matches its training. The split belongs beside the aggregate. The nucleic-acid type is a property of a reference record, so like every sample fact in this repo it is declared with its basis rather than inferred from a name at read time - `experiments/library_facts.py`'s rule.",
+  "basis": "The `LOCUS` line of each record as GenBank served it on 2026-12-04, via NCBI efetch db=nuccore rettype=gb. `segment` records a genome that is one segment of a segmented virus, because a segment is not a genome and a tool asked to recognise 1,027 nt of influenza segment 7 is being asked something different from a tool handed 29,903 nt of SARS-CoV-2.",
+  "types": {
+    "RNA": "any RNA genome - ss-RNA, cRNA or unqualified RNA on the LOCUS line",
+    "DNA": "any DNA genome - ss-DNA or unqualified DNA on the LOCUS line"
+  },
+  "genomes": {
+    "NC_001417.2": {"name": "phage MS2", "locus_molecule": "RNA", "type": "RNA", "length_nt": 3569, "division": "PHG", "segment": false},
+    "NC_001422.1": {"name": "Escherichia phage phiX174", "locus_molecule": "ss-DNA", "type": "DNA", "length_nt": 5386, "division": "PHG", "segment": false},
+    "NC_001434.1": {"name": "Hepatitis E virus", "locus_molecule": "ss-RNA", "type": "RNA", "length_nt": 7176, "division": "VRL", "segment": false},
+    "NC_001454.1": {"name": "Human adenovirus F", "locus_molecule": "DNA", "type": "DNA", "length_nt": 34214, "division": "VRL", "segment": false},
+    "NC_001612.1": {"name": "Human enterovirus A", "locus_molecule": "ss-RNA", "type": "RNA", "length_nt": 7413, "division": "VRL", "segment": false},
+    "NC_001943.1": {"name": "Human astrovirus", "locus_molecule": "ss-RNA", "type": "RNA", "length_nt": 6813, "division": "VRL", "segment": false},
+    "NC_002016.1": {"name": "Influenza A virus (A/Puerto Rico/8/1934(H1N1)) segment 7", "locus_molecule": "cRNA", "type": "RNA", "length_nt": 1027, "division": "VRL", "segment": true},
+    "NC_003630.1": {"name": "Pepper mild mottle virus", "locus_molecule": "ss-RNA", "type": "RNA", "length_nt": 6357, "division": "VRL", "segment": false},
+    "NC_011500.2": {"name": "Rotavirus A segment 5", "locus_molecule": "RNA", "type": "RNA", "length_nt": 1614, "division": "VRL", "segment": true},
+    "NC_024711.1": {"name": "Carjivirus communis", "locus_molecule": "DNA", "type": "DNA", "length_nt": 97065, "division": "ENV", "segment": false},
+    "NC_039477.1": {"name": "Norovirus GII", "locus_molecule": "RNA", "type": "RNA", "length_nt": 7567, "division": "VRL", "segment": false},
+    "NC_045512.2": {"name": "Severe acute respiratory syndrome coronavirus 2 isolate Wuhan-Hu-1", "locus_molecule": "ss-RNA", "type": "RNA", "length_nt": 29903, "division": "VRL", "segment": false}
+  },
+  "composition": {
+    "RNA": 9,
+    "DNA": 3,
+    "segments": 2,
+    "what_it_means_for_a_tool": "The panel is RNA-dominated, so a tool that handles RNA viruses badly is penalised here more than a dsDNA-phage benchmark would penalise it, and a tool whose markers are dsDNA-phage markers reads LOW on this panel for a reason that is about the panel. The split is reported per type rather than corrected for: reweighting would invent a composition nobody measured."
+  }
+}

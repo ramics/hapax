@@ -233,7 +233,10 @@ rather than left to be rediscovered.
 
 The contamination barely fires on background, which is why the uncontrolled field appeared to
 separate at all: **0 of 1,752** significant Swiss-Prot rows on the rRNA arm and **296 of
-89,346** on the Kraken2 arm, 0.33%. The ladder arm remains the known-positive comparison that
+89,346** on the Kraken2 arm, 0.33%. With the control in place the field reads **1.000 at every
+quartile on the twelve known viral genomes** — all 323 of 323 above 0.9 — against **0.000** on
+both real-background arms. Removing the contamination doubled the separation rather than
+reducing it, because what it removed was the cellular index answering with the virus. The ladder arm remains the known-positive comparison that
 says what the share reads on material that genuinely is viral — it is just that until the
 control existed, what it read there was the index's own viral entries.
 
