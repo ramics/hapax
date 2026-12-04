@@ -170,12 +170,57 @@ def section_census(out: list, census: dict | None) -> None:
                     f"{b.get('below any band a name survives', 0)} |")
 
 
+def section_control(out: list, contest: dict | None) -> None:
+    """Arm A's control: the same rule with the viral clusters PUT BACK in the comparator.
+
+    A control that cannot fail is not a control, and this is the one that shows the rule
+    is capable of rejecting a genuine virus. It is read from the region-contest run rather
+    than recomputed, because the contest is what produced it.
+    """
+    if not contest:
+        return
+    out.append("\n## 6. Arm A's control — the same rule against the UNFILTERED "
+               "comparator\n")
+    out.append(f"Comparator `{contest.get('cellular_index')}`, control "
+               f"`{contest.get('control_cellular_index')}`. "
+               + str(contest.get("what_the_control_arm_is_for", "")) + "\n")
+    key = "overlap0.5_margin0"
+    panel = contest.get("panel", {}).get(key, {})
+    ctl = panel.get("uncontrolled_comparator")
+    if not ctl:
+        out.append("No control ladder in this run.\n")
+        return
+    inx = panel.get("in_index", {})
+    out.append("| rung | before the contest | controlled comparator | UNFILTERED control |")
+    out.append("|---|---|---|---|")
+    for rung in sorted(ctl, key=lambda r: (r == "shuffled", r)):
+        c, i = ctl[rung], inx.get(rung, {})
+        out.append(
+            f"| {rung} | {c['percent_before']} / {c['percent_before_RNA']} / "
+            f"{c['percent_before_DNA']} | "
+            f"{i.get('percent_after', '—')} / {i.get('percent_after_RNA', '—')} / "
+            f"{i.get('percent_after_DNA', '—')} | "
+            f"{c['percent_after']} / {c['percent_after_RNA']} / "
+            f"{c['percent_after_DNA']} |")
+    for arm in ("background_taxonomic", "background_rrna"):
+        e = contest.get("arms", {}).get(arm, {}).get(key)
+        if not e:
+            continue
+        u = e.get("uncontrolled_comparator") or {}
+        out.append(f"\n`{arm}`: {e['asked']:,} asked, {pct(e['rate_before'])} before the "
+                   f"contest, {pct(e['rate_after'])} with the controlled comparator, "
+                   f"{pct(u.get('rate_after'))} with the unfiltered control.")
+    out.append("")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--run", action="append", default=[], metavar="COMPARATOR=PATH",
                     required=True)
     ap.add_argument("--positives", type=Path)
     ap.add_argument("--census", type=Path)
+    ap.add_argument("--wide-contest", type=Path,
+                    help="the region_contest run that carries arm A's control ladder")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
 
@@ -185,6 +230,8 @@ def main() -> None:
         runs[name] = json.loads(Path(path).read_text())
     positives = json.loads(args.positives.read_text()) if args.positives else None
     census = json.loads(args.census.read_text()) if args.census else None
+    contest = (json.loads(args.wide_contest.read_text())
+               if args.wide_contest else None)
 
     out = ["# Tables for `results/false_call_cut/`",
            "",
@@ -197,6 +244,7 @@ def main() -> None:
     section_positives(out, runs, positives)
     section_holdout(out, runs)
     section_census(out, census)
+    section_control(out, contest)
     out.append("")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("\n".join(out))

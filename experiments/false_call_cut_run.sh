@@ -299,4 +299,5 @@ python3 -I experiments/false_call_cut_tables.py \
   --run uniref50_nonviral=results/false_call_cut/false_call_cut_uniref50_nonviral_s1.json \
   --positives results/false_call_cut/positive_sets.json \
   --census results/false_call_cut/survivor_census_s1.json \
+  --wide-contest results/false_call_cut/region_contest_wide_s1.json \
   --out results/false_call_cut/TABLES.md
