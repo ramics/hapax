@@ -1,0 +1,4377 @@
+{
+  "agreement": {
+    "all": [
+      {
+        "a": "genomad_full",
+        "a_calls": 367,
+        "b": "genomad_reduced",
+        "b_calls": 314,
+        "both": 300,
+        "expected_if_independent": 2.55,
+        "jaccard": 0.7874,
+        "ratio": 117.62
+      },
+      {
+        "a": "genomad_full",
+        "a_calls": 367,
+        "b": "jaeger_default",
+        "b_calls": 117,
+        "both": 49,
+        "expected_if_independent": 0.95,
+        "jaccard": 0.1126,
+        "ratio": 51.56
+      },
+      {
+        "a": "genomad_full",
+        "a_calls": 367,
+        "b": "jaeger_f500",
+        "b_calls": 2369,
+        "both": 118,
+        "expected_if_independent": 19.24,
+        "jaccard": 0.0451,
+        "ratio": 6.13
+      },
+      {
+        "a": "genomad_full",
+        "a_calls": 367,
+        "b": "protein_tier",
+        "b_calls": 5806,
+        "both": 296,
+        "expected_if_independent": 47.16,
+        "jaccard": 0.0504,
+        "ratio": 6.28
+      },
+      {
+        "a": "genomad_reduced",
+        "a_calls": 314,
+        "b": "jaeger_default",
+        "b_calls": 117,
+        "both": 49,
+        "expected_if_independent": 0.81,
+        "jaccard": 0.1283,
+        "ratio": 60.26
+      },
+      {
+        "a": "genomad_reduced",
+        "a_calls": 314,
+        "b": "jaeger_f500",
+        "b_calls": 2369,
+        "both": 108,
+        "expected_if_independent": 16.46,
+        "jaccard": 0.0419,
+        "ratio": 6.56
+      },
+      {
+        "a": "genomad_reduced",
+        "a_calls": 314,
+        "b": "protein_tier",
+        "b_calls": 5806,
+        "both": 263,
+        "expected_if_independent": 40.35,
+        "jaccard": 0.0449,
+        "ratio": 6.52
+      },
+      {
+        "a": "jaeger_default",
+        "a_calls": 117,
+        "b": "jaeger_f500",
+        "b_calls": 2369,
+        "both": 72,
+        "expected_if_independent": 6.13,
+        "jaccard": 0.0298,
+        "ratio": 11.74
+      },
+      {
+        "a": "jaeger_default",
+        "a_calls": 117,
+        "b": "protein_tier",
+        "b_calls": 5806,
+        "both": 70,
+        "expected_if_independent": 15.04,
+        "jaccard": 0.012,
+        "ratio": 4.66
+      },
+      {
+        "a": "jaeger_f500",
+        "a_calls": 2369,
+        "b": "protein_tier",
+        "b_calls": 5806,
+        "both": 532,
+        "expected_if_independent": 304.44,
+        "jaccard": 0.0696,
+        "ratio": 1.75
+      }
+    ],
+    "pile_redefined": [
+      {
+        "a": "genomad_full",
+        "a_calls": 66,
+        "b": "genomad_reduced",
+        "b_calls": 44,
+        "both": 42,
+        "expected_if_independent": 0.25,
+        "jaccard": 0.6176,
+        "ratio": 166.19
+      },
+      {
+        "a": "genomad_full",
+        "a_calls": 66,
+        "b": "jaeger_default",
+        "b_calls": 13,
+        "both": 6,
+        "expected_if_independent": 0.07,
+        "jaccard": 0.0822,
+        "ratio": 80.36
+      },
+      {
+        "a": "genomad_full",
+        "a_calls": 66,
+        "b": "jaeger_f500",
+        "b_calls": 682,
+        "both": 18,
+        "expected_if_independent": 3.92,
+        "jaccard": 0.0247,
+        "ratio": 4.6
+      },
+      {
+        "a": "genomad_full",
+        "a_calls": 66,
+        "b": "protein_tier",
+        "b_calls": 0,
+        "both": 0,
+        "expected_if_independent": 0.0,
+        "jaccard": 0.0,
+        "ratio": null
+      },
+      {
+        "a": "genomad_reduced",
+        "a_calls": 44,
+        "b": "jaeger_default",
+        "b_calls": 13,
+        "both": 5,
+        "expected_if_independent": 0.05,
+        "jaccard": 0.0962,
+        "ratio": 100.45
+      },
+      {
+        "a": "genomad_reduced",
+        "a_calls": 44,
+        "b": "jaeger_f500",
+        "b_calls": 682,
+        "both": 14,
+        "expected_if_independent": 2.61,
+        "jaccard": 0.0197,
+        "ratio": 5.36
+      },
+      {
+        "a": "genomad_reduced",
+        "a_calls": 44,
+        "b": "protein_tier",
+        "b_calls": 0,
+        "both": 0,
+        "expected_if_independent": 0.0,
+        "jaccard": 0.0,
+        "ratio": null
+      },
+      {
+        "a": "jaeger_default",
+        "a_calls": 13,
+        "b": "jaeger_f500",
+        "b_calls": 682,
+        "both": 11,
+        "expected_if_independent": 0.77,
+        "jaccard": 0.0161,
+        "ratio": 14.26
+      },
+      {
+        "a": "jaeger_default",
+        "a_calls": 13,
+        "b": "protein_tier",
+        "b_calls": 0,
+        "both": 0,
+        "expected_if_independent": 0.0,
+        "jaccard": 0.0,
+        "ratio": null
+      },
+      {
+        "a": "jaeger_f500",
+        "a_calls": 682,
+        "b": "protein_tier",
+        "b_calls": 0,
+        "both": 0,
+        "expected_if_independent": 0.0,
+        "jaccard": 0.0,
+        "ratio": null
+      }
+    ]
+  },
+  "known_positive": {
+    "genomad_full": {
+      "census": {
+        "asked": 2,
+        "bands": {
+          "0-500": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "1000-1500": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "1500-2000": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "2000+": {
+            "asked": 2,
+            "called": 2,
+            "scored": 2
+          },
+          "500-1000": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          }
+        },
+        "called": 2,
+        "called_frac": 1.0,
+        "scored": 2,
+        "unscored": 0
+      },
+      "fasta": "/home/user/hapax/results/holdout_cascade/holdout_contigs.fa",
+      "rows": 2,
+      "score": {
+        "candidate_withheld": 0.982,
+        "leak_already_referenced": 0.9823
+      },
+      "table": "/home/user/bench/ec2/gn_holdout/holdout_contigs_summary/holdout_contigs_virus_summary.tsv",
+      "tool": "genomad"
+    },
+    "genomad_reduced": {
+      "census": {
+        "asked": 2,
+        "bands": {
+          "0-500": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "1000-1500": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "1500-2000": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "2000+": {
+            "asked": 2,
+            "called": 2,
+            "scored": 2
+          },
+          "500-1000": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          }
+        },
+        "called": 2,
+        "called_frac": 1.0,
+        "scored": 2,
+        "unscored": 0
+      },
+      "fasta": "/home/user/hapax/results/holdout_cascade/holdout_contigs.fa",
+      "rows": 2,
+      "score": {
+        "candidate_withheld": 0.982,
+        "leak_already_referenced": 0.9706
+      },
+      "table": "/home/user/bench/gn_holdout_mini/holdout_contigs_summary/holdout_contigs_virus_summary.tsv",
+      "tool": "genomad"
+    },
+    "jaeger": {
+      "census": {
+        "asked": 2,
+        "bands": {
+          "0-500": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "1000-1500": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "1500-2000": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "2000+": {
+            "asked": 2,
+            "called": 1,
+            "scored": 2
+          },
+          "500-1000": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          }
+        },
+        "called": 1,
+        "called_frac": 0.5,
+        "scored": 2,
+        "unscored": 0
+      },
+      "fasta": "/home/user/hapax/results/holdout_cascade/holdout_contigs.fa",
+      "rows": 2,
+      "score": {
+        "candidate_withheld": 2.99,
+        "leak_already_referenced": 0.646
+      },
+      "table": "/home/user/bench/jaeger_holdout/default/holdout_contigs_jaeger.tsv",
+      "tool": "jaeger"
+    },
+    "protein_tier": {
+      "census": {
+        "asked": 2,
+        "bands": {
+          "0-500": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "1000-1500": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "1500-2000": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "2000+": {
+            "asked": 2,
+            "called": 2,
+            "scored": 2
+          },
+          "500-1000": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          }
+        },
+        "called": 2,
+        "called_frac": 1.0,
+        "scored": 2,
+        "unscored": 0
+      },
+      "fasta": "/home/user/hapax/results/holdout_cascade/holdout_contigs.fa",
+      "rows": 2,
+      "score": {
+        "candidate_withheld": null,
+        "leak_already_referenced": null
+      },
+      "table": "/home/user/bench/protein_tier/calls_holdout.txt",
+      "tool": "protein_tier"
+    },
+    "protein_tier_heldout_index": {
+      "census": {
+        "asked": 2,
+        "bands": {
+          "0-500": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "1000-1500": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "1500-2000": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "2000+": {
+            "asked": 2,
+            "called": 2,
+            "scored": 2
+          },
+          "500-1000": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          }
+        },
+        "called": 2,
+        "called_frac": 1.0,
+        "scored": 2,
+        "unscored": 0
+      },
+      "fasta": "/home/user/hapax/results/holdout_cascade/holdout_contigs.fa",
+      "rows": 2,
+      "score": {
+        "candidate_withheld": null,
+        "leak_already_referenced": null
+      },
+      "table": "/home/user/bench/protein_tier_heldout/calls_holdout.txt",
+      "tool": "protein_tier"
+    },
+    "virsorter2": {
+      "census": {
+        "asked": 2,
+        "bands": {
+          "0-500": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "1000-1500": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "1500-2000": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "2000+": {
+            "asked": 2,
+            "called": 2,
+            "scored": 2
+          },
+          "500-1000": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          }
+        },
+        "called": 2,
+        "called_frac": 1.0,
+        "scored": 2,
+        "unscored": 0
+      },
+      "fasta": "/home/user/hapax/results/holdout_cascade/holdout_contigs.fa",
+      "rows": 2,
+      "score": {
+        "candidate_withheld": 1.0,
+        "leak_already_referenced": 1.0
+      },
+      "table": "/home/user/bench/vs2_holdout/final-viral-score.tsv",
+      "tool": "virsorter2"
+    }
+  },
+  "null": {
+    "genomad_full": {
+      "census": {
+        "asked": 45180,
+        "bands": {
+          "0-500": {
+            "asked": 27296,
+            "called": 0,
+            "scored": 27296
+          },
+          "1000-1500": {
+            "asked": 2568,
+            "called": 0,
+            "scored": 2568
+          },
+          "1500-2000": {
+            "asked": 758,
+            "called": 0,
+            "scored": 758
+          },
+          "2000+": {
+            "asked": 658,
+            "called": 15,
+            "scored": 658
+          },
+          "500-1000": {
+            "asked": 13900,
+            "called": 0,
+            "scored": 13900
+          }
+        },
+        "called": 15,
+        "called_frac": 0.00033200531208499334,
+        "scored": 45180,
+        "unscored": 0
+      },
+      "mirrors": "all",
+      "rows": 45180,
+      "table": "/home/user/bench/ec2/gn_shuf/shuffled_summary/shuffled_virus_summary.tsv",
+      "tool": "genomad"
+    },
+    "genomad_full_on_pile": {
+      "census": {
+        "asked": 11491,
+        "bands": {
+          "0-500": {
+            "asked": 8461,
+            "called": 0,
+            "scored": 8461
+          },
+          "1000-1500": {
+            "asked": 334,
+            "called": 0,
+            "scored": 334
+          },
+          "1500-2000": {
+            "asked": 87,
+            "called": 0,
+            "scored": 87
+          },
+          "2000+": {
+            "asked": 55,
+            "called": 0,
+            "scored": 55
+          },
+          "500-1000": {
+            "asked": 2554,
+            "called": 0,
+            "scored": 2554
+          }
+        },
+        "called": 0,
+        "called_frac": 0.0,
+        "scored": 11491,
+        "unscored": 0
+      },
+      "mirrors": "pile_redefined",
+      "rows": 45180,
+      "table": "/home/user/bench/ec2/gn_shuf/shuffled_summary/shuffled_virus_summary.tsv",
+      "tool": "genomad"
+    },
+    "genomad_reduced": {
+      "census": {
+        "asked": 45180,
+        "bands": {
+          "0-500": {
+            "asked": 27296,
+            "called": 0,
+            "scored": 27296
+          },
+          "1000-1500": {
+            "asked": 2568,
+            "called": 0,
+            "scored": 2568
+          },
+          "1500-2000": {
+            "asked": 758,
+            "called": 0,
+            "scored": 758
+          },
+          "2000+": {
+            "asked": 658,
+            "called": 15,
+            "scored": 658
+          },
+          "500-1000": {
+            "asked": 13900,
+            "called": 0,
+            "scored": 13900
+          }
+        },
+        "called": 15,
+        "called_frac": 0.00033200531208499334,
+        "scored": 45180,
+        "unscored": 0
+      },
+      "mirrors": "all",
+      "rows": 45180,
+      "table": "/home/user/bench/gn_shuf_mini/shuffled_summary/shuffled_virus_summary.tsv",
+      "tool": "genomad"
+    },
+    "genomad_reduced_on_pile": {
+      "census": {
+        "asked": 11491,
+        "bands": {
+          "0-500": {
+            "asked": 8461,
+            "called": 0,
+            "scored": 8461
+          },
+          "1000-1500": {
+            "asked": 334,
+            "called": 0,
+            "scored": 334
+          },
+          "1500-2000": {
+            "asked": 87,
+            "called": 0,
+            "scored": 87
+          },
+          "2000+": {
+            "asked": 55,
+            "called": 0,
+            "scored": 55
+          },
+          "500-1000": {
+            "asked": 2554,
+            "called": 0,
+            "scored": 2554
+          }
+        },
+        "called": 0,
+        "called_frac": 0.0,
+        "scored": 11491,
+        "unscored": 0
+      },
+      "mirrors": "pile_redefined",
+      "rows": 45180,
+      "table": "/home/user/bench/gn_shuf_mini/shuffled_summary/shuffled_virus_summary.tsv",
+      "tool": "genomad"
+    },
+    "jaeger_default": {
+      "census": {
+        "asked": 45180,
+        "bands": {
+          "0-500": {
+            "asked": 27296,
+            "called": 0,
+            "scored": 0
+          },
+          "1000-1500": {
+            "asked": 2568,
+            "called": 0,
+            "scored": 0
+          },
+          "1500-2000": {
+            "asked": 758,
+            "called": 0,
+            "scored": 0
+          },
+          "2000+": {
+            "asked": 658,
+            "called": 6,
+            "scored": 658
+          },
+          "500-1000": {
+            "asked": 13900,
+            "called": 0,
+            "scored": 0
+          }
+        },
+        "called": 6,
+        "called_frac": 0.00013280212483399734,
+        "scored": 658,
+        "unscored": 44522
+      },
+      "mirrors": "all",
+      "rows": 658,
+      "table": "/home/user/bench/jaeger_shuf_default/default/shuffled_jaeger.tsv",
+      "tool": "jaeger"
+    },
+    "jaeger_default_on_pile": {
+      "census": {
+        "asked": 11491,
+        "bands": {
+          "0-500": {
+            "asked": 8461,
+            "called": 0,
+            "scored": 0
+          },
+          "1000-1500": {
+            "asked": 334,
+            "called": 0,
+            "scored": 0
+          },
+          "1500-2000": {
+            "asked": 87,
+            "called": 0,
+            "scored": 0
+          },
+          "2000+": {
+            "asked": 55,
+            "called": 2,
+            "scored": 55
+          },
+          "500-1000": {
+            "asked": 2554,
+            "called": 0,
+            "scored": 0
+          }
+        },
+        "called": 2,
+        "called_frac": 0.00017404925593943085,
+        "scored": 55,
+        "unscored": 11436
+      },
+      "mirrors": "pile_redefined",
+      "rows": 658,
+      "table": "/home/user/bench/jaeger_shuf_default/default/shuffled_jaeger.tsv",
+      "tool": "jaeger"
+    },
+    "jaeger_f500": {
+      "census": {
+        "asked": 45180,
+        "bands": {
+          "0-500": {
+            "asked": 27296,
+            "called": 0,
+            "scored": 0
+          },
+          "1000-1500": {
+            "asked": 2568,
+            "called": 19,
+            "scored": 2568
+          },
+          "1500-2000": {
+            "asked": 758,
+            "called": 2,
+            "scored": 758
+          },
+          "2000+": {
+            "asked": 658,
+            "called": 0,
+            "scored": 658
+          },
+          "500-1000": {
+            "asked": 13900,
+            "called": 262,
+            "scored": 13900
+          }
+        },
+        "called": 283,
+        "called_frac": 0.006263833554670208,
+        "scored": 17884,
+        "unscored": 27296
+      },
+      "mirrors": "all",
+      "rows": 17884,
+      "table": "/home/user/bench/jaeger_shuf_f500/default/shuffled_jaeger.tsv",
+      "tool": "jaeger"
+    },
+    "jaeger_f500_on_pile": {
+      "census": {
+        "asked": 11491,
+        "bands": {
+          "0-500": {
+            "asked": 8461,
+            "called": 0,
+            "scored": 0
+          },
+          "1000-1500": {
+            "asked": 334,
+            "called": 2,
+            "scored": 334
+          },
+          "1500-2000": {
+            "asked": 87,
+            "called": 0,
+            "scored": 87
+          },
+          "2000+": {
+            "asked": 55,
+            "called": 0,
+            "scored": 55
+          },
+          "500-1000": {
+            "asked": 2554,
+            "called": 61,
+            "scored": 2554
+          }
+        },
+        "called": 63,
+        "called_frac": 0.005482551562092072,
+        "scored": 3030,
+        "unscored": 8461
+      },
+      "mirrors": "pile_redefined",
+      "rows": 17884,
+      "table": "/home/user/bench/jaeger_shuf_f500/default/shuffled_jaeger.tsv",
+      "tool": "jaeger"
+    },
+    "protein_tier": {
+      "census": {
+        "asked": 45180,
+        "bands": {
+          "0-500": {
+            "asked": 27296,
+            "called": 0,
+            "scored": 27296
+          },
+          "1000-1500": {
+            "asked": 2568,
+            "called": 0,
+            "scored": 2568
+          },
+          "1500-2000": {
+            "asked": 758,
+            "called": 0,
+            "scored": 758
+          },
+          "2000+": {
+            "asked": 658,
+            "called": 0,
+            "scored": 658
+          },
+          "500-1000": {
+            "asked": 13900,
+            "called": 0,
+            "scored": 13900
+          }
+        },
+        "called": 0,
+        "called_frac": 0.0,
+        "scored": 45180,
+        "unscored": 0
+      },
+      "mirrors": "all",
+      "rows": 0,
+      "table": "/home/user/bench/protein_tier/calls_shuffled.txt",
+      "tool": "protein_tier"
+    },
+    "protein_tier_on_pile": {
+      "census": {
+        "asked": 11491,
+        "bands": {
+          "0-500": {
+            "asked": 8461,
+            "called": 0,
+            "scored": 8461
+          },
+          "1000-1500": {
+            "asked": 334,
+            "called": 0,
+            "scored": 334
+          },
+          "1500-2000": {
+            "asked": 87,
+            "called": 0,
+            "scored": 87
+          },
+          "2000+": {
+            "asked": 55,
+            "called": 0,
+            "scored": 55
+          },
+          "500-1000": {
+            "asked": 2554,
+            "called": 0,
+            "scored": 2554
+          }
+        },
+        "called": 0,
+        "called_frac": 0.0,
+        "scored": 11491,
+        "unscored": 0
+      },
+      "mirrors": "pile_redefined",
+      "rows": 0,
+      "table": "/home/user/bench/protein_tier/calls_shuffled.txt",
+      "tool": "protein_tier"
+    },
+    "virsorter2": {
+      "census": {
+        "asked": 1416,
+        "bands": {
+          "0-500": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "1000-1500": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "1500-2000": {
+            "asked": 758,
+            "called": 0,
+            "scored": 171
+          },
+          "2000+": {
+            "asked": 658,
+            "called": 0,
+            "scored": 371
+          },
+          "500-1000": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          }
+        },
+        "called": 0,
+        "called_frac": 0.0,
+        "scored": 542,
+        "unscored": 874
+      },
+      "mirrors": "ge1500",
+      "rows": 0,
+      "table": "/home/user/bench/vs2_ge1500_shuf/final-viral-score.tsv",
+      "tool": "virsorter2"
+    },
+    "virsorter2_short": {
+      "census": {
+        "asked": 1500,
+        "bands": {
+          "0-500": {
+            "asked": 949,
+            "called": 0,
+            "scored": 2
+          },
+          "1000-1500": {
+            "asked": 85,
+            "called": 0,
+            "scored": 9
+          },
+          "1500-2000": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "2000+": {
+            "asked": 0,
+            "called": 0,
+            "scored": 0
+          },
+          "500-1000": {
+            "asked": 466,
+            "called": 0,
+            "scored": 13
+          }
+        },
+        "called": 0,
+        "called_frac": 0.0,
+        "scored": 24,
+        "unscored": 1476
+      },
+      "mirrors": "short1500",
+      "rows": 0,
+      "table": "/home/user/bench/vs2_short1500_shuf/final-viral-score.tsv",
+      "tool": "virsorter2"
+    }
+  },
+  "panel": {
+    "genomad_full": {
+      "rows": 372,
+      "rungs": {
+        "r00": {
+          "asked": 12,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001422.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001434.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001454.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001612.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001943.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_002016.1": {
+              "asked": 1,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_011500.2": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_024711.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_039477.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_045512.2": {
+              "asked": 1,
+              "called": 1
+            }
+          },
+          "called": 11,
+          "called_frac": 0.9166666666666666,
+          "scored": 12
+        },
+        "r05": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 54,
+          "called_frac": 0.9,
+          "scored": 60
+        },
+        "r10": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 54,
+          "called_frac": 0.9,
+          "scored": 60
+        },
+        "r20": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 3
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 2
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 47,
+          "called_frac": 0.7833333333333333,
+          "scored": 60
+        },
+        "r30": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 2
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 2
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 4
+            }
+          },
+          "called": 32,
+          "called_frac": 0.5333333333333333,
+          "scored": 60
+        },
+        "r40": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 3
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 2
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 3
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 0
+            }
+          },
+          "called": 10,
+          "called_frac": 0.16666666666666666,
+          "scored": 60
+        },
+        "shuffled": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 0
+            }
+          },
+          "called": 0,
+          "called_frac": 0.0,
+          "scored": 60
+        }
+      },
+      "table": "/home/user/bench/ec2/gn_panel/panel_ladder_summary/panel_ladder_virus_summary.tsv",
+      "tool": "genomad"
+    },
+    "genomad_reduced": {
+      "rows": 372,
+      "rungs": {
+        "r00": {
+          "asked": 12,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001422.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001434.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001454.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001612.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001943.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_002016.1": {
+              "asked": 1,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_011500.2": {
+              "asked": 1,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_039477.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_045512.2": {
+              "asked": 1,
+              "called": 1
+            }
+          },
+          "called": 10,
+          "called_frac": 0.8333333333333334,
+          "scored": 12
+        },
+        "r05": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 48,
+          "called_frac": 0.8,
+          "scored": 60
+        },
+        "r10": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 48,
+          "called_frac": 0.8,
+          "scored": 60
+        },
+        "r20": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 3
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 2
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 2
+            }
+          },
+          "called": 30,
+          "called_frac": 0.5,
+          "scored": 60
+        },
+        "r30": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 2
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 0
+            }
+          },
+          "called": 13,
+          "called_frac": 0.21666666666666667,
+          "scored": 60
+        },
+        "r40": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 2
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 0
+            }
+          },
+          "called": 6,
+          "called_frac": 0.1,
+          "scored": 60
+        },
+        "shuffled": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 0
+            }
+          },
+          "called": 0,
+          "called_frac": 0.0,
+          "scored": 60
+        }
+      },
+      "table": "/home/user/bench/gn_panel_mini/panel_ladder_summary/panel_ladder_virus_summary.tsv",
+      "tool": "genomad"
+    },
+    "jaeger": {
+      "rows": 310,
+      "rungs": {
+        "r00": {
+          "asked": 12,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001422.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001434.1": {
+              "asked": 1,
+              "called": 0
+            },
+            "NC_001454.1": {
+              "asked": 1,
+              "called": 0
+            },
+            "NC_001612.1": {
+              "asked": 1,
+              "called": 0
+            },
+            "NC_001943.1": {
+              "asked": 1,
+              "called": 0
+            },
+            "NC_002016.1": {
+              "asked": 1,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 1,
+              "called": 0
+            },
+            "NC_011500.2": {
+              "asked": 1,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_039477.1": {
+              "asked": 1,
+              "called": 0
+            },
+            "NC_045512.2": {
+              "asked": 1,
+              "called": 1
+            }
+          },
+          "called": 4,
+          "called_frac": 0.3333333333333333,
+          "scored": 10
+        },
+        "r05": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 2
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 22,
+          "called_frac": 0.36666666666666664,
+          "scored": 50
+        },
+        "r10": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 17,
+          "called_frac": 0.2833333333333333,
+          "scored": 50
+        },
+        "r20": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 0
+            }
+          },
+          "called": 10,
+          "called_frac": 0.16666666666666666,
+          "scored": 50
+        },
+        "r30": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 2
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 0
+            }
+          },
+          "called": 7,
+          "called_frac": 0.11666666666666667,
+          "scored": 50
+        },
+        "r40": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 0
+            }
+          },
+          "called": 0,
+          "called_frac": 0.0,
+          "scored": 50
+        },
+        "shuffled": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 0
+            }
+          },
+          "called": 0,
+          "called_frac": 0.0,
+          "scored": 50
+        }
+      },
+      "table": "/home/user/bench/jaeger_panel/default/panel_ladder_jaeger.tsv",
+      "tool": "jaeger"
+    },
+    "protein_tier": {
+      "rows": 307,
+      "rungs": {
+        "r00": {
+          "asked": 12,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001422.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001434.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001454.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001612.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001943.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_002016.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_003630.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_011500.2": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_024711.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_039477.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_045512.2": {
+              "asked": 1,
+              "called": 1
+            }
+          },
+          "called": 12,
+          "called_frac": 1.0,
+          "scored": 12
+        },
+        "r05": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 60,
+          "called_frac": 1.0,
+          "scored": 60
+        },
+        "r10": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 60,
+          "called_frac": 1.0,
+          "scored": 60
+        },
+        "r20": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 60,
+          "called_frac": 1.0,
+          "scored": 60
+        },
+        "r30": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 60,
+          "called_frac": 1.0,
+          "scored": 60
+        },
+        "r40": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 4
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 55,
+          "called_frac": 0.9166666666666666,
+          "scored": 60
+        },
+        "shuffled": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 0
+            }
+          },
+          "called": 0,
+          "called_frac": 0.0,
+          "scored": 60
+        }
+      },
+      "table": "/home/user/bench/protein_tier/calls_panel.txt",
+      "tool": "protein_tier"
+    },
+    "protein_tier_heldout_index": {
+      "rows": 283,
+      "rungs": {
+        "r00": {
+          "asked": 12,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001422.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001434.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001454.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001612.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_001943.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_002016.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_003630.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_011500.2": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_024711.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_039477.1": {
+              "asked": 1,
+              "called": 1
+            },
+            "NC_045512.2": {
+              "asked": 1,
+              "called": 1
+            }
+          },
+          "called": 12,
+          "called_frac": 1.0,
+          "scored": 12
+        },
+        "r05": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 56,
+          "called_frac": 0.9333333333333333,
+          "scored": 60
+        },
+        "r10": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 3
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 58,
+          "called_frac": 0.9666666666666667,
+          "scored": 60
+        },
+        "r20": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 56,
+          "called_frac": 0.9333333333333333,
+          "scored": 60
+        },
+        "r30": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 55,
+          "called_frac": 0.9166666666666666,
+          "scored": 60
+        },
+        "r40": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 1
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 5
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 5
+            }
+          },
+          "called": 46,
+          "called_frac": 0.7666666666666667,
+          "scored": 60
+        },
+        "shuffled": {
+          "asked": 60,
+          "by_accession": {
+            "NC_001417.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001422.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001434.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001454.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001612.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_001943.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_002016.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_003630.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_011500.2": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_024711.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_039477.1": {
+              "asked": 5,
+              "called": 0
+            },
+            "NC_045512.2": {
+              "asked": 5,
+              "called": 0
+            }
+          },
+          "called": 0,
+          "called_frac": 0.0,
+          "scored": 60
+        }
+      },
+      "table": "/home/user/bench/protein_tier_heldout/calls_panel.txt",
+      "tool": "protein_tier"
+    }
+  },
+  "provenance": {
+    "code_sha256": "fe32b7bd5049dab5",
+    "git_sha": "7305ab9881d2a2f70ad5bf7a94dbda58b2f87519",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/berlin_io.py": "2357f8fa390b9b2a",
+      "experiments/codon_assembler/experiments/common.py": "4fe666dfe8bc5766",
+      "experiments/library_facts.py": "057c46d53c7a3abd",
+      "experiments/loud.py": "f4092b57016034c2",
+      "experiments/opensource_bench.py": "a2f5b3a32c30104a",
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/residue_report.py": "2000082e2ec24120",
+      "experiments/shuffle_control.py": "1185d0c48296a803",
+      "experiments/spike_holdout.py": "edb9fe7af6a5d06c",
+      "experiments/subtract_known.py": "8fe97eb5c6c50170"
+    },
+    "script_sha256": "ac2192e7ba2daf9d",
+    "tree_dirty": false
+  },
+  "real": {
+    "genomad_full": {
+      "census": {
+        "all": {
+          "asked": 45180,
+          "bands": {
+            "0-500": {
+              "asked": 27296,
+              "called": 115,
+              "scored": 27296
+            },
+            "1000-1500": {
+              "asked": 2568,
+              "called": 53,
+              "scored": 2568
+            },
+            "1500-2000": {
+              "asked": 758,
+              "called": 21,
+              "scored": 758
+            },
+            "2000+": {
+              "asked": 658,
+              "called": 74,
+              "scored": 658
+            },
+            "500-1000": {
+              "asked": 13900,
+              "called": 104,
+              "scored": 13900
+            }
+          },
+          "called": 367,
+          "called_frac": 0.00812306330234617,
+          "scored": 45180,
+          "unscored": 0
+        },
+        "ge1500": {
+          "asked": 1416,
+          "bands": {
+            "0-500": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "1500-2000": {
+              "asked": 758,
+              "called": 21,
+              "scored": 758
+            },
+            "2000+": {
+              "asked": 658,
+              "called": 74,
+              "scored": 658
+            },
+            "500-1000": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            }
+          },
+          "called": 95,
+          "called_frac": 0.067090395480226,
+          "scored": 1416,
+          "unscored": 0
+        },
+        "identified": {
+          "asked": 20738,
+          "bands": {
+            "0-500": {
+              "asked": 10936,
+              "called": 89,
+              "scored": 10936
+            },
+            "1000-1500": {
+              "asked": 1491,
+              "called": 43,
+              "scored": 1491
+            },
+            "1500-2000": {
+              "asked": 484,
+              "called": 20,
+              "scored": 484
+            },
+            "2000+": {
+              "asked": 412,
+              "called": 57,
+              "scored": 412
+            },
+            "500-1000": {
+              "asked": 7415,
+              "called": 89,
+              "scored": 7415
+            }
+          },
+          "called": 298,
+          "called_frac": 0.014369756003471887,
+          "scored": 20738,
+          "unscored": 0
+        },
+        "newly_identified": {
+          "asked": 12951,
+          "bands": {
+            "0-500": {
+              "asked": 7899,
+              "called": 0,
+              "scored": 7899
+            },
+            "1000-1500": {
+              "asked": 743,
+              "called": 0,
+              "scored": 743
+            },
+            "1500-2000": {
+              "asked": 187,
+              "called": 0,
+              "scored": 187
+            },
+            "2000+": {
+              "asked": 191,
+              "called": 2,
+              "scored": 191
+            },
+            "500-1000": {
+              "asked": 3931,
+              "called": 1,
+              "scored": 3931
+            }
+          },
+          "called": 3,
+          "called_frac": 0.0002316423442205235,
+          "scored": 12951,
+          "unscored": 0
+        },
+        "pile_committed": {
+          "asked": 24442,
+          "bands": {
+            "0-500": {
+              "asked": 16360,
+              "called": 26,
+              "scored": 16360
+            },
+            "1000-1500": {
+              "asked": 1077,
+              "called": 10,
+              "scored": 1077
+            },
+            "1500-2000": {
+              "asked": 274,
+              "called": 1,
+              "scored": 274
+            },
+            "2000+": {
+              "asked": 246,
+              "called": 17,
+              "scored": 246
+            },
+            "500-1000": {
+              "asked": 6485,
+              "called": 15,
+              "scored": 6485
+            }
+          },
+          "called": 69,
+          "called_frac": 0.002823009573684641,
+          "scored": 24442,
+          "unscored": 0
+        },
+        "pile_redefined": {
+          "asked": 11491,
+          "bands": {
+            "0-500": {
+              "asked": 8461,
+              "called": 26,
+              "scored": 8461
+            },
+            "1000-1500": {
+              "asked": 334,
+              "called": 10,
+              "scored": 334
+            },
+            "1500-2000": {
+              "asked": 87,
+              "called": 1,
+              "scored": 87
+            },
+            "2000+": {
+              "asked": 55,
+              "called": 15,
+              "scored": 55
+            },
+            "500-1000": {
+              "asked": 2554,
+              "called": 14,
+              "scored": 2554
+            }
+          },
+          "called": 66,
+          "called_frac": 0.005743625446001218,
+          "scored": 11491,
+          "unscored": 0
+        },
+        "short1500": {
+          "asked": 1500,
+          "bands": {
+            "0-500": {
+              "asked": 949,
+              "called": 5,
+              "scored": 949
+            },
+            "1000-1500": {
+              "asked": 85,
+              "called": 4,
+              "scored": 85
+            },
+            "1500-2000": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "2000+": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "500-1000": {
+              "asked": 466,
+              "called": 8,
+              "scored": 466
+            }
+          },
+          "called": 17,
+          "called_frac": 0.011333333333333334,
+          "scored": 1500,
+          "unscored": 0
+        }
+      },
+      "rows": 45180,
+      "searched": [
+        "all",
+        "ge1500",
+        "identified",
+        "newly_identified",
+        "pile_committed",
+        "pile_redefined",
+        "short1500"
+      ],
+      "table": "/home/user/bench/ec2/gn_all/all_summary/all_virus_summary.tsv",
+      "tool": "genomad"
+    },
+    "genomad_reduced": {
+      "census": {
+        "all": {
+          "asked": 45180,
+          "bands": {
+            "0-500": {
+              "asked": 27296,
+              "called": 81,
+              "scored": 27296
+            },
+            "1000-1500": {
+              "asked": 2568,
+              "called": 46,
+              "scored": 2568
+            },
+            "1500-2000": {
+              "asked": 758,
+              "called": 20,
+              "scored": 758
+            },
+            "2000+": {
+              "asked": 658,
+              "called": 74,
+              "scored": 658
+            },
+            "500-1000": {
+              "asked": 13900,
+              "called": 93,
+              "scored": 13900
+            }
+          },
+          "called": 314,
+          "called_frac": 0.006949977866312527,
+          "scored": 45180,
+          "unscored": 0
+        },
+        "ge1500": {
+          "asked": 1416,
+          "bands": {
+            "0-500": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "1500-2000": {
+              "asked": 758,
+              "called": 20,
+              "scored": 758
+            },
+            "2000+": {
+              "asked": 658,
+              "called": 74,
+              "scored": 658
+            },
+            "500-1000": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            }
+          },
+          "called": 94,
+          "called_frac": 0.06638418079096045,
+          "scored": 1416,
+          "unscored": 0
+        },
+        "identified": {
+          "asked": 20738,
+          "bands": {
+            "0-500": {
+              "asked": 10936,
+              "called": 68,
+              "scored": 10936
+            },
+            "1000-1500": {
+              "asked": 1491,
+              "called": 39,
+              "scored": 1491
+            },
+            "1500-2000": {
+              "asked": 484,
+              "called": 19,
+              "scored": 484
+            },
+            "2000+": {
+              "asked": 412,
+              "called": 58,
+              "scored": 412
+            },
+            "500-1000": {
+              "asked": 7415,
+              "called": 82,
+              "scored": 7415
+            }
+          },
+          "called": 266,
+          "called_frac": 0.0128266949561192,
+          "scored": 20738,
+          "unscored": 0
+        },
+        "newly_identified": {
+          "asked": 12951,
+          "bands": {
+            "0-500": {
+              "asked": 7899,
+              "called": 0,
+              "scored": 7899
+            },
+            "1000-1500": {
+              "asked": 743,
+              "called": 0,
+              "scored": 743
+            },
+            "1500-2000": {
+              "asked": 187,
+              "called": 0,
+              "scored": 187
+            },
+            "2000+": {
+              "asked": 191,
+              "called": 4,
+              "scored": 191
+            },
+            "500-1000": {
+              "asked": 3931,
+              "called": 0,
+              "scored": 3931
+            }
+          },
+          "called": 4,
+          "called_frac": 0.000308856458960698,
+          "scored": 12951,
+          "unscored": 0
+        },
+        "pile_committed": {
+          "asked": 24442,
+          "bands": {
+            "0-500": {
+              "asked": 16360,
+              "called": 13,
+              "scored": 16360
+            },
+            "1000-1500": {
+              "asked": 1077,
+              "called": 7,
+              "scored": 1077
+            },
+            "1500-2000": {
+              "asked": 274,
+              "called": 1,
+              "scored": 274
+            },
+            "2000+": {
+              "asked": 246,
+              "called": 16,
+              "scored": 246
+            },
+            "500-1000": {
+              "asked": 6485,
+              "called": 11,
+              "scored": 6485
+            }
+          },
+          "called": 48,
+          "called_frac": 0.0019638327469110547,
+          "scored": 24442,
+          "unscored": 0
+        },
+        "pile_redefined": {
+          "asked": 11491,
+          "bands": {
+            "0-500": {
+              "asked": 8461,
+              "called": 13,
+              "scored": 8461
+            },
+            "1000-1500": {
+              "asked": 334,
+              "called": 7,
+              "scored": 334
+            },
+            "1500-2000": {
+              "asked": 87,
+              "called": 1,
+              "scored": 87
+            },
+            "2000+": {
+              "asked": 55,
+              "called": 12,
+              "scored": 55
+            },
+            "500-1000": {
+              "asked": 2554,
+              "called": 11,
+              "scored": 2554
+            }
+          },
+          "called": 44,
+          "called_frac": 0.003829083630667479,
+          "scored": 11491,
+          "unscored": 0
+        },
+        "short1500": {
+          "asked": 1500,
+          "bands": {
+            "0-500": {
+              "asked": 949,
+              "called": 4,
+              "scored": 949
+            },
+            "1000-1500": {
+              "asked": 85,
+              "called": 4,
+              "scored": 85
+            },
+            "1500-2000": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "2000+": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "500-1000": {
+              "asked": 466,
+              "called": 7,
+              "scored": 466
+            }
+          },
+          "called": 15,
+          "called_frac": 0.01,
+          "scored": 1500,
+          "unscored": 0
+        }
+      },
+      "rows": 45180,
+      "searched": [
+        "all",
+        "ge1500",
+        "identified",
+        "newly_identified",
+        "pile_committed",
+        "pile_redefined",
+        "short1500"
+      ],
+      "table": "/home/user/bench/gn_all_mini/all_summary/all_virus_summary.tsv",
+      "tool": "genomad"
+    },
+    "jaeger_default": {
+      "census": {
+        "all": {
+          "asked": 45180,
+          "bands": {
+            "0-500": {
+              "asked": 27296,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 2568,
+              "called": 0,
+              "scored": 0
+            },
+            "1500-2000": {
+              "asked": 758,
+              "called": 0,
+              "scored": 0
+            },
+            "2000+": {
+              "asked": 658,
+              "called": 117,
+              "scored": 658
+            },
+            "500-1000": {
+              "asked": 13900,
+              "called": 0,
+              "scored": 0
+            }
+          },
+          "called": 117,
+          "called_frac": 0.0025896414342629482,
+          "scored": 658,
+          "unscored": 44522
+        },
+        "ge1500": {
+          "asked": 1416,
+          "bands": {
+            "0-500": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "1500-2000": {
+              "asked": 758,
+              "called": 0,
+              "scored": 0
+            },
+            "2000+": {
+              "asked": 658,
+              "called": 117,
+              "scored": 658
+            },
+            "500-1000": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            }
+          },
+          "called": 117,
+          "called_frac": 0.0826271186440678,
+          "scored": 658,
+          "unscored": 758
+        },
+        "identified": {
+          "asked": 20738,
+          "bands": {
+            "0-500": {
+              "asked": 10936,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 1491,
+              "called": 0,
+              "scored": 0
+            },
+            "1500-2000": {
+              "asked": 484,
+              "called": 0,
+              "scored": 0
+            },
+            "2000+": {
+              "asked": 412,
+              "called": 77,
+              "scored": 412
+            },
+            "500-1000": {
+              "asked": 7415,
+              "called": 0,
+              "scored": 0
+            }
+          },
+          "called": 77,
+          "called_frac": 0.0037129906451924006,
+          "scored": 412,
+          "unscored": 20326
+        },
+        "newly_identified": {
+          "asked": 12951,
+          "bands": {
+            "0-500": {
+              "asked": 7899,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 743,
+              "called": 0,
+              "scored": 0
+            },
+            "1500-2000": {
+              "asked": 187,
+              "called": 0,
+              "scored": 0
+            },
+            "2000+": {
+              "asked": 191,
+              "called": 27,
+              "scored": 191
+            },
+            "500-1000": {
+              "asked": 3931,
+              "called": 0,
+              "scored": 0
+            }
+          },
+          "called": 27,
+          "called_frac": 0.0020847810979847115,
+          "scored": 191,
+          "unscored": 12760
+        },
+        "pile_committed": {
+          "asked": 24442,
+          "bands": {
+            "0-500": {
+              "asked": 16360,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 1077,
+              "called": 0,
+              "scored": 0
+            },
+            "1500-2000": {
+              "asked": 274,
+              "called": 0,
+              "scored": 0
+            },
+            "2000+": {
+              "asked": 246,
+              "called": 40,
+              "scored": 246
+            },
+            "500-1000": {
+              "asked": 6485,
+              "called": 0,
+              "scored": 0
+            }
+          },
+          "called": 40,
+          "called_frac": 0.0016365272890925457,
+          "scored": 246,
+          "unscored": 24196
+        },
+        "pile_redefined": {
+          "asked": 11491,
+          "bands": {
+            "0-500": {
+              "asked": 8461,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 334,
+              "called": 0,
+              "scored": 0
+            },
+            "1500-2000": {
+              "asked": 87,
+              "called": 0,
+              "scored": 0
+            },
+            "2000+": {
+              "asked": 55,
+              "called": 13,
+              "scored": 55
+            },
+            "500-1000": {
+              "asked": 2554,
+              "called": 0,
+              "scored": 0
+            }
+          },
+          "called": 13,
+          "called_frac": 0.0011313201636063005,
+          "scored": 55,
+          "unscored": 11436
+        },
+        "short1500": {
+          "asked": 1500,
+          "bands": {
+            "0-500": {
+              "asked": 949,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 85,
+              "called": 0,
+              "scored": 0
+            },
+            "1500-2000": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "2000+": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "500-1000": {
+              "asked": 466,
+              "called": 0,
+              "scored": 0
+            }
+          },
+          "called": 0,
+          "called_frac": 0.0,
+          "scored": 0,
+          "unscored": 1500
+        }
+      },
+      "rows": 658,
+      "searched": [
+        "all",
+        "ge1500",
+        "identified",
+        "newly_identified",
+        "pile_committed",
+        "pile_redefined",
+        "short1500"
+      ],
+      "table": "/home/user/bench/jaeger_all_default/default/all_jaeger.tsv",
+      "tool": "jaeger"
+    },
+    "jaeger_f500": {
+      "census": {
+        "all": {
+          "asked": 45180,
+          "bands": {
+            "0-500": {
+              "asked": 27296,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 2568,
+              "called": 304,
+              "scored": 2568
+            },
+            "1500-2000": {
+              "asked": 758,
+              "called": 83,
+              "scored": 758
+            },
+            "2000+": {
+              "asked": 658,
+              "called": 90,
+              "scored": 658
+            },
+            "500-1000": {
+              "asked": 13900,
+              "called": 1892,
+              "scored": 13900
+            }
+          },
+          "called": 2369,
+          "called_frac": 0.052434705621956616,
+          "scored": 17884,
+          "unscored": 27296
+        },
+        "ge1500": {
+          "asked": 1416,
+          "bands": {
+            "0-500": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "1500-2000": {
+              "asked": 758,
+              "called": 83,
+              "scored": 758
+            },
+            "2000+": {
+              "asked": 658,
+              "called": 90,
+              "scored": 658
+            },
+            "500-1000": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            }
+          },
+          "called": 173,
+          "called_frac": 0.12217514124293785,
+          "scored": 1416,
+          "unscored": 0
+        },
+        "identified": {
+          "asked": 20738,
+          "bands": {
+            "0-500": {
+              "asked": 10936,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 1491,
+              "called": 113,
+              "scored": 1491
+            },
+            "1500-2000": {
+              "asked": 484,
+              "called": 41,
+              "scored": 484
+            },
+            "2000+": {
+              "asked": 412,
+              "called": 57,
+              "scored": 412
+            },
+            "500-1000": {
+              "asked": 7415,
+              "called": 659,
+              "scored": 7415
+            }
+          },
+          "called": 870,
+          "called_frac": 0.04195197222490115,
+          "scored": 9802,
+          "unscored": 10936
+        },
+        "newly_identified": {
+          "asked": 12951,
+          "bands": {
+            "0-500": {
+              "asked": 7899,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 743,
+              "called": 101,
+              "scored": 743
+            },
+            "1500-2000": {
+              "asked": 187,
+              "called": 25,
+              "scored": 187
+            },
+            "2000+": {
+              "asked": 191,
+              "called": 21,
+              "scored": 191
+            },
+            "500-1000": {
+              "asked": 3931,
+              "called": 670,
+              "scored": 3931
+            }
+          },
+          "called": 817,
+          "called_frac": 0.06308393174272257,
+          "scored": 5052,
+          "unscored": 7899
+        },
+        "pile_committed": {
+          "asked": 24442,
+          "bands": {
+            "0-500": {
+              "asked": 16360,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 1077,
+              "called": 191,
+              "scored": 1077
+            },
+            "1500-2000": {
+              "asked": 274,
+              "called": 42,
+              "scored": 274
+            },
+            "2000+": {
+              "asked": 246,
+              "called": 33,
+              "scored": 246
+            },
+            "500-1000": {
+              "asked": 6485,
+              "called": 1233,
+              "scored": 6485
+            }
+          },
+          "called": 1499,
+          "called_frac": 0.06132886015874315,
+          "scored": 8082,
+          "unscored": 16360
+        },
+        "pile_redefined": {
+          "asked": 11491,
+          "bands": {
+            "0-500": {
+              "asked": 8461,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 334,
+              "called": 90,
+              "scored": 334
+            },
+            "1500-2000": {
+              "asked": 87,
+              "called": 17,
+              "scored": 87
+            },
+            "2000+": {
+              "asked": 55,
+              "called": 12,
+              "scored": 55
+            },
+            "500-1000": {
+              "asked": 2554,
+              "called": 563,
+              "scored": 2554
+            }
+          },
+          "called": 682,
+          "called_frac": 0.059350796275345924,
+          "scored": 3030,
+          "unscored": 8461
+        },
+        "short1500": {
+          "asked": 1500,
+          "bands": {
+            "0-500": {
+              "asked": 949,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 85,
+              "called": 13,
+              "scored": 85
+            },
+            "1500-2000": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "2000+": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "500-1000": {
+              "asked": 466,
+              "called": 54,
+              "scored": 466
+            }
+          },
+          "called": 67,
+          "called_frac": 0.04466666666666667,
+          "scored": 551,
+          "unscored": 949
+        }
+      },
+      "rows": 17884,
+      "searched": [
+        "all",
+        "ge1500",
+        "identified",
+        "newly_identified",
+        "pile_committed",
+        "pile_redefined",
+        "short1500"
+      ],
+      "table": "/home/user/bench/jaeger_all_f500/default/all_jaeger.tsv",
+      "tool": "jaeger"
+    },
+    "protein_tier": {
+      "census": {
+        "all": {
+          "asked": 45180,
+          "bands": {
+            "0-500": {
+              "asked": 27296,
+              "called": 2853,
+              "scored": 27296
+            },
+            "1000-1500": {
+              "asked": 2568,
+              "called": 508,
+              "scored": 2568
+            },
+            "1500-2000": {
+              "asked": 758,
+              "called": 173,
+              "scored": 758
+            },
+            "2000+": {
+              "asked": 658,
+              "called": 229,
+              "scored": 658
+            },
+            "500-1000": {
+              "asked": 13900,
+              "called": 2043,
+              "scored": 13900
+            }
+          },
+          "called": 5806,
+          "called_frac": 0.12850818946436476,
+          "scored": 45180,
+          "unscored": 0
+        },
+        "ge1500": {
+          "asked": 1416,
+          "bands": {
+            "0-500": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "1500-2000": {
+              "asked": 758,
+              "called": 173,
+              "scored": 758
+            },
+            "2000+": {
+              "asked": 658,
+              "called": 229,
+              "scored": 658
+            },
+            "500-1000": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            }
+          },
+          "called": 402,
+          "called_frac": 0.2838983050847458,
+          "scored": 1416,
+          "unscored": 0
+        },
+        "identified": {
+          "asked": 20738,
+          "bands": {
+            "0-500": {
+              "asked": 10936,
+              "called": 2853,
+              "scored": 10936
+            },
+            "1000-1500": {
+              "asked": 1491,
+              "called": 508,
+              "scored": 1491
+            },
+            "1500-2000": {
+              "asked": 484,
+              "called": 173,
+              "scored": 484
+            },
+            "2000+": {
+              "asked": 412,
+              "called": 228,
+              "scored": 412
+            },
+            "500-1000": {
+              "asked": 7415,
+              "called": 2043,
+              "scored": 7415
+            }
+          },
+          "called": 5805,
+          "called_frac": 0.2799209181213232,
+          "scored": 20738,
+          "unscored": 0
+        },
+        "newly_identified": {
+          "asked": 12951,
+          "bands": {
+            "0-500": {
+              "asked": 7899,
+              "called": 0,
+              "scored": 7899
+            },
+            "1000-1500": {
+              "asked": 743,
+              "called": 0,
+              "scored": 743
+            },
+            "1500-2000": {
+              "asked": 187,
+              "called": 0,
+              "scored": 187
+            },
+            "2000+": {
+              "asked": 191,
+              "called": 1,
+              "scored": 191
+            },
+            "500-1000": {
+              "asked": 3931,
+              "called": 0,
+              "scored": 3931
+            }
+          },
+          "called": 1,
+          "called_frac": 7.72141147401745e-05,
+          "scored": 12951,
+          "unscored": 0
+        },
+        "pile_committed": {
+          "asked": 24442,
+          "bands": {
+            "0-500": {
+              "asked": 16360,
+              "called": 0,
+              "scored": 16360
+            },
+            "1000-1500": {
+              "asked": 1077,
+              "called": 0,
+              "scored": 1077
+            },
+            "1500-2000": {
+              "asked": 274,
+              "called": 0,
+              "scored": 274
+            },
+            "2000+": {
+              "asked": 246,
+              "called": 1,
+              "scored": 246
+            },
+            "500-1000": {
+              "asked": 6485,
+              "called": 0,
+              "scored": 6485
+            }
+          },
+          "called": 1,
+          "called_frac": 4.091318222731364e-05,
+          "scored": 24442,
+          "unscored": 0
+        },
+        "pile_redefined": {
+          "asked": 11491,
+          "bands": {
+            "0-500": {
+              "asked": 8461,
+              "called": 0,
+              "scored": 8461
+            },
+            "1000-1500": {
+              "asked": 334,
+              "called": 0,
+              "scored": 334
+            },
+            "1500-2000": {
+              "asked": 87,
+              "called": 0,
+              "scored": 87
+            },
+            "2000+": {
+              "asked": 55,
+              "called": 0,
+              "scored": 55
+            },
+            "500-1000": {
+              "asked": 2554,
+              "called": 0,
+              "scored": 2554
+            }
+          },
+          "called": 0,
+          "called_frac": 0.0,
+          "scored": 11491,
+          "unscored": 0
+        },
+        "short1500": {
+          "asked": 1500,
+          "bands": {
+            "0-500": {
+              "asked": 949,
+              "called": 99,
+              "scored": 949
+            },
+            "1000-1500": {
+              "asked": 85,
+              "called": 20,
+              "scored": 85
+            },
+            "1500-2000": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "2000+": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "500-1000": {
+              "asked": 466,
+              "called": 59,
+              "scored": 466
+            }
+          },
+          "called": 178,
+          "called_frac": 0.11866666666666667,
+          "scored": 1500,
+          "unscored": 0
+        }
+      },
+      "rows": 5806,
+      "searched": [
+        "all",
+        "ge1500",
+        "identified",
+        "newly_identified",
+        "pile_committed",
+        "pile_redefined",
+        "short1500"
+      ],
+      "table": "/home/user/bench/protein_tier/calls_all.txt",
+      "tool": "protein_tier"
+    },
+    "virsorter2": {
+      "census": {
+        "ge1500": {
+          "asked": 1416,
+          "bands": {
+            "0-500": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "1500-2000": {
+              "asked": 758,
+              "called": 36,
+              "scored": 267
+            },
+            "2000+": {
+              "asked": 658,
+              "called": 74,
+              "scored": 428
+            },
+            "500-1000": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            }
+          },
+          "called": 110,
+          "called_frac": 0.07768361581920905,
+          "scored": 695,
+          "unscored": 721
+        }
+      },
+      "rows": 110,
+      "searched": [
+        "ge1500"
+      ],
+      "table": "/home/user/bench/vs2_ge1500/final-viral-score.tsv",
+      "tool": "virsorter2"
+    },
+    "virsorter2_defaultgroups": {
+      "census": {
+        "ge1500": {
+          "asked": 1416,
+          "bands": {
+            "0-500": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "1000-1500": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "1500-2000": {
+              "asked": 758,
+              "called": 21,
+              "scored": 267
+            },
+            "2000+": {
+              "asked": 658,
+              "called": 47,
+              "scored": 428
+            },
+            "500-1000": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            }
+          },
+          "called": 68,
+          "called_frac": 0.0480225988700565,
+          "scored": 695,
+          "unscored": 721
+        }
+      },
+      "rows": 68,
+      "searched": [
+        "ge1500"
+      ],
+      "table": "/home/user/bench/vs2_ge1500_defaultgroups/final-viral-score.tsv",
+      "tool": "virsorter2"
+    },
+    "virsorter2_short": {
+      "census": {
+        "short1500": {
+          "asked": 1500,
+          "bands": {
+            "0-500": {
+              "asked": 949,
+              "called": 6,
+              "scored": 5
+            },
+            "1000-1500": {
+              "asked": 85,
+              "called": 3,
+              "scored": 12
+            },
+            "1500-2000": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "2000+": {
+              "asked": 0,
+              "called": 0,
+              "scored": 0
+            },
+            "500-1000": {
+              "asked": 466,
+              "called": 5,
+              "scored": 28
+            }
+          },
+          "called": 14,
+          "called_frac": 0.009333333333333334,
+          "scored": 45,
+          "unscored": 1455
+        }
+      },
+      "rows": 14,
+      "searched": [
+        "short1500"
+      ],
+      "table": "/home/user/bench/vs2_short1500/final-viral-score.tsv",
+      "tool": "virsorter2"
+    }
+  },
+  "seed": 1
+}

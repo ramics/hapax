@@ -135,7 +135,13 @@ def reference_graph(files: list[str], targets: list[str]) -> dict[str, dict[str,
     Counts both `x.py` as a path or a manifest field and `import x`, because a results
     manifest names a script by path and a sibling script names it as a module.
     """
-    stems = {Path(t).stem: t for t in targets}
+    # A stem can name more than one target: `x.py` and `x.sh` are two scripts with one
+    # stem, and a dict keyed by stem silently keeps whichever was built last. The shadowed
+    # one then reads as referenced by nothing and classifies as removable, which is the
+    # exact wrong answer from a census whose job is to say what cannot be removed.
+    stems: dict[str, list[str]] = {}
+    for t in targets:
+        stems.setdefault(Path(t).stem, []).append(t)
     hits: dict[str, dict[str, int]] = {t: {} for t in targets}
     for f in files:
         if f in NOT_A_CALLER:
@@ -151,9 +157,9 @@ def reference_graph(files: list[str], targets: list[str]) -> dict[str, dict[str,
         for m in _IMPORT.findall(text):
             names[m] += 1
         for name, count in names.items():
-            target = stems.get(name)
-            if target and target != f:
-                hits[target][f] = count
+            for target in stems.get(name, ()):
+                if target != f:
+                    hits[target][f] = count
     return hits
 
 
