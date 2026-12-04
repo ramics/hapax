@@ -115,11 +115,27 @@ def parse_virsorter2(workdir: Path) -> dict:
         return name.split("||")[0]
 
     ftr = workdir / "iter-0/all.pdg.gff.ftr"
-    scored = {base(r["seqname"]) for r in _tsv(ftr)} if ftr.exists() else None
+    featurised = {base(r["seqname"]) for r in _tsv(ftr)} if ftr.exists() else None
     calls = {base(r["seqname"]) for r in rows}
-    return {"tool": "virsorter2", "table": str(score), "scored": scored, "calls": calls,
-            "rows": len(rows),
-            "score": {base(r["seqname"]): float(r["max_score"]) for r in rows}}
+    # THE FEATURE TABLE IS NOT A SUPERSET OF THE CALLS, which is why `scored` is a union
+    # and not the feature table alone. VirSorter2 admits a sequence with fewer than two
+    # genes if it carries a hallmark (`iter-0/viral-lt2gene-w-hallmark.fa`), and that
+    # channel does not pass through featurisation - so `final-viral-score.tsv` holds
+    # sequences `all.pdg.gff.ftr` does not. Measured on the DNA arm's 2,000-contig
+    # background: 2 of 6 calls at the default and 4 of 141 at `--min-score 0` are absent
+    # from the feature table, which made the "of what it scored" rate read 141/137 - over
+    # 100%, and a rate over 100% is the only reason this was found. A called sequence was
+    # evidently scored by SOME route, so the denominator is the union; the sequences that
+    # reached it without being featurised are reported as their own census rather than
+    # folded in silently, because they are a different kind of evidence.
+    scored = None if featurised is None else featurised | calls
+    out = {"tool": "virsorter2", "table": str(score), "scored": scored, "calls": calls,
+           "rows": len(rows),
+           "score": {base(r["seqname"]): float(r["max_score"]) for r in rows}}
+    if featurised is not None:
+        out["featurised"] = len(featurised)
+        out["called_without_being_featurised"] = sorted(calls - featurised)
+    return out
 
 
 #: `scored` for a tool that imposes no length floor at all. DIAMOND blastx searches every

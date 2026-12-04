@@ -28,12 +28,12 @@ three-genome arm.** `results/bench_matched/` reported geNomad keeping 93.3% of t
 genomes at r20 against hapax's 100%, from phiX174, one mastadenovirus and one crAss-like
 phage — 14 of 15 rung sequences, where one genome moves the figure 6.7 points. On 20 DNA
 genomes across 17 families, at r20, hapax reads **100%** with its own genomes removed from
-its index, against **89% for VirSorter2** and **74% for geNomad at its full marker set**,
-both with nothing removed. VirSorter2, not geNomad, is the DNA comparator — it is 15 points
-the better of the two there, and the first version of this report quoted the weaker one. So
-hapax's DNA lead over the best published DNA tool is **about 11 points**, not 26. Under the
-length-matched control, which §4 explains why this panel needs, the same comparison is 100%
-against 77.1% and 40.0%.
+its index, against **89% for VirSorter2** and **77% for geNomad at its best honest
+configuration** (full markers, `annotate -s 7.5`), both with nothing removed. VirSorter2,
+not geNomad, is the DNA comparator — it is 12 points the better of the two there, and the
+first version of this report quoted the weaker one. So hapax's DNA lead over the best
+published DNA tool is **about 11 points**, not 26. Under the length-matched control, which
+§4 explains why this panel needs, the same comparison is 100% against 77.1% and 48.6%.
 
 **And one place hapax loses, which belongs up here.** At the `id30` tier — every index
 protein above 30% identity to the panel removed — **VirSorter2 beats hapax on DNA**, 89%
@@ -44,15 +44,26 @@ panel, so the aggregate hides it. §4b.
 **On RNA, Imo was right that settings were doing work, and the headline is withdrawn.**
 geNomad's published RNA number came from its *reduced* 42,098-profile marker set. On its
 full 227,897-profile set the same search, same database build and same filters read **84%**
-at r20, not 44%. hapax's comparable figure is 96%. So the right statement is **96 against
-84**, and "100 against 36" is withdrawn rather than reconciled.
+at r20, not 44%, and at `annotate -s 7.5` — its highest documented search sensitivity, with
+its filters still on — **86%**. hapax's comparable figure is 96%. So the right statement is
+**96 against 86**, and "100 against 36" is withdrawn rather than reconciled.
 
-**What is not settings: the filters, and the reason.** `--relaxed` — the one flag that
-closes the remaining gap — lifts r20 retention to 95.5% and simultaneously calls **60.5% of
-dinucleotide-shuffled sequence** and **47.2% of real background** viral. The declaration
-said before the run that a setting lifting retention and its null together bought nothing.
-And geNomad's own gene table says why no threshold could have done better: its decision is
-a statistic over genes, and an RNA virus hands it one.
+**One setting buys real sensitivity and does not pay for it, and it is not the one I
+expected.** `annotate -s 7.5`, geNomad's search sensitivity, lifts r20 from 79.0% to 81.5%,
+**r30 from 54.0% to 62.5% and r40 from 16.5% to 29.5%** — nearly doubling the deepest rung —
+while its shuffled null goes 0.5% → 1.0% and its background rate 0.10% → 0.15%. That is a
+knob that works, it is in geNomad's own documentation, no run in this repo had ever moved it,
+and **it is reported here as geNomad's number from now on**.
+
+**What does not work is the filter preset.** `--relaxed` lifts r20 to 95.5% and
+simultaneously calls **60.5% of dinucleotide-shuffled sequence** and **47.2% of real
+background** viral — and reads the same at `-s 7.5` as at the default, so the filters
+dominate it entirely. The declaration said before the run that a setting lifting retention
+and its null together bought nothing. So the distinction the arm actually found is between a
+**search** knob, which is free and which I had not measured, and a **filter** preset, which
+is not: not "every setting is a wash", which is what an earlier draft of this paragraph
+said. And geNomad's own gene table says why no filter threshold could have closed the RNA
+gap: its decision is a statistic over genes, and an RNA virus hands it one.
 
 ## 1. The panel, and the confound it exposed
 
@@ -86,7 +97,7 @@ Stated first, because five of the six are defects in the benchmark rather than i
 |---|---|
 | `genomad summary` ran at defaults: `--min-score 0.7`, `--max-fdr 0.1` and seven marker and hallmark floors. `--relaxed` turns all of them off and was never passed. | r20 54.0% → 89.5% on the reduced set, and the shuffled null 1.0% → 60.5%. The gain is not usable; measuring it is how we know. |
 | geNomad ran on `--use-minimal-db`, 42,098 of 227,897 profiles, because the full index was recorded as not fitting in 15 GB. Its per-type split had **never** been measured on the full set. | **r20 RNA 44% → 84%.** The single biggest correction in this report. |
-| `genomad annotate -s` sat at its default 4.2. | Refused on the full set — see §6. |
+| `genomad annotate -s` sat at its default 4.2 and 7.5 is documented. **No run in this repo had ever moved it.** | **The largest free gain of the six.** On the full marker set: r20 79.0% → 81.5%, r30 54.0% → **62.5%**, r40 16.5% → **29.5%**, with the shuffled null 0.5% → 1.0% and the background rate 0.10% → 0.15%. A sensitivity knob that does not pay for itself in false calls, which is the one thing the other two tools do not have. |
 | Jaeger's published settings move only its window. `--rc` (default 0.1) and `--pc` (default 0.5) are its actual decision thresholds and no run here had touched them. | Nothing. §5. |
 | VirSorter2 ran at its default `--min-score 0.5` when 0 is available. | §5. |
 | hapax's held-out index removes the panel genomes and leaves their relatives in — which `self_removed_fasta`'s own docstring says. | §3, and it is the arm that could have refused the whole result. |
@@ -145,16 +156,17 @@ At r20, read with the length-matched control beside the raw split:
 | hapax, `id50` | 96.0 | 100 | 92 | 100 | 88.6 |
 | hapax, `id30` | 72.5 | 81 | 64 | **45.7** | **57.1** |
 | VirSorter2, default | 63.5 | 89 | 38 | 77.1 | 31.4 |
-| geNomad, full markers | 79.0 | 74 | 84 | 40.0 | 77.1 |
+| geNomad, full markers, `-s 7.5` | 81.5 | 77 | 86 | 48.6 | 80.0 |
+| geNomad, full markers, default `-s` | 79.0 | 74 | 84 | 40.0 | 77.1 |
 
 Down to id50 the length-matched column agrees with the raw one: hapax's DNA retention is
 100% either way, so its DNA result is about the virus and not about its size. **At id30 the
 sign flips** — 45.7% DNA against 57.1% RNA on genomes under 10 kb, where the unrestricted
 reading says 81% DNA against 64% RNA. So part of DNA's apparent advantage at the deepest
 tier is genome length, and **only the length-matched column is quotable about type down
-there**. geNomad's full-marker row shows the same shape from the other side: its DNA
-retention falls from 74% to 40% under length matching, so its DNA strength is substantially
-a length effect too.
+there**. geNomad's full-marker rows show the same shape from the other side: its
+DNA retention falls from 77% to 48.6% at `-s 7.5` and from 74% to 40% at the default `-s`
+under length matching, so its DNA strength is substantially a length effect too.
 
 ### 4b. Where hapax loses: DNA, at the deepest removal tier
 
@@ -174,8 +186,9 @@ is taken away. hapax's aggregate still reads higher than VirSorter2's at id30 (7
 against 63.5%) because VirSorter2 gives up most of the RNA panel, so **the aggregate hides
 the loss and the split is where it shows** — which is the same lesson
 `results/bench_matched/` recorded about its own aggregate, arriving this time against us.
-And against geNomad at that tier the aggregate runs the other way (72.5% against 79.0%, §3),
-so at id30 hapax is behind one tool overall and behind the other on DNA.
+And against geNomad at that tier the aggregate runs the other way
+(72.5% against 79.0% at the default `-s`, 81.5% at `-s 7.5`, §3), so at id30 hapax is behind
+one tool overall and behind the other on DNA.
 
 **The comparison is asymmetric, and the asymmetry runs against hapax.** hapax's `id30`
 column has 98,396 index proteins removed; VirSorter2's column has nothing removed, and its
@@ -231,13 +244,19 @@ its shuffled null from **0.0% to 91.0%** in the same move — on dinucleotide-sh
 with no information in it, scored by the same five groups. Its r00 does not move at all
 (95.0% either way), so the setting adds nothing a correct call needed; everything it adds is
 on the rungs where the sequence is hard, which is where a null is indistinguishable from a
-find. That is now **three tools out of three** whose documented sensitivity knob trades
-retention against the null roughly one for one: geNomad's `--relaxed` (95.5% retention,
-60.5% null), VirSorter2's three flags (96.5%, 91.0%), and Jaeger's `--rc`/`--pc`, which move
-neither because the prediction is an argmax. The declaration's rule — a setting that lifts
-retention and its null together has bought nothing — disqualifies both of the first two, and
-it was written before either was run. **So VirSorter2's quotable reading is its default**,
-where its null is clean: 63.5% all, 89% DNA, 38% RNA.
+find. On the real background it calls **141 of the 141 contigs it was able to score — 100.00%**,
+which is the same statement as the 91% null, measured on real sequence.
+
+**Which makes the pattern three of four, not three of three, and the exception matters
+more than the rule.** The *filter* presets trade one for one — geNomad's `--relaxed` (95.5%
+retention, 60.5% null) and VirSorter2's three flags (96.5%, 91.0%) — and Jaeger's
+`--rc`/`--pc` move nothing at all because the prediction is an argmax. But geNomad's
+*search* sensitivity, `annotate -s 7.5`, buys r30 54.0% → 62.5% and r40 16.5% → 29.5% while
+its null moves 0.5% → 1.0%. So "every setting is a wash" is not what this arm found; what it
+found is that the knob which searches harder is free and the knob which stops filtering is
+not. The declaration's rule disqualifies the second kind, and it was written before any of
+them was run. **So VirSorter2's quotable reading is its default**, where its null is clean:
+63.5% all, 89% DNA, 38% RNA.
 
 **Jaeger: its RNA zero is scope, not threshold.** Prediction P3, confirmed. At r20 Jaeger
 reads 0.0% on RNA at its defaults, at the relaxed window, and at `--rc 0 --pc 0.01`, where
@@ -311,18 +330,42 @@ declines a contig and a tool that passes it are not comparable on one rate:
 
 | | called | of what it was asked (2,000) | of what it scored |
 |---|---:|---:|---:|
-| geNomad, full markers, default | 2 | **0.10%** | 0.10% *(scored 2,000)* |
-| VirSorter2, default | 6 | **0.30%** | **4.38%** *(scored 137)* |
+| geNomad, full markers, `-s 7.5` | 3 | **0.15%** | 0.15% *(scored 2,000)* |
+| geNomad, full markers, default `-s` | 2 | **0.10%** | 0.10% *(scored 2,000)* |
+| VirSorter2, default | 6 | **0.30%** | **4.32%** *(scored 139)* |
+| VirSorter2, `--min-score 0` | 141 | 7.05% | **100.00%** *(scored 141)* |
 | Jaeger, defaults | 3 | 0.15% | 9.38% *(scored 32)* |
 | hapax `self`, after the contest | 41 | **2.05%** | 2.05% *(scored 2,000)* |
 
-**VirSorter2's 0.30% and its 4.38% are the same six contigs.** It answered 137 of the 2,000
-and declined 1,863, so its as-asked rate is mostly a refusal rate — and `results/bench_matched/`
-reports 4.46% for it on the full arm, which is the scored denominator and reproduces here to
-within a tenth of a point. Read on what each tool actually answered, the contest puts hapax
-below VirSorter2 and Jaeger and still about twenty-fold above geNomad; read on what each was
-asked, hapax is last. Both are true and neither is the number on its own. geNomad's
-roughly ten-fold lead on specificity, which `results/region_contest/` recorded, stands.
+**VirSorter2's 0.30% and its 4.32% are the same six contigs.** It answered 139 of the 2,000
+and declined 1,861, so its as-asked rate is mostly a refusal rate — and
+`results/bench_matched/` reports 4.46% for it on the full arm, which is the scored
+denominator and reproduces here to within a seventh of a point. Read on what each tool
+actually answered, the contest puts hapax below VirSorter2 and Jaeger and still about
+fourteen-fold above geNomad; read on what each was asked, hapax is last. Both are true and
+neither is the number on its own. geNomad's lead on specificity, which
+`results/region_contest/` recorded, stands.
+
+**And its sensitive setting calls 100.00% of what it scored.** Every one of the 141
+background contigs VirSorter2 was able to score, it called viral. That is the same thing its
+91.0% shuffled null says, measured on real sequence instead of shuffled, and it is the whole
+argument against the setting in one cell.
+
+### The denominator had a defect of its own, found because a rate exceeded 100%
+
+The shared parser took `iter-0/all.pdg.gff.ftr`, VirSorter2's feature table, as the set it
+was willing to score. **The feature table is not a superset of the calls.** VirSorter2
+admits a sequence with fewer than two genes if it carries a hallmark
+(`iter-0/viral-lt2gene-w-hallmark.fa`), and that channel does not pass through
+featurisation, so `final-viral-score.tsv` holds sequences the feature table does not — 2 of
+the 6 calls at the default and 4 of the 141 at `--min-score 0`. The sensitive arm therefore
+read **141 calls out of 137 scored**, and a rate over 100% is the only reason this was
+found: the default arm's version of the same error reads 4.38% instead of 4.32% and would
+never have looked wrong. `results/bench_matched/`'s 4.46% carries the same small inflation,
+in the direction that flatters hapax. The denominator is now the union, the sequences that
+reached a call without being featurised are a census of their own, and
+`tests/test_dna_arm.py` asserts that a tool's calls are contained in its scored set —
+because a rate that can exceed 100% is a denominator that is not the denominator.
 
 The ladder cells here are the contest's **own** population and they differ from §3's: 96.5
 against 97.0 at r30 and 89.0 against 90.0 at r40 on `self`, and **32.0 against 41.0** at r40

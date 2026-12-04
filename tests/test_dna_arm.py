@@ -244,3 +244,41 @@ def test_tier_removed_drops_exactly_the_subjects_above_the_threshold(tmp_path):
     dna_arm.tier_removed(index, hits, 50.0, out2)
     kept2 = [l[1:] for l in out2.read_text().splitlines() if l.startswith(">")]
     assert kept2 == ["C"], "a lower tier must be a strict superset of a higher one"
+
+
+# ------------------------------------- the refusal census must contain the calls
+
+def test_virsorter2_scored_set_contains_its_own_calls(tmp_path):
+    """A rate cannot exceed 100%, and this parser's could.
+
+    VirSorter2 admits a sequence with fewer than two genes if it carries a hallmark, and
+    that channel does not pass through featurisation, so `final-viral-score.tsv` holds
+    sequences `iter-0/all.pdg.gff.ftr` does not. Taking the feature table alone as the
+    "scored" denominator made the DNA arm's sensitive background arm read 141 calls out
+    of 137 scored. The synthetic case below is that shape in miniature: two featurised
+    sequences, one of which is called, plus one called sequence that was never
+    featurised.
+    """
+    import opensource_bench_report as obr
+    (tmp_path / "iter-0").mkdir()
+    (tmp_path / "iter-0/all.pdg.gff.ftr").write_text(
+        "seqname\tx\nfeat_and_called||full\t1\nfeat_only\t1\n")
+    (tmp_path / "final-viral-score.tsv").write_text(
+        "seqname\tmax_score\nfeat_and_called||full\t0.9\nhallmark_only||full\t0.8\n")
+    parsed = obr.PARSERS["virsorter2"](tmp_path)
+    assert parsed["calls"] == {"feat_and_called", "hallmark_only"}
+    assert parsed["calls"] <= parsed["scored"], (
+        "a called sequence was scored by some route, so the denominator must contain it")
+    assert parsed["scored"] == {"feat_and_called", "feat_only", "hallmark_only"}
+    assert parsed["featurised"] == 2
+    assert parsed["called_without_being_featurised"] == ["hallmark_only"]
+    assert len(parsed["calls"]) / len(parsed["scored"]) <= 1.0
+
+
+def test_virsorter2_scored_is_unknown_without_the_feature_table(tmp_path):
+    """Absent, not filled in from the calls: unknown and zero are different."""
+    import opensource_bench_report as obr
+    (tmp_path / "final-viral-score.tsv").write_text("seqname\tmax_score\na||full\t0.9\n")
+    parsed = obr.PARSERS["virsorter2"](tmp_path)
+    assert parsed["scored"] is None
+    assert "featurised" not in parsed
