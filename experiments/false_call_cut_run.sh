@@ -262,6 +262,7 @@ done
 # ---- 7. what the survivors ARE. Not a cut: the census that says how much of the residue is
 #         error at all, by the viral subject's own description and by contig length.
 python3 -I experiments/survivor_census.py --out results/false_call_cut --seed 1 \
+  --subject-cellular-hits "$W/h_subj_uniref50_nonviral.tsv" \
   --viral-faa "$S/viral.1.protein.faa.gz" \
   --viral-hits "$W/h_all_viral.tsv" \
   --cellular-hits sprot_nonviral="$W/h_all_sprot_nonviral.tsv" \

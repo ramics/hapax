@@ -29,7 +29,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import false_call_cut as fcc
 import provenance
+import reference_classes
 import region_contest as rc
 
 LENGTH_FLOOR = 1500
@@ -79,6 +81,11 @@ def main() -> None:
                     required=True)
     ap.add_argument("--members", type=Path, required=True)
     ap.add_argument("--arm-fasta", type=Path, required=True)
+    ap.add_argument("--subject-cellular-hits", type=Path, default=None,
+                    help="the implicated viral subjects searched against the cellular "
+                         "comparator. Given, the census is reported for the survivors of "
+                         "the witness arm as well as of the contest, because the question "
+                         "'what is left' has a different answer after each stage.")
     ap.add_argument("--operating-bitscore", type=float, default=50.0)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--out", type=Path, required=True)
@@ -95,6 +102,9 @@ def main() -> None:
             lengths[nm] += len(line.strip())
     viral = rc.read_hsps(args.viral_hits)
     overlap, margin = rc.production_point()
+    subject_cellular = (rc.read_hsps(args.subject_cellular_hits, program="diamond_blastp")
+                        if args.subject_cellular_hits else {})
+    witness_point = fcc.arm_grid("B_subject_witness")["production_point"]
 
     out = {"script": "experiments/survivor_census.py", **provenance.provenance(__file__),
            "seed": args.seed, "arm_members": len(names), "length_floor": LENGTH_FLOOR,
@@ -110,7 +120,7 @@ def main() -> None:
     for spec in args.cellular_hits:
         index, _, path = spec.partition("=")
         cellular = rc.read_hsps(Path(path))
-        kept, regions, subj = [], {}, {}
+        kept, regions, call = [], {}, {}
         for name in names:
             vs = viral.get(name, [])
             if not vs or max(v["bits"] for v in vs) < args.operating_bitscore:
@@ -120,42 +130,61 @@ def main() -> None:
             if r["call"] is None:
                 continue
             kept.append(name)
-            chosen = []
-            for h in sorted(r["survivors"], key=lambda x: -x["bits"]):
-                if all(rc._overlap(h, c) == 0 for c in chosen):
-                    chosen.append(h)
-            regions[name] = len(chosen)
-            subj[name] = r["call"]["subject"]
-        desc = descriptions(args.viral_faa, set(subj.values()))
-        bands = {"all": kept,
-                 f"ge{LENGTH_FLOOR}": [k for k in kept if lengths.get(k, 0) >= LENGTH_FLOOR],
-                 f"lt{LENGTH_FLOOR}": [k for k in kept if lengths.get(k, 0) < LENGTH_FLOOR]}
-        per_band = {}
-        for band, members in bands.items():
-            g = collections.Counter(group_of(desc.get(subj[m], "")) for m in members)
-            reg = collections.Counter(min(regions[m], 4) for m in members)
-            lens = sorted(lengths.get(m, 0) for m in members)
-            per_band[band] = {
-                "survivors": len(members),
-                "rate_of_the_whole_arm": (round(len(members) / len(names), 6)
-                                          if names else None),
-                "median_contig_nt": lens[len(lens) // 2] if lens else None,
-                "subject_description_groups": dict(sorted(g.items(),
-                                                          key=lambda kv: -kv[1])),
-                "distinct_surviving_viral_regions": {str(k): v
-                                                     for k, v in sorted(reg.items())},
-                "examples_in_other": sorted({desc.get(subj[m], "")
-                                             for m in members
-                                             if group_of(desc.get(subj[m], "")) == "other"
-                                             })[:12],
-            }
-        out["comparators"][index] = per_band
+            regions[name] = len(fcc._non_overlapping(r["survivors"]))
+            call[name] = r["call"]
+        stages = {"after_the_contest": kept}
+        if subject_cellular:
+            stages["after_the_contest_and_the_witness_arm"] = [
+                n for n in kept
+                if fcc.witness_refuses(call[n], subject_cellular,
+                                       overlap=float(witness_point["overlap"]),
+                                       margin=float(witness_point["margin_bits"])) is None]
+        desc = descriptions(args.viral_faa, {c["subject"] for c in call.values()})
+        per_stage = {}
+        for stage, survivors in stages.items():
+            bands = {
+                "all": survivors,
+                f"ge{LENGTH_FLOOR}": [k for k in survivors
+                                      if lengths.get(k, 0) >= LENGTH_FLOOR],
+                f"lt{LENGTH_FLOOR}": [k for k in survivors
+                                      if lengths.get(k, 0) < LENGTH_FLOOR]}
+            per_band = {}
+            for band, members in bands.items():
+                g = collections.Counter(group_of(desc.get(call[m]["subject"], ""))
+                                        for m in members)
+                reg = collections.Counter(min(regions[m], 4) for m in members)
+                lens = sorted(lengths.get(m, 0) for m in members)
+                # THE STRATUM THAT DECIDES HOW TO READ THE RATE. A survivor whose best viral
+                # protein hit is at reference_classes.json's `reference or near-reference`
+                # band is not well described as a false call at all: it is a near-identical
+                # match to a named virus on a contig Kraken2 named something else, and
+                # Kraken2 at confidence 0.1 is measured conservative on contigs
+                # (results/public_health_view/). The band is imported, not chosen here.
+                idb = collections.Counter(
+                    reference_classes.band(call[m]["pident"]) for m in members)
+                per_band[band] = {
+                    "survivors": len(members),
+                    "rate_of_the_whole_arm": (round(len(members) / len(names), 6)
+                                              if names else None),
+                    "median_contig_nt": lens[len(lens) // 2] if lens else None,
+                    "identity_bands": dict(sorted(idb.items(), key=lambda kv: -kv[1])),
+                    "subject_description_groups": dict(sorted(g.items(),
+                                                              key=lambda kv: -kv[1])),
+                    "distinct_surviving_viral_regions": {str(k): v
+                                                         for k, v in sorted(reg.items())},
+                    "subjects": sorted(
+                        {f"{call[m]['pident']:.1f}% {desc.get(call[m]['subject'], '?')}"
+                         for m in members}) if len(members) <= 60 else "too many to list",
+                }
+            per_stage[stage] = per_band
+        out["comparators"][index] = per_stage
 
     args.out.mkdir(parents=True, exist_ok=True)
     p = args.out / f"survivor_census_s{args.seed}.json"
     p.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"wrote": str(p),
-                      "survivors": {k: v["all"]["survivors"]
+                      "survivors": {k: {s_: b["all"]["survivors"]
+                                        for s_, b in v.items()}
                                     for k, v in out["comparators"].items()}}, indent=2))
 
 
