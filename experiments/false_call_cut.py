@@ -191,7 +191,6 @@ def apply_arms(names, viral, cellular, lengths, subject_cellular, *, operating_b
     conjunction where the decision rule asks for one, never inferred from the parts: two
     rules that each remove a class can overlap entirely.
     """
-    b = arm_grid("B_subject_witness")["production_point"]
     counts = collections.Counter()
     per_arm_lost: dict[str, list[str]] = collections.defaultdict(list)
     baseline_kept: list[str] = []
@@ -214,11 +213,10 @@ def apply_arms(names, viral, cellular, lengths, subject_cellular, *, operating_b
         counts[f"contest_survivors_{band}"] += 1
 
         if "B" in arms_enabled:
-            w = witness_refuses(call, subject_cellular, overlap=float(b["overlap"]),
-                                margin=float(b["margin_bits"]))
-            if w is not None:
-                per_arm_lost["B_subject_witness"].append(name)
-                counts[f"B_removed_{band}"] += 1
+            for bkey, bov, bmargin in _b_points():
+                if witness_refuses(call, subject_cellular, overlap=bov,
+                                   margin=bmargin) is not None:
+                    per_arm_lost[bkey].append(name)
         if "C" in arms_enabled:
             for floor in arm_grid("C_corroboration")["min_nt_for_two_genes"]:
                 need = arm_grid("C_corroboration")["n"][0]
@@ -293,7 +291,6 @@ def ladder_arms(rows, viral, cellular, subject_cellular, lengths, *, operating_b
     types = msp.genome_types()
     agg: dict[str, dict[str, list[bool]]] = collections.defaultdict(
         lambda: collections.defaultdict(list))
-    b = arm_grid("B_subject_witness")["production_point"]
     keys = _arm_keys(arms_enabled)
     for row in rows:
         key = ("shuffled" if row["arm"] == "shuffled"
@@ -319,9 +316,9 @@ def ladder_arms(rows, viral, cellular, subject_cellular, lengths, *, operating_b
             states["contest"] = True
             call = max(surv, key=lambda x: x["bits"])
             if "B" in arms_enabled:
-                states["B_subject_witness"] = witness_refuses(
-                    call, subject_cellular, overlap=float(b["overlap"]),
-                    margin=float(b["margin_bits"])) is None
+                for bkey, bov, bmargin in _b_points():
+                    states[bkey] = witness_refuses(
+                        call, subject_cellular, overlap=bov, margin=bmargin) is None
             if "C" in arms_enabled:
                 n = lengths.get(name)
                 need = arm_grid("C_corroboration")["n"][0]
@@ -351,10 +348,37 @@ def ladder_arms(rows, viral, cellular, subject_cellular, lengths, *, operating_b
     return out
 
 
+def _b_points() -> list[tuple[str, float, float]]:
+    """(key, overlap, margin_bits) for every point of arm B's DECLARED grid.
+
+    The production point keeps the bare name `B_subject_witness`: it is the only point the
+    decision rule can ship, and it is the one the report and the tripwire test read. The
+    other declared margins are measured and reported beside it rather than left undone - a
+    grid point that was declared and never run is a measurement the declaration promised
+    and the report cannot account for, which is the same defect as an arm that removed
+    nothing being left out of a table.
+
+    Raising the margin makes the witness MORE permissive, not less: it refuses only where
+    the subject's cellular explanation beats the contig's own viral bitscore by more than
+    the margin. So these points cut less than the production point, and how much less is
+    the sensitivity of the cut to the one knob the arm has.
+    """
+    g = arm_grid("B_subject_witness")
+    prod = g["production_point"]
+    po, pm = float(prod["overlap"]), float(prod["margin_bits"])
+    out = [("B_subject_witness", po, pm)]
+    for ov in g["overlap"]:
+        for m in g["margin_bits"]:
+            if (float(ov), float(m)) != (po, pm):
+                out.append((f"B_subject_witness_overlap{ov}_margin{m}",
+                            float(ov), float(m)))
+    return out
+
+
 def _arm_keys(arms_enabled) -> list[str]:
     keys = ["contest"]
     if "B" in arms_enabled:
-        keys.append("B_subject_witness")
+        keys += [k for k, _, _ in _b_points()]
     if "C" in arms_enabled:
         keys += [f"C_corroboration_min{f}"
                  for f in arm_grid("C_corroboration")["min_nt_for_two_genes"]]
@@ -528,11 +552,15 @@ def main() -> None:
                             rec["viral_best_share"] is not None
                             and rec["viral_best_share"] >= f)
                 if "B" in arms_enabled:
-                    b = arm_grid("B_subject_witness")["production_point"]
-                    w = witness_refuses(call, subject_cellular, overlap=float(b["overlap"]),
-                                        margin=float(b["margin_bits"]))
-                    rec["B_subject_witness_kept"] = w is None
-                    rec["B_why"] = w
+                    for bkey, bov, bmargin in _b_points():
+                        w = witness_refuses(call, subject_cellular, overlap=bov,
+                                            margin=bmargin)
+                        rec[f"{bkey}_kept"] = w is None
+                        if bkey == "B_subject_witness":
+                            # Why it was refused, for the production point only: the string
+                            # names the cellular subject that outscored the call, which is
+                            # the thing a reader needs when the kill switch trips.
+                            rec["B_why"] = w
             holdout[name] = rec
 
     manifest = {

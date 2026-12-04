@@ -343,3 +343,29 @@ def test_a_conjunction_naming_an_arm_that_did_not_run_refuses():
         fcc.apply_arms(["c0"], {}, {}, {}, {}, operating_bitscore=50.0, overlap=0.5,
                        margin=0.0, arms_enabled={"D"},
                        conjunction=["B_subject_witness"])
+
+
+def test_arm_B_is_measured_at_every_point_of_its_declared_grid():
+    """A declared grid point that was never run is a promised measurement the report
+    cannot account for. The declaration gives arm B three margins, so three rows exist,
+    and the production point keeps the bare name the decision rule and the prose read."""
+    pts = fcc._b_points()
+    g = fcc.arm_grid("B_subject_witness")
+    assert len(pts) == len(g["overlap"]) * len(g["margin_bits"])
+    assert pts[0][0] == "B_subject_witness", "the production point is the first row"
+    prod = g["production_point"]
+    assert pts[0][1] == float(prod["overlap"])
+    assert pts[0][2] == float(prod["margin_bits"])
+    assert len({k for k, _, _ in pts}) == len(pts), "two grid points share a key"
+    assert all(k.startswith("B_subject_witness") for k, _, _ in pts)
+
+
+def test_a_larger_witness_margin_can_only_keep_more():
+    """The direction of the knob, asserted rather than assumed. The witness refuses only
+    where the cellular explanation beats the contig's own bitscore by MORE than the
+    margin, so raising it is a relaxation - a reader who had it backwards would read the
+    grid rows as a tightening sweep."""
+    call = {"subject": "S1", "bits": 100.0, "ss": 1, "se": 100}
+    subject_cellular = {"S1": [{"subject": "C1", "bits": 130.0, "qs": 1, "qe": 100}]}
+    assert fcc.witness_refuses(call, subject_cellular, overlap=0.5, margin=0) is not None
+    assert fcc.witness_refuses(call, subject_cellular, overlap=0.5, margin=50) is None

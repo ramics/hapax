@@ -278,3 +278,25 @@ python3 -I experiments/false_call_cut.py --out "$W/fcc_library" --seed 1 \
   --cellular-hits all="$W/h_all_uniref50_nonviral.tsv" \
   --arm-fasta all="$W/arms/all.fa" \
   --subject-cellular-hits "$W/h_subj_uniref50_nonviral.tsv"
+
+# ---- 9. what gets committed, copied by this script rather than by hand so the committed
+#         file and the run that produced it cannot come apart. The per-arm kept/lost row
+#         dumps stay in the work directory: they are run_rows.py's audit trail, several
+#         thousand contig names, and the census is the summary of them that belongs in git.
+for n in sprot_nonviral uniref50_nonviral library; do
+  cp "$W/fcc_$n/false_call_cut_s1.json" \
+     "results/false_call_cut/false_call_cut_${n}_s1.json"
+done
+cp "$W/rc_wide/region_contest_s1.json" \
+   results/false_call_cut/region_contest_wide_s1.json
+cp "$W/rc_baseline/region_contest_s1.json" \
+   results/false_call_cut/region_contest_reproduced_s1.json
+cp "$W/positive_sets.json" results/false_call_cut/positive_sets.json
+
+# ---- 10. the tables, generated from exactly those files.
+python3 -I experiments/false_call_cut_tables.py \
+  --run sprot_nonviral=results/false_call_cut/false_call_cut_sprot_nonviral_s1.json \
+  --run uniref50_nonviral=results/false_call_cut/false_call_cut_uniref50_nonviral_s1.json \
+  --positives results/false_call_cut/positive_sets.json \
+  --census results/false_call_cut/survivor_census_s1.json \
+  --out results/false_call_cut/TABLES.md
