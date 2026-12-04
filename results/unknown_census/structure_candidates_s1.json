@@ -1,0 +1,50 @@
+{
+  "what": "the genes the structural profile stage is pointed at, and the rule that chose them",
+  "rule": [
+    "every gene >= min_long_aa residues",
+    "the longest gene of every protein group with >= min_group_size members",
+    "minus every gene on a contig the join test flagged"
+  ],
+  "bias": "selects for length and for recurrence, both in the direction of the stage's own sensitivity, so the placement share it produces is higher than the whole residue's and is not an estimate of it",
+  "seed": 1,
+  "seed_drives": "nothing; the rule is deterministic",
+  "provenance": {
+    "git_sha": "e1710016252e37b50ea3395c927a3838666cd9c5",
+    "tree_dirty": false,
+    "git_sha_source": "repo",
+    "script_sha256": "e6d29bcc59f16153",
+    "modules_sha256": {
+      "experiments/provenance.py": "392798d6f6b2b2f4"
+    },
+    "code_sha256": "67035ac10b8a5681"
+  },
+  "inputs": {
+    "census": "results/unknown_census/unknown_census_s1.json",
+    "orfs": "results/unknown_census/orfs_s1.tsv",
+    "groups": "results/unknown_census/protein_groups_s1.tsv",
+    "calls": "results/family_floor/family_calls_s1.tsv",
+    "contigs": "results/prod_SRR34217566/sample_contigs.fa.gz"
+  },
+  "parameters": {
+    "min_long_aa": 251,
+    "min_group_size": 5
+  },
+  "census": {
+    "pile_genes": 5518,
+    "long_genes": 356,
+    "recurring_groups_at_or_above_min": 70,
+    "group_representatives": 70,
+    "representatives_already_long": 34,
+    "dropped_on_a_join_flag": 0,
+    "selected_genes": 392,
+    "selected_rows_found_in_calls": 392,
+    "of_those_in_the_stage_s_residue": 332,
+    "selected_contigs": 380,
+    "selected_residues": 154615,
+    "prostt5_estimate_minutes": 42.0
+  },
+  "outputs": {
+    "calls": "work/structure_unknown/candidate_calls_s1.tsv",
+    "contigs": "work/structure_unknown/candidate_contigs_s1.fa"
+  }
+}

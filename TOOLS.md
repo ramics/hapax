@@ -35,6 +35,7 @@ has failed. Moving a pin is a provenance change: re-run what it describes.
 | Node.js | 22 | `environment.yml`, `.github/workflows/end_to_end.yml` | `experiments/make_web.py`'s render check | The page is one HTML file with its data inlined, and the check that it DREW is a browser loading it. A section can resolve from its file and render nothing, which no file test can see. |
 | Playwright (node) | 1.49.1 | `.github/workflows/end_to_end.yml` | the same render check | Installed with its chromium in the end-to-end job. Without the module the check returns nothing and the build records that it did not run, so the job would pass while asserting less than it appears to. Separate from `playwright` in `requirements.txt`, which nothing in the report path uses. |
 
+
 ## Benchmarked against — the published virus identifiers
 
 Installed only to be measured in `results/opensource_bench/`. Nothing in the pipeline calls
@@ -49,6 +50,20 @@ marker set is not a pin.
 | VirSorter2 | 2.2.2, `python=3.8`, `scikit-learn=0.22.1`, **`numpy<1.20`** | 1.5 GB compressed from `osf.io/v46sc/download`, 9.8 GB extracted | Three defects before it runs: it drives snakemake with `--use-conda` and needs `--use-conda-off` here; its pinned sklearn needs python 3.8; and that sklearn imports `np.float`, removed in numpy 1.20, which kills every classify step *after* eight minutes of real work. Its default `--include-groups` is `dsDNAphage,ssDNA` — on wastewater the RNA viruses are the point, so the headline run passes all five. |
 | Jaeger | 1.26.5, `pip install 'jaeger-bio[cpu]'` | none — weights bundled | **`--min-len` below `--fsize` (default 2,000) is silently overridden** and the run proceeds, so a caller who lowers only `--min-len` gets a table covering 1.5% of this assembly that looks complete; the two runs' tables were byte-identical, which is how it was caught. Lower the window too: `--fsize 500 --stride 400 --min-len 500`. |
 | DIAMOND | as pinned above | `viral.1.protein.faa.gz`, 722,823 proteins | The cascade's own protein tier re-run as a benchmark column. The other three parts of that RefSeq release path do not exist and answer with an HTML 404 that `gzip` rejects, so a loop fetching four parts would have built a different index and said nothing. |
+## What the install needs besides these
+
+A **C toolchain**, measured on 2026-12-03 while building the container image. `mappy==2.31`
+publishes no wheel for CPython 3.13, so pip compiles minimap2's sources for it and the
+compile needs `gcc`. The GitHub runner has one already, which is why neither CI job ever
+showed this; a fresh container does not, and the environment solve fails on the pinned
+version of the library the whole nucleotide cascade runs through. `Dockerfile` installs
+`build-essential` before the solve for that reason. Moving the pin to a version with a
+wheel would be the other fix and is not available: fifteen committed manifests record
+mappy 2.31, so moving it is a provenance change and forces a re-run of what it describes.
+
+So PLAN.md 4's "`conda env create -f environment.yml && pip install .` is the whole
+install" holds on a machine with a compiler, and the image is where that stops being a
+condition on the reader's machine.
 
 ## Recorded, not pinned
 

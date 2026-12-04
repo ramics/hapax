@@ -1,0 +1,390 @@
+{
+  "pairs_scored": 2000,
+  "fields": {
+    "gc": {
+      "residue": {
+        "mean": 0.49249255000000003,
+        "min": 0.1854,
+        "max": 0.84,
+        "sd": 0.10226730058959434,
+        "n": 2000
+      },
+      "shuffled_null": null,
+      "shuffled_null_absent_because": "no null exists for this field: a composition-matched shuffle permutes bases and cannot change GC, so the null is the measurement itself to every digit. Its comparator is the subtracted pile.",
+      "subtracted_reads": {
+        "mean": 0.50735895,
+        "min": 0.0,
+        "max": 0.7318,
+        "sd": 0.06990955544751329,
+        "n": 2000
+      }
+    },
+    "entropy3": {
+      "residue": {
+        "mean": 0.8977662,
+        "min": 0.6645,
+        "max": 0.9655,
+        "sd": 0.03515039292271582,
+        "n": 2000
+      },
+      "shuffled_null": {
+        "mean": 0.9084007,
+        "min": 0.7075,
+        "max": 0.958,
+        "sd": 0.0297183995387634,
+        "n": 2000
+      },
+      "null_kind": "mono shuffle of these same reads",
+      "subtracted_reads": {
+        "mean": 0.91278215,
+        "min": -0.0,
+        "max": 0.9638,
+        "sd": 0.05440551687568785,
+        "n": 2000
+      }
+    },
+    "longest_orf_aa": {
+      "residue": {
+        "mean": 79.057,
+        "min": 24,
+        "max": 101,
+        "sd": 18.64058708151038,
+        "n": 2000
+      },
+      "shuffled_null": {
+        "mean": 69.618,
+        "min": 24,
+        "max": 101,
+        "sd": 18.44874668174138,
+        "n": 2000
+      },
+      "null_kind": "mono shuffle of these same reads",
+      "subtracted_reads": {
+        "mean": 70.9285,
+        "min": 24,
+        "max": 101,
+        "sd": 17.240649864604205,
+        "n": 2000
+      }
+    },
+    "frame_identifiable_frac": {
+      "residue": 0.1615,
+      "shuffled_null": 0.1045,
+      "null_kind": "mono shuffle of these same reads",
+      "subtracted_reads": 0.0695
+    },
+    "kmer16_duplicate_frac": {
+      "residue": {
+        "mean": 0.0010863000000000001,
+        "min": 0.0,
+        "max": 0.5461,
+        "sd": 0.01686067595046988,
+        "n": 2000
+      },
+      "shuffled_null": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "sd": 0.0,
+        "n": 2000
+      },
+      "null_kind": "mono shuffle of these same reads",
+      "subtracted_reads": {
+        "mean": 0.0031455,
+        "min": 0.0,
+        "max": 1.0,
+        "sd": 0.054830733119275346,
+        "n": 2000
+      }
+    },
+    "closest_viral": {
+      "any_hit_frac": 0.978,
+      "bitscore": {
+        "mean": 28.630879345603272,
+        "min": 23.5,
+        "max": 48.9,
+        "sd": 2.4637914856309995,
+        "n": 1956
+      },
+      "pident": {
+        "mean": 44.99427402862986,
+        "min": 22.4,
+        "max": 100.0,
+        "sd": 9.877149631525281,
+        "n": 1956
+      },
+      "bitscore_sweep": {
+        "30": 0.1905,
+        "40": 0.009,
+        "50": 0.0,
+        "60": 0.0,
+        "80": 0.0,
+        "100": 0.0
+      },
+      "null_kind": "dinuc shuffle of these same reads (shuffle_control.shuffle_arm)",
+      "shuffled_null_pairs": 2000,
+      "shuffled_null_any_hit_frac": 0.9845,
+      "shuffled_null_bitscore": {
+        "mean": 28.368511934992384,
+        "min": 23.5,
+        "max": 36.6,
+        "sd": 1.6016042103879733,
+        "n": 1969
+      },
+      "shuffled_null_pident": {
+        "mean": 45.27572371762316,
+        "min": 23.4,
+        "max": 100.0,
+        "sd": 9.690529478937972,
+        "n": 1969
+      },
+      "shuffled_null_bitscore_sweep": {
+        "30": 0.1575,
+        "40": 0.0,
+        "50": 0.0,
+        "60": 0.0,
+        "80": 0.0,
+        "100": 0.0
+      },
+      "shuffled_null_census": {
+        "kind": "dinuc",
+        "offered_pairs": 2000,
+        "shuffled_pairs": 2000,
+        "dropped_pairs": 0,
+        "mates_no_eulerian_walk": 0,
+        "mates_shuffle_returned_input": 0
+      },
+      "subtracted_reads_any_hit_frac": 0.9805,
+      "subtracted_reads_bitscore": {
+        "mean": 28.757317695053544,
+        "min": 23.1,
+        "max": 103.0,
+        "sd": 3.9629919054151124,
+        "n": 1961
+      }
+    },
+    "closest_sprot": {
+      "any_hit_frac": 0.9865,
+      "bitscore": {
+        "mean": 30.554181449569185,
+        "min": 23.9,
+        "max": 52.8,
+        "sd": 5.053542829875686,
+        "n": 1973
+      },
+      "pident": {
+        "mean": 44.98210846426761,
+        "min": 24.3,
+        "max": 96.3,
+        "sd": 9.494556955398425,
+        "n": 1973
+      },
+      "bitscore_sweep": {
+        "30": 0.349,
+        "40": 0.078,
+        "50": 0.001,
+        "60": 0.0,
+        "80": 0.0,
+        "100": 0.0
+      },
+      "null_kind": "dinuc shuffle of these same reads (shuffle_control.shuffle_arm)",
+      "shuffled_null_pairs": 2000,
+      "shuffled_null_any_hit_frac": 0.9885,
+      "shuffled_null_bitscore": {
+        "mean": 28.802023267577137,
+        "min": 23.9,
+        "max": 37.7,
+        "sd": 1.7385385089872543,
+        "n": 1977
+      },
+      "shuffled_null_pident": {
+        "mean": 45.744815376833586,
+        "min": 23.8,
+        "max": 100.0,
+        "sd": 9.472782483225311,
+        "n": 1977
+      },
+      "shuffled_null_bitscore_sweep": {
+        "30": 0.2405,
+        "40": 0.0,
+        "50": 0.0,
+        "60": 0.0,
+        "80": 0.0,
+        "100": 0.0
+      },
+      "shuffled_null_census": {
+        "kind": "dinuc",
+        "offered_pairs": 2000,
+        "shuffled_pairs": 2000,
+        "dropped_pairs": 0,
+        "mates_no_eulerian_walk": 0,
+        "mates_shuffle_returned_input": 0
+      },
+      "subtracted_reads_any_hit_frac": 0.99,
+      "subtracted_reads_bitscore": {
+        "mean": 31.308232323232325,
+        "min": 23.9,
+        "max": 107.0,
+        "sd": 10.787400615204351,
+        "n": 1980
+      }
+    }
+  },
+  "artefact_rates": {
+    "adapter": 0.0,
+    "primer_dimer": 0.0,
+    "low_entropy_0.5": 0.0
+  },
+  "motif_rate": "not searched: --without",
+  "motif_rate_on_subtracted_reads": "not searched: --without",
+  "library_abundance": {
+    "library_pairs_counted": 400000,
+    "sketch_bits": 28,
+    "kmers_added": 95310737,
+    "counter_saturation_frac": 0.0001844167709350586,
+    "residue_median_count": {
+      "mean": 17.352,
+      "min": 1,
+      "max": 255,
+      "sd": 34.71231147999427,
+      "n": 2000
+    },
+    "subtracted_median_count": {
+      "mean": 107.49197592778334,
+      "min": 1,
+      "max": 255,
+      "sd": 99.70723418955859,
+      "n": 1994
+    },
+    "residue_recurrence_sweep": {
+      "1": 1.0,
+      "2": 0.5655,
+      "3": 0.407,
+      "5": 0.3415,
+      "10": 0.2815,
+      "20": 0.221,
+      "50": 0.122
+    },
+    "wall_seconds": 221.26355662899914
+  },
+  "crispr": null,
+  "rfam": null,
+  "dinucleotide": {
+    "CpG_oe_residue": {
+      "mean": 0.91108215,
+      "min": 0.0,
+      "max": 2.1511,
+      "sd": 0.2890460603760012,
+      "n": 2000
+    },
+    "UpA_oe_residue": {
+      "mean": 0.7309705,
+      "min": 0.0,
+      "max": 1.7761,
+      "sd": 0.26986655559491685,
+      "n": 2000
+    }
+  },
+  "folding": {
+    "mfe_residue": {
+      "mean": -34.969995,
+      "min": -86.5,
+      "max": -1.3,
+      "sd": 13.138122357457124,
+      "n": 2000
+    },
+    "z_residue": {
+      "mean": -0.2204835,
+      "min": -3.69,
+      "max": 1.804,
+      "sd": 0.6369938447951468,
+      "n": 2000
+    },
+    "frac_z_under_minus2": 0.0095
+  },
+  "cross_sample_recurrence": null,
+  "chimaera_split_rate": 0.0245,
+  "chimaera_split_rate_on_subtracted_reads": 0.267,
+  "field_state": {
+    "abundance": "computed",
+    "cross_sample": "not searched: --without",
+    "rfam": "not searched: --without",
+    "crispr": "not searched: --without",
+    "pfam": "not searched: --without",
+    "chimaera": "computed"
+  },
+  "search_null_census": {
+    "kind": "dinuc",
+    "offered_pairs": 2000,
+    "shuffled_pairs": 2000,
+    "dropped_pairs": 0,
+    "mates_no_eulerian_walk": 0,
+    "mates_shuffle_returned_input": 0
+  },
+  "consulted": [
+    {
+      "role": "closest_viral residue",
+      "path": "/opt/hapax/db/prot/viral.dmnd",
+      "bytes": 239074080,
+      "mtime": 1796301540,
+      "state": "searched",
+      "queries": 2000,
+      "hits": 1956
+    },
+    {
+      "role": "closest_sprot residue",
+      "path": "/opt/hapax/db/prot/sprot.dmnd",
+      "bytes": 294430316,
+      "mtime": 1796301546,
+      "state": "searched",
+      "queries": 2000,
+      "hits": 1973
+    },
+    {
+      "role": "chimaera",
+      "path": "/opt/hapax/wk/asm_baseline/sample_contigs.fa",
+      "bytes": 28812341,
+      "mtime": 1796304130,
+      "state": "searched",
+      "queries": 2000,
+      "hits": 49
+    },
+    {
+      "role": "closest_viral shuffled null",
+      "path": "/opt/hapax/db/prot/viral.dmnd",
+      "bytes": 239074080,
+      "mtime": 1796301540,
+      "state": "searched",
+      "queries": 2000,
+      "hits": 1969
+    },
+    {
+      "role": "closest_viral known",
+      "path": "/opt/hapax/db/prot/viral.dmnd",
+      "bytes": 239074080,
+      "mtime": 1796301540,
+      "state": "searched",
+      "queries": 2000,
+      "hits": 1961
+    },
+    {
+      "role": "closest_sprot shuffled null",
+      "path": "/opt/hapax/db/prot/sprot.dmnd",
+      "bytes": 294430316,
+      "mtime": 1796301546,
+      "state": "searched",
+      "queries": 2000,
+      "hits": 1977
+    },
+    {
+      "role": "closest_sprot known",
+      "path": "/opt/hapax/db/prot/sprot.dmnd",
+      "bytes": 294430316,
+      "mtime": 1796301546,
+      "state": "searched",
+      "queries": 2000,
+      "hits": 1980
+    }
+  ],
+  "known_pile_pairs": 2000
+}

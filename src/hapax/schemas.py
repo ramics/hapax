@@ -155,10 +155,54 @@ SCHEMAS: dict[str, dict] = {
             "orfs": {"type": "array"},
         },
     },
+    "structures": {
+        "type": "object",
+        # `null`, `threshold`, `threshold_from` and `placed_by_length_band` are all
+        # required, each for a rule in CLAUDE.md. A count without its null does not say
+        # what the path reads on sequence carrying no information. A bit threshold without
+        # the run that fitted it is a number nobody can check, and this one was fitted in
+        # another repository, which makes the provenance field the only link. And the
+        # count has a direction of bias - a bit score grows with alignable length, so the
+        # threshold is a length filter - so the per-band breakdown is required rather than
+        # optional: a single fraction here averages a 1.2% band and a 42.7% band.
+        # Zero placed is a legitimate measurement, so what is required is the field and
+        # never a non-zero value in it.
+        "required": ["genes_asked", "placed", "null", "threshold", "threshold_from",
+                     "placed_by_length_band", "library", "search",
+                     "translator_bound", "not_a_novelty_score"],
+        "properties": {
+            "genes_asked": {"type": "integer", "minimum": 0},
+            "placed": {"type": "integer", "minimum": 0},
+            # `transports` is the field that says whether the imported threshold holds on
+            # THIS population, and `reads` is what a page prints beside the count. Both
+            # are required because an imported operating point has been measured to fail:
+            # cognate fitted one for an amino-acid profile on a benchmark and 28.1% of
+            # shuffled ORFs placed at it.
+            "null": {"type": "object",
+                     "required": ["run", "orfs_scored", "orfs_placed", "transports",
+                                  "reads"],
+                     "properties": {"orfs_scored": {"type": "integer", "minimum": 0},
+                                    "orfs_placed": {"type": "integer", "minimum": 0}}},
+            "threshold": {"type": "number"},
+            "threshold_from": {"type": "string", "minLength": 20},
+            "placed_by_length_band": {"type": "object"},
+            "library": {"type": "object", "required": ["source"]},
+            "search": {"type": "object", "required": ["superfamilies", "filters"]},
+        },
+    },
+    # Same reasoning as `family_calls`: a TSV, checked for existence, whose contract is
+    # one row per gene asked and is asserted in tests/test_structure_sort.py.
+    "structure_calls": {},
     # The per-ORF call table is a TSV, so the report checks that it is not empty rather
     # than validating it: the contract it has to meet is one row per ORF asked, which is
     # a property of how it was built and is asserted in tests/test_family_sort.py.
     "family_calls": {},
+    # The shuffled arm's own rows, same TSV shape and same reason for not being validated
+    # here. It is declared separately rather than reusing `family_calls` because the two
+    # files are different findings: one is the measurement, the other is the control every
+    # per-length-band bar in the summary is read from, and a report that could not tell
+    # them apart could render the control's numbers as the result's.
+    "family_null_calls": {},
     "names": {"type": "object", "required": ["names"],
               # `names` may be empty: a run whose subjects are all unnamed in the source
               # FASTA has nothing to map, and that is a measured absence rather than a

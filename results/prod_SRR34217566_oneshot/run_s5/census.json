@@ -1,0 +1,313 @@
+{
+  "script": "experiments/linkage_census.py",
+  "git_sha": "22bba0792ed1e6eb08b13f3903db4abb8f476fa6",
+  "tree_dirty": false,
+  "script_sha256": "cee343daa3ffe33e",
+  "parameters": {
+    "seed": 5,
+    "cascade_work": "/opt/hapax/out/run_s5/work/cascade_work",
+    "queries": 3000,
+    "r1": "/opt/hapax/data/reads/SRR34217566_1.fastq.gz",
+    "r2": "/opt/hapax/data/reads/SRR34217566_2.fastq.gz",
+    "library": "SRR34217566",
+    "trim_r2": 0,
+    "binary": "/opt/hapax/experiments/kmer_coverage/target/release/census",
+    "min_shared": 10,
+    "max_witnesses": 30,
+    "min_mlen": 40,
+    "silva": [],
+    "identified_contigs": "/opt/hapax/wk/asm_baseline/sample_contigs_identified_norrna.fa",
+    "unidentified_contigs": "/opt/hapax/wk/asm_baseline/sample_contigs_unidentified.fa",
+    "rrna_contigs": "/opt/hapax/wk/asm_baseline/sample_contigs_rrna.fa",
+    "threads": 8,
+    "work": "/opt/hapax/out/run_s5/work/census_work",
+    "out": "/opt/hapax/out/run_s5/work/census",
+    "preflight": false
+  },
+  "classes": [
+    "rrna",
+    "identified_contig",
+    "unidentified_contig",
+    "none"
+  ],
+  "references": {
+    "rrna": "/opt/hapax/wk/asm_baseline/sample_contigs_rrna.fa",
+    "identified_contig": "/opt/hapax/wk/asm_baseline/sample_contigs_identified_norrna.fa",
+    "unidentified_contig": "/opt/hapax/wk/asm_baseline/sample_contigs_unidentified.fa"
+  },
+  "result": {
+    "residue": {
+      "piles": {
+        "beside_assembled_unidentified": {
+          "point": 0.36067,
+          "lo": 0.34367,
+          "hi": 0.37802,
+          "k": 1082,
+          "n": 3000
+        },
+        "no_witnesses": {
+          "point": 0.37033,
+          "lo": 0.35323,
+          "hi": 0.38777,
+          "k": 1111,
+          "n": 3000
+        },
+        "unknown_neighbourhood": {
+          "point": 0.22067,
+          "lo": 0.20619,
+          "hi": 0.23586,
+          "k": 662,
+          "n": 3000
+        },
+        "beside_known": {
+          "point": 0.04633,
+          "lo": 0.03937,
+          "hi": 0.05445,
+          "k": 139,
+          "n": 3000
+        },
+        "mixed": {
+          "point": 0.002,
+          "lo": 0.00092,
+          "hi": 0.00436,
+          "k": 6,
+          "n": 3000
+        }
+      },
+      "pile_counts": {
+        "beside_assembled_unidentified": 1082,
+        "no_witnesses": 1111,
+        "unknown_neighbourhood": 662,
+        "beside_known": 139,
+        "mixed": 6
+      },
+      "queries": 3000,
+      "witnesses_dropped_as_overlapping": 0,
+      "neighbour_label_mix": {
+        "rrna": 3330,
+        "identified_contig": 733,
+        "unidentified_contig": 21128,
+        "none": 9056
+      },
+      "permuted_label_null": {
+        "beside_assembled_unidentified": {
+          "point": 0.53967,
+          "lo": 0.52179,
+          "hi": 0.55744,
+          "k": 1619,
+          "n": 3000
+        },
+        "no_witnesses": {
+          "point": 0.37033,
+          "lo": 0.35323,
+          "hi": 0.38777,
+          "k": 1111,
+          "n": 3000
+        },
+        "beside_known": {
+          "point": 0.01933,
+          "lo": 0.01499,
+          "hi": 0.02491,
+          "k": 58,
+          "n": 3000
+        },
+        "unknown_neighbourhood": {
+          "point": 0.041,
+          "lo": 0.03447,
+          "hi": 0.0487,
+          "k": 123,
+          "n": 3000
+        },
+        "mixed": {
+          "point": 0.02967,
+          "lo": 0.02417,
+          "hi": 0.03637,
+          "k": 89,
+          "n": 3000
+        }
+      }
+    },
+    "residue_without_overlapping_witnesses": {
+      "piles": {
+        "no_witnesses": {
+          "point": 0.51133,
+          "lo": 0.49344,
+          "hi": 0.5292,
+          "k": 1534,
+          "n": 3000
+        },
+        "beside_assembled_unidentified": {
+          "point": 0.28767,
+          "lo": 0.27175,
+          "hi": 0.30413,
+          "k": 863,
+          "n": 3000
+        },
+        "mixed": {
+          "point": 0.00267,
+          "lo": 0.00135,
+          "hi": 0.00525,
+          "k": 8,
+          "n": 3000
+        },
+        "beside_known": {
+          "point": 0.062,
+          "lo": 0.05392,
+          "hi": 0.0712,
+          "k": 186,
+          "n": 3000
+        },
+        "unknown_neighbourhood": {
+          "point": 0.13633,
+          "lo": 0.12452,
+          "hi": 0.14908,
+          "k": 409,
+          "n": 3000
+        }
+      },
+      "pile_counts": {
+        "no_witnesses": 1534,
+        "beside_assembled_unidentified": 863,
+        "mixed": 8,
+        "beside_known": 186,
+        "unknown_neighbourhood": 409
+      },
+      "queries": 3000,
+      "witnesses_dropped_as_overlapping": 23703,
+      "neighbour_label_mix": {
+        "rrna": 941,
+        "identified_contig": 272,
+        "unidentified_contig": 7428,
+        "none": 1903
+      }
+    },
+    "identified": {
+      "piles": {
+        "beside_known": {
+          "point": 0.938,
+          "lo": 0.9288,
+          "hi": 0.94608,
+          "k": 2814,
+          "n": 3000
+        },
+        "unknown_neighbourhood": {
+          "point": 0.043,
+          "lo": 0.03631,
+          "hi": 0.05086,
+          "k": 129,
+          "n": 3000
+        },
+        "no_witnesses": {
+          "point": 0.008,
+          "lo": 0.00538,
+          "hi": 0.01188,
+          "k": 24,
+          "n": 3000
+        },
+        "beside_assembled_unidentified": {
+          "point": 0.01067,
+          "lo": 0.00757,
+          "hi": 0.01502,
+          "k": 32,
+          "n": 3000
+        },
+        "mixed": {
+          "point": 0.00033,
+          "lo": 6e-05,
+          "hi": 0.00189,
+          "k": 1,
+          "n": 3000
+        }
+      },
+      "pile_counts": {
+        "beside_known": 2814,
+        "unknown_neighbourhood": 129,
+        "no_witnesses": 24,
+        "beside_assembled_unidentified": 32,
+        "mixed": 1
+      },
+      "queries": 3000,
+      "witnesses_dropped_as_overlapping": 0,
+      "neighbour_label_mix": {
+        "rrna": 80787,
+        "identified_contig": 873,
+        "unidentified_contig": 669,
+        "none": 5361
+      },
+      "permuted_label_null": {
+        "beside_known": {
+          "point": 0.99167,
+          "lo": 0.98773,
+          "hi": 0.99435,
+          "k": 2975,
+          "n": 3000
+        },
+        "no_witnesses": {
+          "point": 0.008,
+          "lo": 0.00538,
+          "hi": 0.01188,
+          "k": 24,
+          "n": 3000
+        },
+        "unknown_neighbourhood": {
+          "point": 0.00033,
+          "lo": 6e-05,
+          "hi": 0.00189,
+          "k": 1,
+          "n": 3000
+        }
+      }
+    },
+    "identified_without_overlapping_witnesses": {
+      "piles": {
+        "beside_known": {
+          "point": 0.86367,
+          "lo": 0.85092,
+          "hi": 0.87548,
+          "k": 2591,
+          "n": 3000
+        },
+        "no_witnesses": {
+          "point": 0.066,
+          "lo": 0.05766,
+          "hi": 0.07545,
+          "k": 198,
+          "n": 3000
+        },
+        "unknown_neighbourhood": {
+          "point": 0.05967,
+          "lo": 0.05174,
+          "hi": 0.06872,
+          "k": 179,
+          "n": 3000
+        },
+        "beside_assembled_unidentified": {
+          "point": 0.01067,
+          "lo": 0.00757,
+          "hi": 0.01502,
+          "k": 32,
+          "n": 3000
+        }
+      },
+      "pile_counts": {
+        "beside_known": 2591,
+        "no_witnesses": 198,
+        "unknown_neighbourhood": 179,
+        "beside_assembled_unidentified": 32
+      },
+      "queries": 3000,
+      "witnesses_dropped_as_overlapping": 55212,
+      "neighbour_label_mix": {
+        "rrna": 29503,
+        "identified_contig": 374,
+        "unidentified_contig": 314,
+        "none": 2287
+      }
+    }
+  },
+  "readout": "for each query pair, the labels of the OTHER mates of the library pairs that cover the same sequence; then the pile each query's neighbourhood falls into",
+  "bias": "witnesses are found through shared sequence, so the census is blind to singleton molecules, which land in no_witnesses and are never folded into unknown_neighbourhood. About a third of pairs overlap their own mate, so the census is reported with and without witnesses whose two mates both match. Labels are at the cascade's own 40-base operating point, so none means unidentified there and not in any absolute sense",
+  "wall_seconds": 199.8,
+  "python": "3.13.18",
+  "platform": "Linux-6.18.62-127.181.amzn2023.x86_64-x86_64-with-glibc2.34"
+}

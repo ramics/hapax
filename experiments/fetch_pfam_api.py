@@ -47,17 +47,30 @@ API = "https://www.ebi.ac.uk/interpro/wwwapi"
 ACC_RE = re.compile(r"^ACC\s+(PF\d+\.\d+)", re.M)
 
 
-def _get(url: str, tries: int = 5, pause: float = 2.0) -> bytes:
+def _get(url: str, tries: int = 8, pause: float = 2.0) -> bytes:
     """One request, with retries. Raises rather than returning something short.
 
     A truncated model file parses as a model with fewer states and would be searched
     without complaint, so a failure here has to stop rather than degrade.
+
+    A 429 IS BACKED OFF HARDER THAN A RESET, AND STILL RAISES IN THE END. Asked for
+    53,275 models at any useful concurrency, this API answers 429 rather than slowing
+    down, and one 429 killed a run 11,314 models in. A rate limit is the one failure here
+    that says "the same request will work later", so it gets a longer, growing wait while
+    everything else keeps the short one; what it does not get is a quiet skip, because a
+    missing family is an atlas that silently cannot place the thing it holds. The cache
+    makes the retry cheap: a restart re-requests only what is not on disk.
     """
     last = None
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(url, timeout=120) as r:
                 return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code not in (429, 500, 502, 503, 504):
+                raise
+            time.sleep(min(60.0, pause * 4 * (attempt + 1)))
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             last = e
             time.sleep(pause * (attempt + 1))

@@ -1,0 +1,663 @@
+{
+  "seed": 2,
+  "pairs": 200000,
+  "block_skipped": 2500000,
+  "curve": [
+    {
+      "tier": "artefact",
+      "index_bytes": 120,
+      "cumulative_index_bytes": 120,
+      "tier_alone_removed": 0.006125,
+      "marginal_removed": 0.006125,
+      "cumulative_removed": 0.006125,
+      "residue": 0.993875,
+      "wall_seconds": 17.349748594999255
+    },
+    {
+      "tier": "rrna",
+      "index_bytes": 1051728936,
+      "cumulative_index_bytes": 1051729056,
+      "tier_alone_removed": 0.76173,
+      "marginal_removed": 0.759055,
+      "cumulative_removed": 0.76518,
+      "residue": 0.23482000000000003,
+      "wall_seconds": 85.80540156999996
+    },
+    {
+      "tier": "k2_viral_20261022.d",
+      "index_bytes": 667038743,
+      "cumulative_index_bytes": 1718767799,
+      "tier_alone_removed": 0.0012,
+      "marginal_removed": 0.00064,
+      "cumulative_removed": 0.76582,
+      "residue": 0.23418000000000005,
+      "wall_seconds": 4.451973763998467
+    },
+    {
+      "tier": "k2_standard_08_GB_20261022.d",
+      "index_bytes": 8005058058,
+      "cumulative_index_bytes": 9723825857,
+      "tier_alone_removed": 0.02881,
+      "marginal_removed": 0.003125,
+      "cumulative_removed": 0.768945,
+      "residue": 0.231055,
+      "wall_seconds": 27.588866538997536
+    },
+    {
+      "tier": "k2_pluspf_08_GB_20261022.d",
+      "index_bytes": 8005099554,
+      "cumulative_index_bytes": 17728925411,
+      "tier_alone_removed": 0.02514,
+      "marginal_removed": 0.0,
+      "cumulative_removed": 0.768945,
+      "residue": 0.231055,
+      "wall_seconds": 26.653211974999067
+    },
+    {
+      "tier": "k2_pluspf_16_GB_20261022.d",
+      "index_bytes": 16005099554,
+      "cumulative_index_bytes": 33734024965,
+      "tier_alone_removed": 0.128395,
+      "marginal_removed": 0.014805,
+      "cumulative_removed": 0.78375,
+      "residue": 0.21625000000000005,
+      "wall_seconds": 2.9883885819999705
+    },
+    {
+      "tier": "selfasm_sample_contigs_rrna",
+      "index_bytes": 7179621,
+      "cumulative_index_bytes": 33741204586,
+      "tier_alone_removed": 0.81829,
+      "marginal_removed": 0.09409,
+      "cumulative_removed": 0.87784,
+      "residue": 0.12216000000000005,
+      "wall_seconds": 27.28487264499927
+    },
+    {
+      "tier": "selfasm_sample_contigs_identified_norrna",
+      "index_bytes": 7126215,
+      "cumulative_index_bytes": 33748330801,
+      "tier_alone_removed": 0.040795,
+      "marginal_removed": 0.023595,
+      "cumulative_removed": 0.901435,
+      "residue": 0.09856500000000001,
+      "wall_seconds": 1.991293979999682
+    },
+    {
+      "tier": "prot_viral",
+      "index_bytes": 239074080,
+      "cumulative_index_bytes": 33987404881,
+      "tier_alone_removed": 0.00201,
+      "marginal_removed": 0.00201,
+      "cumulative_removed": 0.903445,
+      "residue": 0.09655499999999995,
+      "wall_seconds": 48.96641024700148
+    },
+    {
+      "tier": "prot_sprot",
+      "index_bytes": 294430316,
+      "cumulative_index_bytes": 34281835197,
+      "tier_alone_removed": 0.02222,
+      "marginal_removed": 0.020555,
+      "cumulative_removed": 0.924,
+      "residue": 0.07599999999999996,
+      "wall_seconds": 61.979910721000124
+    }
+  ],
+  "tiers": {
+    "artefact": {
+      "adapter_any": 0.00347,
+      "primer_dimer": 0.000105,
+      "low_entropy": 0.00274,
+      "homopolymer": 0.00283,
+      "n_rich": 0.002655,
+      "entropy_sweep": {
+        "0.30": 0.00266,
+        "0.40": 0.00269,
+        "0.50": 0.00274,
+        "0.60": 0.002855,
+        "0.70": 0.00326,
+        "0.80": 0.00635
+      }
+    },
+    "rrna": {
+      "mlen_sweep": {
+        "30": 0.76173,
+        "40": 0.76173,
+        "50": 0.74106,
+        "60": 0.722225,
+        "80": 0.67986,
+        "100": 0.62696
+      }
+    },
+    "k2_viral_20261022.d": {
+      "peak_rss_bytes": 5926072320,
+      "wall_seconds_per_run": 1.1129934409996167,
+      "operating_confidence": 0.1,
+      "confidence_sweep": {
+        "0.00": 0.021585,
+        "0.05": 0.00201,
+        "0.10": 0.0012,
+        "0.20": 0.00103
+      },
+      "top_taxa": [
+        [
+          2786405,
+          114
+        ],
+        [
+          2946167,
+          22
+        ],
+        [
+          2778517,
+          16
+        ],
+        [
+          12235,
+          16
+        ],
+        [
+          2786658,
+          13
+        ],
+        [
+          2786550,
+          10
+        ],
+        [
+          1761477,
+          7
+        ],
+        [
+          2716351,
+          7
+        ],
+        [
+          1923634,
+          6
+        ],
+        [
+          12239,
+          5
+        ],
+        [
+          2786521,
+          4
+        ],
+        [
+          12241,
+          3
+        ],
+        [
+          2786387,
+          3
+        ],
+        [
+          2786389,
+          2
+        ],
+        [
+          2178932,
+          1
+        ]
+      ]
+    },
+    "k2_standard_08_GB_20261022.d": {
+      "peak_rss_bytes": 5926072320,
+      "wall_seconds_per_run": 6.897216634749384,
+      "operating_confidence": 0.1,
+      "confidence_sweep": {
+        "0.00": 0.508465,
+        "0.05": 0.1508,
+        "0.10": 0.02881,
+        "0.20": 0.00046
+      },
+      "top_taxa": [
+        [
+          2,
+          1117
+        ],
+        [
+          3379134,
+          471
+        ],
+        [
+          2808963,
+          285
+        ],
+        [
+          171549,
+          185
+        ],
+        [
+          3730621,
+          178
+        ],
+        [
+          2762318,
+          153
+        ],
+        [
+          815,
+          126
+        ],
+        [
+          1783272,
+          125
+        ],
+        [
+          1234,
+          123
+        ],
+        [
+          200644,
+          122
+        ],
+        [
+          224756,
+          118
+        ],
+        [
+          200643,
+          105
+        ],
+        [
+          1760,
+          102
+        ],
+        [
+          976,
+          93
+        ],
+        [
+          186801,
+          92
+        ]
+      ]
+    },
+    "k2_pluspf_08_GB_20261022.d": {
+      "peak_rss_bytes": 5926072320,
+      "wall_seconds_per_run": 6.663302993749767,
+      "operating_confidence": 0.1,
+      "confidence_sweep": {
+        "0.00": 0.512745,
+        "0.05": 0.140235,
+        "0.10": 0.02514,
+        "0.20": 0.00027
+      },
+      "top_taxa": [
+        [
+          2,
+          990
+        ],
+        [
+          3379134,
+          436
+        ],
+        [
+          2808963,
+          237
+        ],
+        [
+          3730621,
+          175
+        ],
+        [
+          171549,
+          172
+        ],
+        [
+          2762318,
+          135
+        ],
+        [
+          815,
+          125
+        ],
+        [
+          200644,
+          122
+        ],
+        [
+          1783272,
+          115
+        ],
+        [
+          131567,
+          108
+        ],
+        [
+          224756,
+          98
+        ],
+        [
+          1760,
+          86
+        ],
+        [
+          186801,
+          81
+        ],
+        [
+          976,
+          81
+        ],
+        [
+          186804,
+          79
+        ]
+      ]
+    },
+    "k2_pluspf_16_GB_20261022.d": {
+      "peak_rss_bytes": 5926072320,
+      "wall_seconds_per_run": 0.7470971454999926,
+      "operating_confidence": 0.1,
+      "confidence_sweep": {
+        "0.00": 0.64173,
+        "0.05": 0.29703,
+        "0.10": 0.128395,
+        "0.20": 0.012175
+      },
+      "top_taxa": [
+        [
+          2,
+          4024
+        ],
+        [
+          2808963,
+          1235
+        ],
+        [
+          2321111,
+          949
+        ],
+        [
+          3379134,
+          941
+        ],
+        [
+          171549,
+          857
+        ],
+        [
+          1783272,
+          747
+        ],
+        [
+          186831,
+          689
+        ],
+        [
+          131567,
+          678
+        ],
+        [
+          976,
+          594
+        ],
+        [
+          2758572,
+          552
+        ],
+        [
+          224756,
+          549
+        ],
+        [
+          1760,
+          513
+        ],
+        [
+          906,
+          434
+        ],
+        [
+          477666,
+          412
+        ],
+        [
+          186801,
+          401
+        ]
+      ]
+    },
+    "selfasm_sample_contigs_rrna": {
+      "mlen_sweep": {
+        "30": 0.81829,
+        "40": 0.81829,
+        "50": 0.810575,
+        "60": 0.80153,
+        "80": 0.78537,
+        "100": 0.770585
+      }
+    },
+    "selfasm_sample_contigs_identified_norrna": {
+      "mlen_sweep": {
+        "30": 0.040795,
+        "40": 0.040795,
+        "50": 0.03953,
+        "60": 0.03855,
+        "80": 0.036315,
+        "100": 0.03509
+      }
+    },
+    "observe_sample_contigs_unidentified": {
+      "subtracted": false,
+      "mlen_sweep": {
+        "30": 0.218955,
+        "40": 0.218955,
+        "50": 0.189895,
+        "60": 0.16717,
+        "80": 0.1269,
+        "100": 0.1073
+      },
+      "tier_alone": 0.218955
+    },
+    "prot_viral": {
+      "conditioned_on": "survivors of all nucleotide tiers",
+      "survivors_in": 19713,
+      "bitscore_sweep": {
+        "30": 0.17440267843555016,
+        "40": 0.03799523157307361,
+        "50": 0.020392634302237103,
+        "60": 0.010399228935220413,
+        "80": 0.0016232942728148937,
+        "100": 5.072794602546543e-05
+      },
+      "bitscore_sweep_of_library": {
+        "30": 0.01719,
+        "40": 0.003745,
+        "50": 0.00201,
+        "60": 0.001025,
+        "80": 0.00016,
+        "100": 5e-06
+      },
+      "removed_at_what_distance": {
+        "unit": "read pairs removed by this tier at the cascade's bitscore",
+        "bitscore_threshold": 50.0,
+        "removed": 402,
+        "alignment_at_least_30_aa": 400,
+        "alignment_under_30_aa_unscorable": 2,
+        "identity_histogram": [
+          {
+            "from_percent": 0,
+            "to_percent": 30,
+            "reads": 0
+          },
+          {
+            "from_percent": 30,
+            "to_percent": 40,
+            "reads": 2
+          },
+          {
+            "from_percent": 40,
+            "to_percent": 50,
+            "reads": 48
+          },
+          {
+            "from_percent": 50,
+            "to_percent": 60,
+            "reads": 159
+          },
+          {
+            "from_percent": 60,
+            "to_percent": 70,
+            "reads": 125
+          },
+          {
+            "from_percent": 70,
+            "to_percent": 80,
+            "reads": 39
+          },
+          {
+            "from_percent": 80,
+            "to_percent": 90,
+            "reads": 22
+          },
+          {
+            "from_percent": 90,
+            "to_percent": 95,
+            "reads": 3
+          },
+          {
+            "from_percent": 95,
+            "to_percent": 100,
+            "reads": 1
+          },
+          {
+            "from_percent": 100,
+            "to_percent": 100.1,
+            "reads": 1
+          }
+        ],
+        "median_identity_percent": 59.2,
+        "median_alignment_aa": 48,
+        "barely_recognisable_share": 0.835,
+        "barely_recognisable_means": "under 70% identity over at least 30 aa: removed as known, but at a distance where the subject lends its name rather than establishing an identity",
+        "bias": "per-read identity reads high towards familiar, by +17.2 points below 50% alignment coverage and +7.1 above 90% on the holdout's known distance, so these are upper bounds on identity"
+      }
+    },
+    "prot_sprot": {
+      "conditioned_on": "survivors of all nucleotide tiers",
+      "survivors_in": 19713,
+      "bitscore_sweep": {
+        "30": 0.44178968193577844,
+        "40": 0.2838228580124791,
+        "50": 0.22543499213716836,
+        "60": 0.16826459696646884,
+        "80": 0.07035966113732055,
+        "100": 0.006239537361132248
+      },
+      "bitscore_sweep_of_library": {
+        "30": 0.043545,
+        "40": 0.027975,
+        "50": 0.02222,
+        "60": 0.016585,
+        "80": 0.006935,
+        "100": 0.000615
+      },
+      "removed_at_what_distance": {
+        "unit": "read pairs removed by this tier at the cascade's bitscore",
+        "bitscore_threshold": 50.0,
+        "removed": 4444,
+        "alignment_at_least_30_aa": 4429,
+        "alignment_under_30_aa_unscorable": 15,
+        "identity_histogram": [
+          {
+            "from_percent": 0,
+            "to_percent": 30,
+            "reads": 0
+          },
+          {
+            "from_percent": 30,
+            "to_percent": 40,
+            "reads": 5
+          },
+          {
+            "from_percent": 40,
+            "to_percent": 50,
+            "reads": 217
+          },
+          {
+            "from_percent": 50,
+            "to_percent": 60,
+            "reads": 939
+          },
+          {
+            "from_percent": 60,
+            "to_percent": 70,
+            "reads": 1104
+          },
+          {
+            "from_percent": 70,
+            "to_percent": 80,
+            "reads": 958
+          },
+          {
+            "from_percent": 80,
+            "to_percent": 90,
+            "reads": 755
+          },
+          {
+            "from_percent": 90,
+            "to_percent": 95,
+            "reads": 242
+          },
+          {
+            "from_percent": 95,
+            "to_percent": 100,
+            "reads": 151
+          },
+          {
+            "from_percent": 100,
+            "to_percent": 100.1,
+            "reads": 58
+          }
+        ],
+        "median_identity_percent": 69.4,
+        "median_alignment_aa": 48,
+        "barely_recognisable_share": 0.5114,
+        "barely_recognisable_means": "under 70% identity over at least 30 aa: removed as known, but at a distance where the subject lends its name rather than establishing an identity",
+        "bias": "per-read identity reads high towards familiar, by +17.2 points below 50% alignment coverage and +7.1 above 90% on the holdout's known distance, so these are upper bounds on identity"
+      }
+    }
+  },
+  "union_removed": 0.924,
+  "residue_pairs": 15200,
+  "residue_composition": {
+    "observe_sample_contigs_unidentified": 0.03865
+  },
+  "tier3_pairs": 7470,
+  "timings_seconds": {
+    "read_block": 11.489642517999528,
+    "artefact": 17.349748594999255,
+    "silva_prepare": 6.07513668700085,
+    "silva_index": 15.897666789998766,
+    "rrna": 85.80540156999996,
+    "k2_viral_20261022.d": 4.451973763998467,
+    "k2_standard_08_GB_20261022.d": 27.588866538997536,
+    "k2_pluspf_08_GB_20261022.d": 26.653211974999067,
+    "k2_pluspf_16_GB_20261022.d": 2.9883885819999705,
+    "selfasm_sample_contigs_rrna_index": 0.1763042550010141,
+    "selfasm_sample_contigs_rrna": 27.28487264499927,
+    "selfasm_sample_contigs_identified_norrna_index": 0.1891291989995807,
+    "selfasm_sample_contigs_identified_norrna": 1.991293979999682,
+    "observe_sample_contigs_unidentified": 7.056419518999974,
+    "prot_viral": 48.96641024700148,
+    "prot_sprot": 61.979910721000124
+  },
+  "index_bytes": {
+    "artefact": 120,
+    "rrna": 1051728936,
+    "k2_viral_20261022.d": 667038743,
+    "k2_standard_08_GB_20261022.d": 8005058058,
+    "k2_pluspf_08_GB_20261022.d": 8005099554,
+    "k2_pluspf_16_GB_20261022.d": 16005099554,
+    "selfasm_sample_contigs_rrna": 7179621,
+    "selfasm_sample_contigs_identified_norrna": 7126215,
+    "observe_sample_contigs_unidentified": 14506505,
+    "prot_viral": 239074080,
+    "prot_sprot": 294430316
+  }
+}

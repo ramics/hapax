@@ -503,6 +503,12 @@ def call_row(orf: dict, rel: dict | None, prof_ga: list, prof_ev: list, n_ga: in
         "family_description": None if not top else top["description"],
         "family_bits": None if not top else top["bits"],
         "family_bits_per_pos": None if not top else top["bits_per_pos"],
+        # THE MODEL'S OWN LENGTH, in the row because bits per position is a ratio and a
+        # bar read off it is meaningless without the denominator it came from: the
+        # loudest bits-per-position score a shuffled null reaches is set by the shortest
+        # model in the atlas, and comparing it to a call on a 300-position model is not a
+        # comparison. `bpp_bar_for` below uses this to refuse that comparison.
+        "family_model_positions": None if not top else top["model_positions"],
         "family_evalue": None if not top else top["evalue"],
         "families": [{"family": r["family"], "bits_per_pos": r["bits_per_pos"],
                       "evalue": r["evalue"], "role": r["role"]} for r in prof],
@@ -533,11 +539,20 @@ TABLE_COLUMNS = [
     "orf", "contig", "start", "end", "strand", "aa_len", "partial",
     "resemblance_family", "evidence", "placed", "role",
     "family", "family_accession", "family_description", "family_bits",
-    "family_bits_per_pos", "family_evalue", "n_families_gathering",
+    "family_bits_per_pos", "family_model_positions", "family_evalue",
+    "n_families_gathering",
     "n_families_evalue", "placed_at_gathering", "placed_at_evalue", "families_graded",
     "relative", "relative_title", "relative_role", "relative_bits", "relative_evalue",
     "relative_aln_aa", "relative_pident_aligned", "relative_pident_over_query",
     "relative_significant",
+    # THE BAND-CALIBRATED CALL. `placed_band_calibrated` is empty in a band whose null was
+    # too thin to set a bar, and False in a band where the call did not clear one; the two
+    # are different findings and the band census counts them apart.
+    "aa_band", "profile_bar_bits", "profile_bar_bits_per_pos", "pairwise_bar_bits",
+    "clears_bar_bits", "clears_bar_bits_per_pos", "bits_per_pos_bar_comparable",
+    "clears_bar_bits_per_pos_band_wide", "profile_beats_band_null",
+    "pairwise_beats_band_null", "placed_band_calibrated",
+    "placed_band_calibrated_band_wide",
 ]
 
 
@@ -649,10 +664,392 @@ def families_table(rows: list[dict]) -> list[dict]:
     return out
 
 
+# ------------------------------------------------- length bands, and a null inside each
+
+#: Gene-length band edges, in amino acids. Banded on GENE length rather than on contig
+#: length because gene length is what drives placement: a profile scores a query against a
+#: family's position-specific variation, and a 70-residue query offers a fifth of the
+#: positions a 400-residue one does for the same model. Measured on the pile this stage
+#: was first run on, placement at the gathering cutoff runs from a few per cent at or
+#: below 150 aa to roughly half above 400, so a single pile-wide null is calibrated almost
+#: entirely by the long genes and is far too loose for the short ones -- which is the whole
+#: reason the floor could not simply be lowered and the old census reread. Edges are fixed
+#: here, before any run, from the pile's own gene-length histogram, so that no band is
+#: thinner than the null it needs; they are not tuned against an arm's output.
+AA_BAND_EDGES = (100, 150, 250, 400)
+
+#: Contig-length band edges, in nucleotides. This is the REPORTING axis and not the
+#: calibration axis: the floor the stage refuses below is a contig-length parameter, so
+#: "what did lowering it buy" is a contig-length question and has to be answered in the
+#: same units the floor is stated in. The lowest edge is 499 and not the floor itself
+#: because the floor is an argument: a run at a different floor must still produce a
+#: census whose first band holds everything below the second edge, rather than a band
+#: labelled after a parameter and silently holding sequence from outside it. 299 is an
+#: edge rather than a floor because a contig-length floor turns out to be redundant with
+#: the amino-acid one: 176 of the 327 contigs in this pile under 300 nt carry a gene of at
+#: least 60 residues, so a 300 nt floor discards 176 genes for a reason that is about the
+#: contig and not about the query the search actually sees. The band boundary keeps the
+#: question "what is below 300 nt" answerable without making it a refusal.
+NT_BAND_EDGES = (299, 499, 749, 999, 1999)
+
+#: The fewest null genes a band's threshold may be read from. Below it the band is
+#: recorded as UNCALIBRATED and its calls are left out of the calibrated census rather
+#: than counted against a pile-wide threshold -- the fallback is the bug (CLAUDE.md), and
+#: the fallback available here is exactly the one this whole section exists to remove.
+MIN_NULL_PER_BAND = 30
+
+#: How far apart two Pfam models' lengths may be and still have comparable bits-per-
+#: position scores, as a multiplicative window either side. Bits per position is a ratio
+#: whose denominator varies across the atlas by nearly two orders of magnitude, so a
+#: MAXIMUM over it is set by the shortest model the null happened to hit -- measured on
+#: this pile, one 13-position low-complexity repeat (`CXCXC`, PF03128) was the only null
+#: placement above the curated cutoff in the 101-150 aa band, and its 1.2737 bits per
+#: position withdrew 1,557 of that band's 1,758 real calls, whose models have a median
+#: length of 127 positions and only 3 of which sit on a model that short. A bar that
+#: withdraws nearly everything because of the one thing it cannot be compared to is not a
+#: control, so the bits-per-position channel judges a call only against null placements
+#: on models of comparable length, and declines where the null offers none. Two is the
+#: window because it is the coarsest that still separates the atlas's short repeats from
+#: its domains; it is fixed here rather than fitted, and the band-wide reading is reported
+#: beside the matched one so the stricter number cannot be hidden by the choice.
+MODEL_LENGTH_FACTOR = 2.0
+
+
+def bpp_bar_for(model_positions, null_hits: list[tuple], 
+                factor: float = MODEL_LENGTH_FACTOR):
+    """The bits-per-position bar a call of this model length may be judged against.
+
+    The maximum over the null placements whose own model is within `factor` either side,
+    or None when the null placed nothing on a comparable model -- in which case the
+    channel declines rather than falling back on the band-wide maximum. The fallback is
+    the bug (CLAUDE.md), and here the fallback is a bar from a model an order of magnitude
+    shorter than the call it would withdraw.
+
+    Returning None is NOT a free pass: the raw-bits bar and Pfam's curated gathering
+    cutoff both still apply to the call. What declines is one of the two profile bars.
+    """
+    if model_positions is None:
+        return None
+    m = float(model_positions)
+    near = [bpp for bpp, pos in null_hits
+            if pos is not None and m / factor <= float(pos) <= m * factor]
+    return max(near) if near else None
+
+
+def band_label(value: int, edges: tuple[int, ...]) -> str:
+    """Which band a length falls in, as the label that is also the sort key's source.
+
+    Labels are built from the edges rather than written out, so that an edge cannot be
+    changed in one place and not the other -- a band labelled `151-250` that actually
+    holds 151-300 is the kind of silent disagreement this repo has had to withdraw a
+    claim over.
+    """
+    lo = None
+    for e in edges:
+        if value <= e:
+            return f"<={e}" if lo is None else f"{lo + 1}-{e}"
+        lo = e
+    return f"{edges[-1] + 1}+"
+
+
+def band_order(edges: tuple[int, ...]) -> list[str]:
+    """Every band label an edge set can produce, shortest first, including empty ones.
+
+    Returned whole so that a band holding nothing appears in the census as a zero rather
+    than as a missing key. A band absent from a table and a band nothing landed in look
+    identical to a reader, and the short bands are precisely where a reader expects to
+    find a zero.
+    """
+    out, lo = [], None
+    for e in edges:
+        out.append(f"<={e}" if lo is None else f"{lo + 1}-{e}")
+        lo = e
+    out.append(f"{edges[-1] + 1}+")
+    return out
+
+
+def band_thresholds(null_rows: list[dict], point: str,
+                    min_null: int = MIN_NULL_PER_BAND) -> dict:
+    """Per gene-length band: what the shuffled arm reached, and the bar that sets.
+
+    WHY A THRESHOLD PER BAND AND NOT ONE FOR THE PILE. The quantity being calibrated is
+    "does a score this high happen on sequence carrying no information", and the answer
+    depends on the length of the query as much as on the atlas. One pile-wide bar is set
+    by whichever band has the longest genes and the loudest noise, and applying it to the
+    short bands either waves through their calls or throws them all away; neither is a
+    measurement. So the bar is the loudest thing the null reached IN THE SAME BAND.
+
+    THE BAR IS THE NULL'S MAXIMUM, which is deliberately the most conservative reading
+    available and has a known cost: a maximum rises with the number of null genes, so a
+    band with more null genes gets a higher bar for no reason to do with the sequence.
+    Both the bar and the count it was taken from are therefore returned, and a bar read
+    from fewer than `min_null` genes is marked UNCALIBRATED and used for nothing. The
+    softer alternative -- a high quantile -- would let through the tail this is here to
+    exclude, and the softest -- the pile-wide rate -- is the thing being replaced.
+
+    A BAND WHOSE NULL REACHED NOTHING IS NOT UNCALIBRATED. It is the clean case: the
+    curated gathering cutoff was itself sufficient in that band, `null_max_bits` is None,
+    and every real call in the band stands on the cutoff alone. That distinction matters
+    because it is the difference between "no bar was needed" and "no bar could be set",
+    and an output that wrote both as a blank would have hidden the second.
+
+    Both arms get their own bar from the same null genes. A pairwise bitscore against a
+    722,823-sequence protein set and a profile bitscore against a 53,275-model atlas are
+    not the same scale and cannot share a threshold.
+
+    THE PROFILE ARM GETS TWO BARS AND HAS TO CLEAR BOTH, for the reason this script
+    already gives for ranking on bits per model position rather than on bits: a
+    700-position model and a 40-position model do not produce comparable bit scores. A bar
+    read from raw bits alone is set by whichever long model the null happened to hit, and
+    no short-model call can clear it however good it is; a bar read from bits per position
+    alone is set by short models and lets a weak hit on a long one through. Neither is
+    wrong and they bite on different calls, so both are returned, a call must clear both,
+    and the census reports how many each withdrew -- a single bar would have hidden which
+    statistic was doing the work.
+    """
+    placed_key = "placed_at_gathering" if point == "gathering" else "placed_at_evalue"
+    acc: dict[str, dict] = {}
+    for label in band_order(AA_BAND_EDGES):
+        acc[label] = {"band": label, "null_genes": 0,
+                      "null_placed_at_gathering": 0, "null_placed_at_evalue": 0,
+                      "null_pairwise_significant": 0,
+                      "_prof_bits": [], "_prof_bpp": [], "_rel_bits": []}
+    for r in null_rows:
+        b = acc[band_label(int(r["aa_len"]), AA_BAND_EDGES)]
+        b["null_genes"] += 1
+        if r["placed_at_gathering"]:
+            b["null_placed_at_gathering"] += 1
+        if r["placed_at_evalue"]:
+            b["null_placed_at_evalue"] += 1
+        if r[placed_key] and r["family_bits"] is not None:
+            b["_prof_bits"].append(float(r["family_bits"]))
+            if r["family_bits_per_pos"] is not None:
+                # Carried as a PAIR with the model's own length, because the bar read off
+                # it is only applicable to calls on models of comparable length. See
+                # `bpp_bar_for` and MODEL_LENGTH_FACTOR.
+                b["_prof_bpp"].append((float(r["family_bits_per_pos"]),
+                                       r.get("family_model_positions")))
+        if r["relative_significant"]:
+            b["null_pairwise_significant"] += 1
+            if r["relative_bits"] is not None:
+                b["_rel_bits"].append(float(r["relative_bits"]))
+    out = {}
+    for label, b in acc.items():
+        n = b["null_genes"]
+        prof_bits, rel_bits = b.pop("_prof_bits"), b.pop("_rel_bits")
+        prof_bpp = sorted(b.pop("_prof_bpp"), reverse=True)
+        out[label] = {
+            **b,
+            "null_false_call_rate_at_gathering": (round(b["null_placed_at_gathering"] / n, 4)
+                                                  if n else None),
+            "null_false_call_rate_at_evalue": (round(b["null_placed_at_evalue"] / n, 4)
+                                               if n else None),
+            "null_pairwise_false_call_rate": (round(b["null_pairwise_significant"] / n, 4)
+                                              if n else None),
+            "profile_bar_bits": round(max(prof_bits), 1) if prof_bits else None,
+            "profile_bar_bits_per_pos": (round(max(x[0] for x in prof_bpp), 4)
+                                         if prof_bpp else None),
+            "profile_bar_bits_per_pos_set_by_model_positions": (
+                max(prof_bpp)[1] if prof_bpp else None),
+            # The rows the per-call bits-per-position bar is read from, each with the
+            # model length that makes it comparable or not. In the output so the bar any
+            # one call faced is recomputable without re-running the null arm.
+            "profile_bpp_null_hits": [[bpp, pos] for bpp, pos in prof_bpp],
+            "model_length_factor": MODEL_LENGTH_FACTOR,
+            "pairwise_bar_bits": round(max(rel_bits), 1) if rel_bits else None,
+            "calibrated": bool(n >= min_null),
+            "min_null_per_band": min_null,
+            "reading": ("UNCALIBRATED: fewer than the required null genes landed in this "
+                        "band, so no bar could be set and its calls are counted nowhere"
+                        if n < min_null else
+                        "the null reached nothing above the curated cutoff in this band, "
+                        "so the cutoff is the bar and every call in the band stands on it"
+                        if not prof_bits else
+                        "the bar is the loudest score the null reached in this band; a "
+                        "real call at or below it is not counted"),
+        }
+    return out
+
+
+def apply_band_calibration(rows: list[dict], thresholds: dict, point: str) -> None:
+    """Write each real row's band, its band's bar, and whether it cleared it. In place.
+
+    `placed_band_calibrated` is None and not False in an uncalibrated band, because "this
+    gene's call did not clear the bar" and "this gene's band has no bar" are different
+    findings and a reader summing a boolean column would add them together. Every census
+    below counts the three states separately for that reason.
+    """
+    for r in rows:
+        label = band_label(int(r["aa_len"]), AA_BAND_EDGES)
+        t = thresholds[label]
+        r["aa_band"] = label
+        r["profile_bar_bits"] = t["profile_bar_bits"]
+        # THE BAND-WIDE MAXIMUM and the bar this call may actually be judged against
+        # are different numbers, and the row carries the second. See MODEL_LENGTH_FACTOR
+        # for why the first withdraws calls it cannot be compared to.
+        bar_bpp = bpp_bar_for(r.get("family_model_positions"),
+                              t.get("profile_bpp_null_hits") or [],
+                              t.get("model_length_factor", MODEL_LENGTH_FACTOR))
+        r["profile_bar_bits_per_pos"] = bar_bpp
+        r["bits_per_pos_bar_comparable"] = bar_bpp is not None
+        r["pairwise_bar_bits"] = t["pairwise_bar_bits"]
+        placed_key = "placed_at_gathering" if point == "gathering" else "placed_at_evalue"
+        if not t["calibrated"]:
+            r["profile_beats_band_null"] = None
+            r["pairwise_beats_band_null"] = None
+            r["placed_band_calibrated"] = None
+            r["clears_bar_bits"] = None
+            r["clears_bar_bits_per_pos"] = None
+            r["clears_bar_bits_per_pos_band_wide"] = None
+            r["placed_band_calibrated_band_wide"] = None
+            continue
+        prof_ok = bool(
+            r[placed_key] and r["family_bits"] is not None
+            and (t["profile_bar_bits"] is None
+                 or float(r["family_bits"]) > t["profile_bar_bits"])
+            and (bar_bpp is None
+                 or (r["family_bits_per_pos"] is not None
+                     and float(r["family_bits_per_pos"]) > bar_bpp)))
+        rel_ok = bool(r["relative_significant"] and r["relative_bits"] is not None
+                      and (t["pairwise_bar_bits"] is None
+                           or float(r["relative_bits"]) > t["pairwise_bar_bits"]))
+        r["profile_beats_band_null"] = prof_ok
+        # WHICH BAR BIT, recorded per row so the census can say which statistic did the
+        # work rather than only that a call was withdrawn.
+        r["clears_bar_bits"] = bool(
+            r[placed_key] and r["family_bits"] is not None
+            and (t["profile_bar_bits"] is None
+                 or float(r["family_bits"]) > t["profile_bar_bits"]))
+        r["clears_bar_bits_per_pos"] = bool(
+            r[placed_key] and r["family_bits_per_pos"] is not None
+            and (bar_bpp is None or float(r["family_bits_per_pos"]) > bar_bpp))
+        # THE STRICTER READING, kept per row rather than only described, because the
+        # choice to match on model length restores calls and therefore runs in the
+        # direction that flatters the result. Both numbers are reported; neither is the
+        # only one a reader is given. (cognate: serve the baseline.)
+        wide = t["profile_bar_bits_per_pos"]
+        r["clears_bar_bits_per_pos_band_wide"] = bool(
+            r[placed_key] and r["family_bits_per_pos"] is not None
+            and (wide is None or float(r["family_bits_per_pos"]) > wide))
+        r["pairwise_beats_band_null"] = rel_ok
+        r["placed_band_calibrated"] = bool(prof_ok or rel_ok)
+        r["placed_band_calibrated_band_wide"] = bool(
+            rel_ok or (r["clears_bar_bits"] and r["clears_bar_bits_per_pos_band_wide"]))
+
+
+def band_census(rows: list[dict], thresholds: dict, point: str) -> list[dict]:
+    """One row per gene-length band: asked, placed raw, placed over the band's null.
+
+    The raw column and the calibrated column are both here on purpose. The gap between
+    them IS the result of lowering the floor: a short band where the two are far apart is
+    a band whose placements were mostly reachable by noise, and reporting only the raw
+    number there is the failure this section was written to prevent.
+    """
+    placed_key = "placed_at_gathering" if point == "gathering" else "placed_at_evalue"
+    out = []
+    for label in band_order(AA_BAND_EDGES):
+        band = [r for r in rows if r["aa_band"] == label]
+        n = len(band)
+        raw = sum(1 for r in band if r[placed_key])
+        raw_any = sum(1 for r in band if r[placed_key] or r["relative_significant"])
+        cal = sum(1 for r in band if r["placed_band_calibrated"] is True)
+        cal_wide = sum(1 for r in band
+                       if r["placed_band_calibrated_band_wide"] is True)
+        t = thresholds[label]
+        out.append({
+            "aa_band": label,
+            "genes_asked": n,
+            "placed_profile_raw": raw,
+            "placed_profile_raw_share": round(raw / n, 4) if n else None,
+            "placed_either_arm_raw": raw_any,
+            "placed_either_arm_raw_share": round(raw_any / n, 4) if n else None,
+            "placed_calibrated": None if not t["calibrated"] else cal,
+            "placed_calibrated_share": (None if not t["calibrated"] or not n
+                                        else round(cal / n, 4)),
+            "placed_calibrated_band_wide": None if not t["calibrated"] else cal_wide,
+            "placed_calibrated_band_wide_share": (
+                None if not t["calibrated"] or not n else round(cal_wide / n, 4)),
+            "lost_to_the_band_null": None if not t["calibrated"] else raw_any - cal,
+            "unknown_after_calibration": None if not t["calibrated"] else n - cal,
+            "null_genes": t["null_genes"],
+            "null_false_call_rate_at_gathering": t["null_false_call_rate_at_gathering"],
+            "null_false_call_rate_at_evalue": t["null_false_call_rate_at_evalue"],
+            "profile_bar_bits": t["profile_bar_bits"],
+            "profile_bar_bits_per_pos": t["profile_bar_bits_per_pos"],
+            "pairwise_bar_bits": t["pairwise_bar_bits"],
+            "withdrawn_by_the_bits_bar": (
+                None if not t["calibrated"]
+                else sum(1 for r in band if r[placed_key]
+                         and r["clears_bar_bits"] is False)),
+            "withdrawn_by_the_bits_per_pos_bar": (
+                None if not t["calibrated"]
+                else sum(1 for r in band if r[placed_key]
+                         and r["clears_bar_bits_per_pos"] is False)),
+            "withdrawn_by_the_bits_per_pos_bar_band_wide": (
+                None if not t["calibrated"]
+                else sum(1 for r in band if r[placed_key]
+                         and r["clears_bar_bits_per_pos_band_wide"] is False)),
+            # Calls the null could not speak to on this channel: it placed nothing on a
+            # model of comparable length. They are still judged on raw bits and on the
+            # curated cutoff; what is uncalibrated is one bar, not the call.
+            "bits_per_pos_bar_not_comparable": (
+                None if not t["calibrated"]
+                else sum(1 for r in band if r[placed_key]
+                         and r["bits_per_pos_bar_comparable"] is False)),
+            "calibrated": t["calibrated"],
+            "reading": t["reading"],
+        })
+    return out
+
+
+def contig_band_census(rows: list[dict], contig_nt: dict[str, int]) -> list[dict]:
+    """One row per contig-length band: the question as the floor is stated.
+
+    THE DENOMINATOR IS EVERY CONTIG SCORED, not every contig that produced a gene. A
+    contig whose longest open reading frame is under `--min-aa` was asked and answered
+    nothing, and dropping it would report coverage over the contigs that answered -- the
+    same inflation that read a false-call rate of 0.707 where the answer was 0.097 on this
+    exact material. `contigs_with_a_gene` is therefore a column and not a filter.
+    """
+    by_band: dict[str, dict] = {}
+    for label in band_order(NT_BAND_EDGES):
+        by_band[label] = {"nt_band": label, "contigs_scored": 0, "contigs_with_a_gene": 0,
+                          "contigs_with_a_calibrated_call": 0,
+                          "contigs_with_a_raw_call": 0, "genes_asked": 0}
+    genes_by_contig: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in rows:
+        genes_by_contig[r["contig"]].append(r)
+    for contig, nt in contig_nt.items():
+        rec = by_band[band_label(int(nt), NT_BAND_EDGES)]
+        rec["contigs_scored"] += 1
+        genes = genes_by_contig.get(contig, [])
+        rec["genes_asked"] += len(genes)
+        if genes:
+            rec["contigs_with_a_gene"] += 1
+        if any(g["placed"] for g in genes):
+            rec["contigs_with_a_raw_call"] += 1
+        if any(g["placed_band_calibrated"] is True for g in genes):
+            rec["contigs_with_a_calibrated_call"] += 1
+    out = []
+    for label in band_order(NT_BAND_EDGES):
+        rec = by_band[label]
+        n = rec["contigs_scored"]
+        out.append({
+            **rec,
+            "contigs_still_unknown": n - rec["contigs_with_a_calibrated_call"],
+            "calibrated_call_share": (round(rec["contigs_with_a_calibrated_call"] / n, 4)
+                                      if n else None),
+            "raw_call_share": (round(rec["contigs_with_a_raw_call"] / n, 4)
+                               if n else None),
+        })
+    return out
+
+
 # ----------------------------------------------------------------------------- the arms
 
 
-def shuffle_arm_counting_refusals(contigs: dict[str, str], rng: random.Random) -> dict:
+def shuffle_arm_counting_refusals(contigs: dict[str, str], rng: random.Random,
+                                  replicates: int = 1) -> dict:
     """`shuffle_control.shuffle_arm`, one contig at a time, counting what it refuses.
 
     WHY THE LOOP IS HERE AND NOT IN THE SHARED MODULE. `dinuc_shuffle` raises on a
@@ -668,22 +1065,70 @@ def shuffle_arm_counting_refusals(contigs: dict[str, str], rng: random.Random) -
     The shared function is still what shuffles: one call per contig, so a refusal names
     the contig it came from and the generator is consumed in input order, which is what
     makes a seed reproduce.
+
+    WHY REPLICATES, AND WHAT THEY COST. A dinucleotide shuffle destroys long open reading
+    frames -- all three stop codons are AT-rich and a shuffled 3 kb contig rarely keeps a
+    400-residue frame -- so one shuffle per contig yields a null whose genes are piled at
+    the short end. On this pile that leaves the long bands with too few null genes to set
+    a bar, which is the one place the stage already has a published number to compare
+    against. More passes over the same contigs deepen the null where it is thin.
+
+    The cost is a bias that has to be stated rather than removed: the bar is the null's
+    MAXIMUM, and a maximum rises with the number of draws. A deeper null therefore sets a
+    stricter bar, so a band with many null genes has its calibrated share biased DOWN
+    relative to a band with few -- and replicates make that unevenness worse in the bands
+    they help. `null_genes` is in every band's row for that reason and the direction is in
+    the manifest; there is no control that removes it, and a reader comparing two bands
+    has to read their null counts first.
     """
     out, refused = {}, []
+    for rep in range(1, replicates + 1):
+        for name, seq in contigs.items():
+            try:
+                one = shuffle_control.shuffle_arm({name: seq}, rng, kind="dinuc")
+            except shuffle_control.ShuffleFailed as exc:
+                refused.append({"contig": name, "nt": len(seq), "replicate": rep,
+                                "why": str(exc)[:160]})
+                continue
+            # THE REPLICATE IS IN THE NAME, because the ORF caller names genes after their
+            # contig and two replicates of one contig would otherwise collide in the
+            # query dictionary -- which would silently halve the null instead of doubling
+            # it, in the direction that makes every bar looser.
+            suffix = "" if replicates == 1 else f"__r{rep}"
+            out.update({k + suffix: v for k, v in one["shuffled"].items()})
+    # REFUSALS BY CONTIG-LENGTH BAND, because they are not spread evenly and the bands
+    # they concentrate in are the ones the lower floor added. A dead-ended Eulerian walk
+    # is likelier on a short, low-complexity contig, so a refusal census given only as a
+    # total hides a null that is both thinner AND drawn from different sequence in the
+    # short bands than the real arm it calibrates. There is no control that removes this;
+    # the direction is that a short band's null under-represents the repetitive contigs,
+    # which are the ones that throw chance alignments, so the bar there is biased LOW and
+    # the calibrated share biased up.
+    refused_by_band: dict[str, int] = collections.Counter()
+    offered_by_band: dict[str, int] = collections.Counter()
     for name, seq in contigs.items():
-        try:
-            one = shuffle_control.shuffle_arm({name: seq}, rng, kind="dinuc")
-        except shuffle_control.ShuffleFailed as exc:
-            refused.append({"contig": name, "nt": len(seq), "why": str(exc)[:160]})
-            continue
-        out.update(one["shuffled"])
+        offered_by_band[band_label(len(seq), NT_BAND_EDGES)] += replicates
+    for r in refused:
+        refused_by_band[band_label(int(r["nt"]), NT_BAND_EDGES)] += 1
     return {
         "shuffled": out,
-        "offered": len(contigs),
+        "replicates": replicates,
+        "offered": len(contigs) * replicates,
+        "refused_by_contig_length_band": {
+            label: {"offered": offered_by_band.get(label, 0),
+                    "refused": refused_by_band.get(label, 0),
+                    "refusal_rate": (round(refused_by_band.get(label, 0)
+                                           / offered_by_band[label], 4)
+                                     if offered_by_band.get(label) else None)}
+            for label in band_order(NT_BAND_EDGES)},
         "shuffled_count": len(out),
         "refused_by_the_walk": len(refused),
         "refused_examples": refused[:10],
-        "dropped_identical": len(contigs) - len(out) - len(refused),
+        # OVER THE OFFER, which is the pile times the replicates. Reading it against
+        # `len(contigs)` made this field negative the moment replicates were added, and a
+        # negative count of dropped sequences is the kind of thing that discredits every
+        # number beside it.
+        "dropped_identical": len(contigs) * replicates - len(out) - len(refused),
         "reading": ("`refused_by_the_walk` is a contig the dinucleotide shuffle could not "
                     "produce a valid null for and `dropped_identical` is one whose "
                     "shuffle came back as itself. Both are absent from the null, so the "
@@ -779,6 +1224,16 @@ def main() -> None:
                     help="a length floor on the pile, which is an operating point and is "
                          "recorded as one; absent, every contig offered is used")
     ap.add_argument("--min-aa", type=int, default=60)
+    ap.add_argument("--null-replicates", type=int, default=1,
+                    help="how many times each contig is shuffled. More than one deepens "
+                         "the null where a dinucleotide shuffle leaves it thin, which is "
+                         "the long gene-length bands; it also raises those bands' bars, "
+                         "because the bar is a maximum. Recorded, not corrected.")
+    ap.add_argument("--min-null-per-band", type=int, default=MIN_NULL_PER_BAND,
+                    help="the fewest shuffled genes a gene-length band's bar may be read "
+                         "from. A band below it is reported UNCALIBRATED and its calls "
+                         "are counted nowhere, rather than being waved through against a "
+                         "pile-wide bar the short bands were never calibrated for.")
     ap.add_argument("--profile-evalue", type=float, default=1e-3)
     ap.add_argument("--pairwise-evalue", type=float, default=1e-3)
     ap.add_argument("--group-evalue", type=float, default=1e-5)
@@ -801,10 +1256,18 @@ def main() -> None:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--table", type=Path, help="the per-ORF call table (TSV). Defaults to "
                                                "family_calls_s{seed}.tsv beside --out")
+    ap.add_argument("--null-table", type=Path,
+                    help="the SHUFFLED arm's own per-gene table. Written by default "
+                         "beside --out, because the band bars are read from these rows "
+                         "and a bar nobody can recompute is a threshold without "
+                         "provenance. It also carries the shuffle replicate in each "
+                         "gene's name, which is what makes the bar's spread across "
+                         "replicates readable from the committed files.")
     args = ap.parse_args()
     args.work.mkdir(parents=True, exist_ok=True)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     table = args.table or args.out.parent / f"family_calls_s{args.seed}.tsv"
+    null_table = args.null_table or args.out.parent / f"null_calls_s{args.seed}.tsv"
 
     for label, path in (("--pfam", args.pfam), ("--viral-proteins", args.viral_proteins)):
         if not Path(path).exists():
@@ -814,6 +1277,21 @@ def main() -> None:
                 f"identical in the output, and that distinction has cost a claim here.")
 
     t_start = time.time()
+    # THE REFERENCES ARE HASHED BEFORE ANYTHING IS SEARCHED AND AGAIN AFTER, AND A CHANGE
+    # IS FATAL. This is CLAUDE.md's script-hash rule one layer out, and it is here because
+    # the failure happened: a background fetcher finished mid-run and replaced
+    # `Pfam-A.hmm` with a different assembly of the same 53,275 families while this stage
+    # was searching it. Each arm opens the atlas afresh -- two operating points times three
+    # arms is six opens -- so the real arm and the null it is calibrated against had read
+    # different atlases, and the manifest, which hashes at the end, stamped the final
+    # file's identity onto all six. A null and a measurement from different references are
+    # two instruments, and their disagreement cannot be read.
+    #
+    # Hashing twice is the cheap check that makes that impossible to publish rather than
+    # merely unlikely: ~4 s over 3.6 GB against an hour of search. It raises rather than
+    # warning, because the output of such a run is indistinguishable from a clean one.
+    refs_at_start = {"pfam": sha16(args.pfam),
+                     "viral_proteins": sha16(args.viral_proteins)}
     reference = read_fasta_with_titles(args.viral_proteins)
     if not reference:
         raise FamilySortError(f"{args.viral_proteins} holds no sequences")
@@ -833,7 +1311,7 @@ def main() -> None:
             "second.")
 
     rng = random.Random(args.seed)
-    shuffled = shuffle_arm_counting_refusals(contigs, rng)
+    shuffled = shuffle_arm_counting_refusals(contigs, rng, args.null_replicates)
 
     arms = {"real": run_arm("real", contigs, args, reference, args.report_at)}
     arms["shuffled"] = run_arm("shuffled", shuffled["shuffled"], args, reference,
@@ -849,8 +1327,35 @@ def main() -> None:
                 "for the wrong reason, which is the bias the viral-role share carries. "
                 "Without this arm that share has a direction (up) and no control."}
 
+    refs_at_end = {"pfam": sha16(args.pfam),
+                   "viral_proteins": sha16(args.viral_proteins)}
+    changed = {k: (refs_at_start[k], refs_at_end[k]) for k in refs_at_start
+               if refs_at_start[k] != refs_at_end[k]}
+    if changed:
+        raise FamilySortError(
+            "a reference changed while this stage was searching it: "
+            + "; ".join(f"{k} was {a} and is now {b}" for k, (a, b) in changed.items())
+            + ". Every arm opens the references afresh, so the arms have searched "
+              "different data and the null no longer calibrates the measurement. "
+              "Refusing to write a manifest, because an output from this run is "
+              "indistinguishable from a clean one. Point --pfam and --viral-proteins at "
+              "files nothing else writes, and run again."
+        )
+
     rows = arms["real"]["orfs"]
+    # THE BAND CALIBRATION, which has to happen after both arms and before the table: the
+    # bar comes from the shuffled arm's genes in the same band, so neither arm can be
+    # written out until both have run. A shuffled arm that produced too few genes in a
+    # band leaves that band uncalibrated and says so, rather than borrowing another
+    # band's bar.
+    thresholds = band_thresholds(arms["shuffled"]["orfs"], args.report_at,
+                                 args.min_null_per_band)
+    apply_band_calibration(rows, thresholds, args.report_at)
+    apply_band_calibration(arms["shuffled"]["orfs"], thresholds, args.report_at)
+    bands = band_census(rows, thresholds, args.report_at)
+    contig_bands = contig_band_census(rows, {k: len(v) for k, v in contigs.items()})
     write_table(rows, table)
+    write_table(arms["shuffled"]["orfs"], null_table)
 
     hmm_text_head = ""
     with Path(args.pfam).open() as fh:
@@ -883,6 +1388,7 @@ def main() -> None:
             "min_aa": args.min_aa, "min_contig_nt": args.min_contig_nt,
             "max_families": args.max_families, "threads": args.threads,
             "seed": args.seed, "report_at": args.report_at,
+            "null_replicates": args.null_replicates,
             "contigs_offered": offered, "contigs_selected_by_name": selected_by_name,
             "contigs_scored": len(contigs),
             "names_file": str(args.names) if args.names else None,
@@ -904,7 +1410,9 @@ def main() -> None:
         },
         "atlas": {
             "path": provenance.rel(args.pfam),
-            "sha256_16": sha16(args.pfam),
+            "sha256_16": refs_at_end["pfam"],
+            "sha256_16_at_start": refs_at_start["pfam"],
+            "unchanged_across_the_run": True,
             "header": hmm_text_head,
             "models_searched": arms["real"].get("models_searched"),
             "engine": f"pyhmmer=={__import__('pyhmmer').__version__}",
@@ -914,7 +1422,9 @@ def main() -> None:
         },
         "pairwise_reference": {
             "path": provenance.rel(args.viral_proteins),
-            "sha256_16": sha16(args.viral_proteins),
+            "sha256_16": refs_at_end["viral_proteins"],
+            "sha256_16_at_start": refs_at_start["viral_proteins"],
+            "unchanged_across_the_run": True,
             "sequences": len(reference),
             "engine": f"pyhmmer=={__import__('pyhmmer').__version__}",
             "what_it_is": ("the published protein set. The accuracy figures quoted for "
@@ -931,9 +1441,27 @@ def main() -> None:
                 "kind": "dinucleotide-preserving shuffle of the CONTIGS",
                 "module": "experiments/shuffle_control.py, imported",
                 "offered": shuffled["offered"],
+                "replicates": shuffled["replicates"],
                 "shuffled": shuffled["shuffled_count"],
+                "why_replicates": ("a dinucleotide shuffle rarely keeps a long open "
+                                   "reading frame, so one pass leaves the long bands "
+                                   "with too thin a null to set a bar. Deeper is also "
+                                   "stricter, because the bar is a maximum: the bias is "
+                                   "DOWN on the calibrated share in the bands with the "
+                                   "most null genes, and `null_genes` is in every band's "
+                                   "row so it can be read."),
                 "dropped_identical": shuffled["dropped_identical"],
                 "refused_by_the_walk": shuffled["refused_by_the_walk"],
+                "refused_by_contig_length_band":
+                    shuffled["refused_by_contig_length_band"],
+                "why_by_band": ("a refusal is likelier on a short low-complexity contig, "
+                                "so a total hides a null that is thinner and drawn from "
+                                "different sequence in exactly the bands a lower floor "
+                                "adds. The direction is that those bands' nulls "
+                                "under-represent repetitive contigs, which are what "
+                                "throws a chance alignment, so their bars are biased LOW "
+                                "and their calibrated shares biased up. No control "
+                                "removes it."),
                 "refused_examples": shuffled["refused_examples"],
                 "reading": shuffled["reading"],
                 "census_note": ("a drop rate is not a perturbation to ignore: 2.85% of "
@@ -973,7 +1501,53 @@ def main() -> None:
                                "would place and says nothing about what is new."),
         },
         "census": arms["real"]["census"],
+        "band_calibration": {
+            "what_it_is": ("a separate null for every gene-length band, because placement "
+                           "at a fixed cutoff is a strong function of query length and a "
+                           "pile-wide null is calibrated by the long genes. A call counts "
+                           "as band-calibrated only if it beats the loudest score the "
+                           "shuffled arm reached among genes of the same length."),
+            "aa_band_edges": list(AA_BAND_EDGES),
+            "nt_band_edges": list(NT_BAND_EDGES),
+            "min_null_per_band": args.min_null_per_band,
+            "read_at": args.report_at,
+            "bars": thresholds,
+            "by_gene_length": bands,
+            "by_contig_length": contig_bands,
+            "model_length_factor": MODEL_LENGTH_FACTOR,
+            "two_readings": ("the bits-per-position bar is a maximum over a ratio, so a "
+                             "band-wide one is set by the shortest model the null hit and "
+                             "withdraws calls it is not comparable to. The reported "
+                             "reading matches model length within "
+                             f"{MODEL_LENGTH_FACTOR}x and declines where the null offers "
+                             "no comparable placement; `*_band_wide` is the unmatched "
+                             "reading, which is stricter, and both are given because the "
+                             "matched one restores calls and so runs in the direction "
+                             "that flatters this stage."),
+            "calibrated_total": sum(1 for r in rows
+                                    if r["placed_band_calibrated"] is True),
+            "calibrated_total_band_wide": sum(
+                1 for r in rows if r["placed_band_calibrated_band_wide"] is True),
+            "failed_the_band_null": sum(1 for r in rows
+                                        if r["placed_band_calibrated"] is False
+                                        and (r["placed"] or r["relative_significant"])),
+            "in_an_uncalibrated_band": sum(1 for r in rows
+                                           if r["placed_band_calibrated"] is None),
+            "reading": ("`failed_the_band_null` is a raw placement withdrawn by its own "
+                        "band's control, and `in_an_uncalibrated_band` is a gene whose "
+                        "band had too thin a null to judge. Neither is counted as placed, "
+                        "and they are not the same finding."),
+        },
         "families": arms["real"]["families"],
+        "null_table": {
+            "path": provenance.rel(null_table),
+            "rows": len(arms["shuffled"]["orfs"]),
+            "why": ("the rows every band bar is read from. A bar is the maximum over "
+                    "these, so without them it is a number a reader has to take on "
+                    "trust; with them the bar is recomputable and so is its spread "
+                    "across the shuffle replicates, whose names are in the `contig` "
+                    "column as a `__r<n>` suffix."),
+        },
         "table": {"path": provenance.rel(table), "columns": TABLE_COLUMNS,
                   "rows": len(rows),
                   "note": "every ORF asked has a row here, including the ones nothing "
@@ -991,6 +1565,7 @@ def main() -> None:
     args.out.write_text(json.dumps(doc, indent=1, default=str) + "\n")
     print(json.dumps({"out": str(args.out), "table": str(table),
                       "census": doc["census"],
+                      "bands": bands, "contig_bands": contig_bands,
                       "shuffled": arms["shuffled"]["census"] if "census" in arms["shuffled"]
                       else arms["shuffled"],
                       "nonviral": (arms["nonviral"]["census"]

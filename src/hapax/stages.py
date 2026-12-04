@@ -257,7 +257,51 @@ R.add(Stage(
              Output("family_calls_s{seed}.tsv", "family_calls", optional=True,
                     absence_means="there is no per-ORF call table to check a page number "
                                   "against. It is written by the same stage as the "
-                                  "summary, so it is absent exactly where that is.")),
+                                  "summary, so it is absent exactly where that is."),
+             Output("null_calls_s{seed}.tsv", "family_null_calls", optional=True,
+                    absence_means="the shuffled arm's own rows are missing, so the "
+                                  "per-length-band bars in the summary cannot be "
+                                  "recomputed and their spread across shuffle "
+                                  "replicates cannot be read. The placement shares are "
+                                  "still there; what is gone is the ability to check "
+                                  "the control that decides which of them count.")),
+))
+
+R.add(Stage(
+    name="structures",
+    in_driver=False,
+    why="A structural profile over the genes the family sort could not place. The "
+        "residue it leaves - 322 of 542 on SRR34217566's corrected pile - is where the "
+        "tool's own question lives: a thing that resembles nothing measured is either genuinely "
+        "unlike anything, or a relative too distant for an amino-acid comparison to see, "
+        "and those look identical from there. Measured in ramics/cognate PR 12 on the "
+        "shared deep-family benchmark: a 3Di profile calibrated for its alphabet reads "
+        "0.374 of held-out family members below 10% identity against a served "
+        "amino-acid profile's 0.082, with a shuffled null that stays silent at the same "
+        "threshold where the amino-acid arm's fires on 28.1% of ORFs. It runs after the "
+        "family sort and never instead of it: above 20% identity a plain amino-acid "
+        "profile wins, so this is a deep instrument rather than a better one.",
+    script="structure_sort.py",
+    needs=("families",),
+    # NO SECTION, DELIBERATELY. The page does not render this stage yet, and declaring a
+    # section it has no panel for would put it in `REPORT_INPUTS` as a file the report
+    # reads, which would be false. Its result lives in `results/structure_sort/` and in
+    # the JSON below; wiring a remainder panel for it, with the vocabulary rules every
+    # plain-English claim on that page goes through, is its own piece of work and is
+    # named as open in SPEC §12 rather than half-done here.
+    outputs=(Output("structure_sort_s{seed}.json", "structures",
+                    optional=True,
+                    absence_means="there is no structural reading of the family sort's "
+                                  "residue, which stays what that stage left it: the "
+                                  "genes nothing reached. It needs a SCOPe 3Di token "
+                                  "corpus and ProstT5 weights, which not every machine "
+                                  "has staged, and it needs the family sort to have "
+                                  "run."),
+             Output("structure_calls_s{seed}.tsv", "structure_calls", optional=True,
+                    absence_means="there is no per-gene structural call table to check a "
+                                  "page number against. It is written by the same stage "
+                                  "as the summary, so it is absent exactly where that "
+                                  "is.")),
 ))
 
 R.add(Stage(

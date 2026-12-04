@@ -78,7 +78,14 @@ def test_a_library_missing_from_the_seed_files_is_refused():
     assert any("no row for" in p for p in d["problems"])
 
 
-def test_the_cli_prints_the_integer_and_exits_two_on_a_refusal(tmp_path):
+def rekey(row: dict, library: str) -> dict:
+    """The same seed row filed under another accession, so a test can name one that
+    experiments/libraries.json does not hold."""
+    return {"libraries": {library: dict(next(iter(row["libraries"].values())),
+                                        run=library)}}
+
+
+def test_the_cli_prints_the_integer_a_shell_reads(tmp_path):
     good = [tmp_path / f"nontemplate_prefix_s{i}.json" for i in (1, 2)]
     for p in good:
         p.write_text(json.dumps(seed_row()))
@@ -88,12 +95,59 @@ def test_the_cli_prints_the_integer_and_exits_two_on_a_refusal(tmp_path):
     r = subprocess.run(cmd, capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     assert r.stdout.strip() == "14"               # a shell reads this and nothing else
+    # This library's committed trim is 0 and the measurement here says 14. The measurement
+    # wins and the difference is reported rather than reconciled, the way Berlin's 14 and
+    # its map-back 16 are pinned side by side.
+    d = json.loads((tmp_path / "decision.json").read_text())
+    assert (d["trim_r2_source"], d["committed_trim_r2"]) == ("measured_here", 0)
+    assert "libraries.json says 0" in r.stderr
 
-    (tmp_path / "nontemplate_prefix_s2.json").write_text(json.dumps(seed_row(mode=7)))
-    r = subprocess.run(cmd, capture_output=True, text=True)
+
+def test_a_refusal_exits_two_for_a_library_with_nothing_committed(tmp_path):
+    """Unknown and refused are different, and only the second may fall back."""
+    unknown = "SRR00000001"
+    files = [tmp_path / f"nontemplate_prefix_s{i}.json" for i in (1, 2)]
+    files[0].write_text(json.dumps(rekey(seed_row(), unknown)))
+    files[1].write_text(json.dumps(rekey(seed_row(mode=7), unknown)))
+    r = subprocess.run([sys.executable, "-I",
+                        str(ROOT / "experiments/trim_from_prefix.py"),
+                        "--library", unknown, "--prefix-json", *[str(p) for p in files],
+                        "--out", str(tmp_path / "decision.json")],
+                       capture_output=True, text=True)
     assert r.returncode == 2
-    assert "REFUSING" in r.stderr
-    assert json.loads((tmp_path / "decision.json").read_text())["trim_r2"] is None
+    assert "names no trim" in r.stderr and "no committed trim to fall back on" in r.stderr
+    d = json.loads((tmp_path / "decision.json").read_text())
+    assert d["trim_r2"] is None and d["trim_r2_named"] is None
+    assert d["trim_r2_source"] is None
+    assert unknown in d["committed_trim_r2_absent_because"]
+
+
+def test_a_refusal_reads_the_accessions_own_committed_value(tmp_path):
+    """What stopped the one-command pass of SRR34217566 37 minutes and $0.31 in.
+
+    Its mode is 0 in every seed and holds 21.4-21.9% of anchored reads against a floor of
+    25%, so the measurement refuses; the refusal is correct and is also the finding that
+    there is nothing to cut, which libraries.json now records with those numbers. A run of
+    a library whose trim this repo has established must not stop to be told it again on a
+    launcher flag, and the value used is that accession's own, which is why an accession
+    with no entry refuses above instead.
+    """
+    szeged = "SRR34217566"
+    files = [tmp_path / f"nontemplate_prefix_s{i}.json" for i in (1, 2)]
+    for p in files:
+        p.write_text(json.dumps(rekey(seed_row(mode=0, share=0.214), szeged)))
+    r = subprocess.run([sys.executable, "-I",
+                        str(ROOT / "experiments/trim_from_prefix.py"),
+                        "--library", szeged, "--prefix-json", *[str(p) for p in files],
+                        "--out", str(tmp_path / "decision.json")],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert r.stdout.strip() == "0"
+    d = json.loads((tmp_path / "decision.json").read_text())
+    assert d["trim_r2"] is None, "the measurement's own answer is still none"
+    assert (d["trim_r2_named"], d["trim_r2_source"]) == (0, "committed_entry")
+    assert "flat histogram" in " ".join(d["problems"])
+    assert len(d["committed_trim_r2_basis"]) > 40
 
 
 def test_one_seed_cannot_show_agreement(tmp_path):

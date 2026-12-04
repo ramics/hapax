@@ -805,6 +805,29 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | Operating points dominate tool choice by an order of magnitude more than tool identity: one Jaeger flag moves its coverage 27-fold (658 to 17,884 of 45,180 contigs scored, and `--min-len` alone is silently overridden back to `--fsize`), and geNomad's marker set moves 30%-divergence retention from 21.7% to 53.3% on identical database builds | `results/opensource_bench/` |
 | A homology-free CNN and a marker classifier agree on the residue **4.6x** above what independence gives at their measured rates, and still share only 18 of 66 and 682 calls (Jaccard 0.025): real agreement, not a consensus | `results/opensource_bench/` |
 | The protein tier's divergence curve is homology to surviving relatives, not memorisation: holding out the ladder genomes' own proteins (147 of 157 dropped, 722,676 kept) moves it from 100/100/100/100/100/91.7 to 100/93.3/96.7/93.3/91.7/76.7 across 0-40% substitution | `results/opensource_bench/` |
+| The contig-length floor is redundant with the 60 aa one — 176 of the 327 pile contigs under 300 nt carry a gene above it — so the family sort runs with **no contig floor** and scores all 11,491 contigs of the redefined pile | `results/family_floor/` |
+| Placement at a fixed cutoff runs from **31.9% at ≤100 aa to 47.4% at 251–400**, so one pile-wide null is calibrated by the long genes and a short-gene share read against it is not a measurement. Every placement share is therefore read against a shuffled null **in its own gene-length band** | `results/family_floor/` |
+| Of the 11,015 contigs the 1,000 nt floor hid, **3,235 (29.4%) carry a call that beats its own band's null**; 7,780 stay unknown | `results/family_floor/` |
+| At the gathering cutoff the per-band control reads **1 false placement in 8,299 shuffled genes**, in one band, against 0.49–0.71% at E < 1e-3 — so the floor can come down at the first operating point and not the second | `results/family_floor/` |
+| **22 genes carry a viral structural role raw, 12 survive their band's control, and 10 of those 12 sit on contigs under 1,000 nt** (ssRNA phage maturation and coat proteins, 339–809 nt), so the published census missed them for want of asking rather than for want of signal | `results/family_floor/` |
+| **A band-wide maximum over `family_bits_per_pos` is not a control.** It is a ratio, so the maximum is set by the shortest model the null hit: one 13-position repeat (`CXCXC`, PF03128) at 1.2737 withdrew 1,557 of 1,758 real calls against models of median length 127. The channel judges a call only against null placements on models within 2× its own and declines where there are none; both readings are reported (3,437 matched, 1,947 band-wide) | `results/family_floor/` |
+| A calibrated 3Di structure-token profile reads **0.374** of held-out superfamily members below 10% identity at a matched 1e-3 false-positive rate, against **0.082** for a properly served amino-acid profile and 0.293 for the same tokens through HMMER's amino-acid calibration — and **loses above 20% identity** (0.404 against 0.665) | `ramics/cognate` PR 12, `notes/deep_families.md` §9-§10; 1,803 SCOPe ASTRAL-40 superfamily-holdout splits |
+| The calibration is the prior, not the aligner: of the 0.409 gained below 15%, the mat3di emission prior is 0.211, the 3Di-aware training alignment 0.007 and not significant, and a 3Di null with an amino-acid prior is **worse** than the fully amino-acid arm | `ramics/cognate` PR 12, `notes/deep_families.md` §10c |
+| Foldseek's own aligner beats every profile in every identity band (0.645 below 10%) and needs coordinates a contig does not have, which is the only reason the token route exists | `ramics/cognate` PR 12, `notes/deep_families.md` §9 |
+| **65 of the 322 residue genes, 20.19%, place in a SCOPe superfamily** across 32 superfamilies and all six classes, with **0 of 176** length- and composition-matched null ORFs at the same imported threshold (loudest 64.39 bits against 94.85, a 1.47x margin, a third of the headroom a token-space null implied) | `results/structure_sort/` |
+| An imported operating point is an assumption about a population and one of these failed it: at the threshold cognate fitted for the *amino-acid* arm, 28.1% of shuffled ORFs placed, so that arm's 180 placements were not placements | `ramics/cognate` PR 12, `runs/deep_families/hapax_structure_nofilt_s1/` |
+| A fixed bit threshold is a length filter — 1.4% placed at <=150 aa against 40.0% above 400 — and the per-contig matched null is what says that is sensitivity and not false positives | `results/structure_sort/` |
+| ProstT5 writes the query tokens from sequence and agrees with observed 3Di at **0.47** per residue on viral chains against 0.64 on bacterial ones, release date measured to be worth nothing; so the caveat on every structural call here is "viral", not "memorised" | `ramics/cognate` PR 12, `runs/deep_families/prostt5_holdout_s1/` |
+| Of 45,180 contigs, 33,689 are identified and 11,491 are not; of those, **11,015 are under the family sort's 1,000 nt floor and were never asked**, 187 of the 400 asked already had a gene placed, 213 had nothing, the structural profile clears **58** of those, and **155 contigs were asked and nothing resembles them** | `results/structure_sort/`, over `results/redefine_pile/` and `results/family_sort/` |
+
+| The pile of contigs with no family call is **not redundant**: 8,130 contigs are **7,767 components** at 0.50 21-mer containment, against length-matched named contigs of the same assembly at 1,976 of 1,997 and **0 edges** on a dinucleotide shuffle — so a contig count is very nearly a distinct-piece count | `results/unknown_census/` |
+| The pile is **not the assembler's joins**: a reference-free two-parent test that catches **477 of 500 planted joins** and fires on 2 of 1,933 intact named contigs fires on **1 of 7,869** pile contigs. It only sees a join whose **both parents also assembled separately**, so the rate is a floor | `results/unknown_census/` |
+| **3,967 of the pile's 5,518 genes beat the loudest dinucleotide-shuffled gene score in their own length band** — 36.7% at ≤100 aa, 80.3% at 101–150, ~99% above 250 — so 'too short to say' is a statement about the shortest band and not about the pile | `results/unknown_census/` |
+| The pile holds **415 recurring protein groups** above the null arm's loudest all-against-all link, the largest **176 genes on 175 separate contigs** with essentially no member carrying even a raw sub-threshold hit, and 4,014 distinct protein-level unknowns | `results/unknown_census/` |
+
+| The structural profile placed **95 of 332** selected pile genes (28.6%) with **0 of 196** matched null ORFs, loudest null 64.96 against the imported 94.85 threshold — a 1.46x margin that **reproduces `results/structure_sort/`'s 1.47x on a different population of the same library** | `results/structure_unknown/` |
+| The recognisable structural content of the unnamed pile is **bacterial outer-membrane and transport machinery** — porins 20, periplasmic binding protein-like II 14, carbohydrate-binding domains 10 — and the pile's largest recurring group, 176 genes on 175 contigs, is an outer-membrane channel fold | `results/structure_unknown/` |
+| **Seven genes carry a DNA/RNA polymerase fold with no Pfam family and no named relative at any threshold**, on contigs of 848–5,337 nt at 3–11x coverage. A fold is not a taxon: this is the 'like X' half of §1's combined signal and says nothing about distance (§11.18) | `results/structure_unknown/` |
 
 ---
 
@@ -873,6 +896,17 @@ section exists to prevent.
     denominator also doubles with mutation, non-monotonically, so it cannot be corrected.
     Read `family_bits_per_pos` as *how well this ORF matches the family it matched*
     (`results/divergence_calibration/`).
+19. **Tetranucleotide composition across a contig's halves as a chimaera flag.** With its bar
+    fitted at the 95th percentile of intact named contigs — a 5.0% false-flag rate by
+    construction — it reads **9.0% on constructed joins**. It cannot separate a join from
+    intact sequence, because a real genome's internal composition variation reads the same way
+    and no control here removes it (`results/unknown_census/`).
+20. **"The two halves hit different families or taxa" as a chimaera flag on this pile.** Not a
+    weak result, an unanswerable test: 162 of the 8,130 unnamed contigs carry two or more
+    genes and **0 carry two genes that point anywhere at all**. On the pile's *called* contigs
+    it is answerable for 2.4% and fires on 89% of those — two Pfam families on one contig is
+    what a genome looks like, which is what `results/divergent_contigs/` found by another route
+    (46.3% against a 39.3% control) (`results/unknown_census/`).
 
 ---
 
@@ -959,6 +993,59 @@ the 94.2nd percentile of real identified background — a few hundred contigs pe
 correct nulls on two libraries read 0 of 22,110 and 0 of 11,361, which **bounds chance at ~1
 in 11,000–22,000 rather than establishing zero**. **Untested, not killed, and nothing rests on
 it.** As a *second axis* it is dead (§11.15).
+
+### 12.8 A null for the long-gene band
+
+The per-band calibration of the family sort has one hole and it is the band the published
+numbers live in. A dinucleotide shuffle essentially cannot leave a long open reading frame —
+all three stop codons are AT-rich — so the **401+ aa band drew 1 null gene in 8,299** even
+over three replicates of the whole pile, is recorded UNCALIBRATED, and its 152 genes are
+counted nowhere. The visible consequence is that the two contig bands above 1,000 nt read
+*lower* than the four below them (29.0% and 7.3% against 27–38%) for a reason that is about
+the control: 60 of the 61 long contigs with a raw call and no calibrated one are there
+because their genes are in that band, not because they failed anything.
+
+**The experiment that would settle it.** Extra shuffle replicates whose called genes are
+filtered to the thin bands *before* the search, so the cost is ORF calling rather than
+pyhmmer: reaching 30 null genes at 401+ needs roughly 90 replicates, which is about 30
+minutes of pyrodigal over 11,491 contigs and a search over the few dozen genes that survive
+the filter. The bias to state is the one the replicates already carry — the bar is a
+maximum, so a deeper null is a stricter bar and the band's calibrated share is biased DOWN,
+which is the safe direction. Until it is run, no number from `results/family_floor/` may be
+compared across the 400 aa boundary, and the ≥1,000 nt contigs' 81.74% and 35.79% keep
+`results/family_sort/` and `results/known_positive/` as their source.
+### 12.9 The structural stage has no panel on the web view
+
+`structure_sort` declares its outputs with no `section`, so `REPORT_INPUTS` carries no entry
+for it and the page does not show it. Wiring one is not rendering: every plain-English claim
+on that page goes through `experiments/virus_vocabulary.json` with its basis, and a
+superfamily placement needs vocabulary entries of its own — including what a SCOPe
+superfamily name is allowed to be said to mean, which is less than it reads like. Until then
+the stage's result is `results/structure_sort/REPORT.md` and its run manifest.
+
+### 12.10 The pile's middle block, and the groups scored by one member
+
+Two gaps this thread opened by closing the floor.
+
+**The middle block.** Of the 8,130 contigs with no family call, 2,802 carry no gene over 60
+residues and 322 were asked by `results/structure_unknown/`. The **5,006 in between — a real
+gene, no name, too short or too unrecurrent to have been selected — are now the largest
+unexamined block in this tool**, where before this thread it was the 11,015 under a length
+floor. 4,132 of the pile's 5,518 genes are at or under 150 residues, where the structural
+profile placed 0 of 14 and the amino-acid arms place least, so this is not a block that
+running the existing stages over it would clear. **The experiment** is the one the length
+gradient implies rather than another pass: a profile scored at a per-length-band matched
+false-positive rate instead of one bit threshold, fitted on the SCOPe benchmark's short
+positives, which is cognate's to run and is what would say whether a 120-residue gene is
+unreachable or merely under-served.
+
+**The groups scored by one member.** 13 of 68 recurring-group representatives placed, and the
+groups behind them hold 476 genes on 475 contigs. That is an inference from a single-linkage
+phmmer grouping, not 476 measurements, and single linkage chains. **The experiment**: score
+every member of the thirteen groups — 5,042 genes, about 14 hours of ProstT5 at the measured
+12.76 ms per residue, or an hour on one GPU — and report the share of each group that lands
+in its representative's superfamily. A group that scatters was a chain, and the number of
+distinct unknowns in `results/unknown_census/` moves with it.
 
 ---
 
