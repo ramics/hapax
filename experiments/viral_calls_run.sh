@@ -190,3 +190,44 @@ python3 -I experiments/bench_matched_tables.py \
   --share-controlled "$W/share_controlled/viral_share_s1.json" \
   --out results/bench_matched/TABLES.md \
   --out-calls results/viral_calls/TABLES.md
+
+# ---- 9. the region contest: which index explains the REGION. The rule, the grid, the
+#         production point and the ways it could be wrong are pre-declared in
+#         experiments/region_contest.json, whose sha256 goes into the manifest, and the
+#         module raises rather than carrying a default.
+#
+#         THE CONTROL ARM IS NOT OPTIONAL. The rule costs nothing on the ladder, and a zero
+#         cost with no arm able to produce a non-zero one is a dead code path, not a finding.
+#         --control-cellular-hits and --panel-control-cellular-hits run the same rule against
+#         Swiss-Prot as shipped, which is 3.14% viral by entry: it destroys 58 points of r20
+#         RNA retention, which is what shows the contest can reject a genuine virus.
+python3 -I experiments/region_contest.py --out "$W/rc" --seed 1 --members "$W/arms" \
+  --viral-hits all="$W/m_viral_contigs.tsv" \
+  --viral-hits background_rrna="$W/m_viral_background_rrna.tsv" \
+  --viral-hits background_taxonomic="$W/m_viral_background_taxonomic.tsv" \
+  --cellular-hits all="$W/m_sprotnv_contigs.tsv" \
+  --cellular-hits background_rrna="$W/m_sprotnv_background_rrna.tsv" \
+  --cellular-hits background_taxonomic="$W/m_sprotnv_background_taxonomic.tsv" \
+  --control-cellular-hits all="$W/m_sprot_contigs.tsv" \
+  --control-cellular-hits background_rrna="$W/m_sprot_background_rrna.tsv" \
+  --control-cellular-hits background_taxonomic="$W/m_sprot_background_taxonomic.tsv" \
+  --panel-rows "$W/arms/panel_rows.tsv" \
+  --panel-viral-hits "$W/m_viral_panel_ladder.tsv" \
+  --panel-cellular-hits "$W/m_sprotnv_panel_ladder.tsv" \
+  --panel-control-cellular-hits "$W/m_sprot_panel_ladder.tsv" \
+  --heldout-viral-hits "$W/pt_heldout/hits_panel.tsv"
+
+# ---- 10. the known positive. The single check that can refuse the rule outright: if the
+#          withheld genome of results/holdout_cascade/ is not kept, the rule is wrong whatever
+#          the background arms say, and that was written into the declaration before it ran.
+#          The full `viral` index is used rather than the date-held-out one, and reproduces
+#          the published hit exactly (YP_010771404.1, 66.5%, 620 aa, bitscore 812) because
+#          the relative that answers it survives the holdout - which is the holdout's point.
+for db in viral sprot_nonviral; do
+  # shellcheck disable=SC2046
+  "$S/diamond" blastx --db "$S/$db" \
+    --query results/holdout_cascade/holdout_contigs.fa \
+    --out "$W/h_holdout_$db.tsv" --threads 4 \
+    $(python3 -c "import sys;sys.path.insert(0,'experiments');import search_hits;print(' '.join(search_hits.outfmt_args(diamond=True)))") \
+    --max-target-seqs 25 --evalue 10 --sensitive --quiet
+done

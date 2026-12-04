@@ -325,3 +325,110 @@ def test_the_new_class_does_not_make_anything_callable():
     # And every declared index names a class that exists.
     for name in reference_classes.known():
         assert reference_classes.reference_class(name) in classes, name
+
+
+# ---------------------------------------------------------------------------
+# The region contest, as the pipeline applies it. results/region_contest/ measures the rule;
+# these assert that viral_calls.py implements the SAME rule from the columns the cascade
+# records, and - the part that matters - that an evidence table written before those columns
+# existed does not silently become a table where nothing is ever removed.
+# ---------------------------------------------------------------------------
+
+def _row(**kw):
+    base = {"contig": "c1", "contig_nt": "3000", "route": "protein", "index": "viral",
+            "subject_or_taxon": "YP_1", "pident": "66.5", "aln_aa": "620",
+            "evalue": "1e-200", "bitscore": "812", "query_coverage": "0.46",
+            "qstart": "1", "qend": "1800", "tier": "identified_norrna"}
+    base.update(kw)
+    return base
+
+
+def test_a_better_cellular_hit_over_the_region_is_not_a_call():
+    rows = [_row(),
+            _row(index="sprot", subject_or_taxon="sp|X|Y", bitscore="900",
+                 qstart="1", qend="1800", pident="40.0")]
+    kept, census = viral_calls.calls_from_rows(rows, operating_bitscore=50.0)
+    assert kept == []
+    assert census["contigs_called_viral"] == 0
+    assert census["region_contest"]["applied"] is True
+    assert census["region_contest"]["rows"][
+        "removed: a cellular hit explains the region better"] == 1
+
+
+def test_a_cellular_hit_elsewhere_on_the_contig_does_not_contest():
+    rows = [_row(), _row(index="sprot", subject_or_taxon="sp|X|Y", bitscore="900",
+                         qstart="2500", qend="2900")]
+    kept, census = viral_calls.calls_from_rows(rows, operating_bitscore=50.0)
+    assert len(kept) == 1
+    assert kept[0]["region_contest"] == "no cellular hit over this region"
+
+
+def test_the_viral_hit_winning_its_region_records_what_it_beat():
+    rows = [_row(), _row(index="sprot", subject_or_taxon="sp|X|Y", bitscore="300",
+                         qstart="1", qend="1800")]
+    kept, _ = viral_calls.calls_from_rows(rows, operating_bitscore=50.0)
+    assert kept[0]["region_contest"] == "the viral hit wins its region"
+    assert kept[0]["beat_index"] == "sprot"
+    assert kept[0]["beat_bitscore"] == 300.0
+
+
+def test_a_viral_index_is_never_a_rival():
+    """Two viral indexes both hitting is the one-call-per-contig case, not the contest. If a
+    viral row could contest, the comparison would be virus-against-virus - which on the
+    ladder costs 58 points of r20 RNA retention (results/region_contest/'s control arm)."""
+    rows = [_row(), _row(index="viral_holdout", subject_or_taxon="YP_2", bitscore="900",
+                         qstart="1", qend="1800")]
+    kept, _ = viral_calls.calls_from_rows(rows, operating_bitscore=50.0)
+    # Both survive the contest; the better one wins the per-contig reduction.
+    assert len(kept) == 1
+    assert kept[0]["index"] == "viral_holdout"
+    assert kept[0]["region_contest"] == "no cellular hit over this region"
+
+
+def test_a_row_with_no_span_stands_and_is_counted_as_such():
+    """THE COMPATIBILITY CASE, and the one that could hide a regression. Every evidence table
+    already committed was written before qstart/qend existed. Those calls must still be
+    reported - and the census must say that is why, because `0 removed` and `the contest could
+    not run` otherwise look identical."""
+    rows = [_row(qstart="", qend=""),
+            _row(index="sprot", subject_or_taxon="sp|X|Y", bitscore="9000",
+                 qstart="", qend="")]
+    kept, census = viral_calls.calls_from_rows(rows, operating_bitscore=50.0)
+    assert len(kept) == 1
+    assert "no span recorded" in kept[0]["region_contest"]
+    assert any("no span recorded" in k for k in census["region_contest"]["rows"])
+
+
+def test_the_committed_production_table_is_unchanged_because_it_has_no_spans():
+    """The 5,804 of results/viral_calls/ must still reproduce from the committed table: it
+    predates the columns, so nothing can be contested. A number that moved here would mean the
+    contest was guessing at spans it does not have."""
+    ev = ROOT / "results" / "prod_SRR34217566" / "run_s1" / "removal_evidence.tsv"
+    rows = list(csv.DictReader(ev.open(), delimiter="\t"))
+    kept, census = viral_calls.calls_from_rows(rows, operating_bitscore=50.0)
+    assert len(kept) == 5804
+    assert census["region_contest"]["rows"] == {
+        "no span recorded for this row, so the region could not be contested and the call "
+        "stands": 5804}
+
+
+def test_the_contest_parameters_are_imported_from_the_declaration():
+    """Not retyped. Two copies drift and only one of them has a report behind it."""
+    import region_contest
+    assert viral_calls._contest_params() == region_contest.production_point() == (0.5, 0.0)
+
+
+def test_the_contest_can_be_turned_off_and_says_so():
+    rows = [_row(), _row(index="sprot", subject_or_taxon="sp|X|Y", bitscore="900")]
+    kept, census = viral_calls.calls_from_rows(rows, operating_bitscore=50.0,
+                                               region_contest=False)
+    assert len(kept) == 1
+    assert census["region_contest"]["applied"] is False
+    assert census["region_contest"]["overlap_and_margin"] is None
+
+
+def test_a_reversed_span_is_refused_not_answered():
+    with pytest.raises(ValueError) as e:
+        viral_calls.calls_from_rows([_row(qstart="1800", qend="1")],
+                                    operating_bitscore=50.0)
+    assert "qstart=1800" in str(e.value)

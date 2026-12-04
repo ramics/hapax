@@ -299,6 +299,15 @@ def main() -> None:
                         # is measured in results/holdout_cascade/, not conflated here.
                         "query_coverage": (round((abs(qe - qs) + 1) / qlen, 4)
                                            if qlen else None),
+                        # The HSP's span in query coordinates, normalised so qstart <= qend
+                        # (DIAMOND reports a minus-strand hit reversed). These two columns
+                        # are what lets `viral_calls.py` ask which index explains a REGION
+                        # rather than which has the better score on the contig, which
+                        # `results/region_contest/` measured as an 11-fold cut in the viral
+                        # route's false-call rate at no sensitivity cost. They cost nothing:
+                        # DIAMOND already has them and they were being used for coverage and
+                        # then discarded.
+                        "qstart": min(qs, qe), "qend": max(qs, qe),
                     }
         prot_sweep[db.stem] = {str(b): sum(1 for v in best.values() if v >= b) / len(contigs)
                                for b in (30, 40, 50, 60, 80, 100)}
@@ -371,8 +380,8 @@ def main() -> None:
     # rather than classing it as background by omission.
     ev_path = args.out / "removal_evidence.tsv"
     cols = ["contig", "contig_nt", "route", "index", "index_class", "subject_or_taxon",
-            "pident", "aln_aa", "evalue", "bitscore", "query_coverage", "matching_bases",
-            "confidence", "tier"]
+            "pident", "aln_aa", "evalue", "bitscore", "query_coverage", "qstart", "qend",
+            "matching_bases", "confidence", "tier"]
     n_rows = 0
     ev_rows: list[dict] = []
     with open(ev_path, "w") as h:
@@ -390,7 +399,8 @@ def main() -> None:
                              "subject_or_taxon": e["subject"], "pident": e["pident"],
                              "aln_aa": e["aln_aa"], "evalue": e["evalue"],
                              "bitscore": e["bitscore"],
-                             "query_coverage": e["query_coverage"]})
+                             "query_coverage": e["query_coverage"],
+                             "qstart": e.get("qstart"), "qend": e.get("qend")})
             if k in k2_evidence:
                 g = k2_evidence[k]
                 rows.append({"route": "kraken2", "index": g["db"],

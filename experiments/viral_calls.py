@@ -46,7 +46,69 @@ CALL_COLUMNS = ["contig", "contig_nt", "index", "index_class", "subject", "piden
                 "aln_aa", "evalue", "bitscore", "query_coverage", "band", "tier"]
 
 
-def calls_from_rows(rows, *, operating_bitscore: float) -> tuple[list[dict], dict]:
+#: Minimum share of the viral HSP's span a cellular HSP must cover to contest it, and the
+#: bitscore gap the viral hit must win by. BOTH come from the pre-declared production point in
+#: `experiments/region_contest.json` - they are not chosen here, and `region_contest.py` is the
+#: measurement that fixed them. Importing rather than retyping, for the usual reason: the two
+#: copies would drift and only one of them would have a report behind it.
+def _contest_params() -> tuple[float, float]:
+    import region_contest
+    return region_contest.production_point()
+
+
+def _region_contested(call: dict, rivals: list[dict]) -> dict | None:
+    """Does a CELLULAR hit explain this call's region better? If so, it is not a viral call.
+
+    WHY. `results/bench_matched/` measured the viral route firing on 17.53% of real contigs
+    Kraken2 placed outside Viruses against geNomad's 0.16%, and that no point on a 6x10
+    bitscore-by-coverage grid reaches a competitor's rate, because a distant real virus and a
+    shared protein domain sit at the same identity. `results/region_contest/` measured why:
+    for 92.5% of those calls a cellular protein explained the same REGION better, at a median
+    bitscore margin of 109. Asking that question takes the rate to 1.56% with every ladder
+    rung - in-index and held out, RNA and DNA - identical before and after, and the withheld
+    genome of `results/holdout_cascade/` kept at its published 66.5% / 620 aa / 812 bits.
+
+    THE RIVALS MUST BE CELLULAR, NOT MERELY NON-VIRAL-INDEX. `reference_classes` is consulted
+    per row. A viral index's rows are never rivals: the contest would be virus-against-virus
+    and whichever index held the nearer relative would decide, which on the ladder costs 58
+    points of r20 RNA retention (that is the control arm, and it is why the rule is reported
+    with it).
+
+    Returns the call, annotated with what it beat, or None with the reason recorded by the
+    caller. A call with no recorded span cannot be contested and stands - stated, because an
+    evidence table written before `qstart`/`qend` existed must not silently become a table
+    where nothing is ever removed.
+    """
+    overlap, margin = _contest_params()
+    qs, qe = call.get("qstart"), call.get("qend")
+    if qs is None or qe is None:
+        return dict(call, region_contest="no span recorded for this row, so the region could "
+                                        "not be contested and the call stands")
+    span = qe - qs + 1
+    if span <= 0:
+        # A reversed span makes `overlap * span` negative and every rival overlap, which
+        # would silently delete the call. Refuse rather than guess: see region_contest.py.
+        raise ValueError(f"call on {call['contig']!r} has qstart={qs} > qend={qe}")
+    contesting = []
+    for r in rivals:
+        rs, re_ = r.get("qstart"), r.get("qend")
+        if rs is None or re_ is None:
+            continue
+        ov = max(0, min(qe, int(re_)) - max(qs, int(rs)) + 1)
+        if ov >= overlap * span:
+            contesting.append(r)
+    if not contesting:
+        return dict(call, region_contest="no cellular hit over this region")
+    best = max(contesting, key=lambda r: float(r["bitscore"]))
+    if float(call["bitscore"]) > float(best["bitscore"]) + margin:
+        return dict(call, region_contest="the viral hit wins its region",
+                    beat_index=best["index"], beat_subject=best["subject"],
+                    beat_bitscore=float(best["bitscore"]))
+    return None
+
+
+def calls_from_rows(rows, *, operating_bitscore: float,
+                    region_contest: bool = True) -> tuple[list[dict], dict]:
     """Every viral call in an evidence table, with the census that makes zero readable.
 
     `rows` are dicts with at least `contig`, `route`, `index`, `bitscore` and `pident`;
@@ -61,6 +123,9 @@ def calls_from_rows(rows, *, operating_bitscore: float) -> tuple[list[dict], dic
     classes = {}
     identified, protein_rows = set(), 0
     calls: list[dict] = []
+    # Cellular protein rows per contig, which are the rivals in the region contest. Collected
+    # in the same pass so the contest reads only what the run already recorded.
+    rivals: dict[str, list[dict]] = collections.defaultdict(list)
     for row in rows:
         contig = row["contig"]
         identified.add(contig)
@@ -72,7 +137,15 @@ def calls_from_rows(rows, *, operating_bitscore: float) -> tuple[list[dict], dic
             continue
         protein_rows += 1
         bits = float(row["bitscore"])
-        if bits < operating_bitscore or cls not in reference_classes.VIRAL_CLASSES:
+        if cls not in reference_classes.VIRAL_CLASSES:
+            if cls == "cellular" and bits >= operating_bitscore:
+                rivals[contig].append({
+                    "index": index, "subject": row.get("subject")
+                    or row.get("subject_or_taxon"), "bitscore": bits,
+                    "qstart": row.get("qstart") or None,
+                    "qend": row.get("qend") or None})
+            continue
+        if bits < operating_bitscore:
             continue
         pident = float(row["pident"])
         cov = row.get("query_coverage")
@@ -86,7 +159,27 @@ def calls_from_rows(rows, *, operating_bitscore: float) -> tuple[list[dict], dic
             "query_coverage": float(cov) if cov not in (None, "") else None,
             "band": reference_classes.band(pident),
             "tier": row.get("tier"),
+            "qstart": int(row["qstart"]) if row.get("qstart") not in (None, "") else None,
+            "qend": int(row["qend"]) if row.get("qend") not in (None, "") else None,
         })
+
+    # The region contest, before the one-call-per-contig reduction: a call removed here is
+    # removed because a cellular protein explains its region better, not because another
+    # viral row outscored it.
+    contest_census = collections.Counter()
+    surviving = []
+    for call in calls:
+        if not region_contest:
+            contest_census["not applied on this run"] += 1
+            surviving.append(call)
+            continue
+        kept_call = _region_contested(call, rivals.get(call["contig"], []))
+        if kept_call is None:
+            contest_census["removed: a cellular hit explains the region better"] += 1
+        else:
+            contest_census[kept_call["region_contest"]] += 1
+            surviving.append(kept_call)
+    calls = surviving
 
     # One call per contig: the best-scoring viral row, where two viral indexes both hit.
     by_contig: dict[str, dict] = {}
@@ -106,6 +199,17 @@ def calls_from_rows(rows, *, operating_bitscore: float) -> tuple[list[dict], dic
                         "index of a viral class. The subtraction is unchanged; what "
                         "changes is that it is no longer silent",
         "spec": "SPEC.md 4.5, 5.1",
+        "region_contest": {
+            "applied": region_contest,
+            "params_from": "experiments/region_contest.json, production point",
+            "overlap_and_margin": list(_contest_params()) if region_contest else None,
+            "rows": dict(contest_census),
+            "what_it_is": "a viral row is a call only where it beats the best CELLULAR row "
+                          "overlapping its region. results/region_contest/ measures this at "
+                          "17.53% -> 1.56% on real Kraken2-named background with every "
+                          "ladder rung unchanged; a row with no recorded span cannot be "
+                          "contested and stands, which is why that count is reported",
+        },
         "operating_bitscore": operating_bitscore,
         "contigs_identified": len(identified),
         "protein_rows": protein_rows,
