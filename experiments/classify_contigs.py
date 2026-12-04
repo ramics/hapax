@@ -39,6 +39,7 @@ measured that boundary at ~500 nt and ~2x coverage (PR #5, the abundance sweep).
 from __future__ import annotations
 
 import argparse
+import collections
 import hashlib
 import json
 import platform
@@ -77,6 +78,90 @@ def read_fasta(path: Path):
         yield name, "".join(buf)
 
 
+class WitnessSearchFailed(RuntimeError):
+    """Raised rather than returning an empty witness, which would read as "removed nothing".
+
+    `results/false_call_cut/` arm B refuses a viral call whose SUBJECT has a better
+    cellular explanation. If the subject search silently produces nothing - wrong FASTA for
+    the index, an accession the index does not hold, a search that wrote no file - the rule
+    keeps every call and the run reports the PRE-witness rate under the post-witness label.
+    That is the failure this class exists to make impossible: the same shape as the lazy
+    cross-repo import that wrote a clean "0 placed" with a silent null, and the same shape
+    as the `if not db.exists(): continue` that defined a whole production pile against one
+    index.
+    """
+
+
+def subject_witness_search(evidence, *, viral_indexes, witness_fastas, witness_db,
+                           diamond_bin, work, threads, operating_bitscore):
+    """Search every viral subject a call could name against the cellular comparator.
+
+    WHY THIS IS A SEARCH AND NOT A LOOKUP. The question is whether the matched part of the
+    SUBJECT has a better cellular explanation than the contig found for it, so it needs
+    the subject's own alignment against cellular protein - a quantity no index carries and
+    nothing earlier in this stage computed.
+
+    WHY IT IS CHEAP. Only the subjects that an actual call names are searched: a few
+    thousand of RefSeq viral's 722,823 records for this library, which is minutes against
+    Swiss-Prot's non-viral half rather than another pass over the assembly.
+
+    Returns (subject_cellular, census). The census is not optional: zero refusals from a
+    search that ran and zero from a search that did not look identical in the output.
+    """
+    import region_contest
+    import search_hits
+    import witness_subjects
+
+    implicated: dict[str, set[str]] = collections.defaultdict(set)
+    for (contig, index), e in evidence.items():
+        if index in viral_indexes and float(e["bitscore"]) >= operating_bitscore:
+            implicated[index].add(e["subject"])
+
+    census = {"subjects_implicated": {k: len(v) for k, v in sorted(implicated.items())},
+              "per_index": {}}
+    if not implicated:
+        # A run whose viral indexes produced no call at the operating point has nothing for
+        # the witness to witness. Not a failure, and said rather than inferred.
+        census["state"] = ("no viral subject was implicated at the operating point, so the "
+                           "witness had nothing to search")
+        return {}, census
+
+    query = work / "witness_subjects.faa"
+    with query.open("w") as dst:
+        for index, names in sorted(implicated.items()):
+            faa = witness_fastas[index]
+            part = work / f"witness_subjects_{index}.faa"
+            got = witness_subjects.extract(faa, names, part)
+            census["per_index"][index] = {**got, "fasta": str(faa)}
+            if got["found_in_the_index"] == 0:
+                raise WitnessSearchFailed(
+                    f"none of the {len(names)} subjects named by calls against {index!r} is "
+                    f"in {faa} - the FASTA passed for that index is not the one it was "
+                    f"built from. Searching an empty query set would read as the witness "
+                    f"finding nothing.")
+            dst.write(part.read_text())
+
+    hits = work / "witness_hits.tsv"
+    subprocess.run([str(diamond_bin), "blastp", "--db", str(witness_db),
+                    "--query", str(query), "--out", str(hits), "--threads", str(threads),
+                    *search_hits.outfmt_args(diamond=True),
+                    "--max-target-seqs", "25", "--evalue", "10", "--sensitive", "--quiet"],
+                   check=True)
+    if not hits.exists():
+        raise WitnessSearchFailed(f"{hits} was not written, so the witness cannot run")
+    # read_hsps is region_contest's, imported: the parse that decides which HSP overlaps
+    # which span is the one the measurement used, not a second copy of it.
+    subject_cellular = region_contest.read_hsps(hits, program="diamond_blastp")
+    census["subjects_searched"] = sum(len(v) for v in implicated.values())
+    census["subjects_with_a_cellular_hit"] = len(subject_cellular)
+    census["state"] = "the witness search ran"
+    # NOT A FAILURE, AND SAID OUT LOUD. Zero cellular hits over a few thousand viral
+    # proteins would be remarkable rather than impossible, and the honest handling is to
+    # report it: the count above is what a reader checks before believing a zero refusal
+    # rate, which is why it is a census entry and not an assertion.
+    return subject_cellular, census
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=1,
@@ -89,6 +174,26 @@ def main() -> None:
                     default=[ROOT / "data/prot/sprot.dmnd",
                              ROOT / "data/prot/uniref50_10pct.dmnd"])
     ap.add_argument("--diamond-bin", type=Path, default=Path("/home/user/tools/diamond"))
+    # ARM B's INPUTS. The witness needs two things the rest of the stage does not: the
+    # FASTA each viral index was BUILT FROM, because the sequence the rule reasons about
+    # has to be the record DIAMOND scored rather than a re-fetch of its accession, and a
+    # cellular comparator to search those records against. Both are declared per run and
+    # neither has a silent default: see the refusal in the preflight.
+    ap.add_argument("--viral-index-fasta", action="append", default=[],
+                    metavar="INDEX=PATH",
+                    help="the FASTA a viral DIAMOND index was built from, one per viral "
+                         "index on --dmnd, e.g. viral=data/prot/viral.1.protein.faa.gz")
+    ap.add_argument("--witness-db", type=Path,
+                    default=ROOT / "data/prot/sprot_nonviral.dmnd",
+                    help="the CELLULAR comparator the viral subjects are searched against. "
+                         "It must be a de-contaminated index: reference_classes refuses a "
+                         "viral one here, because the test would be virus-against-virus")
+    ap.add_argument("--no-subject-witness", action="store_true",
+                    help="run WITHOUT arm B. A legitimate configuration, said out loud: "
+                         "the rate reverts to results/region_contest/'s 1.56% and both the "
+                         "manifest and viral_calls' census record that the rule did not "
+                         "run, because a run that skipped it and a run where it removed "
+                         "nothing look identical otherwise")
     ap.add_argument("--k2-confidence", type=float, nargs="+", default=[0.0, 0.05, 0.1, 0.2])
     ap.add_argument("--operating-confidence", type=float, default=0.1)
     ap.add_argument("--operating-bitscore", type=float, default=50.0)
@@ -135,6 +240,20 @@ def main() -> None:
     # cheap answer - "add an entry" - arrives after the expensive part. The classes that
     # follow decide what this run REPORTS, so a run whose index nobody classed would still
     # subtract correctly and still report nothing, which is the failure being fixed.
+    # ARM B'S REFUSAL, BEFORE ANY SEARCH RUNS. The whole point of a preflight is that the
+    # cheap answer arrives before the expensive part, and the expensive part here is hours
+    # of DIAMOND. A run asked for the witness and unable to perform it must not reach the
+    # end and report the pre-witness rate under the same label and exit status - which is
+    # exactly the failure mode `--dmnd`'s "NO SKIP HERE" comment records one stage over.
+    witness_fastas: dict[str, Path] = {}
+    if not args.no_subject_witness:
+        for spec in args.viral_index_fasta:
+            name, _, path = spec.partition("=")
+            pre.require(bool(path), f"--viral-index-fasta {spec!r} is not INDEX=PATH")
+            witness_fastas[name] = Path(path)
+            pre.file(Path(path), f"FASTA the viral index {name!r} was built from")
+        pre.file(args.witness_db, "cellular comparator for the subject witness "
+                                  "(--witness-db)")
     classed = {}
     for db in [*args.dmnd, args.k2_db, Path("silva")]:
         try:
@@ -142,6 +261,29 @@ def main() -> None:
                 reference_classes.reference_class(db.stem if db.suffix else db.name)
         except reference_classes.UnknownReference as exc:
             pre.require(False, str(exc))
+    # Resolvable only after the classes are: which indexes are viral decides which FASTAs
+    # the witness needs, and the comparator must not itself be viral.
+    if not args.no_subject_witness:
+        viral_dbs = sorted(d.stem for d in args.dmnd
+                           if classed.get(d.stem) in reference_classes.VIRAL_CLASSES)
+        for name in viral_dbs:
+            pre.require(name in witness_fastas,
+                        f"--dmnd declares the viral index {name!r} and the subject witness "
+                        f"is on, but no --viral-index-fasta {name}=PATH was given. The rule "
+                        f"needs the records that index was BUILT from; pass it, or pass "
+                        f"--no-subject-witness to run without the rule and have both the "
+                        f"manifest and the call census say so.")
+        try:
+            wcls = reference_classes.reference_class(args.witness_db.stem)
+        except reference_classes.UnknownReference as exc:
+            wcls = None
+            pre.require(False, str(exc))
+        pre.require(wcls is None or wcls not in reference_classes.VIRAL_CLASSES,
+                    f"--witness-db is {args.witness_db.stem!r}, class {wcls!r}. The witness "
+                    f"test would be virus-against-virus on exactly the material it must not "
+                    f"reject, which on the ladder costs 58 points of r20 RNA retention "
+                    f"(results/region_contest/'s control arm). Use a de-contaminated "
+                    f"cellular index.")
     pre.done(args.preflight)
     # A RUN WITH NO VIRAL INDEX CANNOT REPORT A VIRAL CALL, and that is a legitimate
     # configuration said out loud rather than refused. It is printed and carried into the
@@ -454,8 +596,25 @@ def main() -> None:
     # `viralcalls` stage that re-reads a committed evidence table. Two copies of this rule
     # is the shape of the two bugs `experiments/SHARED.md` records.
     vc_path = args.out / "viral_calls.tsv"
+    # ARM B's one extra search, run here because this is where the subjects a call names
+    # are known. results/false_call_cut/ measures the rule it feeds at 1.56% -> 0.45% on
+    # real Kraken2-named background with every ladder rung unchanged.
+    if args.no_subject_witness:
+        subject_cellular = None
+        witness_census = {"state": "--no-subject-witness was passed, so the rule did not "
+                                   "run and this run's viral-call rate is the one "
+                                   "results/region_contest/ reports, not the one "
+                                   "results/false_call_cut/ reports"}
+    else:
+        subject_cellular, witness_census = subject_witness_search(
+            evidence, viral_indexes=set(can_call_viral), witness_fastas=witness_fastas,
+            witness_db=args.witness_db, diamond_bin=args.diamond_bin, work=args.work,
+            threads=args.threads, operating_bitscore=args.operating_bitscore)
+    print(f"subject witness: {json.dumps(witness_census, sort_keys=True)[:400]}",
+          flush=True)
     viral_rows, viral_census = viral_calls.calls_from_rows(
-        ev_rows, operating_bitscore=args.operating_bitscore)
+        ev_rows, operating_bitscore=args.operating_bitscore,
+        subject_cellular=subject_cellular)
     viral_calls.write_calls(vc_path, viral_rows)
     viral_contigs = {r["contig"] for r in viral_rows}
 
@@ -485,6 +644,7 @@ def main() -> None:
         # denominator, the classes in play and the indexes that could have produced one
         # are all here beside the count. `results/known_positive/` exists because a
         # hit-only denominator read 0.707 where the asked-for denominator read 0.097.
+        "subject_witness_search": witness_census,
         "viral_calls": {**viral_census,
                         "contigs_asked": len(contigs),
                         "frac_of_library": len(viral_contigs) / len(contigs),

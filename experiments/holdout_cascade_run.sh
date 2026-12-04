@@ -102,6 +102,12 @@ CONTIGS="$S/asm/contigs_renamed.fa"
 # The Kraken2 database here is the pre-cutoff viral one (2021-05-17), and the protein
 # index is the date-filtered RefSeq viral release. Using today's indexes would decide the
 # experiment's result in the subtrahend.
+# --no-subject-witness BELOW: THIS RECIPE'S COMMITTED RESULT PREDATES ARM B, and a recipe
+# whose output is a committed number does not get a new rule folded into it silently.
+# results/false_call_cut/ measures arm B keeping this experiment's withheld genome at its
+# published 66.5% / 620 aa / 812 bits, so turning it on here is expected to change nothing -
+# which makes it a measurement worth making deliberately rather than a flag worth flipping
+# in passing. Both the manifest and the call census record that the rule did not run.
 if [ ! -s "$OUT/contig_identification.json" ]; then
   python3 -I experiments/classify_contigs.py --seed 1 \
     --contigs "$CONTIGS" \
@@ -109,6 +115,7 @@ if [ ! -s "$OUT/contig_identification.json" ]; then
     --classify-bin "$K2BIN" \
     --dmnd "$S/prot/viral_holdout.dmnd" "$S/prot/sprot.dmnd" \
     --diamond-bin "$S/bin/diamond" --classify-bin "$K2BIN" \
+    --no-subject-witness \
     --silva-mmi "$S/wk/silva.mmi" \
     --threads "$THREADS" --work "$S/wk/contigs" --out "$OUT"
 fi

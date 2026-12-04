@@ -135,6 +135,12 @@ with open(src) as fh, open(dst, "w") as w:
 print(f"{arm}: {i} contigs relabelled", file=sys.stderr)
 PY
   fi
+# --no-subject-witness BELOW: THIS RECIPE'S COMMITTED RESULT PREDATES ARM B, and a recipe
+# whose output is a committed number does not get a new rule folded into it silently.
+# results/false_call_cut/ measures arm B keeping this experiment's withheld genome at its
+# published 66.5% / 620 aa / 812 bits, so turning it on here is expected to change nothing -
+# which makes it a measurement worth making deliberately rather than a flag worth flipping
+# in passing. Both the manifest and the call census record that the rule did not run.
   if [ ! -s "$OUT/identification_$arm.json" ]; then
     python3 -I experiments/classify_contigs.py --seed 1 \
       --contigs "$dst" \
@@ -142,6 +148,7 @@ PY
       --classify-bin "$K2BIN" \
       --dmnd "$S/prot/holdout_prot.dmnd" "$S/prot/sprot.dmnd" \
       --diamond-bin "$S/bin/diamond" \
+      --no-subject-witness \
       --silva-mmi "$S/wk/silva.mmi" \
       --threads "$THREADS" --work "$S/wk/contigs_$arm" --out "$S/wk/idout_$arm"
     cp "$S/wk/idout_$arm/contig_identification.json" "$OUT/identification_$arm.json"
