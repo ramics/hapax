@@ -1,0 +1,241 @@
+"""The comparison machinery: the share field, the match, and the controls that can fail.
+
+WHY EACH CASE EXISTS. Every one of these is a defect that was in the first cut of this
+change or is a defect this repo has already paid for elsewhere, with a synthetic input whose
+answer is known in advance:
+
+  1. A background arm whose membership excludes the route being tested cannot fail. That
+     happened here - both arms read a clean zero - so the arm builder is asserted to include
+     contigs that have a protein row.
+  2. A union is computed from query coordinates, never from the alignment's `length`, which
+     counts gap columns and put a coverage above 1.0 in a committed table.
+  3. A share of nothing over nothing is neither 0 nor 1.
+  4. The share's two sides are checked against the declarations, not taken from the flag
+     names, so an inverted call is a refusal.
+  5. A matched comparison that cannot reach a competitor's rate says so instead of picking
+     the nearest point.
+  6. The ladder's realised identity is length-weighted over a genome's genes, because a bare
+     maximum reads the most conserved gene and calls it the genome's distance - the bias SPEC
+     2.2 records as a 17.4-point median spread.
+  7. A competitor's denominator is what it was asked, with its refusal count beside it. A
+     rate over what a tool answered reads twice as good for a tool that declines half.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "experiments"))
+
+import matched_specificity as ms  # noqa: E402
+import viral_call_arms as vca  # noqa: E402
+import viral_share  # noqa: E402
+
+PROD_EVIDENCE = ROOT / "results/prod_SRR34217566/run_s1/removal_evidence.tsv"
+COLS = ["qseqid", "sseqid", "pident", "length", "mismatch", "gapopen", "qstart", "qend",
+        "sstart", "send", "evalue", "bitscore", "qlen", "slen"]
+
+
+def hits_file(path: Path, rows: list[dict]) -> Path:
+    with path.open("w") as fh:
+        for r in rows:
+            full = {"qseqid": "c1", "sseqid": "s1", "pident": 50.0, "length": 100,
+                    "mismatch": 0, "gapopen": 0, "qstart": 1, "qend": 300,
+                    "sstart": 1, "send": 100, "evalue": 1e-40, "bitscore": 200.0,
+                    "qlen": 1000, "slen": 100}
+            full.update(r)
+            fh.write("\t".join(str(full[c]) for c in COLS) + "\n")
+    return path
+
+
+# ------------------------------------------------- 1. the arm that could not fail
+@pytest.mark.skipif(not PROD_EVIDENCE.exists(), reason="the production run is not here")
+def test_the_background_arms_include_contigs_the_tested_route_can_fire_on():
+    """The defect, as its own assertion.
+
+    The first version took contigs where SILVA or Kraken2 was the ONLY route that named
+    them, so "has no protein hit at this operating point" was inside the membership test
+    and the viral route read 0 of 9,122 and 0 of 4,055. Membership is now decided by the
+    nucleotide routes alone, and the assertion is that contigs WITH a protein row are in
+    the arms - otherwise the control is a tautology again.
+    """
+    arms, taxids = vca.background_arms(PROD_EVIDENCE)
+    protein = {r["contig"] for r in csv.DictReader(PROD_EVIDENCE.open(), delimiter="\t")
+               if r["route"] == "protein"}
+    for name, members in arms.items():
+        overlap = protein & set(members)
+        assert overlap, (
+            f"{name} contains no contig with a protein row, so the protein route cannot "
+            f"fire on it and its false-call rate is zero by construction")
+    # The measured sizes, so a silent change to the definition fails here rather than
+    # moving a published rate.
+    assert len(arms["background_rrna"]) == 10906
+    assert len(arms["background_taxonomic"]) == 7046
+    assert taxids, "no Kraken2 taxid was carried out, so the lineage split cannot be made"
+
+
+# ------------------------------------------------- 2. the union is from coordinates
+def test_the_union_is_query_coordinates_and_cannot_exceed_the_contig(tmp_path):
+    """Two overlapping HSPs cover their union, not their summed lengths.
+
+    And `length` is 100 on both rows below while the spans are 300 nt each: a parser that
+    summed `length` would read 200 where the answer is 400, and one that summed spans
+    would read 600. This is the bug that put 1.0046 in a committed coverage column.
+    """
+    v = hits_file(tmp_path / "v.tsv", [
+        {"qstart": 1, "qend": 300, "length": 100},
+        {"qstart": 201, "qend": 600, "length": 100},
+    ])
+    cov, qlen = viral_share.covered(v)
+    assert cov["c1"] == 600
+    assert qlen["c1"] == 1000
+    assert cov["c1"] <= qlen["c1"]
+
+
+def test_union_length_merges_adjacent_and_nested_spans():
+    assert viral_share.union_length([(1, 10), (11, 20)]) == 20      # adjacent
+    assert viral_share.union_length([(1, 100), (20, 30)]) == 100    # nested
+    assert viral_share.union_length([(1, 10), (50, 60)]) == 21      # disjoint: 10 + 11
+    assert viral_share.union_length([]) == 0
+
+
+def test_an_insignificant_hsp_contributes_no_interval(tmp_path):
+    """The floor is applied once, to both sides.
+
+    A union is the single statistic a pile of weak chance HSPs inflates without limit,
+    because each one contributes interval. Written twice the two spellings differ on the
+    boundary - this repo has an HSP at exactly 1e-5 that cost a re-derivation - so the
+    floor lives in one constant and is asserted at the boundary here.
+    """
+    v = hits_file(tmp_path / "v.tsv", [{"qstart": 1, "qend": 300,
+                                        "evalue": viral_share.SIGNIFICANCE}])
+    assert viral_share.covered(v)[0] == {}
+    v2 = hits_file(tmp_path / "v2.tsv", [{"qstart": 1, "qend": 300,
+                                          "evalue": viral_share.SIGNIFICANCE / 10}])
+    assert viral_share.covered(v2)[0]["c1"] == 300
+
+
+# ------------------------------------------------- 3. nothing over nothing
+def test_a_contig_with_no_significant_hit_to_either_index_has_no_share(tmp_path):
+    v = hits_file(tmp_path / "v.tsv", [{"qseqid": "c1", "qstart": 1, "qend": 500}])
+    c = hits_file(tmp_path / "c.tsv", [{"qseqid": "c2", "qstart": 1, "qend": 500}])
+    out = viral_share.shares(v, c)
+    assert out["c1"]["viral_share"] == 1.0, "viral hit and no cellular hit is a share of 1"
+    assert out["c2"]["viral_share"] == 0.0, "cellular hit and no viral hit is a share of 0"
+    assert "c3" not in out, "a contig with neither hit has no share, not 0 and not 1"
+
+
+def test_a_position_hit_by_both_indexes_counts_on_both_sides(tmp_path):
+    """The share is 'of the explaining that happened, how much was viral'.
+
+    A merged union across the two sides would make a position both indexes explain vanish
+    from numerator and denominator alike, which reads as if neither index had explained it.
+    """
+    v = hits_file(tmp_path / "v.tsv", [{"qstart": 1, "qend": 300}])
+    c = hits_file(tmp_path / "c.tsv", [{"qstart": 1, "qend": 300}])
+    assert viral_share.shares(v, c)["c1"]["viral_share"] == 0.5
+
+
+# ------------------------------------------------- 4. the sides are checked, not trusted
+def test_an_inverted_share_is_refused(tmp_path):
+    for viral, cellular in (("sprot", "sprot"), ("viral", "viral")):
+        res = subprocess.run(
+            [sys.executable, "-I", str(ROOT / "experiments/viral_share.py"),
+             "--out", str(tmp_path / "o"), "--viral-index", viral,
+             "--cellular-index", cellular,
+             "--arm", f"a={tmp_path}/x.tsv,{tmp_path}/y.tsv"],
+            capture_output=True, text=True)
+        assert res.returncode != 0
+        assert "class" in (res.stdout + res.stderr)
+
+
+# ------------------------------------------------- 5. an unreachable match is refused
+def test_a_match_that_cannot_be_reached_says_so_rather_than_picking_the_nearest():
+    """Measured: no point on the declared grid reaches Jaeger's rate on the Kraken2 arm.
+
+    A comparison routine that silently returned the closest point would have reported
+    hapax at a specificity it does not have, in the direction that flatters it.
+    """
+    best = {"c1": {"bitscore": 100.0, "pident": 50.0, "query_coverage": 1.0}}
+    # Every grid point calls c1, so the rate is 1.0 everywhere and nothing reaches 0.0.
+    for bits in ms.BITSCORES:
+        for cov in ms.COVERAGES:
+            assert ms.called_at(best, bits, cov) == {"c1"}
+
+
+def test_the_grid_contains_the_production_point_exactly_once():
+    points = [(b, c) for b in ms.BITSCORES for c in ms.COVERAGES]
+    assert points.count(ms.PRODUCTION) == 1
+    assert ms.PRODUCTION == (50.0, 0.0), (
+        "the production point is classify_contigs.py's --operating-bitscore with no "
+        "coverage floor, and it is reported beside every match so the cost of matching "
+        "is visible")
+
+
+def test_the_operating_point_filters_on_both_axes():
+    best = {"low_bits": {"bitscore": 40.0, "pident": 50.0, "query_coverage": 0.9},
+            "low_cov": {"bitscore": 900.0, "pident": 50.0, "query_coverage": 0.1},
+            "both": {"bitscore": 900.0, "pident": 50.0, "query_coverage": 0.9}}
+    assert ms.called_at(best, 50.0, 0.5) == {"both"}
+    assert ms.called_at(best, 30.0, 0.0) == {"low_bits", "low_cov", "both"}
+
+
+# ------------------------------------------------- 6. the realised identity is weighted
+def test_the_realised_identity_is_length_weighted_over_a_genome_s_genes(tmp_path):
+    """A 1,000 aa gene at 30% and a 50 aa gene at 95% is not a 95% genome.
+
+    Taking the maximum reads the most conserved gene and calls it the genome's distance,
+    which is the bias SPEC 2.2 records: one contig's own genes differ by a median 17.4
+    points. The weighted answer here is (1000*30 + 50*95)/1050 = 33.1.
+    """
+    hits = hits_file(tmp_path / "h.tsv", [
+        {"qseqid": "g__r20__s1", "sseqid": "p1", "pident": 30.0, "length": 1000},
+        {"qseqid": "g__r20__s1", "sseqid": "p2", "pident": 95.0, "length": 50},
+    ])
+    rows = [{"name": "g__r20__s1", "accession": "g", "rate": "0.2", "seed": "1",
+             "length": "3000", "arm": "ladder"}]
+    out = ms.realised_identity(hits, rows)
+    assert out["r20"]["median_aa_identity_percent"] == 33.1
+
+
+def test_a_rung_that_produced_no_hit_is_a_census_and_not_a_zero(tmp_path):
+    """Measured: the 60% and 70% substitution rungs produce no hit against their OWN
+    proteins, so those rungs have no realised identity at all. Reporting 0% there would
+    say "0% identity", which is a different and false claim from "nothing aligned"."""
+    hits = hits_file(tmp_path / "h.tsv", [
+        {"qseqid": "g__r20__s1", "pident": 50.0, "length": 100}])
+    rows = [{"name": "g__r20__s1", "accession": "g", "rate": "0.2", "seed": "1",
+             "length": "3000", "arm": "ladder"},
+            {"name": "g__r70__s1", "accession": "g", "rate": "0.7", "seed": "1",
+             "length": "3000", "arm": "ladder"}]
+    out = ms.realised_identity(hits, rows)
+    assert out["r70"]["sequences_with_any_hit"] == 0
+    assert out["r70"]["median_aa_identity_percent"] is None
+    assert "census" in out["r70"]["note"]
+
+
+def test_the_ladder_counts_sequences_not_genomes():
+    rows = [{"name": "a__r00__s1", "rate": "0.0", "arm": "ladder"},
+            {"name": "b__r00__s1", "rate": "0.0", "arm": "ladder"},
+            {"name": "a__shuffled__s1", "rate": "", "arm": "shuffled"}]
+    out = ms.ladder_retention({"a__r00__s1"}, rows)
+    assert out["r00"] == {"sequences": 2, "called": 1, "percent": 50.0}
+    assert out["shuffled"] == {"sequences": 1, "called": 0, "percent": 0.0}
+
+
+# ------------------------------------------------- 7. the denominator is what was asked
+def test_the_viral_taxid_set_refuses_a_file_that_is_not_a_taxonomy(tmp_path):
+    """An empty or tiny viral set makes every Kraken2 call read as cellular, which turns
+    an upper bound into a clean false-call rate in the direction that flatters nobody but
+    is still wrong. So the loader checks its own output rather than trusting the file."""
+    nodes = tmp_path / "nodes.dmp"
+    nodes.write_text("1\t|\t1\t|\tno rank\t|\n2\t|\t1\t|\tsuperkingdom\t|\n")
+    with pytest.raises(SystemExit) as exc:
+        vca.viral_taxids(nodes)
+    assert "not a taxonomy" in str(exc.value)

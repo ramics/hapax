@@ -73,13 +73,18 @@ export PATH="$S/env_genomad/bin:$PATH"
 G="$S/env_genomad/bin/genomad"; DB="$S/gdb/genomad_db"
 for a in panel_ladder background_rrna background_taxonomic; do
   o="$W/gn_$a"; mkdir -p "$o"
-  # The six modules by hand: `--use-minimal-db` exists on `annotate` and not on `end-to-end`.
-  "$G" annotate --use-minimal-db --cleanup -t 4 "$W/arms/$a.fa" "$o" "$DB"
-  "$G" find-proviruses --cleanup -t 4 "$W/arms/$a.fa" "$o" "$DB"
-  "$G" marker-classification --cleanup -t 4 "$W/arms/$a.fa" "$o" "$DB"
-  "$G" nn-classification --cleanup "$W/arms/$a.fa" "$o"
-  "$G" aggregated-classification --cleanup "$W/arms/$a.fa" "$o"
-  "$G" summary --cleanup "$W/arms/$a.fa" "$o"
+  # The six modules by hand: `--use-minimal-db` exists on `annotate` and not on
+  # `end-to-end`. And `--cleanup` exists on `annotate` and `find-proviruses` and NOT on the
+  # four after them - geNomad answers "No such option" and exits, which with `&&` chaining
+  # leaves a directory holding two of six modules' outputs and no aggregated table. The
+  # shared parser raising "expected one aggregated table ... found []" is what caught it,
+  # which is the argument for a parser that refuses rather than returning an empty frame.
+  "$G" annotate --use-minimal-db -t 4 "$W/arms/$a.fa" "$o" "$DB"
+  "$G" find-proviruses -t 4 "$W/arms/$a.fa" "$o" "$DB"
+  "$G" marker-classification -t 4 "$W/arms/$a.fa" "$o" "$DB"
+  "$G" nn-classification "$W/arms/$a.fa" "$o"
+  "$G" aggregated-classification "$W/arms/$a.fa" "$o"
+  "$G" summary "$W/arms/$a.fa" "$o"
 done
 # VirSorter2 is two orders of magnitude per contig slower than anything else here, so the
 # background arms are its own >= 1,500 nt length regime rather than the whole arm. Its
