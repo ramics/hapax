@@ -846,6 +846,10 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | The structural profile placed **95 of 332** selected pile genes (28.6%) with **0 of 196** matched null ORFs, loudest null 64.96 against the imported 94.85 threshold — a 1.46x margin that **reproduces `results/structure_sort/`'s 1.47x on a different population of the same library** | `results/structure_unknown/` |
 | The recognisable structural content of the unnamed pile is **bacterial outer-membrane and transport machinery** — porins 20, periplasmic binding protein-like II 14, carbohydrate-binding domains 10 — and the pile's largest recurring group, 176 genes on 175 contigs, is an outer-membrane channel fold | `results/structure_unknown/` |
 | **Seven genes carry a DNA/RNA polymerase fold with no Pfam family and no named relative at any threshold**, on contigs of 848–5,337 nt at 3–11x coverage. A fold is not a taxon: this is the 'like X' half of §1's combined signal and says nothing about distance (§11.18) | `results/structure_unknown/` |
+| The false viral-call rate on real protein-coding background is **0.454%** at the shipped operating point — 110 calls to 32 on 7,046 contigs, **38.6x** below the 17.53% the protein tier shipped before `results/region_contest/` — reached by refusing a call whose *viral subject* has a better cellular explanation over the subject's own matched span, at **zero** measured cost: every ladder rung identical to the contest, all / RNA / DNA, in-index and held-out, withheld genome kept, shuffled null 0 | `results/false_call_cut/` |
+| All 110 of the contest's survivors carry **exactly one** viral region at a median 637 nt, and 24 of them are mobile-element proteins; the class the cut reaches is **host genes deposited in viral records** — ubiquitin, elongation factor 2, a ribosomal protein L19p in an *E. coli* phage | `results/false_call_cut/` |
+| What is left is **not all error**: 9 of the 32 survivors are at ≥97% identity to a named virus, and excluding that stratum the rate is **23/7,046 = 0.33%**, mostly transposases at 25–50% identity | `results/false_call_cut/` |
+| A **60x wider** cellular comparator (UniRef50, 41,045,899 entries, viral clusters removed by taxonomy lineage) reaches **0.596%** — still worse than the 0.454% above — and costs recognition at **every** rung, including 1 of 3 DNA genomes at zero divergence: roughly **10 points of in-index and 21 points of held-out r20 retention per point of false-call rate** (§11.25) | `results/false_call_cut/` |
 
 ---
 
@@ -968,6 +972,24 @@ section exists to prevent.
     that has already won. Its published settings move the window and nothing else, so
     Jaeger's RNA reading is a property of its training classes, not of how it was run
     (`results/dna_arm/`, `TOOLS.md`).
+25. **A wider cellular comparator for the region contest.** The obvious lever, measured:
+    UniRef50 with the viral clusters removed by taxonomy lineage is 60x Swiss-Prot's
+    non-viral half and reaches 0.596% on the Kraken2 arm against the shipped rule's 1.561%
+    — and it is **dominated** by the subject-witness rule, which reaches 0.454% while
+    changing no rung. It costs recognition at every rung, including **1 of the 3 DNA
+    genomes at r00**, because UniRef50 holds the cellular homologues of viral polymerases,
+    helicases, proteases and structural folds and a conserved fold is enough. The exchange
+    rate is ~10 points of in-index and ~21 points of held-out r20 retention per point of
+    false-call rate. Widening the comparator further buys the same trade harder
+    (`results/false_call_cut/`).
+26. **Requiring a second viral gene on the same contig** — corroboration, in any form
+    gated on contig length. It cuts the rate to 0.95–1.19% and deletes **99.8% matches to
+    named plant viruses**: 5 of the 9 Kraken2-confirmed viral contigs at a 900 nt floor,
+    and the `holdout_cascade/` leak contig at both floors. It also costs **30 to 56 points
+    of RNA ladder retention**, which the pre-declaration predicted it would not — the RNA
+    genomes in the panel are small, so "a genome carries many genes" is false of exactly
+    the arm the whole margin lives in. A length filter wearing a corroboration argument
+    (`results/false_call_cut/`).
 
 ---
 

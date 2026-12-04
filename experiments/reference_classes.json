@@ -63,6 +63,20 @@
       "what_it_is": "A 10% sample of UniRef50",
       "basis": "UniRef50 clusters all of UniProt, so it spans domains. Same reading as Swiss-Prot."
     },
+    "uniref50": {
+      "class": "cellular",
+      "what_it_is": "UniRef50 in full, the 2026-12-04 release",
+      "basis": "UniRef50 clusters all of UniProt at 50% identity, so it spans every domain of life and carries viral clusters among them. Same reading as Swiss-Prot: a hit is background removal and never a viral call.",
+      "why_it_is_declared_separately_from_its_filtered_form": "It is the arm that must be able to FAIL in results/false_call_cut/. Used as the cellular side of the region contest it is the wide equivalent of Swiss-Prot as shipped - a comparator that contains viral proteins and will therefore reject genuine viruses - so its sensitivity cost is the evidence that the filtered comparator's zero cost is a property of the filter and not of a rule that never fires."
+    },
+    "uniref50_nonviral": {
+      "class": "cellular",
+      "what_it_is": "UniRef50 with every cluster whose representative taxon lies under Viruses (10239) removed, by NCBI taxonomy lineage. Built by experiments/uniref_nonviral.py; the census it writes records what was kept and dropped.",
+      "basis": "What remains is clustered UniProt with the viral clusters taken out, so it is read exactly as sprot_nonviral is: the cellular side of the region contest, 60-fold wider.",
+      "why_it_exists": "results/region_contest/ removes a viral call where a cellular protein explains the same region better, and that is how 92.5% of the protein tier's false calls went. Its comparator was 557,962 reviewed Swiss-Prot entries, and 25.5% of the calls that survived had no significant cellular protein anywhere on the contig. Wastewater is not reviewed, model-organism-weighted sequence.",
+      "a_lineage_test_not_a_name_test": "sprot_nonviral drops entries whose DESCRIPTION names a virus, phage, viridae or viroid, and results/region_contest/ records the cost of that: a prophage protein annotated only as a bacterial gene stays in, so the rule refuses some genuine prophage-borne calls. Every UniRef50 header carries TaxID, so this filter walks the taxonomy instead of matching four words.",
+      "the_residual_bias_stated": "The header's taxon is the CLUSTER REPRESENTATIVE's, so a cluster with a cellular representative can hold viral members and the filter leaves viral content in. That makes the comparator more able to reject a genuine virus - the bias runs against sensitivity, which is the direction no background arm can see."
+    },
     "sprot_nonviral": {
       "class": "cellular",
       "what_it_is": "Swiss-Prot with every entry whose description names a virus, phage, viridae or viroid removed: 557,962 of 576,073 kept, 18,111 dropped",
