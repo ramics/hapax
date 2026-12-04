@@ -65,13 +65,21 @@ BINS = ((0.0, 20.0), (20.0, 25.0), (25.0, 35.0), (35.0, 47.8), (47.8, 70.0),
 NO_HIT = "no hit"
 
 
+def bin_label(lo: float, hi: float) -> str:
+    """`95.0-100.01%` is the half-open bound, not a label anyone should read. The top bin
+    is printed as its real range; the 100.01 exists only so that a pident of exactly 100
+    lands somewhere, and a reader seeing it in a table would reasonably think the code was
+    confused about what identity can be."""
+    return f"{lo:g}-100%" if hi > 100 else f"{lo:g}-{hi:g}%"
+
+
 def bin_of(pident: float | None) -> str:
     if pident is None:
         return NO_HIT
     for lo, hi in BINS:
         if lo <= pident < hi:
-            return f"{lo:g}-{hi:g}%"
-    return f"{BINS[-1][0]:g}-100%"
+            return bin_label(lo, hi)
+    return bin_label(*BINS[-1])
 
 
 def load_best_hits(d: Path, index: str, arm: str) -> dict:
@@ -156,7 +164,7 @@ def main() -> None:
 
     report: dict = {"seed": args.seed, "leak_free_index": args.leak_free_index,
                     "asymmetry": public_benchmarks.asymmetry(),
-                    "bins": [f"{lo:g}-{hi:g}%" for lo, hi in BINS] + [NO_HIT],
+                    "bins": [bin_label(lo, hi) for lo, hi in BINS] + [NO_HIT],
                     "indexes": prot["indexes"], "leak": {}, "tables": {}}
 
     # ---- 1. the leak census, per arm per index --------------------------------------
@@ -238,9 +246,18 @@ def main() -> None:
         return {fragment_owner(l.strip()) for l in p.open() if l.strip()}
 
     rows = []
-    for src, run in list(zip(args.protein, prot_runs)) + list(zip(args.tools, runs)):
+    # A published-tool run also re-runs the protein tier, because an arm handed to
+    # geNomad is handed to DIAMOND in the same invocation. Those rows are the same
+    # measurement at the same index over the same arm as the protein directories', so
+    # they are DROPPED here rather than merged: keeping both would double every
+    # protein-tier row in the table, and reconciling them would be reconciling a run
+    # with itself. The protein-tier column comes from --protein and nowhere else.
+    for src, run, protein_dir in ([(d, r, True) for d, r in zip(args.protein, prot_runs)]
+                                  + [(d, r, False) for d, r in zip(args.tools, runs)]):
         for key, res in sorted(run["results"].items()):
             arm, tool = res["arm"], res["tool"]
+            if tool == "protein_tier" and not protein_dir:
+                continue
             stem = (f"protein_tier_{res['index']}_{arm}" if tool == "protein_tier"
                     else f"{res.get('setting', tool)}_{arm}")
             rows.append({

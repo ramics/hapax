@@ -243,3 +243,49 @@ def test_virsorter_group_variable_is_not_named_GROUPS():
     runner = (ROOT / "experiments/public_bench_run.sh").read_text()
     assert "\nGROUPS=" not in runner
     assert "VSGROUPS=" in runner
+
+
+def test_genomad_provirus_table_is_not_mistaken_for_the_contig_census(tmp_path):
+    """On genome-length input geNomad writes a SECOND aggregated table, for the proviruses
+    it excised. The census here is per INPUT SEQUENCE, so the provirus table is the wrong
+    one, and taking either at random mixes a per-contig denominator with a per-excision
+    one. Before the fix the glob matched both and raised, which is why no run on whole
+    genomes had a geNomad column at all.
+    """
+    from opensource_bench_report import parse_genomad
+    agg = tmp_path / "x_aggregated_classification"
+    agg.mkdir()
+    (agg / "x_aggregated_classification.tsv").write_text(
+        "seq_name\tvirus_score\nNC_1\t0.95\nNC_2\t0.10\n")
+    (agg / "x_provirus_aggregated_classification.tsv").write_text(
+        "seq_name\tvirus_score\nNC_3|provirus_1_900\t0.99\n")
+    summ = tmp_path / "x_summary"
+    summ.mkdir()
+    (summ / "x_virus_summary.tsv").write_text("seq_name\tvirus_score\nNC_1\t0.95\n")
+    res = parse_genomad(tmp_path)
+    assert res["scored"] == {"NC_1", "NC_2"}, res["scored"]
+    assert res["calls"] == {"NC_1"}
+
+
+def test_the_top_bin_is_labelled_as_a_range_a_reader_can_believe():
+    """The bound is 100.01 so that a pident of exactly 100 lands somewhere. Printing that
+    as the bin's name puts `95-100.01%` in a table and makes the code look confused about
+    what sequence identity can be."""
+    assert report.bin_of(100.0) == "95-100%"
+    assert report.bin_of(96.5) == "95-100%"
+    assert "100.01" not in " ".join(report.bin_of(p) for p in (0, 50, 99, 100))
+
+
+def test_jaegers_whole_arm_refusal_is_matched_through_its_own_line_wrapping():
+    """Jaeger logs through a formatter that wraps its own error text, and the wrap point
+    moves with the length of the input path printed beside it. `are < 2000bp` arrives
+    split across two lines, so a plain substring match succeeds or fails depending on
+    where the FASTA lives - which is how a refusal that should have been recorded as
+    `answered: 0` stopped a stage instead.
+    """
+    import public_bench_tools as tools
+    wrapped = ("ERROR [jaeger] predict_legacy.py: 67| all records in\n"
+               "    /home/user/stage/sets/arms/timesplit_b1500.fna are\n"
+               "    < 2000bp\n")
+    assert tools.JAEGER_DECLINED_ALL not in wrapped
+    assert tools.JAEGER_DECLINED_ALL in tools._flat(wrapped)

@@ -84,6 +84,20 @@ def count_fasta(path: Path) -> tuple[int, int]:
 JAEGER_DECLINED_ALL = "are < 2000bp"
 
 
+def _flat(text: str) -> str:
+    """Collapse whitespace before matching a tool's message.
+
+    Jaeger logs through a rich-style formatter that WRAPS its own error text to the
+    terminal width, and the wrap point moves with the length of the input path printed
+    beside it. So `are < 2000bp` arrives as `are` at the end of one line and `< 2000bp` at
+    the start of the next, and a plain substring match on the sentence succeeds or fails
+    depending on where the FASTA happens to live. It failed here on a path two characters
+    longer than the one it was written against, and the refusal that should have been
+    recorded as `answered: 0` stopped the stage instead.
+    """
+    return " ".join(text.split())
+
+
 def run(cmd: list[str], log: Path, env: dict | None = None,
         tolerate: str | None = None) -> float:
     """Run a tool, or raise. `tolerate` is a known refusal message, never a blanket pass.
@@ -99,7 +113,7 @@ def run(cmd: list[str], log: Path, env: dict | None = None,
     with log.open("w") as fh:
         proc = subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, env=env)
     if proc.returncode != 0:
-        if tolerate and tolerate in log.read_text():
+        if tolerate and tolerate in _flat(log.read_text()):
             return round(time.time() - t0, 1)
         raise ToolOutputMissing(
             f"{cmd[0]} exited {proc.returncode}; see {log}. A failed run is recorded as a "
@@ -263,12 +277,21 @@ def main() -> None:
                     # `predict`, not `run`: the subcommand is what experiments/opensource_bench_jaeger.sh
                     # already uses, and `jaeger run` exits 2 with a usage message.
                     log = args.out / f"log_{name}_{arm}.txt"
-                    secs = run([str(args.jaeger), "predict", "-i", str(fa), "-o", str(od),
-                                *extra], log, tolerate=JAEGER_DECLINED_ALL)
-                    if JAEGER_DECLINED_ALL in log.read_text():
+                    # Cached on the tool's own output, like the DIAMOND hits: this run is
+                    # dozens of tool invocations in a container that can be interrupted,
+                    # and the alternative to reuse is a run that has to be babysat. A
+                    # cache hit is recorded in the row so a reader can tell.
+                    done = log.exists() and (
+                        JAEGER_DECLINED_ALL in _flat(log.read_text())
+                        or any(od.rglob("*_jaeger.tsv")))
+                    secs = 0.0 if done else run(
+                        [str(args.jaeger), "predict", "-i", str(fa), "-o", str(od),
+                         *extra], log, tolerate=JAEGER_DECLINED_ALL)
+                    if JAEGER_DECLINED_ALL in _flat(log.read_text()):
                         row = {"tool": "jaeger", "setting": name, "arm": arm,
                                "asked": manifest["arms"][arm]["asked"],
                                "answered": 0, "called": 0, "seconds": secs,
+                               "reused": done,
                                "answered_note": "Jaeger declined the entire arm: every "
                                                 "record is below its window. An explicit "
                                                 "refusal census, not a zero."}
@@ -277,7 +300,7 @@ def main() -> None:
                         row = {"tool": "jaeger", "setting": name, "arm": arm,
                                "asked": manifest["arms"][arm]["asked"],
                                "answered": len(p["scored"]), "called": len(p["calls"]),
-                               "seconds": secs}
+                               "seconds": secs, "reused": done}
                         (args.out / f"calls_{name}_{arm}.txt").write_text(
                             "".join(f"{c}\n" for c in sorted(p["calls"])))
                     manifest["results"][f"{name}/{arm}"] = row
@@ -285,14 +308,15 @@ def main() -> None:
             if args.genomad:
                 od = args.work / f"genomad_{arm}"
                 od.mkdir(parents=True, exist_ok=True)
-                secs = genomad_run(args, fa, od, arm)
+                summary = list(od.rglob("*_virus_summary.tsv"))
+                secs = 0.0 if summary else genomad_run(args, fa, od, arm)
                 p = PARSERS["genomad"](od)
                 manifest["results"][f"genomad/{arm}"] = {
                     "tool": "genomad", "arm": arm,
                     "marker_set": "reduced_42098" if args.genomad_minimal else "full",
                     "asked": manifest["arms"][arm]["asked"],
                     "answered": len(p["scored"]), "called": len(p["calls"]),
-                    "seconds": secs}
+                    "seconds": secs, "reused": bool(summary)}
                 (args.out / f"calls_genomad_{arm}.txt").write_text(
                     "".join(f"{c}\n" for c in sorted(p["calls"])))
                 print(json.dumps(manifest["results"][f"genomad/{arm}"]), flush=True)

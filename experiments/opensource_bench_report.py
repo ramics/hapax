@@ -70,7 +70,15 @@ def parse_jaeger(outdir: Path) -> dict:
 
 
 def parse_genomad(outdir: Path) -> dict:
-    agg = [p for p in outdir.rglob("*_aggregated_classification.tsv")]
+    # On genome-length input geNomad excises proviruses and writes a SECOND aggregated
+    # table for them, `*_provirus_aggregated_classification.tsv`. The census here is per
+    # INPUT SEQUENCE, so the provirus table is not the one to read - and taking either
+    # one at random would mix a per-contig denominator with a per-excision one. The old
+    # glob matched both and raised, which is why no run on whole genomes had a geNomad
+    # column until this was fixed. Nothing previously recorded changes: a directory
+    # carrying both tables could not be parsed at all before.
+    agg = [p for p in outdir.rglob("*_aggregated_classification.tsv")
+           if "_provirus_" not in p.name]
     summ = [p for p in outdir.rglob("*_virus_summary.tsv")]
     if len(agg) != 1:
         raise ToolOutputMissing(f"expected one aggregated table under {outdir}: {agg}")
