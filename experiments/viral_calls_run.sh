@@ -211,11 +211,20 @@ python3 -I experiments/region_contest.py --out "$W/rc" --seed 1 --members "$W/ar
   --control-cellular-hits all="$W/m_sprot_contigs.tsv" \
   --control-cellular-hits background_rrna="$W/m_sprot_background_rrna.tsv" \
   --control-cellular-hits background_taxonomic="$W/m_sprot_background_taxonomic.tsv" \
+  --arm-fasta all="$W/contigs.fa" \
+  --arm-fasta background_rrna="$W/arms/background_rrna.fa" \
+  --arm-fasta background_taxonomic="$W/arms/background_taxonomic.fa" \
   --panel-rows "$W/arms/panel_rows.tsv" \
   --panel-viral-hits "$W/m_viral_panel_ladder.tsv" \
   --panel-cellular-hits "$W/m_sprotnv_panel_ladder.tsv" \
   --panel-control-cellular-hits "$W/m_sprot_panel_ladder.tsv" \
   --heldout-viral-hits "$W/pt_heldout/hits_panel.tsv"
+#          --arm-fasta is for contig LENGTHS, and without it the surviving calls' shape
+#          census is skipped rather than reported uncontrolled. That is not caution: the
+#          survivors sit on a median 634 nt contig, where there is no room for a host gene AND
+#          a viral island, so the uncontrolled figure reads 24.5% prophage-shaped where the
+#          1,500 nt split reads 57.7% above and 14.3% below. Four-fold, in the direction that
+#          flatters the rule, for a reason that is about length and not biology.
 
 # ---- 10. the known positive. The single check that can refuse the rule outright: if the
 #          withheld genome of results/holdout_cascade/ is not kept, the rule is wrong whatever

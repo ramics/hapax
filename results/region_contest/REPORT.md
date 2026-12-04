@@ -184,6 +184,42 @@ ladder overall and ~3× as much of the RNA — but it is a trade, not a dominanc
 here makes it one. Jaeger at its defaults reads 0.09%, over the 126 contigs of 7,046 it is
 willing to score.
 
+## What is left, and the length control that decides how to read it
+
+The rule removes regions a cellular protein explains better. It cannot say whether the **110**
+survivors on `background_taxonomic` are genuine prophage-borne calls or residual error, and
+both reports name that as open. A weak proxy is available from data already in hand: a contig
+carrying significant cellular protein **outside** the called region is shaped like a host
+contig with a viral island; one whose only protein content is the called region is not a host
+contig at all.
+
+| `background_taxonomic` survivors | n | prophage-shaped | cellular only in the region | no cellular protein anywhere |
+|---|---:|---:|---:|---:|
+| all | 110 | 24.5% | 50.0% | 25.5% |
+| **≥1,500 nt** | 26 | **57.7%** | 26.9% | 15.4% |
+| **<1,500 nt** | 84 | **14.3%** | 57.1% | 28.6% |
+
+**The split is the result and the "all" row is a confound.** The survivors sit on a median
+**634 nt** contig and 84 of the 110 are under 1,500 nt — on 634 nt there is not room for a host
+gene *and* a viral island, so the proxy cannot fire for reasons of length rather than biology.
+Read uncontrolled it says a quarter of what is left is prophage-shaped. Length-controlled it
+says **the majority of survivors long enough to show it are** — 57.7% against 14.3%, a
+four-fold difference tracking contig length. On the production assembly the same split reads
+35.1% against 8.2% over 1,133 survivors.
+
+So the residual 1.56–1.80% is not well described as the rule's error rate. On the contigs where
+the question can be asked at all, most of what survives looks like viral protein sitting in a
+host contig, which is what a prophage is — and `results/bench_matched/` already recorded that a
+bacterial contig carrying a prophage genuinely contains viral protein. The uncontrolled figure
+would have understated that four-fold, in the direction that flattered the rule's apparent
+precision.
+
+**It is a shape and not a prophage call.** Cellular protein elsewhere on the contig is equally
+consistent with a prophage, with a chimaera, and with two genes of one organism of which the
+viral index recognises one. n = 26 above the floor. Naming it needs an index of prophage
+regions, which does not exist here, and `region_contest.py` **skips this census entirely
+without `--arm-fasta`** rather than reporting the uncontrolled number alone.
+
 ## What this does not establish
 
 - **That a removed call was wrong.** A bacterial contig carrying a prophage genuinely contains

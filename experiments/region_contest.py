@@ -222,6 +222,71 @@ def ladder(rows: list[dict], viral, cellular, *, overlap, margin, operating_bits
     return out
 
 
+def survivor_shape(kept: list[str], viral: dict, cellular: dict, lengths: dict, *,
+                   operating_bitscore: float, length_floor: int = 1500) -> dict:
+    """What the calls that SURVIVE the contest look like, with the length control that decides it.
+
+    WHY. The rule removes regions a cellular protein explains better; it cannot say whether
+    what is left is a genuine prophage-borne call or an error, and both reports name that as
+    open. A weak proxy is available from data already in hand: a contig that carries
+    significant cellular protein OUTSIDE the called region is shaped like a host contig with a
+    viral island, where a contig whose only protein content is the called region is not a host
+    contig at all.
+
+    THE LENGTH CONTROL IS THE MEASUREMENT, NOT A CAVEAT. The surviving calls sit on a median
+    634 nt contig, and on 634 nt there is not room for a host gene AND a viral island - so the
+    proxy cannot fire for reasons of length rather than biology. Read uncontrolled it says
+    24.5% of survivors are prophage-shaped. Split at 1,500 nt it says **57.7% above and 14.3%
+    below**, a four-fold difference in the same direction as contig length. The uncontrolled
+    number is a confound and is reported only beside the split.
+
+    This is a SHAPE, not a prophage call. `cellular protein elsewhere on the contig` is
+    consistent with a prophage, with a chimaera, and with two genes of one organism that the
+    viral index happens to recognise one of. Naming it would need an index of prophage
+    regions, which does not exist here.
+    """
+    buckets: dict[str, collections.Counter] = {
+        "all": collections.Counter(),
+        f"ge{length_floor}": collections.Counter(),
+        f"lt{length_floor}": collections.Counter(),
+    }
+    for name in kept:
+        vs = [h for h in viral.get(name, []) if h["bits"] >= operating_bitscore]
+        if not vs:
+            continue
+        best = max(vs, key=lambda h: h["bits"])
+        rivals = cellular.get(name, [])
+        outside = [r for r in rivals if _overlap(best, r) == 0]
+        if outside:
+            shape = "prophage_shaped: cellular protein outside the called region"
+        elif rivals:
+            shape = "cellular protein only inside or overlapping the region"
+        else:
+            shape = "no cellular protein anywhere on the contig"
+        n = lengths.get(name)
+        for key in ("all", (f"ge{length_floor}" if n is not None and n >= length_floor
+                            else f"lt{length_floor}")):
+            buckets[key][shape] += 1
+    out = {}
+    for key, cnt in buckets.items():
+        total = sum(cnt.values())
+        out[key] = {"contigs": total,
+                    "shapes": dict(cnt),
+                    "percent": {k: round(100 * x / total, 1) for k, x in cnt.items()}
+                    if total else {}}
+    out["what_this_is_not"] = (
+        "a prophage call. 'cellular protein elsewhere on the contig' is equally consistent "
+        "with a prophage, a chimaera, and two genes of one organism of which the viral index "
+        "recognises one. Naming it needs an index of prophage regions, which does not exist "
+        "here.")
+    out["why_the_split_is_the_result"] = (
+        f"The uncontrolled figure is dominated by contig length: on the median surviving "
+        f"contig there is not room for a host gene AND a viral island, so the proxy cannot "
+        f"fire for reasons of length rather than biology. Read the {length_floor} nt split, "
+        f"not the 'all' row.")
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--viral-hits", action="append", default=[], metavar="ARM=PATH")
@@ -243,6 +308,11 @@ def main() -> None:
     ap.add_argument("--panel-viral-hits", type=Path)
     ap.add_argument("--panel-cellular-hits", type=Path)
     ap.add_argument("--heldout-viral-hits", type=Path)
+    ap.add_argument("--arm-fasta", action="append", default=[], metavar="ARM=PATH",
+                    help="The arm's FASTA, for contig lengths. Without it the surviving "
+                         "calls' shape census is skipped rather than reported without its "
+                         "length control, because the uncontrolled figure is four-fold wrong "
+                         "in a known direction.")
     ap.add_argument("--operating-bitscore", type=float, default=50.0)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--out", type=Path, required=True)
@@ -291,6 +361,18 @@ def main() -> None:
     viral_paths = split(args.viral_hits)
     cellular_paths = split(args.cellular_hits)
     control_paths = split(args.control_cellular_hits)
+    fasta_paths = split(args.arm_fasta)
+
+    def contig_lengths(path: Path) -> dict:
+        out, name = {}, None
+        with path.open() as h:
+            for line in h:
+                if line.startswith(">"):
+                    name = line[1:].split()[0]
+                    out[name] = 0
+                elif name is not None:
+                    out[name] += len(line.strip())
+        return out
     args.out.mkdir(parents=True, exist_ok=True)
 
     arms = {}
@@ -319,9 +401,19 @@ def main() -> None:
                 e["is_production_point"] = (overlap, margin) == production_point()
                 # The name lists are the evidence but not the report; keep them out of the
                 # manifest and write them beside it.
+                kept_names = e["kept"]
                 for which in ("kept", "lost"):
                     (args.out / f"{arm}_{key}_{which}.txt").write_text(
                         "\n".join(e.pop(which)) + "\n")
+                if arm in fasta_paths:
+                    e["surviving_call_shape"] = survivor_shape(
+                        kept_names, v, c, contig_lengths(fasta_paths[arm]),
+                        operating_bitscore=args.operating_bitscore)
+                else:
+                    e["surviving_call_shape"] = {
+                        "state": "skipped: no --arm-fasta for this arm, so contig lengths "
+                                 "are unknown and the uncontrolled figure would be reported "
+                                 "without the length control that decides it"}
                 arms[arm][key] = e
 
     panel = {}

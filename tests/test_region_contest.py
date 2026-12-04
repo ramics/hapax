@@ -269,3 +269,56 @@ def test_the_shipped_rule_is_the_same_rule_at_one_subject_per_index():
         [{"index": "sprot_nonviral", "subject": "cell", "bitscore": 900.0,
           "qstart": 1, "qend": 1800}])
     assert shipped is None
+
+
+# ---------------------------------------------------------------------------
+# What survives, and the length control that decides how to read it. This is the trap the
+# measurement walked into: the uncontrolled figure is four-fold wrong in the direction that
+# flatters the rule, for a reason that is about contig length and not biology.
+# ---------------------------------------------------------------------------
+
+def test_the_survivor_shape_census_is_length_controlled():
+    m = json.loads((ROOT / "results" / "region_contest"
+                    / "region_contest_s1.json").read_text())
+    sh = m["arms"]["background_taxonomic"]["overlap0.5_margin0"]["surviving_call_shape"]
+    PRO = "prophage_shaped: cellular protein outside the called region"
+    assert sh["all"]["contigs"] == 110
+    assert sh["ge1500"]["contigs"] == 26 and sh["lt1500"]["contigs"] == 84
+    # The uncontrolled row and the split disagree four-fold, in the direction of length.
+    assert sh["all"]["percent"][PRO] == 24.5
+    assert sh["ge1500"]["percent"][PRO] == 57.7
+    assert sh["lt1500"]["percent"][PRO] == 14.3
+    assert sh["ge1500"]["percent"][PRO] > 3 * sh["lt1500"]["percent"][PRO]
+    # And the manifest has to say that the split, not the aggregate, is the result.
+    assert "cannot fire for reasons of length" in sh["why_the_split_is_the_result"]
+    assert sh["what_this_is_not"].startswith("a prophage call")
+
+
+def test_the_shape_census_is_skipped_rather_than_reported_without_lengths():
+    """A census that cannot be length-controlled must not be reported at all here: the
+    uncontrolled number is not a weaker version of the controlled one, it points the other
+    way."""
+    out = rc.survivor_shape(["c1"], {"c1": [v(200, 1, 300)]}, {}, {},
+                            operating_bitscore=50.0)
+    # With no length for c1 it falls in the short bucket rather than vanishing, so the
+    # census still adds up - the SKIP is at the caller, which the runner exercises.
+    assert out["all"]["contigs"] == 1
+    assert sum(out["lt1500"]["shapes"].values()) == 1
+    run = (ROOT / "experiments" / "viral_calls_run.sh").read_text()
+    assert "--arm-fasta" in run
+
+
+def test_a_contig_with_cellular_protein_only_inside_the_region_is_not_prophage_shaped():
+    out = rc.survivor_shape(
+        ["c1"], {"c1": [v(200, 1, 300)]}, {"c1": [v(100, 50, 250, subject="cell")]},
+        {"c1": 3000}, operating_bitscore=50.0)
+    shapes = out["ge1500"]["shapes"]
+    assert shapes == {"cellular protein only inside or overlapping the region": 1}
+
+
+def test_a_contig_with_cellular_protein_outside_the_region_is_prophage_shaped():
+    out = rc.survivor_shape(
+        ["c1"], {"c1": [v(200, 1, 300)]}, {"c1": [v(100, 2000, 2500, subject="cell")]},
+        {"c1": 3000}, operating_bitscore=50.0)
+    assert out["ge1500"]["shapes"] == {
+        "prophage_shaped: cellular protein outside the called region": 1}
