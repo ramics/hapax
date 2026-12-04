@@ -265,3 +265,63 @@ def test_an_evidence_table_with_an_undeclared_index_refuses_at_preflight(tmp_pat
     assert res.returncode != 0, res.stdout
     assert "mystery_index" in (res.stdout + res.stderr)
     assert cols  # the column list is a real list, not an accidentally empty one
+
+
+# ---------------------------------------------------------------------------
+# The tripwire this failure earned. classify_contigs.py now refuses an undeclared index, and
+# the end-to-end fixture runs the real cascade over three toy indexes - so a new fixture index
+# stops that run. It did, on CI, where kraken2 and minimap2 exist and here they do not, which
+# is exactly the kind of failure that must not need the heavy environment to catch. These
+# tests read the index names out of the fixture's own build script and assert each one
+# resolves, so the fast suite fails instead of the fixture job.
+# ---------------------------------------------------------------------------
+
+def test_every_fixture_index_is_declared():
+    import re
+    import reference_classes
+    build = (ROOT / "tests" / "fixtures" / "build_dbs.sh").read_text()
+    # `diamond makedb ... --db "$out/<stem>"` and `minimap2 -d "$out/<stem>.mmi"`.
+    stems = set(re.findall(r'--db "\$out/([A-Za-z0-9_]+)"', build))
+    stems |= set(re.findall(r'-d "\$out/([A-Za-z0-9_]+)\.mmi"', build))
+    stems |= set(re.findall(r'--db[= ]"?\$out/([A-Za-z0-9_]+)\.d"?', build))
+    assert "prot_known" in stems and "prot_broad" in stems, stems
+    for stem in sorted(stems):
+        # Raises UnknownReference if a new fixture index was added without declaring it.
+        assert reference_classes.reference_class(stem) in reference_classes._doc()["classes"], stem
+
+
+def test_the_fixture_indexes_carry_the_classes_their_contents_require():
+    """Not just declared - declared correctly. `prot_known` holds only viral CDS, so it must
+    be the one that can produce a call; `prot_broad` is bacterial ORFs and must not."""
+    import reference_classes
+    assert reference_classes.is_viral_reference("prot_known")
+    assert not reference_classes.is_viral_reference("prot_broad")
+    assert not reference_classes.is_viral_reference("k2_toy")
+    assert reference_classes.reference_class("k2_toy") == "taxonomic_mixed"
+
+
+def test_the_kraken_fixture_index_name_is_declared_too():
+    """The Kraken2 index is named in the end-to-end config rather than in build_dbs.sh's
+    makedb lines, so the regex above cannot see it and it needs its own assertion. It is the
+    third name CI refused."""
+    import reference_classes
+    cfg = (ROOT / "tests" / "test_end_to_end.py").read_text()
+    assert "k2_toy" in cfg
+    assert reference_classes.reference_class("k2_toy")
+
+
+def test_the_new_class_does_not_make_anything_callable():
+    """`mixed_no_taxonomy` exists so an index whose kind depends on the subject record can be
+    declared without being approximated as `cellular` or `taxonomic_mixed`. Adding a class
+    must not add a route to a call: only `viral` does that, and widening VIRAL_CLASSES is the
+    thing this whole file exists to prevent."""
+    import reference_classes
+    assert reference_classes.VIRAL_CLASSES == frozenset({"viral"})
+    assert not reference_classes.is_viral_reference("nt_known")
+    assert reference_classes.reference_class("nt_known") == "mixed_no_taxonomy"
+    # Every declared class is either viral or not, and exactly one is viral.
+    classes = reference_classes._doc()["classes"]
+    assert sum(1 for c in classes if c in reference_classes.VIRAL_CLASSES) == 1
+    # And every declared index names a class that exists.
+    for name in reference_classes.known():
+        assert reference_classes.reference_class(name) in classes, name
