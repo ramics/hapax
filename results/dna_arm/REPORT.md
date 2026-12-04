@@ -35,6 +35,12 @@ hapax's DNA lead over the best published DNA tool is **about 11 points**, not 26
 length-matched control, which §4 explains why this panel needs, the same comparison is 100%
 against 77.1% and 40.0%.
 
+**And one place hapax loses, which belongs up here.** At the `id30` tier — every index
+protein above 30% identity to the panel removed — **VirSorter2 beats hapax on DNA**, 89%
+against 81%, and 77.1% against 45.7% on the genomes under 10 kb, with its null still at
+zero. hapax's aggregate at that tier is still higher because VirSorter2 gives up the RNA
+panel, so the aggregate hides it. §4b.
+
 **On RNA, Imo was right that settings were doing work, and the headline is withdrawn.**
 geNomad's published RNA number came from its *reduced* 42,098-profile marker set. On its
 full 227,897-profile set the same search, same database build and same filters read **84%**
@@ -144,6 +150,32 @@ tier is genome length, and **only the length-matched column is quotable about ty
 there**. geNomad's full-marker row shows the same shape from the other side: its DNA
 retention falls from 74% to 40% under length matching, so its DNA strength is substantially
 a length effect too.
+
+### 4b. Where hapax loses: DNA, at the deepest removal tier
+
+Stated on its own because it is the one cell in this arm where a published tool beats
+hapax, and an arm that only reported its wins would not be worth running.
+
+| at r20, DNA | raw | ≤10 kb |
+|---|---:|---:|
+| hapax, `id30` (every relative at ≥30% removed) | 81% | **45.7%** |
+| VirSorter2, default | 89% | **77.1%** |
+
+At the `id30` tier — 98,396 index proteins gone, the whole recognisable neighbourhood —
+**VirSorter2 is ahead of hapax on DNA**, by 8 points raw and by 31 points on the genomes
+under 10 kb. Its null stays at 0.0% there, so this is not a setting artefact; it is what a
+tool that does not consult a sequence database for its decision looks like when the database
+is taken away. hapax's aggregate still reads higher at id30 (72.5% against 63.5%) because
+VirSorter2 gives up most of the RNA panel, so **the aggregate hides the loss and the split
+is where it shows** — which is the same lesson `results/bench_matched/` recorded about its
+own aggregate, arriving this time against us.
+
+Two things it does not mean. It is not a statement about hapax at its operating point: at
+`self` and `id50`, the tiers that correspond to "this genome is not published" and "nothing
+above 50% identity to it is", hapax reads 100% DNA. And `id30` is an upper bound on the
+removal, because DIAMOND cannot find every relative to remove, so the real `id30` is
+somewhere above this row. But the direction is not in doubt, and it is the honest answer to
+"what would hapax do on a DNA virus with no measurable relative": less well than VirSorter2.
 
 ## 5. What limits each tool, from its own gene table
 
@@ -295,10 +327,10 @@ than it does.**
 
 | | prediction | outcome |
 |---|---|---|
-| **P1** | On 20 DNA genomes at r20, hapax and geNomad land within 10 points and hapax is not ahead by more than that. | **REFUTED.** 100% against 74%. The three-genome arm was the whole basis of "not ahead on DNA". |
+| **P1** | On 20 DNA genomes at r20, hapax and geNomad land within 10 points and hapax is not ahead by more than that. | **REFUTED, but by a margin the prediction nearly caught.** As written, about geNomad: 100% against 74%. Against the best published DNA tool, which is VirSorter2 at 89% and not geNomad, it is **11 points** — one point outside the band the prediction named. The three-genome arm was the whole basis of "not ahead on DNA", so the refutation stands, and quoting 26 points rather than 11 would be picking the weaker competitor. |
 | **P2** | geNomad at full markers and `--relaxed` rises above 35.6% RNA and stays below hapax's self-removed figure. | **Confirmed**, both halves: 84% at full markers with filters on, against hapax's 96%. |
 | **P3** | Jaeger stays at or near 0% on RNA with `--rc 0 --pc 0.01`; its zero is scope. | **Confirmed**, and the mechanism found: `--pc` gates a call that has already won an argmax. |
-| **P4** | hapax falls below geNomad's best setting between the id70 and id50 tiers. | **REFUTED.** It does not cross even at id30, where 98,396 proteins are gone. |
+| **P4** | hapax falls below geNomad's best setting between the id70 and id50 tiers. | **REFUTED as written and CONFIRMED against the right competitor.** Against geNomad it does not cross even at id30, where 98,396 proteins are gone. Against VirSorter2 **it does cross, on DNA, at id30**: 81% against 89%, and 45.7% against 77.1% length-matched. See §4b. The prediction named the wrong tool, not the wrong effect. |
 | **P5** | The DNA genomes hapax loses first have the fewest proteins in the index and the shortest genomes — index coverage, not thresholds. | **Confirmed.** At r40 on the full index the only DNA genomes below 100% are porcine circovirus 2 (1,768 nt, 2 genes) and torque teno virus 1 (3,852 nt, 4 genes), both at 80%. |
 
 ## 9. A genome-level cue, asked and closed
