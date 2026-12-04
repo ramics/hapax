@@ -432,3 +432,84 @@ def test_a_reversed_span_is_refused_not_answered():
         viral_calls.calls_from_rows([_row(qstart="1800", qend="1")],
                                     operating_bitscore=50.0)
     assert "qstart=1800" in str(e.value)
+
+
+# ----------------------------------------------- 8. arm B, the subject witness (production)
+# results/false_call_cut/ measured this rule at 1.56% -> 0.45% on real Kraken2-named
+# background. These are the production wiring's own cases, each one a defect the first cut
+# of the change had or could have had.
+def test_the_witness_removes_a_call_whose_subject_is_a_cellular_protein():
+    """The class the census found: a host gene deposited in a viral record. The contig's
+    viral hit wins its region - so the contest keeps it - and the subject itself has a
+    better cellular explanation than the contig ever found for it."""
+    rows = [row("c1", "viral", 100, 90.0, qstart="1", qend="300", sstart="1", send="100")]
+    subject_cellular = {"SUBJ": [{"subject": "UBIQUITIN", "bits": 400.0,
+                                  "qs": 1, "qe": 100}]}
+    calls, census = viral_calls.calls_from_rows(
+        rows, operating_bitscore=50.0, subject_cellular=subject_cellular)
+    assert calls == []
+    assert census["subject_witness"]["applied"] is True
+    assert census["subject_witness"]["rows"][
+        "removed: the subject has a better cellular explanation"] == 1
+
+
+def test_the_witness_keeps_a_call_whose_subject_has_no_better_explanation():
+    rows = [row("c1", "viral", 400, 90.0, qstart="1", qend="300", sstart="1", send="100")]
+    subject_cellular = {"SUBJ": [{"subject": "SOMETHING", "bits": 100.0,
+                                  "qs": 1, "qe": 100}]}
+    calls, _ = viral_calls.calls_from_rows(
+        rows, operating_bitscore=50.0, subject_cellular=subject_cellular)
+    assert [c["contig"] for c in calls] == ["c1"]
+
+
+def test_a_row_with_no_subject_span_stands_and_says_so():
+    """The same reasoning as the contest's. An evidence table written before sstart/send
+    existed - which is every committed production run - must not silently become a table
+    where nothing is ever removed, nor one where everything is."""
+    rows = [row("c1", "viral", 100, 90.0, qstart="1", qend="300")]
+    subject_cellular = {"SUBJ": [{"subject": "UBIQUITIN", "bits": 400.0,
+                                  "qs": 1, "qe": 100}]}
+    calls, census = viral_calls.calls_from_rows(
+        rows, operating_bitscore=50.0, subject_cellular=subject_cellular)
+    assert [c["contig"] for c in calls] == ["c1"]
+    assert any("no subject span recorded" in k
+               for k in census["subject_witness"]["rows"])
+
+
+def test_not_supplying_a_subject_search_is_recorded_as_not_applied():
+    """A search that never ran and a search that found nothing look identical, so the
+    census says which. Without it a run with no witness stage would read as a run where
+    the witness removed nothing."""
+    rows = [row("c1", "viral", 100, 90.0, qstart="1", qend="300", sstart="1", send="100")]
+    calls, census = viral_calls.calls_from_rows(rows, operating_bitscore=50.0)
+    assert [c["contig"] for c in calls] == ["c1"]
+    w = census["subject_witness"]
+    assert w["applied"] is False
+    assert w["overlap_and_margin"] is None
+    assert w["subjects_with_a_cellular_search"] == 0
+    assert list(w["rows"]) == [
+        "not applied on this run: no subject-side search was supplied"]
+
+
+def test_the_witness_point_is_imported_not_retyped():
+    """Two copies of a production point drift, and only one of them has a report."""
+    import false_call_cut
+    declared = false_call_cut.arm_grid("B_subject_witness")["production_point"]
+    assert viral_calls._witness_params() == (float(declared["overlap"]),
+                                             float(declared["margin_bits"]))
+    src = (ROOT / "experiments/viral_calls.py").read_text()
+    assert "margin_bits\": 0" not in src and "overlap=0.5" not in src
+
+
+def test_the_witness_cannot_resurrect_a_call_the_contest_removed():
+    """Order matters: the witness runs on what survives, so no arm can keep what another
+    already dropped. The contig's cellular rival beats it over the same region."""
+    rows = [row("c1", "viral", 100, 90.0, qstart="1", qend="300", sstart="1", send="100"),
+            row("c1", "sprot_nonviral", 400, 90.0, qstart="1", qend="300")]
+    subject_cellular = {"SUBJ": [{"subject": "SOMETHING", "bits": 10.0,
+                                  "qs": 1, "qe": 100}]}
+    calls, census = viral_calls.calls_from_rows(
+        rows, operating_bitscore=50.0, subject_cellular=subject_cellular)
+    assert calls == []
+    assert census["region_contest"]["rows"][
+        "removed: a cellular hit explains the region better"] == 1

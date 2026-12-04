@@ -322,3 +322,31 @@ def test_a_contig_with_cellular_protein_outside_the_region_is_prophage_shaped():
         {"c1": 3000}, operating_bitscore=50.0)
     assert out["ge1500"]["shapes"] == {
         "prophage_shaped: cellular protein outside the called region": 1}
+
+
+# -------------------------------------- 9. the manifest's prose names the run it describes
+def test_the_control_arm_sentence_names_the_comparator_the_run_actually_used():
+    """A manifest sentence that names Swiss-Prot while the run controlled UniRef50 is a
+    false claim beside a true number, which is the drift this repo generates figures to
+    avoid. The claims are larger than the figures, so this one is assembled too."""
+    assert "3.14%" in rc._control_arm_sentence("sprot")
+    wide = rc._control_arm_sentence("uniref50")
+    assert "`uniref50`" in wide
+    assert "Swiss-Prot" not in wide and "3.14%" not in wide
+
+
+def test_no_control_arm_is_recorded_as_no_control_arm():
+    """An empty control and a control that found nothing look identical otherwise, which is
+    the census rule CLAUDE.md states for 'no significant hits'."""
+    none = rc._control_arm_sentence(None)
+    assert "No control arm was run" in none
+
+
+def test_the_sentence_does_not_state_the_outcome_it_is_reporting():
+    """It used to say the control 'does' cost sensitivity. That is a result, and a manifest
+    asserting the result of the measurement it introduces is a bias statement dressed as
+    provenance - whether it cost anything is in `uncontrolled_comparator` per rung."""
+    for index in ("sprot", "uniref50"):
+        s = rc._control_arm_sentence(index)
+        assert "must be" in s and "ABLE to cost" in s
+        assert "and it does" not in s

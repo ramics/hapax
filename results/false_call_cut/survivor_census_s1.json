@@ -1,0 +1,444 @@
+{
+  "arm_members": 7046,
+  "code_sha256": "0408c8f63c698d05",
+  "comparators": {
+    "sprot_nonviral": {
+      "after_the_contest": {
+        "all": {
+          "distinct_surviving_viral_regions": {
+            "1": 110
+          },
+          "identity_bands": {
+            "below any band a name survives": 52,
+            "divergent strain of the named taxon": 1,
+            "family-level or looser - the subject is a nearest neighbour, not an identification": 43,
+            "reference or near-reference": 10,
+            "same genus or thereabouts": 4
+          },
+          "median_contig_nt": 637,
+          "rate_of_the_whole_arm": 0.015612,
+          "subject_description_groups": {
+            "hypothetical_unnamed": 6,
+            "integrase_recombinase": 2,
+            "lysis_holin": 2,
+            "nucleotide_metabolism": 10,
+            "other": 50,
+            "regulatory": 4,
+            "replication_polymerase": 8,
+            "structural_capsid_tail": 4,
+            "transposase_mobile": 24
+          },
+          "subjects": "too many to list",
+          "survivors": 110
+        },
+        "ge1500": {
+          "distinct_surviving_viral_regions": {
+            "1": 26
+          },
+          "identity_bands": {
+            "below any band a name survives": 19,
+            "family-level or looser - the subject is a nearest neighbour, not an identification": 4,
+            "reference or near-reference": 3
+          },
+          "median_contig_nt": 2308,
+          "rate_of_the_whole_arm": 0.00369,
+          "subject_description_groups": {
+            "hypothetical_unnamed": 1,
+            "other": 16,
+            "regulatory": 3,
+            "replication_polymerase": 2,
+            "structural_capsid_tail": 1,
+            "transposase_mobile": 3
+          },
+          "subjects": [
+            "22.5% ATPase V1 complex subunit D [Fadolivirus algeromassiliense]",
+            "23.8% IS1182-like element ISSau3 family transposase [Staphylococcus phage phiPVL108]",
+            "24.8% ATP/GTP-binding protein [Fusobacterium phage Fnu1]",
+            "26.7% mimivirus elongation factor aef-2 [Tupanvirus deep ocean]",
+            "27.4% transposase [Burkholderia phage KS5]",
+            "27.9% phosphatase [Synechococcus phage Bellamy]",
+            "28.4% gp564 [Bacillus phage G]",
+            "28.7% phosphatase [Synechococcus phage Bellamy]",
+            "30.8% aquaglyceroporin [Only Syngen Nebraska virus 5]",
+            "31.9% transcription antiterminator [Bacillus phage G]",
+            "32.3% transcription antiterminator [Rhizobium phage vB_RleM_PPF1]",
+            "33.3% Elongation factor 2, partial [Yasminevirus sp. GU-2018]",
+            "34.2% thioredoxin domain [Staphylococcus phage vB_SscM-1]",
+            "34.6% PnuC-like nicotinamide mononucleotide transport [Bacillus phage PBC2]",
+            "34.7% glycerol uptake facilitator protein [Paramecium bursaria Chlorella virus CVA-1]",
+            "35.4% peptide deformylase [Caulobacter phage CcrPW]",
+            "36.4% hypothetical protein FK873_gp225 [Micromonas pusilla virus SP1]",
+            "36.7% translation initiation factor [Cronobacter phage vB_CsaM_GAP32]",
+            "41.4% 5-(carboxyamino)imidazole ribonucleotide mutase [Tetraselmis virus 1]",
+            "47.9% transposase [Streptococcus phage P0093]",
+            "53.8% DNA-directed RNA polymerase beta' subunit protein [Rhizobium phage RHph_TM30]",
+            "55.2% head maturation protease [Agrobacterium phage Atu_ph07]",
+            "99.6% replication-associated protein [Pepper mild mottle virus]",
+            "99.8% 183 kDa replicase [Tomato brown rugose fruit virus]"
+          ],
+          "survivors": 26
+        },
+        "lt1500": {
+          "distinct_surviving_viral_regions": {
+            "1": 84
+          },
+          "identity_bands": {
+            "below any band a name survives": 33,
+            "divergent strain of the named taxon": 1,
+            "family-level or looser - the subject is a nearest neighbour, not an identification": 39,
+            "reference or near-reference": 7,
+            "same genus or thereabouts": 4
+          },
+          "median_contig_nt": 551,
+          "rate_of_the_whole_arm": 0.011922,
+          "subject_description_groups": {
+            "hypothetical_unnamed": 5,
+            "integrase_recombinase": 2,
+            "lysis_holin": 2,
+            "nucleotide_metabolism": 10,
+            "other": 34,
+            "regulatory": 1,
+            "replication_polymerase": 6,
+            "structural_capsid_tail": 3,
+            "transposase_mobile": 21
+          },
+          "subjects": "too many to list",
+          "survivors": 84
+        }
+      },
+      "after_the_contest_and_the_witness_arm": {
+        "all": {
+          "distinct_surviving_viral_regions": {
+            "1": 11
+          },
+          "identity_bands": {
+            "below any band a name survives": 3,
+            "divergent strain of the named taxon": 1,
+            "reference or near-reference": 7
+          },
+          "median_contig_nt": 1497,
+          "rate_of_the_whole_arm": 0.001561,
+          "subject_description_groups": {
+            "hypothetical_unnamed": 1,
+            "other": 8,
+            "replication_polymerase": 2
+          },
+          "subjects": [
+            "27.9% phosphatase [Synechococcus phage Bellamy]",
+            "28.7% phosphatase [Synechococcus phage Bellamy]",
+            "35.1% pyrophosphatase [Colwellia phage 9A]",
+            "95.2% 183 kDa protein [Tobacco mild green mosaic virus]",
+            "98.8% maturation protein, partial [ssRNA phage SRR5466337_1]",
+            "99.1% hypothetical protein [Hubei picorna-like virus 36]",
+            "99.3% Replicase [Tobacco mosaic virus]",
+            "99.6% replication-associated protein [Pepper mild mottle virus]",
+            "99.8% 183 kDa replicase [Tomato brown rugose fruit virus]",
+            "99.8% replication-associated protein [Pepper mild mottle virus]"
+          ],
+          "survivors": 11
+        },
+        "ge1500": {
+          "distinct_surviving_viral_regions": {
+            "1": 5
+          },
+          "identity_bands": {
+            "below any band a name survives": 2,
+            "reference or near-reference": 3
+          },
+          "median_contig_nt": 2696,
+          "rate_of_the_whole_arm": 0.00071,
+          "subject_description_groups": {
+            "other": 4,
+            "replication_polymerase": 1
+          },
+          "subjects": [
+            "27.9% phosphatase [Synechococcus phage Bellamy]",
+            "28.7% phosphatase [Synechococcus phage Bellamy]",
+            "99.6% replication-associated protein [Pepper mild mottle virus]",
+            "99.8% 183 kDa replicase [Tomato brown rugose fruit virus]"
+          ],
+          "survivors": 5
+        },
+        "lt1500": {
+          "distinct_surviving_viral_regions": {
+            "1": 6
+          },
+          "identity_bands": {
+            "below any band a name survives": 1,
+            "divergent strain of the named taxon": 1,
+            "reference or near-reference": 4
+          },
+          "median_contig_nt": 1063,
+          "rate_of_the_whole_arm": 0.000852,
+          "subject_description_groups": {
+            "hypothetical_unnamed": 1,
+            "other": 4,
+            "replication_polymerase": 1
+          },
+          "subjects": [
+            "35.1% pyrophosphatase [Colwellia phage 9A]",
+            "95.2% 183 kDa protein [Tobacco mild green mosaic virus]",
+            "98.8% maturation protein, partial [ssRNA phage SRR5466337_1]",
+            "99.1% hypothetical protein [Hubei picorna-like virus 36]",
+            "99.3% Replicase [Tobacco mosaic virus]",
+            "99.8% replication-associated protein [Pepper mild mottle virus]"
+          ],
+          "survivors": 6
+        }
+      }
+    },
+    "uniref50_nonviral": {
+      "after_the_contest": {
+        "all": {
+          "distinct_surviving_viral_regions": {
+            "1": 42
+          },
+          "identity_bands": {
+            "below any band a name survives": 16,
+            "divergent strain of the named taxon": 1,
+            "family-level or looser - the subject is a nearest neighbour, not an identification": 15,
+            "reference or near-reference": 9,
+            "same genus or thereabouts": 1
+          },
+          "median_contig_nt": 1281,
+          "rate_of_the_whole_arm": 0.005961,
+          "subject_description_groups": {
+            "hypothetical_unnamed": 1,
+            "nucleotide_metabolism": 6,
+            "other": 29,
+            "replication_polymerase": 4,
+            "structural_capsid_tail": 1,
+            "transposase_mobile": 1
+          },
+          "subjects": [
+            "100.0% major head protein [Escherichia phage K1F]",
+            "26.7% mimivirus elongation factor aef-2 [Tupanvirus deep ocean]",
+            "27.9% phosphatase [Synechococcus phage Bellamy]",
+            "28.5% FirrV-1-B9 [Feldmannia irregularis virus a]",
+            "29.2% elongation factor 2 [Tupanvirus soda lake]",
+            "29.6% bifunctional glutamate/proline tRNA-synthetase [Tupanvirus deep ocean]",
+            "29.7% thioredoxin domain [Staphylococcus phage vB_SscM-1]",
+            "30.8% aquaglyceroporin [Only Syngen Nebraska virus 5]",
+            "31.8% ferredoxin [Escherichia phage RCS47]",
+            "33.3% Elongation factor 2, partial [Yasminevirus sp. GU-2018]",
+            "34.2% thioredoxin domain [Staphylococcus phage vB_SscM-1]",
+            "34.7% glycerol uptake facilitator protein [Paramecium bursaria Chlorella virus CVA-1]",
+            "35.1% pyrophosphatase [Colwellia phage 9A]",
+            "35.4% peptide deformylase [Caulobacter phage CcrPW]",
+            "35.5% FabG-like 3-oxoacyl-(acyl-carrier-protein) reductase [Trichoplusia ni ascovirus 2c]",
+            "36.5% aminotransferase [Tupanvirus soda lake]",
+            "36.7% translation initiation factor [Cronobacter phage vB_CsaM_GAP32]",
+            "40.4% co-chaperonin GroES [Bacillus phage 0305phi8-36]",
+            "41.4% 5-(carboxyamino)imidazole ribonucleotide mutase [Tetraselmis virus 1]",
+            "42.0% co-chaperonin GroES [Flavobacterium phage vB_FspM_immuto_2-6A]",
+            "42.9% acyl carrier protein [Ralstonia phage phiRSL1]",
+            "44.2% thioredoxin domain [Burkholderia phage BcepSaruman]",
+            "44.7% GroES-like protein [Burkholderia phage BcepSaruman]",
+            "48.1% RNA polymerase subunit alpha [Bacillus phage vB_BmeM-Goe8]",
+            "50.8% glycine dehydrogenase [Prochlorococcus phage P-HM1]",
+            "53.8% DNA-directed RNA polymerase beta' subunit protein [Rhizobium phage RHph_TM30]",
+            "60.5% DNA binding protein [Bacillus phage 0305phi8-36]",
+            "60.9% LSU ribosomal protein L19p [Escherichia phage vB_EcoM-613R3]",
+            "61.1% heat shock protein 70 [Micromonas pusilla virus 12T]",
+            "61.8% methyltransferase [Aeromonas phage 31]",
+            "65.2% nucleotide-sugar epimerase [Synechococcus phage S-CAM7]",
+            "66.0% transposase [Burkholderia phage KS5]",
+            "70.3% chaperonin groEL [Vibrio phage VAP7]",
+            "95.2% 183 kDa protein [Tobacco mild green mosaic virus]",
+            "97.6% tRNA (guanine(37)-N(1))-methyltransferase [Escherichia phage vB_EcoM-613R3]",
+            "98.8% maturation protein, partial [ssRNA phage SRR5466337_1]",
+            "99.1% hypothetical protein [Hubei picorna-like virus 36]",
+            "99.3% Replicase [Tobacco mosaic virus]",
+            "99.6% replication-associated protein [Pepper mild mottle virus]",
+            "99.8% 183 kDa replicase [Tomato brown rugose fruit virus]",
+            "99.8% replication-associated protein [Pepper mild mottle virus]"
+          ],
+          "survivors": 42
+        },
+        "ge1500": {
+          "distinct_surviving_viral_regions": {
+            "1": 17
+          },
+          "identity_bands": {
+            "below any band a name survives": 11,
+            "family-level or looser - the subject is a nearest neighbour, not an identification": 3,
+            "reference or near-reference": 3
+          },
+          "median_contig_nt": 2696,
+          "rate_of_the_whole_arm": 0.002413,
+          "subject_description_groups": {
+            "other": 15,
+            "replication_polymerase": 2
+          },
+          "subjects": [
+            "26.7% mimivirus elongation factor aef-2 [Tupanvirus deep ocean]",
+            "27.9% phosphatase [Synechococcus phage Bellamy]",
+            "28.5% FirrV-1-B9 [Feldmannia irregularis virus a]",
+            "29.7% thioredoxin domain [Staphylococcus phage vB_SscM-1]",
+            "30.8% aquaglyceroporin [Only Syngen Nebraska virus 5]",
+            "31.8% ferredoxin [Escherichia phage RCS47]",
+            "33.3% Elongation factor 2, partial [Yasminevirus sp. GU-2018]",
+            "34.2% thioredoxin domain [Staphylococcus phage vB_SscM-1]",
+            "34.7% glycerol uptake facilitator protein [Paramecium bursaria Chlorella virus CVA-1]",
+            "35.4% peptide deformylase [Caulobacter phage CcrPW]",
+            "36.7% translation initiation factor [Cronobacter phage vB_CsaM_GAP32]",
+            "41.4% 5-(carboxyamino)imidazole ribonucleotide mutase [Tetraselmis virus 1]",
+            "44.2% thioredoxin domain [Burkholderia phage BcepSaruman]",
+            "53.8% DNA-directed RNA polymerase beta' subunit protein [Rhizobium phage RHph_TM30]",
+            "99.6% replication-associated protein [Pepper mild mottle virus]",
+            "99.8% 183 kDa replicase [Tomato brown rugose fruit virus]"
+          ],
+          "survivors": 17
+        },
+        "lt1500": {
+          "distinct_surviving_viral_regions": {
+            "1": 25
+          },
+          "identity_bands": {
+            "below any band a name survives": 5,
+            "divergent strain of the named taxon": 1,
+            "family-level or looser - the subject is a nearest neighbour, not an identification": 12,
+            "reference or near-reference": 6,
+            "same genus or thereabouts": 1
+          },
+          "median_contig_nt": 779,
+          "rate_of_the_whole_arm": 0.003548,
+          "subject_description_groups": {
+            "hypothetical_unnamed": 1,
+            "nucleotide_metabolism": 6,
+            "other": 14,
+            "replication_polymerase": 2,
+            "structural_capsid_tail": 1,
+            "transposase_mobile": 1
+          },
+          "subjects": [
+            "100.0% major head protein [Escherichia phage K1F]",
+            "29.2% elongation factor 2 [Tupanvirus soda lake]",
+            "29.6% bifunctional glutamate/proline tRNA-synthetase [Tupanvirus deep ocean]",
+            "35.1% pyrophosphatase [Colwellia phage 9A]",
+            "35.5% FabG-like 3-oxoacyl-(acyl-carrier-protein) reductase [Trichoplusia ni ascovirus 2c]",
+            "36.5% aminotransferase [Tupanvirus soda lake]",
+            "40.4% co-chaperonin GroES [Bacillus phage 0305phi8-36]",
+            "42.0% co-chaperonin GroES [Flavobacterium phage vB_FspM_immuto_2-6A]",
+            "42.9% acyl carrier protein [Ralstonia phage phiRSL1]",
+            "44.7% GroES-like protein [Burkholderia phage BcepSaruman]",
+            "48.1% RNA polymerase subunit alpha [Bacillus phage vB_BmeM-Goe8]",
+            "50.8% glycine dehydrogenase [Prochlorococcus phage P-HM1]",
+            "60.5% DNA binding protein [Bacillus phage 0305phi8-36]",
+            "60.9% LSU ribosomal protein L19p [Escherichia phage vB_EcoM-613R3]",
+            "61.1% heat shock protein 70 [Micromonas pusilla virus 12T]",
+            "61.8% methyltransferase [Aeromonas phage 31]",
+            "65.2% nucleotide-sugar epimerase [Synechococcus phage S-CAM7]",
+            "66.0% transposase [Burkholderia phage KS5]",
+            "70.3% chaperonin groEL [Vibrio phage VAP7]",
+            "95.2% 183 kDa protein [Tobacco mild green mosaic virus]",
+            "97.6% tRNA (guanine(37)-N(1))-methyltransferase [Escherichia phage vB_EcoM-613R3]",
+            "98.8% maturation protein, partial [ssRNA phage SRR5466337_1]",
+            "99.1% hypothetical protein [Hubei picorna-like virus 36]",
+            "99.3% Replicase [Tobacco mosaic virus]",
+            "99.8% replication-associated protein [Pepper mild mottle virus]"
+          ],
+          "survivors": 25
+        }
+      },
+      "after_the_contest_and_the_witness_arm": {
+        "all": {
+          "distinct_surviving_viral_regions": {
+            "1": 10
+          },
+          "identity_bands": {
+            "below any band a name survives": 2,
+            "divergent strain of the named taxon": 1,
+            "reference or near-reference": 7
+          },
+          "median_contig_nt": 1497,
+          "rate_of_the_whole_arm": 0.001419,
+          "subject_description_groups": {
+            "hypothetical_unnamed": 1,
+            "other": 7,
+            "replication_polymerase": 2
+          },
+          "subjects": [
+            "27.9% phosphatase [Synechococcus phage Bellamy]",
+            "35.1% pyrophosphatase [Colwellia phage 9A]",
+            "95.2% 183 kDa protein [Tobacco mild green mosaic virus]",
+            "98.8% maturation protein, partial [ssRNA phage SRR5466337_1]",
+            "99.1% hypothetical protein [Hubei picorna-like virus 36]",
+            "99.3% Replicase [Tobacco mosaic virus]",
+            "99.6% replication-associated protein [Pepper mild mottle virus]",
+            "99.8% 183 kDa replicase [Tomato brown rugose fruit virus]",
+            "99.8% replication-associated protein [Pepper mild mottle virus]"
+          ],
+          "survivors": 10
+        },
+        "ge1500": {
+          "distinct_surviving_viral_regions": {
+            "1": 4
+          },
+          "identity_bands": {
+            "below any band a name survives": 1,
+            "reference or near-reference": 3
+          },
+          "median_contig_nt": 3414,
+          "rate_of_the_whole_arm": 0.000568,
+          "subject_description_groups": {
+            "other": 3,
+            "replication_polymerase": 1
+          },
+          "subjects": [
+            "27.9% phosphatase [Synechococcus phage Bellamy]",
+            "99.6% replication-associated protein [Pepper mild mottle virus]",
+            "99.8% 183 kDa replicase [Tomato brown rugose fruit virus]"
+          ],
+          "survivors": 4
+        },
+        "lt1500": {
+          "distinct_surviving_viral_regions": {
+            "1": 6
+          },
+          "identity_bands": {
+            "below any band a name survives": 1,
+            "divergent strain of the named taxon": 1,
+            "reference or near-reference": 4
+          },
+          "median_contig_nt": 1063,
+          "rate_of_the_whole_arm": 0.000852,
+          "subject_description_groups": {
+            "hypothetical_unnamed": 1,
+            "other": 4,
+            "replication_polymerase": 1
+          },
+          "subjects": [
+            "35.1% pyrophosphatase [Colwellia phage 9A]",
+            "95.2% 183 kDa protein [Tobacco mild green mosaic virus]",
+            "98.8% maturation protein, partial [ssRNA phage SRR5466337_1]",
+            "99.1% hypothetical protein [Hubei picorna-like virus 36]",
+            "99.3% Replicase [Tobacco mosaic virus]",
+            "99.8% replication-associated protein [Pepper mild mottle virus]"
+          ],
+          "survivors": 6
+        }
+      }
+    }
+  },
+  "contest_point": {
+    "margin_bits": 0.0,
+    "overlap": 0.5
+  },
+  "git_sha": "9d889db780b298d6e540ca5fe461b687cd26cac2",
+  "git_sha_source": "repo",
+  "length_floor": 1500,
+  "modules_sha256": {
+    "experiments/false_call_cut.py": "0776f56faec90e39",
+    "experiments/loud.py": "f4092b57016034c2",
+    "experiments/provenance.py": "392798d6f6b2b2f4",
+    "experiments/reference_classes.py": "703ce8eaee3ad9ad",
+    "experiments/region_contest.py": "34e7bbb1e683e68a",
+    "experiments/search_hits.py": "bf8df74ed64dbe91"
+  },
+  "script": "experiments/survivor_census.py",
+  "script_sha256": "7ed4ec42d41f1743",
+  "seed": 1,
+  "tree_dirty": false,
+  "what_a_description_is": "the words the depositor put on a RefSeq record. An `integrase` call is not established as wrong by the word: integrases are genuinely viral proteins and are genuinely all over bacterial genomes, which is the difficulty itself. This is a distribution, not a verdict, and nothing keys a decision off it."
+}

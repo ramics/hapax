@@ -272,7 +272,8 @@ def main() -> None:
         subprocess.run([str(args.diamond_bin), "blastx", "--db", str(db), "--query", str(fa),
                         "--out", str(tsv), "--threads", str(args.threads), "--outfmt", "6",
                         "qseqid", "sseqid", "pident", "bitscore", "length", "evalue",
-                        "qstart", "qend", "qlen", "--max-target-seqs", "1",
+                        "qstart", "qend", "qlen", "sstart", "send",
+                        "--max-target-seqs", "1",
                         "--evalue", "10", "--sensitive", "--quiet"], check=True)
         timings[f"diamond_{db.stem}"] = time.perf_counter() - t0
         best: dict[str, float] = {}
@@ -282,6 +283,7 @@ def main() -> None:
                 q, subj, pid, bits = f[0], f[1], float(f[2]), float(f[3])
                 aln, ev = int(f[4]), float(f[5])
                 qs, qe, qlen = int(f[6]), int(f[7]), int(f[8])
+                ss, se = int(f[9]), int(f[10])
                 if bits > best.get(q, 0):
                     best[q] = bits
                 # The evidence table is keyed on the same comparison the decision uses, so
@@ -308,6 +310,14 @@ def main() -> None:
                         # DIAMOND already has them and they were being used for coverage and
                         # then discarded.
                         "qstart": min(qs, qe), "qend": max(qs, qe),
+                        # The SUBJECT's span of the same HSP, normalised the same way. It is
+                        # what lets `viral_calls.py` ask the question one level up - whether
+                        # the matched part OF THE SUBJECT has a better cellular explanation
+                        # than the contig found for it - which `results/false_call_cut/`
+                        # measured as a further 3.4-fold cut, 1.56% -> 0.45%, again at no
+                        # measured sensitivity cost. Same argument as qstart/qend: DIAMOND
+                        # already has them, and the column was being discarded.
+                        "sstart": min(ss, se), "send": max(ss, se),
                     }
         prot_sweep[db.stem] = {str(b): sum(1 for v in best.values() if v >= b) / len(contigs)
                                for b in (30, 40, 50, 60, 80, 100)}
@@ -381,6 +391,7 @@ def main() -> None:
     ev_path = args.out / "removal_evidence.tsv"
     cols = ["contig", "contig_nt", "route", "index", "index_class", "subject_or_taxon",
             "pident", "aln_aa", "evalue", "bitscore", "query_coverage", "qstart", "qend",
+            "sstart", "send",
             "matching_bases", "confidence", "tier"]
     n_rows = 0
     ev_rows: list[dict] = []
@@ -400,7 +411,8 @@ def main() -> None:
                              "aln_aa": e["aln_aa"], "evalue": e["evalue"],
                              "bitscore": e["bitscore"],
                              "query_coverage": e["query_coverage"],
-                             "qstart": e.get("qstart"), "qend": e.get("qend")})
+                             "qstart": e.get("qstart"), "qend": e.get("qend"),
+                             "sstart": e.get("sstart"), "send": e.get("send")})
             if k in k2_evidence:
                 g = k2_evidence[k]
                 rows.append({"route": "kraken2", "index": g["db"],

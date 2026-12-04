@@ -70,13 +70,23 @@ def parse_jaeger(outdir: Path) -> dict:
 
 
 def parse_genomad(outdir: Path) -> dict:
-    # On genome-length input geNomad excises proviruses and writes a SECOND aggregated
-    # table for them, `*_provirus_aggregated_classification.tsv`. The census here is per
-    # INPUT SEQUENCE, so the provirus table is not the one to read - and taking either
-    # one at random would mix a per-contig denominator with a per-excision one. The old
-    # glob matched both and raised, which is why no run on whole genomes had a geNomad
-    # column until this was fixed. Nothing previously recorded changes: a directory
-    # carrying both tables could not be parsed at all before.
+    """geNomad's calls, from the virus summary, and its census, from the aggregated table.
+
+    THE `_provirus_` EXCLUSION IS LOAD-BEARING. `find-proviruses` writes a SECOND
+    aggregated table, `*_provirus_aggregated_classification.tsv`, one row per excised
+    provirus region rather than per input sequence - so on any arm where geNomad excises a
+    provirus there are two tables, and this function's "expected one" check fires. That
+    never happened on `results/bench_matched/`'s panel because 9 of its 12 genomes are RNA
+    and the three DNA ones yielded none; it fires immediately on a panel with tailed
+    phage in it. The region table is not a census of what geNomad was ASKED, and counting
+    its rows as `scored` would inflate the denominator with regions instead of sequences,
+    so it is excluded by name and the check is kept rather than loosened.
+
+    Found independently by two threads on the same day, from two directions: a
+    whole-genome time-split arm and a tailed-phage panel. Nothing previously
+    recorded changes either way, because a directory carrying both tables could
+    not be parsed at all before.
+    """
     agg = [p for p in outdir.rglob("*_aggregated_classification.tsv")
            if "_provirus_" not in p.name]
     summ = [p for p in outdir.rglob("*_virus_summary.tsv")]
@@ -110,11 +120,27 @@ def parse_virsorter2(workdir: Path) -> dict:
         return name.split("||")[0]
 
     ftr = workdir / "iter-0/all.pdg.gff.ftr"
-    scored = {base(r["seqname"]) for r in _tsv(ftr)} if ftr.exists() else None
+    featurised = {base(r["seqname"]) for r in _tsv(ftr)} if ftr.exists() else None
     calls = {base(r["seqname"]) for r in rows}
-    return {"tool": "virsorter2", "table": str(score), "scored": scored, "calls": calls,
-            "rows": len(rows),
-            "score": {base(r["seqname"]): float(r["max_score"]) for r in rows}}
+    # THE FEATURE TABLE IS NOT A SUPERSET OF THE CALLS, which is why `scored` is a union
+    # and not the feature table alone. VirSorter2 admits a sequence with fewer than two
+    # genes if it carries a hallmark (`iter-0/viral-lt2gene-w-hallmark.fa`), and that
+    # channel does not pass through featurisation - so `final-viral-score.tsv` holds
+    # sequences `all.pdg.gff.ftr` does not. Measured on the DNA arm's 2,000-contig
+    # background: 2 of 6 calls at the default and 4 of 141 at `--min-score 0` are absent
+    # from the feature table, which made the "of what it scored" rate read 141/137 - over
+    # 100%, and a rate over 100% is the only reason this was found. A called sequence was
+    # evidently scored by SOME route, so the denominator is the union; the sequences that
+    # reached it without being featurised are reported as their own census rather than
+    # folded in silently, because they are a different kind of evidence.
+    scored = None if featurised is None else featurised | calls
+    out = {"tool": "virsorter2", "table": str(score), "scored": scored, "calls": calls,
+           "rows": len(rows),
+           "score": {base(r["seqname"]): float(r["max_score"]) for r in rows}}
+    if featurised is not None:
+        out["featurised"] = len(featurised)
+        out["called_without_being_featurised"] = sorted(calls - featurised)
+    return out
 
 
 #: `scored` for a tool that imposes no length floor at all. DIAMOND blastx searches every

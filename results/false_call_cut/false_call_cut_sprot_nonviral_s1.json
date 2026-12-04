@@ -1,0 +1,2136 @@
+{
+  "arm_B_state": null,
+  "arms": {
+    "background_rrna": {
+      "arms": {
+        "B_subject_witness": {
+          "called_after": 4,
+          "rate_after": 0.000367,
+          "removed": 4,
+          "removed_by_length": {
+            "ge1500": 3,
+            "lt1500": 1
+          }
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "called_after": 5,
+          "rate_after": 0.000458,
+          "removed": 3,
+          "removed_by_length": {
+            "ge1500": 2,
+            "lt1500": 1
+          }
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "called_after": 5,
+          "rate_after": 0.000458,
+          "removed": 3,
+          "removed_by_length": {
+            "ge1500": 2,
+            "lt1500": 1
+          }
+        },
+        "C_corroboration_min1500": {
+          "called_after": 4,
+          "rate_after": 0.000367,
+          "removed": 4,
+          "removed_by_length": {
+            "ge1500": 4,
+            "lt1500": 0
+          }
+        },
+        "C_corroboration_min900": {
+          "called_after": 3,
+          "rate_after": 0.000275,
+          "removed": 5,
+          "removed_by_length": {
+            "ge1500": 4,
+            "lt1500": 1
+          }
+        },
+        "D_dominance_f0.25": {
+          "called_after": 7,
+          "rate_after": 0.000642,
+          "removed": 1,
+          "removed_by_length": {
+            "ge1500": 1,
+            "lt1500": 0
+          }
+        },
+        "D_dominance_f0.5": {
+          "called_after": 3,
+          "rate_after": 0.000275,
+          "removed": 5,
+          "removed_by_length": {
+            "ge1500": 4,
+            "lt1500": 1
+          }
+        },
+        "D_dominance_f0.75": {
+          "called_after": 3,
+          "rate_after": 0.000275,
+          "removed": 5,
+          "removed_by_length": {
+            "ge1500": 4,
+            "lt1500": 1
+          }
+        }
+      },
+      "asked": 10906,
+      "called_before_the_contest": 27,
+      "contest_baseline_called": 8,
+      "contest_baseline_rate": 0.000734,
+      "contest_survivors_by_length": {
+        "contest_survivors_ge1500": 4,
+        "contest_survivors_lt1500": 4
+      },
+      "viral_best_share_census": {
+        "share_under_0.25": 1,
+        "share_under_0.5": 4,
+        "share_under_1.01": 3
+      }
+    },
+    "background_taxonomic": {
+      "arms": {
+        "B_subject_witness": {
+          "called_after": 32,
+          "rate_after": 0.004542,
+          "removed": 78,
+          "removed_by_length": {
+            "ge1500": 20,
+            "lt1500": 58
+          }
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "called_after": 50,
+          "rate_after": 0.007096,
+          "removed": 60,
+          "removed_by_length": {
+            "ge1500": 13,
+            "lt1500": 47
+          }
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "called_after": 59,
+          "rate_after": 0.008374,
+          "removed": 51,
+          "removed_by_length": {
+            "ge1500": 7,
+            "lt1500": 44
+          }
+        },
+        "C_corroboration_min1500": {
+          "called_after": 84,
+          "rate_after": 0.011922,
+          "removed": 26,
+          "removed_by_length": {
+            "ge1500": 26,
+            "lt1500": 0
+          }
+        },
+        "C_corroboration_min900": {
+          "called_after": 67,
+          "rate_after": 0.009509,
+          "removed": 43,
+          "removed_by_length": {
+            "ge1500": 26,
+            "lt1500": 17
+          }
+        },
+        "D_dominance_f0.25": {
+          "called_after": 99,
+          "rate_after": 0.014051,
+          "removed": 11,
+          "removed_by_length": {
+            "ge1500": 7,
+            "lt1500": 4
+          }
+        },
+        "D_dominance_f0.5": {
+          "called_after": 73,
+          "rate_after": 0.01036,
+          "removed": 37,
+          "removed_by_length": {
+            "ge1500": 19,
+            "lt1500": 18
+          }
+        },
+        "D_dominance_f0.75": {
+          "called_after": 65,
+          "rate_after": 0.009225,
+          "removed": 45,
+          "removed_by_length": {
+            "ge1500": 20,
+            "lt1500": 25
+          }
+        }
+      },
+      "asked": 7046,
+      "called_before_the_contest": 1235,
+      "contest_baseline_called": 110,
+      "contest_baseline_rate": 0.015612,
+      "contest_survivors_by_length": {
+        "contest_survivors_ge1500": 26,
+        "contest_survivors_lt1500": 84
+      },
+      "viral_best_share_census": {
+        "share_under_0.25": 11,
+        "share_under_0.5": 26,
+        "share_under_0.75": 8,
+        "share_under_1.01": 65
+      }
+    },
+    "kraken2_viral": {
+      "arms": {
+        "B_subject_witness": {
+          "called_after": 9,
+          "rate_after": 1.0,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "called_after": 9,
+          "rate_after": 1.0,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "called_after": 9,
+          "rate_after": 1.0,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "C_corroboration_min1500": {
+          "called_after": 6,
+          "rate_after": 0.666667,
+          "removed": 3,
+          "removed_by_length": {
+            "ge1500": 3,
+            "lt1500": 0
+          }
+        },
+        "C_corroboration_min900": {
+          "called_after": 4,
+          "rate_after": 0.444444,
+          "removed": 5,
+          "removed_by_length": {
+            "ge1500": 3,
+            "lt1500": 2
+          }
+        },
+        "D_dominance_f0.25": {
+          "called_after": 9,
+          "rate_after": 1.0,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "D_dominance_f0.5": {
+          "called_after": 9,
+          "rate_after": 1.0,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "D_dominance_f0.75": {
+          "called_after": 9,
+          "rate_after": 1.0,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        }
+      },
+      "asked": 9,
+      "called_before_the_contest": 9,
+      "contest_baseline_called": 9,
+      "contest_baseline_rate": 1.0,
+      "contest_survivors_by_length": {
+        "contest_survivors_ge1500": 3,
+        "contest_survivors_lt1500": 6
+      },
+      "viral_best_share_census": {
+        "share_under_1.01": 9
+      }
+    },
+    "near_reference_viral": {
+      "arms": {
+        "B_subject_witness": {
+          "called_after": 40,
+          "rate_after": 0.754717,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "called_after": 40,
+          "rate_after": 0.754717,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "called_after": 40,
+          "rate_after": 0.754717,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "C_corroboration_min1500": {
+          "called_after": 32,
+          "rate_after": 0.603774,
+          "removed": 8,
+          "removed_by_length": {
+            "ge1500": 8,
+            "lt1500": 0
+          }
+        },
+        "C_corroboration_min900": {
+          "called_after": 28,
+          "rate_after": 0.528302,
+          "removed": 12,
+          "removed_by_length": {
+            "ge1500": 8,
+            "lt1500": 4
+          }
+        },
+        "D_dominance_f0.25": {
+          "called_after": 40,
+          "rate_after": 0.754717,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "D_dominance_f0.5": {
+          "called_after": 40,
+          "rate_after": 0.754717,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "D_dominance_f0.75": {
+          "called_after": 40,
+          "rate_after": 0.754717,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        }
+      },
+      "asked": 53,
+      "called_before_the_contest": 53,
+      "contest_baseline_called": 40,
+      "contest_baseline_rate": 0.754717,
+      "contest_survivors_by_length": {
+        "contest_survivors_ge1500": 9,
+        "contest_survivors_lt1500": 31
+      },
+      "viral_best_share_census": {
+        "share_under_1.01": 40
+      }
+    },
+    "near_reference_viral_clean": {
+      "arms": {
+        "B_subject_witness": {
+          "called_after": 38,
+          "rate_after": 0.77551,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "called_after": 38,
+          "rate_after": 0.77551,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "called_after": 38,
+          "rate_after": 0.77551,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "C_corroboration_min1500": {
+          "called_after": 30,
+          "rate_after": 0.612245,
+          "removed": 8,
+          "removed_by_length": {
+            "ge1500": 8,
+            "lt1500": 0
+          }
+        },
+        "C_corroboration_min900": {
+          "called_after": 27,
+          "rate_after": 0.55102,
+          "removed": 11,
+          "removed_by_length": {
+            "ge1500": 8,
+            "lt1500": 3
+          }
+        },
+        "D_dominance_f0.25": {
+          "called_after": 38,
+          "rate_after": 0.77551,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "D_dominance_f0.5": {
+          "called_after": 38,
+          "rate_after": 0.77551,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        },
+        "D_dominance_f0.75": {
+          "called_after": 38,
+          "rate_after": 0.77551,
+          "removed": 0,
+          "removed_by_length": {
+            "ge1500": 0,
+            "lt1500": 0
+          }
+        }
+      },
+      "asked": 49,
+      "called_before_the_contest": 49,
+      "contest_baseline_called": 38,
+      "contest_baseline_rate": 0.77551,
+      "contest_survivors_by_length": {
+        "contest_survivors_ge1500": 9,
+        "contest_survivors_lt1500": 29
+      },
+      "viral_best_share_census": {
+        "share_under_1.01": 38
+      }
+    }
+  },
+  "arms_run": [
+    "B",
+    "C",
+    "D"
+  ],
+  "cellular_index": "sprot_nonviral",
+  "code_sha256": "9574e6cb0f997f9b",
+  "conjunction": null,
+  "contest_point": {
+    "from": "region_contest.production_point(), imported rather than retyped",
+    "margin_bits": 0.0,
+    "overlap": 0.5
+  },
+  "declared_arms": {
+    "declared": "2026-12-04",
+    "declared_after": "results/region_contest/ (PR #77) and results/bench_matched/, and before any arm below was run",
+    "declared_before": "the wider comparator existed as an index at all - the UniRef50 download was in flight when this file was written, and nothing in it had been searched",
+    "status": "a PRE-DECLARED set of arms, their grids, their decision rule and their predictions, written before any of them had been measured",
+    "the_decision_rule_declared_in_advance": {
+      "an_arm_ships_only_if_all_of": [
+        "it reduces the false-call rate on background_taxonomic at the production point,",
+        "r20 retention is unchanged - not within noise, unchanged, in all four of {in-index, held-out} x {RNA, DNA} - because results/region_contest/ set that bar at zero sequences lost and a successor rule does not get a looser one,",
+        "the withheld genome of results/holdout_cascade/ is still reported with its published numbers,",
+        "the shuffled arm stays at 0,",
+        "and its control comparator demonstrably CAN cost sensitivity."
+      ],
+      "if_more_than_one_arm_passes": "The shipped rule is their conjunction, measured as a conjunction rather than inferred from the parts, because two rules that each remove a class can overlap entirely.",
+      "no_arm_is_tuned_on_the_ladder_or_the_withheld_genome": "Those are the sensitivity tests. The only axis any arm is permitted to move after these numbers exist is nothing at all: the production points above are fixed here.",
+      "what_happens_otherwise": "It is reported as a negative result, in this report, with its cut and its cost both stated, and it is not shipped. An arm that cuts the rate while costing r20 RNA retention is the trade this project refuses by construction, and naming it as such is the deliverable."
+    },
+    "the_four_arms": {
+      "A_wider_comparator": {
+        "a_lineage_test_not_a_name_test": "results/region_contest/ records its own known cost: sprot_nonviral removes what Swiss-Prot CALLS viral, so a prophage protein annotated as a bacterial gene stays in and the rule refuses some genuine prophage-borne calls. UniRef50 carries TaxID on every header, so the filter here walks the taxonomy to 10239 instead of matching four words. Entries with no TaxID are counted and reported rather than assumed either way.",
+        "how_it_could_be_wrong": "UniRef50 clusters all of UniProt, so it contains the cellular homologues of viral proteins - polymerases, helicases, proteases, structural folds. A divergent virus whose gene has drifted further from any viral record than from a conserved cellular homologue of the same fold loses its own region and the call is refused. That is precisely the failure this project exists around, and a 60-fold wider comparator has 60 times the chance of it. The ladder, the held-out ladder and the withheld genome are what decide, not the background arms.",
+        "it_is_not_a_threshold": "The production point stays overlap 0.5, margin 0 - the point results/region_contest/ pre-declared and shipped. The twelve-point grid is re-run only to show the new comparator is insensitive to it in the same way, not to choose a better point.",
+        "the_direction_of_its_residual_bias": "A UniRef50 cluster whose representative is cellular may still have viral members, so the filter leaves viral content in. That makes the comparator MORE able to reject a genuine virus, i.e. the bias runs against sensitivity, which is the direction that would be hidden by a background arm alone.",
+        "the_rule": "The region contest, unchanged, with the cellular comparator widened from sprot_nonviral (557,962 curated Swiss-Prot entries) to uniref50_nonviral (UniRef50 with every cluster whose representative taxon lies under Viruses (10239) removed, by NCBI taxonomy lineage).",
+        "why_it_is_the_first_arm": "The contest removed 92.5% of the false calls by finding a better cellular explanation in a 558k-entry curated index. 25.5% of the survivors have NO significant cellular protein anywhere on the contig and 50% have one only inside the called region that loses to the viral hit. Swiss-Prot is reviewed and model-organism-weighted; wastewater is neither. The repo's own measured lesson is that which index you consult beats how fast you consult it by orders of magnitude (CLAUDE.md), and this is the first place that lesson has been applied to the comparator rather than to the subtraction."
+      },
+      "B_subject_witness": {
+        "grid": {
+          "margin_bits": [
+            0,
+            25,
+            50
+          ],
+          "overlap": [
+            0.5
+          ],
+          "production_point": {
+            "margin_bits": 0,
+            "overlap": 0.5
+          }
+        },
+        "how_it_could_be_wrong": "A genuinely viral protein with a deep cellular homologue - an RdRp against a cellular polymerase, a viral protease against a cellular one - is refused although the contig really is viral. results/holdout_cascade/ measured Swiss-Prot independently removing the withheld virus at 36.6% over 456 aa, which is a cellular index recognising a viral RdRp motif: so this arm's failure mode is documented as REAL in this repo before the arm was declared, and the withheld genome is the test that can kill it.",
+        "it_is_the_same_question_one_level_up": "Not a new score. The contest asks 'does something else explain this region of my contig better'; this asks 'does something else explain the region of the reference my contig matched better'. The second has power the first does not, on exactly the contigs where the first is blind.",
+        "the_rule": "A surviving call is refused where the VIRAL SUBJECT it names is itself better explained as cellular over the region the contig matched: for the best surviving viral HSP against subject S covering S's residues [sstart, send], refuse if the best cellular HSP against S overlapping at least `overlap` of that span scores more than `margin` bits above the contig's own viral bitscore.",
+        "why_this_arm_exists_at_all": "The region contest cannot fire where the contig is too short to carry the discriminating signal, and 84 of the 110 survivors are under 1,500 nt - a median 634 nt, around 200 codons. The same comparison run on the full-length SUBJECT has the length the contig lacks. It asks whether the viral index is supplying evidence of KIND at that position, or a fold that every domain of life carries."
+      },
+      "C_corroboration": {
+        "grid": {
+          "min_nt_for_two_genes": [
+            900,
+            1500
+          ],
+          "n": [
+            2
+          ],
+          "production_point": null
+        },
+        "no_production_point_is_declared": "deliberately. This arm is expected to cut the background rate and to be unshippable for the reason above; declaring a point for it in advance would be declaring an intention to ship it.",
+        "the_prediction_that_makes_this_arm_honest": "The ladder CANNOT validate this arm and a zero cost on it is not evidence of safety. Every ladder sequence is a whole published genome of 1,027 to 97,065 nt carrying many genes, so corroboration is nearly free there by construction, while the sequence this tool is pointed at is a 634 nt contig carrying one. An arm that reads 'no sensitivity cost' on the ladder and removes a class of real short-contig discovery has measured the panel, not the rule. Its sensitivity test is therefore the LENGTH-STRATIFIED real arm and the withheld genome, and its ladder column is reported with this sentence beside it.",
+        "the_rule": "A contig is reported as a viral call only where at least `n` non-overlapping regions survive the contest, for contigs with room for `n` genes; shorter contigs are reported unchanged."
+      },
+      "D_dominance": {
+        "grid": {
+          "f": [
+            0.25,
+            0.5,
+            0.75
+          ],
+          "production_point": null
+        },
+        "the_rule": "A contig is reported as a viral call only where the viral-best fraction of its protein-explained span - the share of aligned contig positions whose best explanation across both indexes is viral - is at least `f`.",
+        "what_it_will_do_and_why_that_is_the_problem": "It will remove the prophage-shaped class: a host contig carrying one viral island has a low viral share by construction. results/region_contest/ measured that class as the MAJORITY of survivors long enough to show it (57.7% above 1,500 nt). A bacterial contig carrying a prophage genuinely contains viral protein, so this arm buys specificity on the background arm by removing calls that are probably correct, and its number must be read as that trade rather than as an error rate falling.",
+        "why_measure_it_anyway": "Because the trade is the result. 'Report only contigs that are mostly viral' is the shape of what geNomad does, and measuring what it costs here is how the 10x gap gets explained rather than closed by accident."
+      },
+      "_the_shape_of_all_four": "The region contest asks whether anything else explains the called region better. Each arm below either widens WHAT may explain it (A, B) or asks for a second kind of evidence (C, D). None of them moves a bitscore or coverage floor, because that axis is measured dead."
+    },
+    "the_predictions": {
+      "A_wider_comparator": "the largest cut of the four, and the only one that can act on the 28 survivors with no cellular protein anywhere. Guess: 1.56% falls below 1.0%. Expected sensitivity cost: zero on the ladder, non-zero on the UNFILTERED control.",
+      "B_subject_witness": "a smaller cut, concentrated on the short survivors the contest cannot reach. Guess: a third of the survivors under 1,500 nt. Risk of hitting the withheld genome: real, because its own RdRp is recognised by Swiss-Prot.",
+      "C_corroboration": "a large cut on the background arms, zero cost on the ladder, and unshippable anyway for the length reason above.",
+      "D_dominance": "a large cut that mostly removes the prophage-shaped class, i.e. correct calls.",
+      "why_they_are_written_down": "So that being wrong is on the record rather than reinterpreted afterwards. Each one was written before the arm had been run."
+    },
+    "the_question": {
+      "asked_by": "Imo, 2026-12-04: 'can we get the false calls right down without losing sensitivity?'",
+      "what_is_left_to_cut": "110 survivors of 7,046 on background_taxonomic. Their median contig is 634 nt and 84 of 110 are under 1,500 nt. Length-controlled, 57.7% of the 26 above 1,500 nt carry cellular protein OUTSIDE the called region - a host-contig-with-viral-island shape - against 14.3% of the 84 below it. So part of what is left is probably not error at all, and an arm that cuts the rate by removing that part is cutting correct calls.",
+      "where_it_starts": "results/region_contest/ took the protein tier's false-call rate on real Kraken2-named background from 17.53% to 1.56% measured / 1.80% as the cascade ships it, at zero measured sensitivity cost at every ladder rung in both nucleic-acid types. geNomad 1.9 reads 0.16% on the same arm while scoring every contig down to 200 nt. The gap is therefore ~10x and the question is whether it closes."
+    },
+    "what_must_be_measured_before_any_arm_is_reportable": [
+      "Both real-background arms - background_taxonomic (7,046 Kraken2-named) and background_rrna (10,906 ribosomal) - over what was ASKED, never over the rows written.",
+      "The divergence ladder at every rung, SPLIT BY NUCLEIC-ACID TYPE, because the whole margin over the published tools is an RNA margin (results/bench_matched/).",
+      "The HELD-OUT-INDEX ladder, because an arm evaluated only where the answer is in the database is evaluated at the wrong distance.",
+      "The withheld genome of results/holdout_cascade/. It is the kill switch: an arm that rejects it is reported as a negative result whatever the background arms say.",
+      "The shuffled arm, which must stay at 0. An arm that raises calls on dinucleotide-shuffled sequence is reading composition.",
+      "A control comparator that CAN fail, per arm: sprot as shipped (3.14% viral by entry) for the Swiss-Prot arms, and UNFILTERED UniRef50 for arm A. If swapping in a knowingly viral-contaminated comparator costs no sensitivity, the arm's own zero cost is a dead code path and not a finding.",
+      "The false-call rate and the survivor shape SPLIT BY CONTIG LENGTH at 1,500 nt, both denominators, because results/region_contest/ measured the uncontrolled survivor-shape figure to be four-fold wrong in the direction that flatters the rule.",
+      "The production assembly, so what the change does to the 1,133 surviving library calls is on the record rather than inferred from the arms."
+    ],
+    "what_no_arm_here_can_establish": [
+      "That a removed call was wrong. The comparator is still an annotation-derived test and a bacterial contig carrying a prophage genuinely contains viral protein. Separating prophage from error needs an index of prophage regions, which does not exist here; the strata are reported apart rather than pooled.",
+      "That Kraken2 placing a contig outside Viruses makes it non-viral. At confidence 0.1 it is conservative on contigs, so this arm bounds the false-call rate from one side only.",
+      "That a surviving call is novel. A call identifies the nearest named relative. SPEC 11.1 and 11.19 stand unchanged: searching removes background, it does not score novelty."
+    ],
+    "why_the_obvious_fixes_are_already_dead": {
+      "a_global_threshold": "results/bench_matched/ measured a 6x10 bitscore-by-coverage grid. No point reaches any competitor's rate on this arm, because a distant real virus and a shared protein domain sit at the same identity; r40 retention falls from 91.7% to 28.3% to buy two points. Not re-proposed here.",
+      "tightening_the_region_contest": "results/region_contest/ measured all twelve points of its own grid giving IDENTICAL sensitivity over a 1.02-1.62% specificity span. The 0.54 points available by moving its margin are already measured, already not claimed, and are not what closes a 10x gap."
+    }
+  },
+  "declared_arms_sha256": "dbc21f2dbcbee75fcf08468132673579dff4560e15cf51f90528607e3406c625",
+  "git_sha": "9d889db780b298d6e540ca5fe461b687cd26cac2",
+  "git_sha_source": "repo",
+  "holdout": {
+    "candidate_withheld": {
+      "B_subject_witness_kept": true,
+      "B_subject_witness_overlap0.5_margin25_kept": true,
+      "B_subject_witness_overlap0.5_margin50_kept": true,
+      "B_why": null,
+      "C_corroboration_min1500_kept": true,
+      "C_corroboration_min900_kept": true,
+      "D_dominance_f0.25_kept": true,
+      "D_dominance_f0.5_kept": true,
+      "D_dominance_f0.75_kept": true,
+      "call": {
+        "aln": 620,
+        "bits": 812.0,
+        "pident": 66.5,
+        "qe": 1850,
+        "qs": 6,
+        "se": 620,
+        "ss": 1,
+        "subject": "YP_010771404.1"
+      },
+      "contest_kept": true,
+      "contig_nt": 3990,
+      "surviving_regions": 2,
+      "viral_best_share": 1.0
+    },
+    "leak_already_referenced": {
+      "B_subject_witness_kept": true,
+      "B_subject_witness_overlap0.5_margin25_kept": true,
+      "B_subject_witness_overlap0.5_margin50_kept": true,
+      "B_why": null,
+      "C_corroboration_min1500_kept": false,
+      "C_corroboration_min900_kept": false,
+      "D_dominance_f0.25_kept": true,
+      "D_dominance_f0.5_kept": true,
+      "D_dominance_f0.75_kept": true,
+      "call": {
+        "aln": 1615,
+        "bits": 3196.0,
+        "pident": 99.8,
+        "qe": 6335,
+        "qs": 1491,
+        "se": 1615,
+        "ss": 1,
+        "subject": "YP_009182168.1"
+      },
+      "contest_kept": true,
+      "contig_nt": 6383,
+      "surviving_regions": 1,
+      "viral_best_share": 1.0
+    }
+  },
+  "how_the_conjunction_is_computed": "the UNION of the named arms' own per-contig refusals, which is the conjunction exactly: a contig the conjunction keeps is one every named arm keeps, and two arms removing the same contig are counted once. Multiplying two rates would assume independence that nothing here measured.",
+  "how_to_read_arm_C": "The ladder CANNOT validate this arm and a zero cost on it is not evidence of safety. Every ladder sequence is a whole published genome of 1,027 to 97,065 nt carrying many genes, so corroboration is nearly free there by construction, while the sequence this tool is pointed at is a 634 nt contig carrying one. An arm that reads 'no sensitivity cost' on the ladder and removes a class of real short-contig discovery has measured the panel, not the rule. Its sensitivity test is therefore the LENGTH-STRATIFIED real arm and the withheld genome, and its ladder column is reported with this sentence beside it.",
+  "how_to_read_arm_D": "It will remove the prophage-shaped class: a host contig carrying one viral island has a low viral share by construction. results/region_contest/ measured that class as the MAJORITY of survivors long enough to show it (57.7% above 1,500 nt). A bacterial contig carrying a prophage genuinely contains viral protein, so this arm buys specificity on the background arm by removing calls that are probably correct, and its number must be read as that trade rather than as an error rate falling.",
+  "length_floor": 1500,
+  "modules_sha256": {
+    "experiments/berlin_io.py": "2357f8fa390b9b2a",
+    "experiments/codon_assembler/experiments/common.py": "4fe666dfe8bc5766",
+    "experiments/library_facts.py": "057c46d53c7a3abd",
+    "experiments/loud.py": "f4092b57016034c2",
+    "experiments/matched_specificity.py": "fa76e1cdd6a0ff61",
+    "experiments/opensource_bench.py": "7d82ec47f0c5e3c4",
+    "experiments/opensource_bench_report.py": "ac2192e7ba2daf9d",
+    "experiments/provenance.py": "392798d6f6b2b2f4",
+    "experiments/reference_classes.py": "703ce8eaee3ad9ad",
+    "experiments/region_contest.py": "34e7bbb1e683e68a",
+    "experiments/residue_report.py": "2000082e2ec24120",
+    "experiments/search_hits.py": "bf8df74ed64dbe91",
+    "experiments/shuffle_control.py": "1185d0c48296a803",
+    "experiments/spike_holdout.py": "edb9fe7af6a5d06c",
+    "experiments/subtract_known.py": "8fe97eb5c6c50170"
+  },
+  "operating_bitscore": 50.0,
+  "panel": {
+    "heldout_index": {
+      "r00": {
+        "B_subject_witness": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 44.4,
+          "percent_all": 58.3,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 33.3,
+          "percent_all": 50.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "contest": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        }
+      },
+      "r05": {
+        "B_subject_witness": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "percent_all": 93.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "percent_all": 93.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "percent_all": 93.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 46.7,
+          "percent_all": 58.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 35.6,
+          "percent_all": 50.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "percent_all": 93.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "percent_all": 93.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "percent_all": 93.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "percent_all": 93.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "r10": {
+        "B_subject_witness": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 95.6,
+          "percent_all": 96.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 95.6,
+          "percent_all": 96.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 95.6,
+          "percent_all": 96.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 86.7,
+          "percent_RNA": 53.3,
+          "percent_all": 61.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 86.7,
+          "percent_RNA": 42.2,
+          "percent_all": 53.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 95.6,
+          "percent_all": 96.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 95.6,
+          "percent_all": 96.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 95.6,
+          "percent_all": 96.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 95.6,
+          "percent_all": 96.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "r20": {
+        "B_subject_witness": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "percent_all": 93.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "percent_all": 93.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "percent_all": 93.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 55.6,
+          "percent_all": 65.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 46.7,
+          "percent_all": 58.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "percent_all": 93.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "percent_all": 93.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "percent_all": 93.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 91.1,
+          "percent_all": 93.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "r30": {
+        "B_subject_witness": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 86.7,
+          "percent_all": 90.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 86.7,
+          "percent_all": 90.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 86.7,
+          "percent_all": 90.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 80.0,
+          "percent_RNA": 57.8,
+          "percent_all": 63.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 80.0,
+          "percent_RNA": 51.1,
+          "percent_all": 58.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 86.7,
+          "percent_all": 90.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 86.7,
+          "percent_all": 90.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 86.7,
+          "percent_all": 90.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 86.7,
+          "percent_all": 90.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "r40": {
+        "B_subject_witness": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 68.9,
+          "percent_all": 75.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 68.9,
+          "percent_all": 75.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 68.9,
+          "percent_all": 75.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 80.0,
+          "percent_RNA": 55.6,
+          "percent_all": 61.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 80.0,
+          "percent_RNA": 55.6,
+          "percent_all": 61.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 68.9,
+          "percent_all": 75.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 68.9,
+          "percent_all": 75.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 68.9,
+          "percent_all": 75.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 68.9,
+          "percent_all": 75.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "r50": {
+        "B_subject_witness": {
+          "percent_DNA": 20.0,
+          "percent_RNA": 11.1,
+          "percent_all": 13.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 20.0,
+          "percent_RNA": 11.1,
+          "percent_all": 13.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 20.0,
+          "percent_RNA": 11.1,
+          "percent_all": 13.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 6.7,
+          "percent_RNA": 2.2,
+          "percent_all": 3.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 6.7,
+          "percent_RNA": 0.0,
+          "percent_all": 1.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 20.0,
+          "percent_RNA": 11.1,
+          "percent_all": 13.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 20.0,
+          "percent_RNA": 11.1,
+          "percent_all": 13.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 20.0,
+          "percent_RNA": 11.1,
+          "percent_all": 13.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 20.0,
+          "percent_RNA": 11.1,
+          "percent_all": 13.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "r60": {
+        "B_subject_witness": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "r70": {
+        "B_subject_witness": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "shuffled": {
+        "B_subject_witness": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      }
+    },
+    "in_index": {
+      "r00": {
+        "B_subject_witness": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 55.6,
+          "percent_all": 66.7,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 44.4,
+          "percent_all": 58.3,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        },
+        "contest": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 3,
+          "sequences_RNA": 9,
+          "sequences_all": 12
+        }
+      },
+      "r05": {
+        "B_subject_witness": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 55.6,
+          "percent_all": 66.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 44.4,
+          "percent_all": 58.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "r10": {
+        "B_subject_witness": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 57.8,
+          "percent_all": 68.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 46.7,
+          "percent_all": 60.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "r20": {
+        "B_subject_witness": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 62.2,
+          "percent_all": 70.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 53.3,
+          "percent_all": 63.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "r30": {
+        "B_subject_witness": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 68.9,
+          "percent_all": 75.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 60.0,
+          "percent_all": 68.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 100.0,
+          "percent_all": 100.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "r40": {
+        "B_subject_witness": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 88.9,
+          "percent_all": 91.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 88.9,
+          "percent_all": 91.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 88.9,
+          "percent_all": 91.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 55.6,
+          "percent_all": 65.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 93.3,
+          "percent_RNA": 53.3,
+          "percent_all": 63.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 88.9,
+          "percent_all": 91.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 88.9,
+          "percent_all": 91.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 88.9,
+          "percent_all": 91.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 100.0,
+          "percent_RNA": 88.9,
+          "percent_all": 91.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "r50": {
+        "B_subject_witness": {
+          "percent_DNA": 46.7,
+          "percent_RNA": 17.8,
+          "percent_all": 25.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 46.7,
+          "percent_RNA": 17.8,
+          "percent_all": 25.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 46.7,
+          "percent_RNA": 17.8,
+          "percent_all": 25.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 20.0,
+          "percent_RNA": 4.4,
+          "percent_all": 8.3,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 20.0,
+          "percent_RNA": 2.2,
+          "percent_all": 6.7,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 46.7,
+          "percent_RNA": 17.8,
+          "percent_all": 25.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 46.7,
+          "percent_RNA": 17.8,
+          "percent_all": 25.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 46.7,
+          "percent_RNA": 17.8,
+          "percent_all": 25.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 46.7,
+          "percent_RNA": 17.8,
+          "percent_all": 25.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "r60": {
+        "B_subject_witness": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "r70": {
+        "B_subject_witness": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      },
+      "shuffled": {
+        "B_subject_witness": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin25": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "B_subject_witness_overlap0.5_margin50": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min1500": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "C_corroboration_min900": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.25": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.5": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "D_dominance_f0.75": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        },
+        "contest": {
+          "percent_DNA": 0.0,
+          "percent_RNA": 0.0,
+          "percent_all": 0.0,
+          "sequences_DNA": 15,
+          "sequences_RNA": 45,
+          "sequences_all": 60
+        }
+      }
+    }
+  },
+  "region_contest_declaration_sha256": "f670d0ebffba52d24e30aab71e12d31a45ccca7f6054c293c8fc2e4e758bc620",
+  "script": "experiments/false_call_cut.py",
+  "script_sha256": "0776f56faec90e39",
+  "seed": 1,
+  "significance": 1e-05,
+  "tree_dirty": false,
+  "viral_index": "viral"
+}

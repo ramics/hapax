@@ -184,15 +184,39 @@ looked and found nothing and a tool that refused to look are different facts.
    **generous to the published tools**, which strengthens every hapax loss here and weakens
    every hapax win.
 6. **Not that geNomad was run at its best.** The reduced 42,098-marker set, because the full
-   227,897-profile index does not allocate in this container's 15 GB. That costs geNomad
-   sensitivity in an unmeasured amount.
+   227,897-profile index does not allocate in this container's 15 GB. `results/dna_arm/`,
+   which landed on `main` the same day, measures what that costs: **40 points of r20 RNA
+   retention**, 44% against 84% on the full set and 86% at `annotate -s 7.5`. So this arm
+   runs geNomad handicapped, by an amount that is now known on a substitution ladder and
+   still unknown on real deposits — and see the note below, because the two results bound
+   each other.
 7. **Not a false-call rate comparable to `results/region_contest/`.** The negative set there
-   is Kraken2-named background; here it is plasmid fragments. Different populations.
+   is Kraken2-named background; here it is plasmid fragments. Different populations. And
+   **this arm is one rule behind what ships**: `results/false_call_cut/` landed on `main`
+   the same day and cuts that residue another 3.4-fold with a subject-witness arm, at zero
+   measured sensitivity cost. The 18.9% here is the region contest alone, so it is an upper
+   bound on the shipped route's rate on plasmid sequence — unmeasured, because the subject
+   witness has not been run on this arm.
 8. **Not a multi-seed result.** Seed 1 only. The fragment draw is seeded and the tools are
    deterministic, so a second seed would test the draw and nothing else — but it has not been
    run, so no spread is reported and none should be quoted.
 9. **Not a statement about hapax end to end.** This is the protein tier plus the region
    contest, not the shipped cascade.
+
+## The two withdrawals bound each other
+
+`results/dna_arm/` withdrew the same RNA headline on the same day, from the other direction,
+and attributed 40 of the missing points to geNomad's reduced marker set. **This directory ran
+the reduced set and still read 88.1% on real post-snapshot RNA deposits.** Both cannot be the
+whole story, and together they say which artefact was larger: if the marker set were most of
+it, the reduced set would have read near 44% here too. It did not, so **the substitution
+ladder was the bigger artefact of the two** — real deposition at a 68.6% median identity is
+simply not the same object as 20% uniform random substitution, whatever marker set is pointed
+at it.
+
+Neither result is a clean test of the other: different panels, different distance axes, one
+ladder and one deposition record. What they agree on is the conclusion that the published
+35.6% does not describe geNomad on RNA.
 
 ## What this is not
 

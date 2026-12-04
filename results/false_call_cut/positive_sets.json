@@ -1,0 +1,30 @@
+{
+  "contigs_with_a_viral_hit_at_the_operating_point": 5795,
+  "kraken2_placed_under_viruses": 9,
+  "lengths": {
+    "kraken2_viral": {
+      "contigs": 9,
+      "median_nt": 1063,
+      "under_1500_nt": 6
+    },
+    "near_reference_viral": {
+      "contigs": 53,
+      "median_nt": 500,
+      "under_1500_nt": 44
+    },
+    "near_reference_viral_clean": {
+      "contigs": 49,
+      "median_nt": 493,
+      "under_1500_nt": 40
+    }
+  },
+  "near_reference_excluded_as_named_non_virally": 4,
+  "near_reference_percent": 97.0,
+  "operating_bitscore": 50.0,
+  "sizes": {
+    "kraken2_viral": 9,
+    "near_reference_viral": 53,
+    "near_reference_viral_clean": 49
+  },
+  "what_none_of_them_is": "ground truth. The first is too small to carry a rate, the second is inflated by host genes sitting inside viral records, and the third removes some genuine viral contigs along with them because Kraken2 at confidence 0.1 is conservative on contigs. An arm's retention is read across all three."
+}
