@@ -1,0 +1,32 @@
+{
+  "status": "a PRE-DECLARED rule and its grid, written before any sensitivity number was read",
+  "declared": "2026-12-04",
+  "declared_after": "the census in results/bench_matched/ and the diagnosis below, and before the panel or the ladder were measured under the rule at all",
+  "the_diagnosis_this_answers": {
+    "observation": "The protein tier's viral route fires on 1,235 of 7,046 real contigs Kraken2 placed outside Viruses - 17.53% - against geNomad's 0.16%, and no point on a 6x10 bitscore-by-coverage grid reaches any competitor's rate (results/bench_matched/).",
+    "measured_cause": "For 1,142 of those 1,235 calls - 92.5% - a CELLULAR protein explains the same region of the same contig better, at a median bitscore margin of 109.3 against the viral hit. 55 calls (4.5%) have a viral hit that wins its own region and 38 (3.1%) have no cellular hit over it at all. So this is not a threshold being too low: the identity quartiles of the calls are 32.9 / 40.2 / 50.0 and tightening a global floor removes real distant calls at the same rate. It is a question never asked - which index explains this region - and the answer was already in the run's own evidence.",
+    "why_a_global_threshold_cannot_fix_it": "results/bench_matched/ measured it: tightening coverage costs ladder retention far faster than it buys specificity - r40 falls from 91.7% to 28.3% to buy two points of false-call rate - because a distant real virus and a shared domain sit at the same identity. The discriminating quantity is not how good the viral hit is; it is whether anything else is better."
+  },
+  "the_rule": "A viral call is reported for a contig region only where the best viral HSP over that region has a strictly higher bitscore than the best CELLULAR HSP overlapping at least `overlap` of it, by at least `margin` bits. Where no cellular HSP overlaps, the viral hit stands. The per-contig call is then the best surviving viral HSP, as before.",
+  "the_cellular_comparator_must_be_the_controlled_index": {
+    "index": "sprot_nonviral",
+    "why": "Swiss-Prot as shipped is 3.14% viral by entry and on twelve known viral genomes 5,982 of 5,982 of its significant rows hit one of those entries (experiments/reference_classes.json). An uncontrolled comparator would therefore be virus-against-virus on exactly the material the rule must not reject, and whichever index happened to hold the nearer relative would decide. The contamination control built for the share field is what makes this rule possible at all; using `sprot` here would be the bias statement wired into the decision.",
+    "what_it_does_not_fix": "sprot_nonviral is a NAME test - it removes what Swiss-Prot calls viral. A prophage protein annotated only as a bacterial gene stays in, which means the rule still cannot separate prophage from error and will reject a genuine prophage-borne viral call. That is a known cost, in the stated direction, and it is the reason the 4.5% and 3.1% strata are reported separately rather than pooled."
+  },
+  "grid": {
+    "overlap": [0.25, 0.5, 0.75],
+    "margin_bits": [0, 10, 25, 50],
+    "production_point": {"overlap": 0.5, "margin_bits": 0},
+    "declared_before_any_result_was_read": true,
+    "why_this_grid": "Three overlap fractions because a shared domain can sit inside a longer viral alignment or span it, and one fraction cannot tell those apart; four margins because 'strictly better' is the principled form and the three larger values say how much of the effect survives demanding a real gap rather than a tie-break. The production point is the principled one, not the best one: it is chosen before the numbers exist so that a better-looking point cannot become the headline."
+  },
+  "what_must_be_measured_for_the_rule_to_be_reportable": [
+    "The two real-background arms, which is where the rule is meant to act.",
+    "The divergence ladder at every rung, SPLIT BY NUCLEIC-ACID TYPE, because the sensitivity this must not cost is an RNA sensitivity (results/bench_matched/): a rule that keeps the DNA genomes and loses the RNA ones has taken the whole margin.",
+    "The held-out-index ladder, because a rule evaluated only where the answer is in the database is evaluated at the wrong distance.",
+    "The withheld genome of results/holdout_cascade/, the single known positive this whole architecture change was for. If the rule rejects it the rule is wrong, whatever the arms say.",
+    "The shuffled rung, which must stay at zero: a rule that raises calls on shuffled sequence is reading composition.",
+    "The production assembly, so the change to the 5,804 reported calls is on the record rather than inferred from the arms."
+  ],
+  "how_this_rule_could_be_wrong": "It assumes the better-scoring index is the right one. For a divergent virus whose gene has drifted further from any viral record than from a conserved cellular homologue of the same fold, the cellular hit wins and the call is refused - the failure mode is exactly the one this project exists around, and it is why the ladder and the held-out arm are in the list above rather than optional. If the rule costs RNA retention at r20 or rejects the withheld genome, it is reported as a negative result and not tuned until it passes."
+}

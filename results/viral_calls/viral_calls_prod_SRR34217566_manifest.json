@@ -1,0 +1,53 @@
+{
+  "code_sha256": "200ae0a42f80bd68",
+  "consulted": [
+    {
+      "path": "results/prod_SRR34217566/run_s1/removal_evidence.tsv",
+      "role": "removal evidence"
+    },
+    {
+      "path": "/home/user/hapax/experiments/reference_classes.json",
+      "role": "reference-class declarations"
+    }
+  ],
+  "contigs_called_viral": 5804,
+  "evidence": "results/prod_SRR34217566/run_s1/removal_evidence.tsv",
+  "git_sha": "451d6706f8caf1dd0519f8283c67777c0a35acd7-dirty",
+  "git_sha_source": "repo",
+  "modules_sha256": {
+    "experiments/loud.py": "f4092b57016034c2",
+    "experiments/provenance.py": "392798d6f6b2b2f4",
+    "experiments/reference_classes.py": "703ce8eaee3ad9ad"
+  },
+  "operating_bitscore": 50.0,
+  "parameters": {
+    "evidence": "results/prod_SRR34217566/run_s1/removal_evidence.tsv",
+    "operating_bitscore": 50.0,
+    "out": "/home/user/wk/vc_prod",
+    "preflight": false,
+    "seed": 1
+  },
+  "reference_class_provenance": {
+    "declared_indexes": [
+      "k2_pluspf16",
+      "k2_pluspf_16_GB_20261022.d",
+      "k2_viral_20210517.d",
+      "silva",
+      "sprot",
+      "sprot_nonviral",
+      "uniref50_10pct",
+      "viral",
+      "viral_holdout",
+      "viral_self_removed"
+    ],
+    "reference_classes": "experiments/reference_classes.json",
+    "reference_classes_sha256": "7fcf90031ff6a3ec525bd3758d648873a5201c1360f393ac8cddaa2087f9c852",
+    "viral_classes": [
+      "viral"
+    ]
+  },
+  "script": "experiments/viral_calls.py",
+  "script_sha256": "a3f09f721e469df6",
+  "seed": 1,
+  "tree_dirty": true
+}

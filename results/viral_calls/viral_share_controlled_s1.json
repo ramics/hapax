@@ -1,0 +1,98 @@
+{
+  "arms": {
+    "background_rrna": {
+      "contigs_with_a_share": 731,
+      "contigs_with_any_significant_hit": 731,
+      "contigs_without_a_share": 0,
+      "share_above_0.9": 2,
+      "share_below_0.1": 704,
+      "share_quartiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "viral_only_no_cellular_hit": 2,
+      "what_without_a_share_means": "no significant hit to either index, so the share is neither 0 nor 1 and is recorded as absent"
+    },
+    "background_taxonomic": {
+      "contigs_with_a_share": 4527,
+      "contigs_with_any_significant_hit": 4527,
+      "contigs_without_a_share": 0,
+      "share_above_0.9": 31,
+      "share_below_0.1": 3246,
+      "share_quartiles": [
+        0.0,
+        0.0,
+        0.3868
+      ],
+      "viral_only_no_cellular_hit": 31,
+      "what_without_a_share_means": "no significant hit to either index, so the share is neither 0 nor 1 and is recorded as absent"
+    },
+    "library": {
+      "contigs_with_a_share": 22971,
+      "contigs_with_any_significant_hit": 22971,
+      "contigs_without_a_share": 0,
+      "share_above_0.9": 722,
+      "share_below_0.1": 16850,
+      "share_quartiles": [
+        0.0,
+        0.0,
+        0.3421
+      ],
+      "viral_only_no_cellular_hit": 722,
+      "what_without_a_share_means": "no significant hit to either index, so the share is neither 0 nor 1 and is recorded as absent"
+    },
+    "panel": {
+      "contigs_with_a_share": 323,
+      "contigs_with_any_significant_hit": 323,
+      "contigs_without_a_share": 0,
+      "share_above_0.9": 323,
+      "share_below_0.1": 0,
+      "share_quartiles": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "viral_only_no_cellular_hit": 314,
+      "what_without_a_share_means": "no significant hit to either index, so the share is neither 0 nor 1 and is recorded as absent"
+    }
+  },
+  "cellular_index": "sprot_nonviral",
+  "cellular_index_class": "cellular",
+  "provenance": {
+    "code_sha256": "4b9b16711b87ebbd",
+    "git_sha": "bc7a784814ce09cc295caf2e9d520b1123d2a62c-dirty",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/reference_classes.py": "703ce8eaee3ad9ad",
+      "experiments/search_hits.py": "bf8df74ed64dbe91"
+    },
+    "script_sha256": "7060421c963bb765",
+    "tree_dirty": true
+  },
+  "reference_class_provenance": {
+    "declared_indexes": [
+      "k2_pluspf16",
+      "k2_pluspf_16_GB_20261022.d",
+      "k2_viral_20210517.d",
+      "silva",
+      "sprot",
+      "sprot_nonviral",
+      "uniref50_10pct",
+      "viral",
+      "viral_holdout",
+      "viral_self_removed"
+    ],
+    "reference_classes": "experiments/reference_classes.json",
+    "reference_classes_sha256": "7fcf90031ff6a3ec525bd3758d648873a5201c1360f393ac8cddaa2087f9c852",
+    "viral_classes": [
+      "viral"
+    ]
+  },
+  "seed": 1,
+  "significance_evalue": 1e-05,
+  "the_bias_and_its_direction": "a cellular index is larger and better annotated than a viral one, so the denominator is served by the richer index and the share leans LOW. That favours specificity and penalises sensitivity, which is the direction this field is being used in, so the ladder arm below is the control that says what it reads on sequence that IS viral",
+  "viral_index": "viral",
+  "viral_index_class": "viral"
+}

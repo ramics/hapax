@@ -1,0 +1,120 @@
+{
+  "what_this_is": "What each reference index IS, so that a hit against it can be read as evidence of a kind rather than as a bare boolean. Keyed by the index stem as it appears on the command line and in `removal_evidence.tsv`'s `index` column. Hand-written background knowledge about public databases, not a result: it carries no seed and no run, and `basis` is where each entry's claim comes from.",
+  "why_it_exists": "results/holdout_cascade/ measured a withheld virus being removed in tier 1 at 66.5% identity over 620 aa against a RefSeq VIRAL protein, and reported nowhere, because the cascade pooled every index into one `identified` set. The subtraction was right and the silence was the defect: a hit against a viral reference is the 'like X' half of this project's combined signal ('new AND like X'), and it was being spent on background removal and then discarded. Reading an index's class is what lets the same hit do both jobs.",
+  "how_to_correct_it": "Edit an entry, or add one for a new index. `experiments/reference_classes.py` RAISES for an index that is not here rather than assuming a class, for the same reason `library_facts.py` raises for an unknown library: the fallback is the bug. An index silently treated as background is exactly how the holdout virus was lost, so a new index has to be declared before a run that searches it can report anything.",
+  "classes": {
+    "viral": "Every record in the index is a virus record. A hit at the operating point is reportable as a viral call, worded as a statement about the nearest NAMED relative.",
+    "cellular": "The index is dominated by cellular organisms' proteins and carries viral entries incidentally. A hit is background removal and is NOT a viral call: the call would inherit whatever fraction of the index is viral, which is not measured here.",
+    "ribosomal": "Ribosomal RNA reference. A hit is background removal; rRNA is not a virus and a protein index reads it in the dangerous direction (SPEC 4.4).",
+    "taxonomic_mixed": "A nucleotide taxonomic classifier over a database spanning domains. A hit names a taxon, so whether it is viral is a property of that taxon and not of the index. Reading it as a viral call needs a taxonomy lineage test this repo does not currently run; declared open rather than approximated.",
+    "mixed_no_taxonomy": "The index spans kinds and carries no taxonomy to resolve them, so whether a hit is viral is a property of the SUBJECT RECORD and the index cannot answer it. Not `taxonomic_mixed`, which at least names a taxon that a lineage test could walk, and not `cellular`, which asserts that viral records are incidental. A call from an index in this class would need a per-subject declaration, which this repo does not run: the class exists so that fact is written down rather than approximated by the nearest label that happens to fit."
+  },
+  "indexes": {
+    "viral": {
+      "class": "viral",
+      "what_it_is": "RefSeq viral release, `viral.1.protein.faa.gz`, 722,823 proteins",
+      "basis": "The whole release path is viral by construction. The count is the one `results/family_sort/`, `results/known_positive/` and `results/opensource_bench/` all record for the index the production run searched.",
+      "the_other_axis": "A record being a virus does not say what it infects. 54 of the 110 VirSorter2 calls in results/opensource_bench/ are RNA viruses and the Berlin panel's near-complete divergent genomes are ssRNA bacteriophage, so a viral call is not a claim about a human target (SPEC 5.2)."
+    },
+    "viral_holdout": {
+      "class": "viral",
+      "what_it_is": "The same RefSeq viral release with records deposited after the library's collection date removed",
+      "basis": "Built by `experiments/holdout_indexes.py` from the viral release; the removal changes which records are in it and not what kind of records they are."
+    },
+    "viral_self_removed": {
+      "class": "viral",
+      "what_it_is": "The same RefSeq viral release with the divergence panel's own genomes' proteins removed",
+      "basis": "Built by `experiments/opensource_bench_protein_tier.py`; same release, 722,676 of 722,823 kept."
+    },
+    "k2_viral_20210517.d": {
+      "class": "taxonomic_mixed",
+      "what_it_is": "Kraken2 viral database, 2021-05-17 build",
+      "basis": "Its records are viral, but the route is a nucleotide taxonomic assignment and its evidence row carries a taxid and a confidence rather than an identity and a coverage, so it cannot populate a distance on the continuum of SPEC 5.1. It is declared `taxonomic_mixed` so that it is NOT read as a viral call by default, which understates this repo's sensitivity rather than overstating it.",
+      "what_would_change_it": "A taxonomy lineage test over the assigned taxid, plus a distance that is comparable to the protein route's. SPEC 12 item, not approximated here."
+    },
+    "k2_pluspf_16_GB_20261022.d": {
+      "class": "taxonomic_mixed",
+      "what_it_is": "Kraken2 PlusPF-16, 2026-10-22 build: archaea, bacteria, viral, plasmid, human, UniVec_Core, protozoa and fungi",
+      "basis": "Its own composition, as published with the build. Spans domains, so a hit says nothing about kind without a lineage test."
+    },
+    "k2_pluspf16": {
+      "class": "taxonomic_mixed",
+      "what_it_is": "The same PlusPF-16 database under the directory name `classify_contigs.py` defaults to",
+      "basis": "Same database as the entry above; both spellings appear in committed manifests."
+    },
+    "silva": {
+      "class": "ribosomal",
+      "what_it_is": "SILVA SSU+LSU, as a minimap2 index",
+      "basis": "Ribosomal reference by construction."
+    },
+    "sprot": {
+      "class": "cellular",
+      "what_it_is": "UniProt Swiss-Prot, the reviewed section, 576,073 sequences at the 2026-12-04 release",
+      "basis": "Spans all of life with viral entries incidental. It is declared cellular because a hit cannot be read as viral: on the holdout assembly Swiss-Prot independently removed the withheld virus at 36.6% over 456 aa, which is a cellular index recognising a viral RdRp motif, so the converse - reading a Swiss-Prot hit as a viral call - would call most of a metagenome.",
+      "entries_whose_description_names_a_virus": {
+        "count": 18111,
+        "of": 576073,
+        "percent": 3.14,
+        "why_it_is_recorded_here": "This is the bias statement the class alone does not carry. Declaring the index cellular says how a hit is READ; it does not make the index non-viral. On the twelve-genome ladder, 5,982 of 5,982 significant Swiss-Prot rows - 100% - hit one of these 18,111 entries, so on genuine viral sequence the cellular side of the share field is answered entirely by the index's own viral entries and the share reads about 0.5 rather than about 1.0. The direction of the bias is therefore AGAINST the viral side, on real input, for the wrong reason, and the control that removes it is `sprot_nonviral`. On real non-viral sequence from the same water the contamination barely fires: 0 of 1,752 rRNA-arm rows and 296 of 89,346 Kraken2-arm rows, 0.33%."
+      }
+    },
+    "uniref50_10pct": {
+      "class": "cellular",
+      "what_it_is": "A 10% sample of UniRef50",
+      "basis": "UniRef50 clusters all of UniProt, so it spans domains. Same reading as Swiss-Prot."
+    },
+    "sprot_nonviral": {
+      "class": "cellular",
+      "what_it_is": "Swiss-Prot with every entry whose description names a virus, phage, viridae or viroid removed: 557,962 of 576,073 kept, 18,111 dropped",
+      "basis": "The control for `sprot`'s 3.14% viral content. It exists so the share field has a cellular side that cannot be answered by a viral entry, which is the only way to tell a share of 0.5 that means 'half this contig is viral protein' from one that means 'both indexes answered with the same viral protein'. Built by `experiments/viral_calls_run.sh`; the name filter is a name test, so it removes what Swiss-Prot CALLS viral and nothing else."
+    },
+    "prot_known": {
+      "class": "viral",
+      "what_it_is": "The test fixture's tier-one protein index: the 8 CDS translations of MS2 (NC_001417.2) and pepper mild mottle virus (NC_003630.1), built by tests/fixtures/build_dbs.sh from committed FASTA",
+      "basis": "Both records are viral genomes and nothing else is in the file, so a hit against it is evidence of kind in exactly the way RefSeq viral is. It is declared because the end-to-end fixture runs the real cascade, and an index the preflight cannot classify stops the run - which is the refusal working, and the fix is to declare the index rather than to loosen the check."
+    },
+    "prot_broad": {
+      "class": "cellular",
+      "what_it_is": "The test fixture's tier-two protein index: the six-frame open reading frames of 60 aa or longer found in the committed 16 kb E. coli slice, built at fixture-build time to keep the fixture offline",
+      "basis": "It is bacterial sequence by construction and, deliberately, contains none of the divergent arm's own source - build_dbs.sh records why: a query sitting inside the reference it is searched against reads 100% on both piles and the control moves with the test. It stands in for Swiss-Prot and carries the same class, including Swiss-Prot's reason: a hit here is background removal."
+    },
+    "k2_toy": {
+      "class": "taxonomic_mixed",
+      "what_it_is": "The test fixture's Kraken2 index: two sequences, MS2 and a 16 kb E. coli slice, over a four-node taxonomy written by hand in build_dbs.sh",
+      "basis": "It spans a virus and a bacterium, so a hit against it places a contig without saying what kind of thing it is - the same reason the real PlusPF index is taxonomic_mixed. Reading a taxon name as a viral call needs the taxonomy walked to 10239, which this route does not do; `results/viral_calls/` names that as open."
+    },
+    "nt_known": {
+      "class": "mixed_no_taxonomy",
+      "what_it_is": "The test fixture's minimap2 nucleotide index: two records, MS2 (NC_001417.2) and a 16 kb slice of E. coli K-12 around rrnB, built by tests/fixtures/build_dbs.sh",
+      "basis": "One of its two records is viral and one is bacterial, so neither `viral` nor `cellular` is true of the index and there is no taxonomy to walk. It is declared because the fixture tripwire reads every index build_dbs.sh makes, and an index nothing classifies is how the holdout virus was lost; the cascade's nucleotide routes do not currently produce calls from it either way."
+    }
+  },
+  "bands": {
+    "what_this_is": "SPEC 5.1's band labels, as data rather than as a regular expression inside a renderer. A band is a READING printed beside the identity it came from, never substituted for it, and never a call.",
+    "ladder": [
+      {
+        "min_identity_percent": 97.0,
+        "label": "reference or near-reference"
+      },
+      {
+        "min_identity_percent": 90.0,
+        "label": "divergent strain of the named taxon"
+      },
+      {
+        "min_identity_percent": 70.0,
+        "label": "same genus or thereabouts"
+      },
+      {
+        "min_identity_percent": 40.0,
+        "label": "family-level or looser - the subject is a nearest neighbour, not an identification"
+      },
+      {
+        "min_identity_percent": 0.0,
+        "label": "below any band a name survives"
+      }
+    ],
+    "the_warning_that_travels_with_them": "A reading at 30-45% amino-acid identity is a new species or genus borrowing a named relative's name - a BIGGER claim than a strain, not a smaller one (SPEC 5.1).",
+    "basis": "SPEC.md 5.1, which fixed them from results/divergent_known/ and results/holdout_candidates/."
+  },
+  "status": "hand-written background knowledge about public reference databases. Not a result; carries no seed and no run."
+}

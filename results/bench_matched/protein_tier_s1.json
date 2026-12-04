@@ -1,0 +1,30 @@
+{
+  "arms": {
+    "panel": {
+      "called": 295,
+      "fasta": "/home/user/wk/arms/panel_ladder.fa",
+      "hits": 6510,
+      "queries_with_any_hit": 333,
+      "seconds": 117.5
+    }
+  },
+  "operating_bitscore": 50.0,
+  "provenance": {
+    "code_sha256": "aa135ca67aae5eb2",
+    "git_sha": "47c425fe88ffabe4bf41ebfa55d56bac9cc2e89d-dirty",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/search_hits.py": "bf8df74ed64dbe91"
+    },
+    "script_sha256": "866440ecc2a6bd73",
+    "tree_dirty": true
+  },
+  "seed": 1,
+  "self_removed_index": {
+    "dropped": 147,
+    "kept": 722676,
+    "panel_accessions": 157,
+    "panel_sequences": 157
+  }
+}

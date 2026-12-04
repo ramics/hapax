@@ -77,6 +77,21 @@ HOLDOUT = ROOT / "results/holdout_cascade/holdout_contigs.fa"
 # to hold, and is in for the shape of the curve rather than for a number at the end.
 RATES = (0.0, 0.05, 0.10, 0.20, 0.30, 0.40)
 
+#: The rungs added after `results/opensource_bench/` reported that its ladder "tops out
+#: where the real problem starts": hapax's real contigs sit at a median 47.8% amino-acid
+#: identity to anything published and the published ladder stopped at 40% NUCLEOTIDE
+#: substitution, which is much nearer. These extend it.
+#:
+#: WHAT THEY ARE WORTH, STATED BEFORE THEY ARE READ. Uniform random substitution is not
+#: evolution: it ignores the genetic code, so it destroys amino-acid identity far faster
+#: than real divergence at the same nucleotide distance, and it has no selection, so no
+#: site is conserved. Past about 40% the rung ordering stops being a divergence axis and
+#: becomes a decay axis. That is why `--panel-identity` exists: every rung is reported at
+#: the amino-acid identity it ACHIEVED against the unmutated genomes' own proteins, so the
+#: curve can be read against the 47.8% operating point instead of against a substitution
+#: rate that means something different in each gene.
+RATES_EXTENDED = (0.0, 0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70)
+
 # Length bands, chosen as the floors the tools themselves impose: Jaeger scores a whole
 # contig below --fsize only down to --min-len (default = fsize = 2000), VirSorter2 defaults
 # to 1,500 nt, geNomad is calibrated at 2,000+. 300 is the lower edge of the assembly.
@@ -184,13 +199,14 @@ def build_arms(out: Path, seed: int) -> dict:
     return census
 
 
-def build_panel(out: Path, panel_fa: Path, seed: int, seeds: int = 5) -> dict:
+def build_panel(out: Path, panel_fa: Path, seed: int, seeds: int = 5,
+                rates=RATES) -> dict:
     """The divergence ladder, plus a shuffled rung of each genome as its own floor."""
     out.mkdir(parents=True, exist_ok=True)
     genomes = read_fasta(panel_fa)
     rows, seqs = [], {}
     for acc, seq in genomes.items():
-        for rate in RATES:
+        for rate in rates:
             # Rate 0 is one sequence, not five: substituting nothing five times gives the
             # same sequence five times and would weight the control rung five-fold.
             for s in ([1] if rate == 0.0 else range(1, seeds + 1)):
@@ -212,7 +228,7 @@ def build_panel(out: Path, panel_fa: Path, seed: int, seeds: int = 5) -> dict:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]), delimiter="\t")
         w.writeheader()
         w.writerows(rows)
-    return {"genomes": len(genomes), "sequences": len(seqs), "rates": list(RATES),
+    return {"genomes": len(genomes), "sequences": len(seqs), "rates": list(rates),
             "seeds": seeds, "accessions": sorted(genomes)}
 
 
@@ -223,11 +239,19 @@ def main() -> None:
                     help="FASTA of published viral genomes to build the ladder from")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--panel-seeds", type=int, default=5)
+    ap.add_argument("--rates", default="published",
+                    help="`published` is the six rungs results/opensource_bench/ reports "
+                         "and is the default so that every committed command reproduces "
+                         "unchanged; `extended` adds 50, 60 and 70% substitution, whose "
+                         "standing caveat is in RATES_EXTENDED's comment")
     args = ap.parse_args()
 
     manifest = {"seed": args.seed, "arms": build_arms(args.out, args.seed)}
     if args.panel:
-        manifest["panel"] = build_panel(args.out, args.panel, args.seed, args.panel_seeds)
+        rates = {"published": RATES, "extended": RATES_EXTENDED}[args.rates]
+        manifest["panel"] = build_panel(args.out, args.panel, args.seed,
+                                        args.panel_seeds, rates)
+        manifest["panel"]["rate_set"] = args.rates
     manifest["provenance"] = provenance.provenance(__file__)
     (args.out / f"arms_manifest_s{args.seed}.json").write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n")

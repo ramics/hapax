@@ -1,0 +1,74 @@
+{
+  "band_warning": "A reading at 30-45% amino-acid identity is a new species or genus borrowing a named relative's name - a BIGGER claim than a strain, not a smaller one (SPEC 5.1).",
+  "by_band": {
+    "below any band a name survives": 1025,
+    "divergent strain of the named taxon": 64,
+    "family-level or looser - the subject is a nearest neighbour, not an identification": 1231,
+    "reference or near-reference": 75,
+    "same genus or thereabouts": 149
+  },
+  "contigs_called_viral": 2544,
+  "contigs_identified": 22295,
+  "evidence_file": "results/holdout_cascade/removal_evidence.tsv",
+  "frac_of_identified": 0.114106,
+  "identity_percent_quartiles": [
+    35.5,
+    43.0,
+    54.3
+  ],
+  "index_classes": {
+    "k2_viral_20210517.d": "taxonomic_mixed",
+    "silva": "ribosomal",
+    "sprot": "cellular",
+    "viral_holdout": "viral"
+  },
+  "indexes_a_call_could_come_from": [
+    "viral_holdout"
+  ],
+  "no_viral_index_in_this_table": false,
+  "operating_bitscore": 50.0,
+  "ordering": "input order. Ordering by distance is ordering by database proximity, which is dead by measurement: identity ordering puts the one known withheld genome at the 93.46th percentile of the pile that removed it",
+  "protein_rows": 22138,
+  "provenance": {
+    "code_sha256": "200ae0a42f80bd68",
+    "git_sha": "451d6706f8caf1dd0519f8283c67777c0a35acd7-dirty",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/loud.py": "f4092b57016034c2",
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/reference_classes.py": "703ce8eaee3ad9ad"
+    },
+    "script_sha256": "a3f09f721e469df6",
+    "tree_dirty": true
+  },
+  "query_coverage_quartiles": [
+    0.5464,
+    0.7892,
+    0.9545
+  ],
+  "reference_class_provenance": {
+    "declared_indexes": [
+      "k2_pluspf16",
+      "k2_pluspf_16_GB_20261022.d",
+      "k2_viral_20210517.d",
+      "silva",
+      "sprot",
+      "sprot_nonviral",
+      "uniref50_10pct",
+      "viral",
+      "viral_holdout",
+      "viral_self_removed"
+    ],
+    "reference_classes": "experiments/reference_classes.json",
+    "reference_classes_sha256": "7fcf90031ff6a3ec525bd3758d648873a5201c1360f393ac8cddaa2087f9c852",
+    "viral_classes": [
+      "viral"
+    ]
+  },
+  "rows_before_one_per_contig": 2544,
+  "seed": 1,
+  "spec": "SPEC.md 4.5, 5.1",
+  "what_it_does_not_claim": "the subject is the nearest NAMED relative in a name test, not an identification, and what a record IS is a different axis from what it INFECTS (SPEC 5.2). No host, no threat, no importance",
+  "what_this_is": "contigs whose tier-1 removal was justified by a hit against an index of a viral class. The subtraction is unchanged; what changes is that it is no longer silent",
+  "why_that_is_recorded": "zero calls from a table that searched a viral index and zero calls from a table that could not produce one look identical in the output"
+}

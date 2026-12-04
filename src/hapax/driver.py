@@ -1037,6 +1037,51 @@ class Run:
                               out / "removal_shortlist_manifest.json"},
                          out / "removal_shortlist_manifest.json", requested=[src])
 
+    def viralcalls(self) -> dict:
+        """Report what tier 1 removed on the evidence of a VIRAL index, with its distance.
+
+        WHY THIS IS A STAGE. `results/holdout_cascade/` ran the committed cascade blind
+        over a library holding a virus withheld from every index and asked whether a
+        person running the tool would have seen it. The answer was no, and not because the
+        signal was weak: the contig assembled at 96% of the genome, DIAMOND hit a RefSeq
+        viral RdRp at 66.5% identity over 620 aa at bitscore 812, and tier 1 removed it as
+        background because `identified` was a union over every index and nothing carried
+        the fact that this one was a viral index. `strains` and `layers` then read the
+        residue, correctly, and the contig was not in it. The three published tools
+        benchmarked in `results/opensource_bench/` all report that genome, and the only
+        thing they have that this pipeline did not is a call list.
+
+        WHAT IT DOES NOT CHANGE. The subtraction. The contig is still removed - the reads
+        really are explained by it - and no threshold moves: a row is a call because it
+        already cleared the operating point that removed it. What changes is that the
+        removal stops being silent about how far away the thing it removed was.
+
+        IT READS `removal_evidence.tsv`, like `shortlist`, so it applies to evidence
+        tables already on disk and is skipped BY NAME rather than approximated when the
+        contig-identification step that writes that file was not run here.
+        """
+        a = self.args
+        src = getattr(a, "removal_evidence", None)
+        if not src:
+            return self.record("viralcalls", "skipped",
+                               reason="--removal-evidence not given, so there is no "
+                                      "recorded removal evidence to read calls out of. It "
+                                      "is written by experiments/classify_contigs.py "
+                                      "beside the contig split this run's --contigs came "
+                                      "from")
+        src = Path(src)
+        gone = self.missing("viralcalls", [src])
+        if gone:
+            return self.record("viralcalls", "failed", reason=f"absent inputs: {gone}")
+        out = self.work / "viralcalls"
+        argv = ["--seed", str(a.seed), "--evidence", str(src), "--out", str(out)]
+        return self.call("viralcalls", "viral_calls.py", argv,
+                         {"viral_calls.json": out / "viral_calls.json",
+                          "viral_calls.tsv": out / "viral_calls.tsv",
+                          "stages/viral_calls_manifest.json":
+                              out / "viral_calls_manifest.json"},
+                         out / "viral_calls_manifest.json", requested=[src])
+
     # -- ground truth from the same water ------------------------------------
     def panel(self) -> dict:
         """Score this run's assembly against the depositors' own genomes from this water.
@@ -1781,7 +1826,8 @@ LAYER_FIELDS = {
 
 #: Stages that run an experiment script, and so are preflighted by calling it.
 SCRIPT_STAGES = ["profile", "cascade", "reads", "linkage", "census", "calibration",
-                 "taxa", "divergent", "shortlist", "panel", "crossplant", "ranking"]
+                 "taxa", "divergent", "shortlist", "viralcalls", "panel", "crossplant",
+                 "ranking"]
 #: Flags whose script default is one specific sample's file or setting, which hapax must
 #: therefore always pass. The second element names the per-read field that may be left out
 #: with --report-without instead.
@@ -1814,6 +1860,7 @@ SAMPLE_SPECIFIC = {
     # `--library` is the flag that decides WHICH sample's panel is ground truth: left out,
     # the stage would score this run against whatever panel happened to be committed.
     "removal_shortlist.py": [("--evidence", None)],
+    "viral_calls.py": [("--evidence", None)],
     "truth_panel.py": [("--library", None)],
     "crossplant_stage.py": [("--library", None)],
 }
@@ -1838,12 +1885,12 @@ LIBRARY_AWARE = {"subtract_known.py", "residue_report.py", "linkage_census.py",
 
 #: Scripts that implement --preflight: they check their own required inputs and tools.
 PREFLIGHT_SCRIPTS = {"subtract_known.py", "residue_report.py", "linkage_census.py",
-                     "spike_holdout.py", "removal_shortlist.py", "truth_panel.py",
-                     "crossplant_stage.py"}
+                     "spike_holdout.py", "removal_shortlist.py", "viral_calls.py",
+                     "truth_panel.py", "crossplant_stage.py"}
 
 STAGE_ORDER = ["profile", "cascade", "contigs", "reads", "linkage", "census",
                "calibration", "intervals", "layers", "strains", "taxa", "divergent",
-               "shortlist", "panel", "crossplant", "ranking"]
+               "shortlist", "viralcalls", "panel", "crossplant", "ranking"]
 
 #: The stage that scores the run against sequence somebody ELSE fixed the distance of,
 #: and so is validation of the tool rather than output of it.
