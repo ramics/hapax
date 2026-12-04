@@ -158,6 +158,30 @@ def read_calls(tool: str, path: Path) -> tuple[set[str], set[str] | str | None]:
     return parsed["calls"], parsed["scored"]
 
 
+def competitor_entry(*, asked: int, called: int, scored: int | None) -> dict:
+    """One tool's census on one arm, with BOTH denominators.
+
+    THE DENOMINATOR IS WHAT THE TOOL WAS ASKED, never the rows it wrote - the hit-only
+    denominator defect `results/known_positive/` exists to correct. But the refusal count has
+    to sit beside it rather than behind it, because a tool that declines to look at most of
+    what it is handed looks specific for free: Jaeger at its defaults scores 126 of the 7,046
+    Kraken2-background contigs, so its rate over its own rows and its rate over what it was
+    asked differ by a factor of forty, and VirSorter2 declines about half of what it is given.
+
+    `scored=None` means the tool answered for everything, which is recorded as the string
+    "all" rather than as a count equal to `asked`: "it looked at everything" and "it looked at
+    exactly as many as it was asked" are different claims and only the first is a property of
+    the tool.
+    """
+    return {
+        "asked": asked, "called": called,
+        "rate": round(called / asked, 6),
+        "scored": "all" if scored is None else scored,
+        "rate_over_scored": (round(called / scored, 6)
+                             if scored not in (None, 0) else None),
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -172,8 +196,10 @@ def main() -> None:
                          "translations, for the realised-identity axis")
     ap.add_argument("--tool", action="append", default=[], metavar="TOOL:ARM=DIR",
                     help="a competitor's OUTPUT DIRECTORY for one arm, read through the "
-                         "published census script's own parser; repeatable. A "
-                         "protein_tier directory takes a `#label` suffix")
+                         "published census script's own parser; repeatable. Spell the key "
+                         "`TOOL:ARM`, or `LABEL|TOOL:ARM` to give two runs of one tool "
+                         "their own columns. A protein_tier directory takes a `#label` "
+                         "suffix naming which arm inside it")
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -188,8 +214,11 @@ def main() -> None:
     for spec in args.tool:
         key, path = spec.split("=", 1)
         label, arm = key.split(":", 1)
-        tool = label.split("|", 1)[0]
-        tools[label][arm] = read_calls(tool, Path(path))
+        # `LABEL|TOOL` lets two arms of the same tool be separate columns - the protein
+        # tier against the full viral index and against the held-out one are the same
+        # parser and different runs. Without the bar, the label IS the tool.
+        label, _, tool = label.partition("|")
+        tools[label][arm] = read_calls(tool or label, Path(path))
 
     members = {p.stem[len("members_"):]: read_members(p)
                for p in sorted(args.members.glob("members_*.txt"))}
@@ -231,15 +260,10 @@ def main() -> None:
             # refusal count sits beside it rather than behind it: VirSorter2 declines about
             # half of what it is handed, and a rate over what it answered reads twice as
             # good as a rate over what it was given.
-            entry[arm] = {
-                "asked": asked, "called": len(hit),
-                "rate": round(len(hit) / asked, 6),
-                "scored": (len(scored & set(members[arm])) if isinstance(scored, set)
-                           else scored),
-                "rate_over_scored": (
-                    round(len(hit) / len(scored & set(members[arm])), 6)
-                    if isinstance(scored, set) and (scored & set(members[arm])) else None),
-            }
+            entry[arm] = competitor_entry(
+                asked=asked, called=len(hit),
+                scored=(len(scored & set(members[arm])) if isinstance(scored, set)
+                        else None))
         competitors[tool] = entry
 
     # ---- the match ---------------------------------------------------------------------

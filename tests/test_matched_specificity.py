@@ -239,3 +239,82 @@ def test_the_viral_taxid_set_refuses_a_file_that_is_not_a_taxonomy(tmp_path):
     with pytest.raises(SystemExit) as exc:
         vca.viral_taxids(nodes)
     assert "not a taxonomy" in str(exc.value)
+
+
+# ---------------------------------------------------------------------------
+# The cellular index's own viral content. This is a bias statement, not a null: it fires on
+# REAL input for the wrong reason, so no shuffled control can reach it, and the only thing
+# that can is an index with those entries removed. The numbers here are asserted rather than
+# recomputed because the point of the test is that a later edit cannot quietly drop the
+# control and leave the share column reading 0.5 for the reason it used to.
+# ---------------------------------------------------------------------------
+
+def test_swissprot_is_declared_cellular_and_records_that_it_is_3_percent_viral():
+    import reference_classes
+    sprot = reference_classes.reference("sprot")
+    assert sprot["class"] == "cellular"
+    assert not reference_classes.is_viral_reference("sprot")
+    c = sprot["entries_whose_description_names_a_virus"]
+    assert (c["count"], c["of"]) == (18111, 576073)
+    assert c["percent"] == 3.14
+    # The direction of the bias has to be stated, not left to be inferred.
+    assert "AGAINST the viral side" in c["why_it_is_recorded_here"]
+    assert "sprot_nonviral" in c["why_it_is_recorded_here"]
+
+
+def test_the_control_index_exists_and_is_also_cellular():
+    import reference_classes
+    nv = reference_classes.reference("sprot_nonviral")
+    # Removing the viral entries must not turn the cellular side into a viral index: the
+    # share's denominator would stop meaning anything.
+    assert nv["class"] == "cellular"
+    assert not reference_classes.is_viral_reference("sprot_nonviral")
+    assert "557,962" in nv["what_it_is"] and "18,111" in nv["what_it_is"]
+
+
+def test_both_share_passes_are_wired_and_named_differently():
+    """One invocation cannot honestly carry two cellular indexes, because the index name is
+    recorded in the manifest. The runner therefore calls viral_share twice."""
+    run = (ROOT / "experiments" / "viral_calls_run.sh").read_text()
+    assert run.count("experiments/viral_share.py") == 2
+    assert "--cellular-index sprot_nonviral" in run
+    assert "--share-controlled" in run
+
+
+def test_jaeger_is_run_at_both_operating_points_on_every_arm():
+    """A tool read at one setting for sensitivity and another for specificity is not read at
+    one operating point. results/opensource_bench/ did exactly that; this is the tripwire."""
+    run = (ROOT / "experiments" / "viral_calls_run.sh").read_text()
+    # Both predicts sit inside the one loop over the three arms, so the arm names appear on
+    # the loop header and the output directories are built from it.
+    assert 'for a in panel_ladder background_rrna background_taxonomic; do' in run
+    assert '-o "$W/jg_$a"' in run
+    assert '-o "$W/jgdef_$a"' in run
+    # And both settings are then read back, once per arm, as separately labelled tools.
+    for arm in ("panel", "background_rrna", "background_taxonomic"):
+        assert f"jaeger_relaxed|jaeger:{arm}=" in run, arm
+        assert f"jaeger_defaults|jaeger:{arm}=" in run, arm
+
+
+def test_a_competitors_rate_is_recorded_over_both_denominators():
+    """A tool that declines to score most of what it was handed looks specific. Jaeger at its
+    defaults scores 126 of 7,046 Kraken2-background contigs, so its rate over its own rows and
+    its rate over what it was asked differ by a factor of 40. Both or neither."""
+    entry = ms.competitor_entry(asked=7046, called=1, scored=126)
+    assert entry["asked"] == 7046
+    assert entry["called"] == 1
+    # Over what it was asked - the denominator this repo requires.
+    assert entry["rate"] == round(1 / 7046, 6) == 0.000142
+    # And over what it was willing to look at, which is the number a tool's own table gives.
+    assert entry["scored"] == 126
+    assert entry["rate_over_scored"] == round(1 / 126, 6) == 0.007937
+    # A factor of 56 between the two readings of the same six calls.
+
+
+def test_scoring_everything_is_recorded_as_such_and_not_as_a_number():
+    """`scored == "all"` has to be distinguishable from a count that happens to equal `asked`,
+    because "it looked at everything" and "it looked at exactly as many as it was asked" are
+    different claims and only one of them is a property of the tool."""
+    entry = ms.competitor_entry(asked=100, called=1, scored=None)
+    assert entry["scored"] == "all"
+    assert entry["rate_over_scored"] is None

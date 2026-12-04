@@ -23,7 +23,8 @@ LABELS = {
     "hapax_production": "hapax, reported viral calls (bitscore 50, no coverage floor)",
     "protein_tier_heldout": "the same, with the ladder genomes' proteins held out of the index",
     "genomad": "geNomad 1.9, reduced 42,098-marker set",
-    "jaeger": "Jaeger 1.26.5, --fsize 500 --stride 400 --min-len 500",
+    "jaeger_relaxed": "Jaeger 1.26.5, --fsize 500 --stride 400 --min-len 500",
+    "jaeger_defaults": "Jaeger 1.26.5, defaults (--fsize 2048)",
     "virsorter2": "VirSorter2 2.2.2, all five groups, --min-score 0.5",
 }
 
@@ -46,8 +47,8 @@ def ladder_table(ms: dict) -> list[str]:
             rows[tool] = entry["ladder"]
     out = ["| run | " + " | ".join(RUNGS) + " |",
            "|---|" + "---:|" * len(RUNGS)]
-    for key in ["hapax_production", "protein_tier_heldout", "genomad", "jaeger",
-                "virsorter2"]:
+    for key in ["hapax_production", "protein_tier_heldout", "genomad", "jaeger_relaxed",
+                "jaeger_defaults", "virsorter2"]:
         if key not in rows:
             continue
         cells = [pct(rows[key].get(r, {}).get("percent")) for r in RUNGS]
@@ -168,18 +169,35 @@ def band_table(arms: dict) -> list[str]:
     return out
 
 
-def share_table(share: dict) -> list[str]:
-    out = ["| arm | contigs with a significant hit to either index | with a share | "
-           "share quartiles | share > 0.9 | share < 0.1 | viral only, no cellular hit |",
-           "|---|---:|---:|---|---:|---:|---:|"]
-    for arm, e in share["arms"].items():
-        q = e["share_quartiles"]
-        out.append(
-            f"| `{arm}` | {e['contigs_with_any_significant_hit']:,} | "
-            f"{e['contigs_with_a_share']:,} | "
-            f"{'—' if not q else ' / '.join(f'{x:.3f}' for x in q)} | "
-            f"{e['share_above_0.9']:,} | {e['share_below_0.1']:,} | "
-            f"{e['viral_only_no_cellular_hit']:,} |")
+def share_table(share: dict, controlled: dict | None) -> list[str]:
+    """Both passes in one table, because the uncontrolled number alone is unreadable.
+
+    Swiss-Prot is 3.14% viral by entry and on the ladder 100% of its significant rows hit
+    one of those entries, so the uncontrolled share reads ~0.5 on a genuine virus for the
+    wrong reason. The control removes exactly that, and the pair of columns is the only
+    form in which either number says anything.
+    """
+    out = ["| arm | cellular index | contigs with a significant hit to either index | "
+           "with a share | share quartiles | share > 0.9 | share < 0.1 | viral only, no "
+           "cellular hit |",
+           "|---|---|---:|---:|---|---:|---:|---:|"]
+    passes = [("`sprot`, as declared", share)]
+    if controlled:
+        passes.append(("`sprot_nonviral`, **control**", controlled))
+    arms = list(share["arms"])
+    for arm in arms:
+        for label, src in passes:
+            e = src["arms"].get(arm)
+            if not e:
+                out.append(f"| `{arm}` | {label} | — | — | — | — | — | — |")
+                continue
+            q = e["share_quartiles"]
+            out.append(
+                f"| `{arm}` | {label} | {e['contigs_with_any_significant_hit']:,} | "
+                f"{e['contigs_with_a_share']:,} | "
+                f"{'—' if not q else ' / '.join(f'{x:.3f}' for x in q)} | "
+                f"{e['share_above_0.9']:,} | {e['share_below_0.1']:,} | "
+                f"{e['viral_only_no_cellular_hit']:,} |")
     return out
 
 
@@ -207,12 +225,23 @@ def main() -> None:
     ap.add_argument("--matched", type=Path, required=True)
     ap.add_argument("--arms", type=Path, required=True)
     ap.add_argument("--share", type=Path, default=None)
+    ap.add_argument("--share-controlled", type=Path, default=None,
+                    help="The same field with the cellular index's own viral entries "
+                         "removed. Without it the share column is a bias statement with no "
+                         "control, and the table says so rather than omitting the row.")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--out-calls", type=Path, default=None,
+                    help="Where to write the subset of tables that are about the call list "
+                         "rather than the comparison. The two reports read the same JSON; "
+                         "splitting the file is so that neither report has to carry a table "
+                         "typed by hand, which is what the generator exists to prevent.")
     args = ap.parse_args()
 
     ms = json.loads(args.matched.read_text())
     arms = json.loads(args.arms.read_text())
     share = json.loads(args.share.read_text()) if args.share else None
+    controlled = (json.loads(args.share_controlled.read_text())
+                  if args.share_controlled else None)
 
     sections = [
         ("1. What the run reports, per arm, before and after", arms_table(arms)),
@@ -229,21 +258,33 @@ def main() -> None:
     ]
     if share:
         sections.append(("9. The viral share of the explained sequence",
-                         share_table(share)))
+                         share_table(share, controlled)))
 
-    lines = ["# Generated tables", "",
-             "Every table here is written by `experiments/bench_matched_tables.py` from the "
-             "committed manifests. Nothing in it is typed.", ""]
-    for title, body in sections:
-        lines += [f"## {title}", "", *body, ""]
-    lines += ["---", "",
-              "```json", json.dumps({"generator": provenance.provenance(__file__),
-                                     "matched": str(args.matched),
-                                     "arms": str(args.arms),
-                                     "share": str(args.share) if args.share else None},
-                                    indent=2, sort_keys=True), "```", ""]
-    args.out.write_text("\n".join(lines))
+    def render(sel):
+        lines = ["# Generated tables", "",
+                 "Every table here is written by `experiments/bench_matched_tables.py` from "
+                 "the committed manifests. Nothing in it is typed.", ""]
+        for i, (title, body) in enumerate(sections, start=1):
+            if sel is not None and i not in sel:
+                continue
+            lines += [f"## {title}", "", *body, ""]
+        lines += ["---", "",
+                  "```json", json.dumps({"generator": provenance.provenance(__file__),
+                                         "matched": str(args.matched),
+                                         "arms": str(args.arms),
+                                         "share": str(args.share) if args.share else None,
+                                         "share_controlled": (str(args.share_controlled)
+                                                              if args.share_controlled
+                                                              else None)},
+                                        indent=2, sort_keys=True), "```", ""]
+        return "\n".join(lines)
+
+    args.out.write_text(render(None))
     print(f"wrote {args.out}")
+    if args.out_calls:
+        # 1, 2, 4 and 9 are the call list's own census; 3 and 5-8 are the comparison.
+        args.out_calls.write_text(render({1, 2, 4, 9}))
+        print(f"wrote {args.out_calls}")
 
 
 if __name__ == "__main__":

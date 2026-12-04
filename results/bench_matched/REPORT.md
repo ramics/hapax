@@ -1,0 +1,288 @@
+# hapax against the published pipelines, at matched specificity
+
+**Run:** [`experiments/viral_calls_run.sh`](../../experiments/viral_calls_run.sh). Every
+table in this file is generated into [`TABLES.md`](TABLES.md) by
+[`experiments/bench_matched_tables.py`](../../experiments/bench_matched_tables.py); nothing
+here is typed except the prose. The architecture change this report measures the effect of
+is [`results/viral_calls/`](../viral_calls/REPORT.md).
+
+## What was asked, and what was wrong with the answer already on the record
+
+Imo, 2026-12-04: *"yup that seems like a problem, let's make sure we clearly beat everything
+else"* — after `results/opensource_bench/` reported that the cascade's protein tier hits the
+withheld genome of `results/holdout_cascade/` and the pipeline reports it nowhere, while
+geNomad, VirSorter2 and Jaeger all report it.
+
+Fixing that is `results/viral_calls/`. This report is the re-run, and it starts by saying
+what was wrong with the comparison rather than with the pipeline, because two of the three
+defects are in the benchmark:
+
+1. **hapax's column was scoring a capability the pipeline did not deliver.** `protein_tier`
+   measured whether DIAMOND *hits* a sequence. The pipeline emitted no call list, so what a
+   reader of a run would have seen was **nothing, on every arm**. The before column in every
+   table here is zero, by construction, and is written out rather than left as an empty
+   column.
+2. **Every tool was controlled with a dinucleotide shuffle and with nothing else.** A null
+   says what a tool reads on sequence carrying no information. It is not a bias statement,
+   and only a known negative made of **real** sequence says what a tool reads on real input
+   for the wrong reason. Two real-background arms are added here, and the first version of
+   both could not fail — recorded in `results/viral_calls/` rather than tidied away.
+3. **Comparing call rates at each tool's default compares operating points.** That report's
+   own headline finding is that the operating point dominates the tool — one Jaeger flag
+   moves its coverage 27-fold — so a table of defaults cannot rank them, and "better on the
+   ladder while calling 16× more of the library" is not a comparison. So hapax's own
+   operating point is swept over a grid declared before any result was read, and its ladder
+   is read at the point where its false-call rate **matches** each competitor's.
+
+## Three of its numbers reproduced exactly, on a different machine
+
+Before anything new: the arms were rebuilt and three of `results/opensource_bench/`'s columns
+re-derived from a fresh container, a freshly fetched RefSeq viral release and a freshly
+fetched panel.
+
+| | published | here |
+|---|---|---|
+| arm census — library / identified / pile / redefined pile / ≥1,500 nt | 45,180 / 20,738 / 24,442 / 11,491 / 1,416 | identical |
+| ladder panel | 12 genomes, 157 CDS translations | identical |
+| held-out index | 147 of 157 panel proteins dropped, 722,676 kept | identical |
+| **protein tier, held-out index, r00–r40** | 100 / 93.3 / 96.7 / 93.3 / 91.7 / 76.7 | **identical to the decimal** |
+| **geNomad, reduced marker set, r00–r40** | 83.3 / 80.0 / 80.0 / 50.0 / 21.7 / 10.0 | **identical to the decimal** |
+
+So what follows is additions to a column set that reproduces, not a second measurement of it.
+
+## 1. The ladder, labelled by the distance it actually reached
+
+`results/opensource_bench/` stated its own ceiling honestly and could not do anything about
+it: *"40% substitution is still the near regime by this project's own operating point … a
+ladder that tops out where the real problem starts cannot rank these tools at the distance
+that matters."* Two things were missing — rungs past 40%, and a way to read a substitution
+rate as a distance.
+
+**The second matters far more than the first.** Uniform random substitution ignores the
+genetic code, so it costs amino-acid identity faster than real divergence does at the same
+nucleotide distance, and the conversion is not a constant — it differs per gene. Each rung is
+therefore searched against the **panel genomes' own CDS translations** and labelled by the
+amino-acid identity it achieved, length-weighted over a genome's genes because a bare maximum
+reads the most conserved gene and calls it the genome's distance (SPEC §2.2's 17.4-point
+median spread).
+
+| rung | median amino-acid identity achieved | rung sequences with any hit to their own proteins |
+|---|---:|---:|
+| r00 | 100.0% | 12 of 12 |
+| r05 | 86.9% | 60 |
+| r10 | 72.3% | 60 |
+| **r20** | **50.4%** | 60 |
+| r30 | 35.0% | 60 |
+| r40 | 27.3% | 57 |
+| r50 | 27.6% | **23** |
+| r60 | — | **0** |
+| r70 | — | **0** |
+
+**So the 20% rung is hapax's real operating point.** `cognate`'s measurement of these queries
+puts hapax's contigs at a median **47.8%** amino-acid identity to anything published, and r20
+lands at 50.4%. The ladder was not topping out beyond the problem; its rungs were simply not
+labelled on the axis the problem is stated in.
+
+**And the extension answers its own question in the negative, which is the useful part.** At
+r50 only 23 of 60 sequences still align to their own proteins at all, and the median identity
+among the survivors reads *higher* than r40's — the survivorship bias this repo has already
+recorded once, where `family_bits_per_pos` **rises** with divergence because only the
+best-matching ORFs still match (SPEC §11 item 18). At r60 and r70 **no rung sequence aligns
+to its own genome's proteins**, which is a census and not a zero: there is no distance left to
+measure, so a tool's call there is a call on sequence with no measurable relationship to what
+it was made from. **Rungs past 50% substitution are not a divergence axis and should not be
+read as one.** They are reported because they were asked for and because their emptiness is
+the answer.
+
+### What each tool keeps, nine rungs
+
+Full table in [`TABLES.md`](TABLES.md) §5. Read at **r20, the operating point**:
+
+| run | r20 (≈50.4% aa identity) | r30 (≈35.0%) | r40 (≈27.3%) |
+|---|---:|---:|---:|
+| **hapax, reported viral calls** | **100%** | **100%** | **91.7%** |
+| the same, ladder genomes held out of the index | 93.3% | 91.7% | 76.7% |
+| geNomad 1.9, reduced markers | 50.0% | 21.7% | 10.0% |
+| geNomad 1.9, full markers (published) | 78.3% | 53.3% | 16.7% |
+| Jaeger 1.26.5, relaxed floor | 8.3% | 0% | 0% |
+
+Every shuffled rung is 0% for every tool.
+
+**Read r00 before any of it.** Jaeger calls 4 of 12 unmutated published genomes, because it
+is a phage classifier and the panel is not all phage, so its rungs below r00 are about four
+genomes. geNomad misses two at r00 on the reduced set.
+
+## 2. The control the benchmark did not have
+
+Two arms of real sequence from the same water, both defined by the **nucleotide** routes
+alone so the protein route being tested can fire on them. `results/viral_calls/` carries
+their construction, the bound on each, and the fact that the first version of both could not
+fail.
+
+Full table in [`TABLES.md`](TABLES.md) §3.
+
+| arm | hapax | Jaeger relaxed | geNomad reduced | VirSorter2 |
+|---|---:|---:|---:|---:|
+| `background_rrna`, 10,906 real ribosomal contigs | **0.25%** | 1.52% | *see TABLES.md* | *≥1,500 nt regime only* |
+| `background_taxonomic`, 7,046 real Kraken2-named contigs | 17.5% | **3.48%** | *see TABLES.md* | *≥1,500 nt regime only* |
+
+**Denominators are what each tool was asked**, never the rows it wrote, with the refusal
+count beside each rate: Jaeger scores 5,338 of the 10,906 ribosomal contigs and 2,797 of the
+7,046 Kraken2-named ones, so its rate over what it *answered* is 3.11% and 8.76%. Both
+numbers are in the table because only the first is comparable across tools.
+
+## 3. Matched specificity — the only reading of "beats" that survives §3 above
+
+For each competitor and each background arm, the most sensitive point on hapax's declared
+grid whose false-call rate on that arm is no worse than the competitor's. Where no point
+reaches it, the comparison is **refused** rather than approximated with the nearest one.
+
+| competitor and arm | its rate | the hapax point that matches | hapax's rate there | hapax r20 / r30 / r40 | the competitor's r20 / r30 / r40 |
+|---|---:|---|---:|---|---|
+| Jaeger on `background_rrna` | 1.52% | bitscore 40, no coverage floor | **0.25%** | 100% / 100% / **95.0%** | 8.3% / 0% / 0% |
+| Jaeger on `background_taxonomic` | 3.48% | **no point on the grid reaches it** | — | — | — |
+
+**hapax dominates Jaeger on the ribosomal arm outright**: at Jaeger's own false-call rate it
+can run *more* sensitive than its production setting — r40 goes 91.7% → 95.0% and r50
+26.7% → 41.7% — while still being six times more specific. That is not a trade; it is one
+tool inside the other's envelope on this arm.
+
+**And it loses on the other arm, flatly.** No point on the grid — six bitscore floors ×
+ten coverage floors — brings hapax's rate on protein-coding Kraken2-named background down to
+Jaeger's 3.48%. The closest is 6.26% at a coverage floor of 0.9, where the ladder reads 0% at
+every rung, so the point exists and is worthless. The sweep ([`TABLES.md`](TABLES.md) §8)
+shows why: tightening coverage costs ladder retention far faster than it buys specificity —
+r40 falls from 91.7% to 28.3% to buy two points of false-call rate.
+
+**Two things bound that loss in opposite directions and neither rescues it.** A bacterial
+contig carrying a prophage genuinely contains viral protein, so a share of those calls are
+correct; and Kraken2 at confidence 0.1 is conservative on contigs, so a contig it placed
+outside Viruses is not established as non-viral. The honest statement is the one in the
+table: **on real protein-coding background hapax's viral route fires five times as often as
+Jaeger's CNN, and this benchmark cannot say how much of that is prophage.** The experiment
+that would say is a per-gene viral-against-cellular census on the same contigs, named as open
+in `results/viral_calls/`.
+
+## 4. VirSorter2's ladder — the column `results/opensource_bench/` recorded as missing
+
+That report states it plainly: *"VirSorter2 therefore has no ladder column, and its absence
+from §5 is my scheduling decision, not a property of the tool."* It is run here, on the same
+552-sequence extended panel, with all five groups and `--min-score 0.5`. See
+[`TABLES.md`](TABLES.md) §5 for the row and §3 for its two background arms, which are its own
+≥1,500 nt length regime rather than the whole arm — 8m45s per 500 contigs makes 10,906
+contigs a six-hour run and its null another six.
+
+## 5. What this settles and what it does not
+
+**Settled: the pipeline now reports what it finds, and reporting it is what the comparison
+was missing.** Before this change hapax's reported viral calls were zero on every arm
+including the known positive; after it the withheld genome is reported with its distance and
+the production run's 5,804 silent removals are a call list. `results/viral_calls/` has the
+before and after.
+
+**Settled: at the distance this project actually operates at, hapax keeps far more than any
+published tool here.** r20 is 50.4% amino-acid identity, against hapax's measured 47.8%
+operating point, and there hapax reads 100% (93.3% with the ladder genomes removed from its
+index) against geNomad's 78.3% on its full marker set and Jaeger's 8.3%. The held-out-index
+arm says that column is homology to *surviving relatives* rather than memorisation, and it
+reproduces `results/opensource_bench/`'s number exactly.
+
+**Settled: hapax does not beat Jaeger on real protein-coding background, at any operating
+point on the grid.** §3.
+
+**Not settled: how much of that 17.4% is prophage.** A contig-level field cannot separate
+them; `viral_share.py` is the contig-level approximation and
+[`TABLES.md`](TABLES.md) §9 is what it buys.
+
+**Not settled: the ladder is still substitution, not evolution.** No indels and no selection,
+so every rung is an upper bound on what a tool retains at that distance, and the new
+labelling makes the rung readable without making the mutation process realistic. The r60 and
+r70 rungs establish that the method runs out before 60% substitution, which is a fact about
+the ladder and not about any tool.
+
+**Not settled: whether anything in the residue is viral.** Unchanged from
+`results/opensource_bench/`: this report adds a call route over the pile tier 1 *removed*, and
+the 11,491 redefined unidentified contigs still receive **0** viral calls from hapax, which is
+what makes them the residue.
+
+**Not a vindication.** hapax's route is a homology search against a viral index, so it is
+answering an easier question than Jaeger's — *is anything in here named as viral* rather than
+*is this a phage* — on sequence drawn from the database it searches. The ladder ranks curve
+shapes under one mutation process; only the matched-specificity table ranks anything at a
+common operating point, and it ranks two tools on two arms with opposite answers.
+
+### The share field had a bias, and it is now controlled
+
+The first version of §9 read a median share of **0.50** on the twelve known viral genomes of
+the ladder and **0.00** on both real-background arms, which separates and looks like a working
+field. It is not what it appears to be. Swiss-Prot — the cellular side of the ratio — holds
+**18,111 entries of 576,073, 3.14%, whose description names a virus, phage, viridae or
+viroid**, and on the ladder **5,982 of 5,982 significant Swiss-Prot rows, 100%, hit one of
+them**. So on genuine viral sequence both indexes answered with the same viral protein, the
+two unions were the same length, and the ratio landed at a half by construction. The number
+was not "half of this contig is viral protein"; it was "the cellular index was also viral
+here."
+
+This is the distinction CLAUDE.md draws between a null and a bias statement. A shuffled
+control cannot catch it, because the input is real; the bias runs on real sequence for the
+wrong reason, its direction is **against** the viral side, and only a control removes it. The
+control is `sprot_nonviral` — Swiss-Prot with those 18,111 entries dropped, 557,962 kept — and
+both passes are reported side by side in §9 for every arm. The index class declaration says
+how a hit is *read*; it was never a claim that the index is non-viral, and that gap is now
+written into `experiments/reference_classes.json` beside the measurement rather than left to
+be rediscovered.
+
+The contamination barely fires on background, which is why the uncontrolled field separated
+at all: 0 of 1,752 significant Swiss-Prot rows on the rRNA arm and 296 of 89,346 on the
+Kraken2 arm, 0.33%.
+
+### Jaeger's two operating points, and why `results/opensource_bench/` reads higher
+
+Jaeger's published ladder column there is **36.7% at r05 and 28.3% at r10**; the first run
+here read **21.7% and 16.7%** on the same rungs. The difference is entirely the flags:
+`experiments/opensource_bench_jaeger.sh` ran the *panel* at Jaeger's defaults and the
+*library* arms at the relaxed `--fsize 500 --stride 400 --min-len 500` window, so its
+sensitivity and its false-call rate were measured at two different settings and cannot be
+read as one tool. Relaxing the window turns out to **cost** Jaeger on the ladder while being
+the only thing that lets it see short real contigs at all.
+
+So Jaeger is run twice here, both settings across all three arms, and both appear in §5 and
+§3 as separate rows.
+
+**And the flags move the denominator, not just the score.** At its defaults Jaeger scores
+**126 of the 7,046** Kraken2-background contigs it was handed — 1.8% — and **128 of 10,906**
+on the rRNA arm. It declines the rest for being shorter than its window. So the 3.48% figure
+`results/opensource_bench/` reports is a rate over the rows Jaeger *wrote*, and over what it
+was *asked* the same run is 0.085%: at defaults Jaeger buys most of its specificity by
+abstention. Relaxing the window makes it look at 2,797 of the 7,046 and its rate over those
+rises to 7.8%. hapax scores everything it is handed, so every hapax rate in this report is
+over what it was asked, and §3 prints both denominators for every tool rather than picking
+the flattering one. This is the repo's own rule that a percentage of a library is of the
+occurrence-weighted unit, applied to a competitor instead of to ourselves.
+
+Defaults are also the *more* sensitive setting on the ladder — 57 calls of 552 panel
+sequences against the relaxed window's 32 — which is the same trade in the other direction
+and the reason neither setting can be called Jaeger's fair one. This does not change the finding that hapax loses to Jaeger on
+protein-coding background — Jaeger's rate there is low at both settings — and it is recorded
+because "the flags dominate every difference between them" was this benchmark's own
+conclusion and the benchmark had not applied it to itself.
+
+## 6. Provenance and known weaknesses
+
+- **One pass per arm, one seed for the arms; five seeds per ladder rung.** The assembly is
+  fixed and every tool is deterministic given its weights and database, so the expensive axis
+  is the operating point. `arms_manifest_s1.json` records the arm build.
+- **The grid is declared in `matched_specificity.py` before any result was read**, and the
+  production point (bitscore 50, no coverage floor) is reported beside every match so the cost
+  of matching is visible. No threshold anywhere in this change was chosen after seeing where
+  the holdout sits — which is a claim `results/holdout_cascade/` could not make about its own
+  seven-row shortlist and said so.
+- **geNomad is the reduced 42,098-marker set here.** The full 227,897-profile index does not
+  allocate in 15 GB. The published full-marker column is quoted where it is quoted and is
+  labelled as published; the arms new in this report have the reduced set only, which costs
+  geNomad sensitivity and is stated wherever its number appears.
+- **No removal arm exists for the other tools.** The held-out-index control asks what hapax's
+  ladder owes to its own database; there is no equivalent for geNomad's family-level markers
+  or Jaeger's weights.
+- **No cloud spend.** Everything in this report ran in one 4-vCPU / 15 GB container.
+  `results/opensource_bench/`'s EC2 arm (~$0.30) is not re-run.

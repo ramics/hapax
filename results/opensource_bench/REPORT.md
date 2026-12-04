@@ -1,5 +1,16 @@
 # hapax against the published pipelines
 
+> **Superseded in two places, 2026-12-04.** Its `protein_tier` column measured whether
+> DIAMOND *hits* a sequence, and the pipeline emitted no call list, so what a reader of a run
+> would have seen was nothing on every arm including the known positive — the defect is
+> traced and fixed in [`results/viral_calls/`](../viral_calls/REPORT.md). And every tool here
+> is controlled with a dinucleotide shuffle and nothing else, which is a null and not a bias
+> statement; the real-background arms, the matched-specificity comparison, the ladder
+> relabelled by realised amino-acid identity, and VirSorter2's missing ladder column are in
+> [`results/bench_matched/`](../bench_matched/REPORT.md). Three of the columns below
+> reproduced there exactly, on a fresh container: the arm census, geNomad's reduced-marker
+> ladder, and the held-out-index ladder to the decimal.
+
 **What was asked.** Imo, 2026-12-04: *"i think we should try find open source pipelines
 trying to do the same thing and run some benchmarking against ours"*.
 

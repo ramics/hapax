@@ -54,20 +54,61 @@ python3 -I experiments/viral_calls.py \
 python3 -I experiments/viral_calls.py \
   --evidence results/holdout_cascade/removal_evidence.tsv --out "$W/vc_holdout"
 
-# ---- 4. the viral share. --max-target-seqs 25, because the field is a UNION over subjects
-#         and a one-target search cannot form one.
+# ---- 4a. the control for the share field's cellular side. Swiss-Prot is 3.14% viral by
+#          entry, and on the ladder 5,982 of 5,982 of its significant rows hit one of those
+#          entries, so an uncontrolled share reads ~0.5 on a genuine virus because BOTH
+#          indexes answered with the same viral protein. The class declaration says how a
+#          hit is read; it does not make the index non-viral. This is the control that
+#          removes it, and the name filter is a name test - it removes what Swiss-Prot
+#          CALLS viral and nothing else.
+python3 -I - <<'PYEOF'
+import gzip
+names = ("virus", "phage", "viridae", "viroid")
+keep = drop = 0
+with gzip.open("/home/user/stage/uniprot_sprot.fasta.gz", "rt") as f, \
+     open("/home/user/stage/sprot_nonviral.fasta", "w") as o:
+    w = False
+    for line in f:
+        if line.startswith(">"):
+            w = not any(n in line.lower() for n in names)
+            keep += w; drop += not w
+        if w:
+            o.write(line)
+print(f"sprot_nonviral: kept {keep} dropped {drop}")
+PYEOF
+"$S/diamond" makedb --in "$S/sprot_nonviral.fasta" -d "$S/sprot_nonviral" --quiet
+
+# ---- 4b. the viral share, uncontrolled and controlled on the same four arms.
+#          --max-target-seqs 25, because the field is a UNION over subjects and a one-target
+#          search cannot form one.
 python3 -I experiments/viral_share.py --out "$W/share" --seed 1 \
   --arm library="$W/m_viral_contigs.tsv,$W/m_sprot_contigs.tsv" \
   --arm background_rrna="$W/m_viral_background_rrna.tsv,$W/m_sprot_background_rrna.tsv" \
   --arm background_taxonomic="$W/m_viral_background_taxonomic.tsv,$W/m_sprot_background_taxonomic.tsv" \
   --arm panel="$W/m_viral_panel_ladder.tsv,$W/m_sprot_panel_ladder.tsv"
+# The controlled pass is its own invocation, not four more arms on the one above, because
+# --cellular-index is recorded in the manifest: one call cannot honestly name two indexes.
+python3 -I experiments/viral_share.py --out "$W/share_controlled" --seed 1 \
+  --cellular-index sprot_nonviral \
+  --arm library="$W/m_viral_contigs.tsv,$W/m_sprotnv_contigs.tsv" \
+  --arm background_rrna="$W/m_viral_background_rrna.tsv,$W/m_sprotnv_background_rrna.tsv" \
+  --arm background_taxonomic="$W/m_viral_background_taxonomic.tsv,$W/m_sprotnv_background_taxonomic.tsv" \
+  --arm panel="$W/m_viral_panel_ladder.tsv,$W/m_sprotnv_panel_ladder.tsv"
 
 # ---- 5. the tools, on the SAME arms. Each at the operating point results/opensource_bench/
 #         established as its fair one: Jaeger's window lowered with its length floor,
 #         geNomad's reduced marker set, VirSorter2's five groups rather than its default two.
+# Jaeger TWICE, on all three arms each time, because the flags are the whole difference and
+# a tool read at one setting for sensitivity and another for specificity is not read at all.
+# results/opensource_bench/ ran the ladder at DEFAULTS and the library arms at the relaxed
+# window, so its Jaeger ladder column (36.7% at r05) and its library false-call rate do not
+# belong to the same operating point. Both settings are run here, across all three arms, and
+# both are reported. Relaxing the window turns out to COST Jaeger on the ladder - 21.7% at
+# r05 against 36.7% - while it is what lets Jaeger see short real contigs at all.
 for a in panel_ladder background_rrna background_taxonomic; do
   "$S/jaegervenv/bin/jaeger" predict -i "$W/arms/$a.fa" -o "$W/jg_$a" \
     --fsize 500 --stride 400 --min-len 500
+  "$S/jaegervenv/bin/jaeger" predict -i "$W/arms/$a.fa" -o "$W/jgdef_$a"
 done
 export PATH="$S/env_genomad/bin:$PATH"
 G="$S/env_genomad/bin/genomad"; DB="$S/gdb/genomad_db"
@@ -125,9 +166,12 @@ python3 -I experiments/matched_specificity.py --out "$W/ms" --members "$W/arms" 
   --hapax-hits panel="$W/pt/hits_panel.tsv" \
   --hapax-hits background_rrna="$W/pt/hits_bg_rrna.tsv" \
   --hapax-hits background_taxonomic="$W/pt/hits_bg_taxo.tsv" \
-  --tool jaeger:panel="$W/jg_panel_ladder" \
-  --tool jaeger:background_rrna="$W/jg_background_rrna" \
-  --tool jaeger:background_taxonomic="$W/jg_background_taxonomic" \
+  --tool "jaeger_relaxed|jaeger:panel=$W/jg_panel_ladder" \
+  --tool "jaeger_relaxed|jaeger:background_rrna=$W/jg_background_rrna" \
+  --tool "jaeger_relaxed|jaeger:background_taxonomic=$W/jg_background_taxonomic" \
+  --tool "jaeger_defaults|jaeger:panel=$W/jgdef_panel_ladder" \
+  --tool "jaeger_defaults|jaeger:background_rrna=$W/jgdef_background_rrna" \
+  --tool "jaeger_defaults|jaeger:background_taxonomic=$W/jgdef_background_taxonomic" \
   --tool genomad:panel="$W/gn_panel_ladder" \
   --tool genomad:background_rrna="$W/gn_background_rrna" \
   --tool genomad:background_taxonomic="$W/gn_background_taxonomic" \
@@ -136,3 +180,13 @@ python3 -I experiments/matched_specificity.py --out "$W/ms" --members "$W/arms" 
   --tool virsorter2:background_taxonomic_ge1500="$W/vs2_bg_taxo_ge1500" \
   --tool "protein_tier_heldout|protein_tier:panel=$W/pt_heldout#panel" \
   --seed 1
+
+# ---- 8. the tables. Generated, never typed: a number in a table without provenance is how
+#         prose drifts from outputs, which this repo has withdrawn claims over.
+python3 -I experiments/bench_matched_tables.py \
+  --matched "$W/ms/matched_specificity_s1.json" \
+  --arms "$W/arms_out/viral_call_arms_s1.json" \
+  --share "$W/share/viral_share_s1.json" \
+  --share-controlled "$W/share_controlled/viral_share_s1.json" \
+  --out results/bench_matched/TABLES.md \
+  --out-calls results/viral_calls/TABLES.md

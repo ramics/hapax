@@ -212,11 +212,30 @@ covered by hits to Swiss-Prot. Unions over subjects, because a divergent multi-g
 genes each drift onto a different nearest relative, which is the mechanism
 `results/holdout_cascade/` measured as a 36.6-point gap.
 
-**Its bias and direction, before its numbers:** a cellular index is larger and better
-annotated than a viral one, so the denominator is served by the richer index and the share
-leans **low** — which favours the specificity it is being used to buy and penalises
-sensitivity. The ladder arm, whose sequences are known viral, is the control that says what
-the share reads on material that genuinely is viral.
+**Its bias, its direction, and the control that removes it.** The bias stated before the
+field was run was that a cellular index is larger and better annotated than a viral one, so
+the denominator is served by the richer index and the share leans **low**. The direction was
+right and the mechanism was wrong, and the mechanism turned out to be much larger: Swiss-Prot
+holds **18,111 entries of 576,073 — 3.14% — whose description names a virus, phage, viridae
+or viroid**, and on the ladder of twelve known viral genomes **5,982 of 5,982 significant
+Swiss-Prot rows, 100%, hit one of them**. Both sides of the ratio were answered by the same
+viral protein, the two unions came out the same length, and the ladder read a median share of
+**0.50** by construction rather than because half of a viral genome is viral.
+
+That is a bias statement and not a null: it fires on real input, for the wrong reason, so no
+shuffled control can reach it — only an index with those entries removed can. The control is
+`sprot_nonviral`, Swiss-Prot with the 18,111 dropped and 557,962 kept, declared in
+`experiments/reference_classes.json` beside the measurement. Both passes are run on all four
+arms and reported side by side in [`TABLES.md`](TABLES.md) §9; neither number is readable
+alone. Declaring `sprot` *cellular* was always a statement about how a hit is **read** and
+never a claim that the index is non-viral, and the gap between those two is now written down
+rather than left to be rediscovered.
+
+The contamination barely fires on background, which is why the uncontrolled field appeared to
+separate at all: **0 of 1,752** significant Swiss-Prot rows on the rRNA arm and **296 of
+89,346** on the Kraken2 arm, 0.33%. The ladder arm remains the known-positive comparison that
+says what the share reads on material that genuinely is viral — it is just that until the
+control existed, what it read there was the index's own viral entries.
 
 **It is swept, not thresholded.** A cut chosen to improve the Kraken2 arm would be tuning
 against the benchmark, so the field is a continuum and
