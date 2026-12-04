@@ -1,0 +1,117 @@
+{
+  "arms": {
+    "neg_plasmid_b1500": {
+      "asked": 995,
+      "bp": 1492500,
+      "fasta": "/home/user/stage/sets/arms/neg_plasmid_b1500.fna"
+    },
+    "nonrefseq_RNA_b1500": {
+      "asked": 365,
+      "bp": 547500,
+      "fasta": "/home/user/stage/sets/arms/nonrefseq_RNA_b1500.fna"
+    },
+    "timesplit_b1500": {
+      "asked": 934,
+      "bp": 1388715,
+      "fasta": "/home/user/stage/sets/arms/timesplit_b1500.fna"
+    },
+    "timesplit_whole": {
+      "asked": 934,
+      "bp": 31406660,
+      "fasta": "/home/user/stage/sets/arms/timesplit_whole.fna"
+    }
+  },
+  "index_for_published_tools": null,
+  "indexes": {
+    "r238": {
+      "makedb_seconds": 0.0,
+      "proteins": 722823,
+      "source": "/home/user/stage/refseq/viral.1.protein.faa.gz"
+    }
+  },
+  "jaeger_settings": {
+    "jaeger_default": [],
+    "jaeger_relaxed": [
+      "--fsize",
+      "500",
+      "--stride",
+      "400",
+      "--min-len",
+      "500"
+    ]
+  },
+  "operating_bitscore": 50.0,
+  "provenance": {
+    "code_sha256": "b8f29d15dfebdd61",
+    "git_sha": "934d78ac92572f99d1465502b56322ac406076d0",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/berlin_io.py": "2357f8fa390b9b2a",
+      "experiments/codon_assembler/experiments/common.py": "4fe666dfe8bc5766",
+      "experiments/library_facts.py": "057c46d53c7a3abd",
+      "experiments/loud.py": "f4092b57016034c2",
+      "experiments/opensource_bench.py": "7d82ec47f0c5e3c4",
+      "experiments/opensource_bench_report.py": "75e8b08072765c34",
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/residue_report.py": "2000082e2ec24120",
+      "experiments/search_hits.py": "bf8df74ed64dbe91",
+      "experiments/shuffle_control.py": "1185d0c48296a803",
+      "experiments/spike_holdout.py": "edb9fe7af6a5d06c",
+      "experiments/subtract_known.py": "8fe97eb5c6c50170"
+    },
+    "script_sha256": "2db6858842249af7",
+    "tree_dirty": false
+  },
+  "results": {
+    "protein_tier@r238/neg_plasmid_b1500": {
+      "answered": 995,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "neg_plasmid_b1500",
+      "asked": 995,
+      "called": 379,
+      "hit_rows": 6346,
+      "hits_reused": true,
+      "index": "r238",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r238/nonrefseq_RNA_b1500": {
+      "answered": 365,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "nonrefseq_RNA_b1500",
+      "asked": 365,
+      "called": 365,
+      "hit_rows": 9090,
+      "hits_reused": true,
+      "index": "r238",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r238/timesplit_b1500": {
+      "answered": 934,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "timesplit_b1500",
+      "asked": 934,
+      "called": 933,
+      "hit_rows": 20890,
+      "hits_reused": true,
+      "index": "r238",
+      "seconds": 0.1,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r238/timesplit_whole": {
+      "answered": 934,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "timesplit_whole",
+      "asked": 934,
+      "called": 933,
+      "hit_rows": 22824,
+      "hits_reused": true,
+      "index": "r238",
+      "seconds": 0.1,
+      "tool": "protein_tier"
+    }
+  },
+  "seed": 1,
+  "vs2_groups": "dsDNAphage,ssDNA,RNA,NCLDV,lavidaviridae"
+}

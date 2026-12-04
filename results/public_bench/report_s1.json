@@ -1,0 +1,3600 @@
+{
+  "asymmetry": "hapax's reference index is a file this repo fetches, so it can be truncated to any past date. geNomad's marker set, VirSorter2's classifiers and Jaeger's weights are fixed artefacts and CANNOT be retrained here. So every split in this family is either leak-free for hapax and leaky for them, or the reverse, and no split is clean for all four. The only honest design is to run BOTH directions and report which way each arm leans. Stated here so that no later reader has to reconstruct it.",
+  "bins": [
+    "0-20%",
+    "20-25%",
+    "25-35%",
+    "35-47.8%",
+    "47.8-70%",
+    "70-95%",
+    "95-100%",
+    "no hit"
+  ],
+  "indexes": {
+    "r222": {
+      "makedb_seconds": 0.0,
+      "proteins": 683081,
+      "source": "/home/user/stage/sets/index_r222.faa"
+    },
+    "r238": {
+      "makedb_seconds": 0.0,
+      "proteins": 722823,
+      "source": "/home/user/stage/refseq/viral.1.protein.faa.gz"
+    },
+    "r97": {
+      "makedb_seconds": 0.0,
+      "proteins": 371454,
+      "source": "/home/user/stage/sets/index_r97.faa"
+    },
+    "rFAM": {
+      "makedb_seconds": 0.0,
+      "proteins": 498919,
+      "source": "/home/user/stage/famidx/index_family_heldout.faa"
+    }
+  },
+  "leak": {
+    "neg_plasmid_b1500": {
+      "declared_leak": [
+        "leaky_for_virsorter2"
+      ],
+      "per_index": {
+        "r222": {
+          "asked": 995,
+          "near_exact": 39,
+          "near_exact_share": 0.0392,
+          "pident_median": 36.4,
+          "pident_p90": 72.4,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 623
+        },
+        "r238": {
+          "asked": 995,
+          "near_exact": 39,
+          "near_exact_share": 0.0392,
+          "pident_median": 36.2,
+          "pident_p90": 72.4,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 622
+        },
+        "r97": {
+          "asked": 995,
+          "near_exact": 30,
+          "near_exact_share": 0.0302,
+          "pident_median": 36.2,
+          "pident_p90": 64.7,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 592
+        },
+        "rFAM": {
+          "asked": 995,
+          "near_exact": 39,
+          "near_exact_share": 0.0392,
+          "pident_median": 36.2,
+          "pident_p90": 71.0,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 612
+        }
+      }
+    },
+    "neg_plasmid_b500": {
+      "declared_leak": [
+        "leaky_for_virsorter2"
+      ],
+      "per_index": {
+        "r222": {
+          "asked": 1000,
+          "near_exact": 26,
+          "near_exact_share": 0.026,
+          "pident_median": 38.5,
+          "pident_p90": 77.8,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 437
+        }
+      }
+    },
+    "neg_plasmid_b5000": {
+      "declared_leak": [
+        "leaky_for_virsorter2"
+      ],
+      "per_index": {
+        "r222": {
+          "asked": 899,
+          "near_exact": 53,
+          "near_exact_share": 0.059,
+          "pident_median": 37.1,
+          "pident_p90": 76.7,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 787
+        }
+      }
+    },
+    "nonrefseq_RNA": {
+      "declared_leak": [
+        "measured_leaky_for_hapax",
+        "leaky_for_virsorter2"
+      ],
+      "per_index": {
+        "r222": {
+          "asked": 365,
+          "near_exact": 312,
+          "near_exact_share": 0.8548,
+          "pident_median": 100.0,
+          "pident_p90": 100.0,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 365
+        },
+        "r97": {
+          "asked": 365,
+          "near_exact": 0,
+          "near_exact_share": 0.0,
+          "pident_median": 36.1,
+          "pident_p90": 41.9,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 365
+        }
+      }
+    },
+    "nonrefseq_RNA_b1500": {
+      "declared_leak": [
+        "measured_leaky_for_hapax",
+        "leaky_for_virsorter2"
+      ],
+      "per_index": {
+        "r222": {
+          "asked": 365,
+          "near_exact": 310,
+          "near_exact_share": 0.8493,
+          "pident_median": 100.0,
+          "pident_p90": 100.0,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 365
+        },
+        "r238": {
+          "asked": 365,
+          "near_exact": 310,
+          "near_exact_share": 0.8493,
+          "pident_median": 100.0,
+          "pident_p90": 100.0,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 365
+        },
+        "r97": {
+          "asked": 365,
+          "near_exact": 0,
+          "near_exact_share": 0.0,
+          "pident_median": 33.4,
+          "pident_p90": 41.9,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 356
+        }
+      }
+    },
+    "nonrefseq_RNA_b3000": {
+      "declared_leak": [
+        "measured_leaky_for_hapax",
+        "leaky_for_virsorter2"
+      ],
+      "per_index": {
+        "r222": {
+          "asked": 363,
+          "near_exact": 312,
+          "near_exact_share": 0.8595,
+          "pident_median": 100.0,
+          "pident_p90": 100.0,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 363
+        },
+        "r97": {
+          "asked": 363,
+          "near_exact": 0,
+          "near_exact_share": 0.0,
+          "pident_median": 36.4,
+          "pident_p90": 42.4,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 363
+        }
+      }
+    },
+    "timesplit_b1500": {
+      "declared_leak": [
+        "clean_for_published_tools"
+      ],
+      "per_index": {
+        "r222": {
+          "asked": 934,
+          "near_exact": 253,
+          "near_exact_share": 0.2709,
+          "pident_median": 66.0,
+          "pident_p90": 100.0,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 899
+        },
+        "r238": {
+          "asked": 934,
+          "near_exact": 915,
+          "near_exact_share": 0.9797,
+          "pident_median": 100.0,
+          "pident_p90": 100.0,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 933
+        },
+        "r97": {
+          "asked": 934,
+          "near_exact": 230,
+          "near_exact_share": 0.2463,
+          "pident_median": 63.3,
+          "pident_p90": 99.5,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 887
+        },
+        "rFAM": {
+          "asked": 934,
+          "near_exact": 60,
+          "near_exact_share": 0.0642,
+          "pident_median": 41.7,
+          "pident_p90": 89.1,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 797
+        }
+      }
+    },
+    "timesplit_b3000": {
+      "declared_leak": [
+        "clean_for_published_tools"
+      ],
+      "per_index": {
+        "r222": {
+          "asked": 934,
+          "near_exact": 259,
+          "near_exact_share": 0.2773,
+          "pident_median": 68.2,
+          "pident_p90": 99.7,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 910
+        },
+        "rFAM": {
+          "asked": 934,
+          "near_exact": 61,
+          "near_exact_share": 0.0653,
+          "pident_median": 42.3,
+          "pident_p90": 87.0,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 848
+        }
+      }
+    },
+    "timesplit_b500": {
+      "declared_leak": [
+        "clean_for_published_tools"
+      ],
+      "per_index": {
+        "r222": {
+          "asked": 934,
+          "near_exact": 244,
+          "near_exact_share": 0.2612,
+          "pident_median": 70.8,
+          "pident_p90": 100.0,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 850
+        }
+      }
+    },
+    "timesplit_b5000": {
+      "declared_leak": [
+        "clean_for_published_tools"
+      ],
+      "per_index": {
+        "r222": {
+          "asked": 934,
+          "near_exact": 254,
+          "near_exact_share": 0.2719,
+          "pident_median": 67.8,
+          "pident_p90": 99.6,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 912
+        }
+      }
+    },
+    "timesplit_whole": {
+      "declared_leak": [
+        "clean_for_published_tools"
+      ],
+      "per_index": {
+        "r222": {
+          "asked": 934,
+          "near_exact": 246,
+          "near_exact_share": 0.2634,
+          "pident_median": 68.6,
+          "pident_p90": 99.0,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 916
+        },
+        "r238": {
+          "asked": 934,
+          "near_exact": 923,
+          "near_exact_share": 0.9882,
+          "pident_median": 100.0,
+          "pident_p90": 100.0,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 933
+        },
+        "r97": {
+          "asked": 934,
+          "near_exact": 175,
+          "near_exact_share": 0.1874,
+          "pident_median": 64.5,
+          "pident_p90": 97.7,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 918
+        },
+        "rFAM": {
+          "asked": 934,
+          "near_exact": 38,
+          "near_exact_share": 0.0407,
+          "pident_median": 44.8,
+          "pident_p90": 83.4,
+          "threshold": {
+            "aligned_residues": 50,
+            "pident": 95.0
+          },
+          "with_any_hit": 891
+        }
+      }
+    }
+  },
+  "leak_free_index": "r222",
+  "leak_refusals_overridden": [],
+  "provenance": {
+    "code_sha256": "ceb9ebcca32c9534",
+    "git_sha": "934d78ac92572f99d1465502b56322ac406076d0",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/public_benchmarks.py": "5b9b7068a15916f5"
+    },
+    "script_sha256": "9edbe92e71f46d83",
+    "tree_dirty": false
+  },
+  "seed": 1,
+  "tables": {
+    "bin_census": {
+      "by_bin": {
+        "20-25%": 2,
+        "25-35%": 35,
+        "35-47.8%": 129,
+        "47.8-70%": 310,
+        "70-95%": 194,
+        "95-100%": 246,
+        "no hit": 18
+      },
+      "by_bin_and_class": {
+        "20-25%": {
+          "RNA": 2
+        },
+        "25-35%": {
+          "DNA": 4,
+          "RNA": 31
+        },
+        "35-47.8%": {
+          "DNA": 56,
+          "RNA": 67,
+          "unlabelled": 6
+        },
+        "47.8-70%": {
+          "DNA": 130,
+          "RNA": 160,
+          "RT": 1,
+          "unlabelled": 19
+        },
+        "70-95%": {
+          "DNA": 88,
+          "RNA": 86,
+          "RT": 3,
+          "unlabelled": 17
+        },
+        "95-100%": {
+          "DNA": 214,
+          "RNA": 5,
+          "unlabelled": 27
+        },
+        "no hit": {
+          "RNA": 18
+        }
+      },
+      "computed_from": "timesplit_whole against index r222",
+      "why_whole_and_not_per_band": "a bin is a property of the genome; binning each fragment lets a tool's length sensitivity move queries between bins"
+    },
+    "per_bin": {
+      "genomad@r222/timesplit_b500": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 6,
+            "of": 35,
+            "rate": "17.1%"
+          },
+          "35-47.8%": {
+            "called": 18,
+            "of": 129,
+            "rate": "14.0%"
+          },
+          "47.8-70%": {
+            "called": 68,
+            "of": 310,
+            "rate": "21.9%"
+          },
+          "70-95%": {
+            "called": 34,
+            "of": 194,
+            "rate": "17.5%"
+          },
+          "95-100%": {
+            "called": 27,
+            "of": 246,
+            "rate": "11.0%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 66,
+            "of": 492,
+            "rate": "13.4%"
+          },
+          "RNA": {
+            "called": 80,
+            "of": 369,
+            "rate": "21.7%"
+          },
+          "RT": {
+            "called": 0,
+            "of": 4,
+            "rate": "0.0%"
+          },
+          "unlabelled": {
+            "called": 7,
+            "of": 69,
+            "rate": "10.1%"
+          }
+        }
+      },
+      "genomad@r222/timesplit_b5000": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 24,
+            "of": 35,
+            "rate": "68.6%"
+          },
+          "35-47.8%": {
+            "called": 97,
+            "of": 129,
+            "rate": "75.2%"
+          },
+          "47.8-70%": {
+            "called": 244,
+            "of": 310,
+            "rate": "78.7%"
+          },
+          "70-95%": {
+            "called": 159,
+            "of": 194,
+            "rate": "82.0%"
+          },
+          "95-100%": {
+            "called": 225,
+            "of": 246,
+            "rate": "91.5%"
+          },
+          "no hit": {
+            "called": 2,
+            "of": 18,
+            "rate": "11.1%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 398,
+            "of": 492,
+            "rate": "80.9%"
+          },
+          "RNA": {
+            "called": 292,
+            "of": 369,
+            "rate": "79.1%"
+          },
+          "RT": {
+            "called": 1,
+            "of": 4,
+            "rate": "25.0%"
+          },
+          "unlabelled": {
+            "called": 60,
+            "of": 69,
+            "rate": "87.0%"
+          }
+        }
+      },
+      "jaeger_default@r222/timesplit_b500": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 0,
+            "of": 35,
+            "rate": "0.0%"
+          },
+          "35-47.8%": {
+            "called": 0,
+            "of": 129,
+            "rate": "0.0%"
+          },
+          "47.8-70%": {
+            "called": 0,
+            "of": 310,
+            "rate": "0.0%"
+          },
+          "70-95%": {
+            "called": 0,
+            "of": 194,
+            "rate": "0.0%"
+          },
+          "95-100%": {
+            "called": 0,
+            "of": 246,
+            "rate": "0.0%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 0,
+            "of": 492,
+            "rate": "0.0%"
+          },
+          "RNA": {
+            "called": 0,
+            "of": 369,
+            "rate": "0.0%"
+          },
+          "RT": {
+            "called": 0,
+            "of": 4,
+            "rate": "0.0%"
+          },
+          "unlabelled": {
+            "called": 0,
+            "of": 69,
+            "rate": "0.0%"
+          }
+        }
+      },
+      "jaeger_default@r222/timesplit_b5000": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 13,
+            "of": 35,
+            "rate": "37.1%"
+          },
+          "35-47.8%": {
+            "called": 45,
+            "of": 129,
+            "rate": "34.9%"
+          },
+          "47.8-70%": {
+            "called": 153,
+            "of": 310,
+            "rate": "49.4%"
+          },
+          "70-95%": {
+            "called": 113,
+            "of": 194,
+            "rate": "58.2%"
+          },
+          "95-100%": {
+            "called": 233,
+            "of": 246,
+            "rate": "94.7%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 384,
+            "of": 492,
+            "rate": "78.0%"
+          },
+          "RNA": {
+            "called": 107,
+            "of": 369,
+            "rate": "29.0%"
+          },
+          "RT": {
+            "called": 0,
+            "of": 4,
+            "rate": "0.0%"
+          },
+          "unlabelled": {
+            "called": 66,
+            "of": 69,
+            "rate": "95.7%"
+          }
+        }
+      },
+      "jaeger_relaxed@r222/timesplit_b500": {
+        "by_bin": {
+          "20-25%": {
+            "called": 2,
+            "of": 2,
+            "rate": "100.0%"
+          },
+          "25-35%": {
+            "called": 8,
+            "of": 35,
+            "rate": "22.9%"
+          },
+          "35-47.8%": {
+            "called": 42,
+            "of": 129,
+            "rate": "32.6%"
+          },
+          "47.8-70%": {
+            "called": 114,
+            "of": 310,
+            "rate": "36.8%"
+          },
+          "70-95%": {
+            "called": 85,
+            "of": 194,
+            "rate": "43.8%"
+          },
+          "95-100%": {
+            "called": 185,
+            "of": 246,
+            "rate": "75.2%"
+          },
+          "no hit": {
+            "called": 2,
+            "of": 18,
+            "rate": "11.1%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 305,
+            "of": 492,
+            "rate": "62.0%"
+          },
+          "RNA": {
+            "called": 91,
+            "of": 369,
+            "rate": "24.7%"
+          },
+          "RT": {
+            "called": 0,
+            "of": 4,
+            "rate": "0.0%"
+          },
+          "unlabelled": {
+            "called": 42,
+            "of": 69,
+            "rate": "60.9%"
+          }
+        }
+      },
+      "jaeger_relaxed@r222/timesplit_b5000": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 9,
+            "of": 35,
+            "rate": "25.7%"
+          },
+          "35-47.8%": {
+            "called": 43,
+            "of": 129,
+            "rate": "33.3%"
+          },
+          "47.8-70%": {
+            "called": 94,
+            "of": 310,
+            "rate": "30.3%"
+          },
+          "70-95%": {
+            "called": 84,
+            "of": 194,
+            "rate": "43.3%"
+          },
+          "95-100%": {
+            "called": 228,
+            "of": 246,
+            "rate": "92.7%"
+          },
+          "no hit": {
+            "called": 1,
+            "of": 18,
+            "rate": "5.6%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 340,
+            "of": 492,
+            "rate": "69.1%"
+          },
+          "RNA": {
+            "called": 53,
+            "of": 369,
+            "rate": "14.4%"
+          },
+          "RT": {
+            "called": 0,
+            "of": 4,
+            "rate": "0.0%"
+          },
+          "unlabelled": {
+            "called": 66,
+            "of": 69,
+            "rate": "95.7%"
+          }
+        }
+      },
+      "protein_tier@r222/timesplit_b1500": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 10,
+            "of": 35,
+            "rate": "28.6%"
+          },
+          "35-47.8%": {
+            "called": 92,
+            "of": 129,
+            "rate": "71.3%"
+          },
+          "47.8-70%": {
+            "called": 224,
+            "of": 310,
+            "rate": "72.3%"
+          },
+          "70-95%": {
+            "called": 158,
+            "of": 194,
+            "rate": "81.4%"
+          },
+          "95-100%": {
+            "called": 212,
+            "of": 246,
+            "rate": "86.2%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 409,
+            "of": 492,
+            "rate": "83.1%"
+          },
+          "RNA": {
+            "called": 220,
+            "of": 369,
+            "rate": "59.6%"
+          },
+          "RT": {
+            "called": 4,
+            "of": 4,
+            "rate": "100.0%"
+          },
+          "unlabelled": {
+            "called": 63,
+            "of": 69,
+            "rate": "91.3%"
+          }
+        }
+      },
+      "protein_tier@r222/timesplit_b3000": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 15,
+            "of": 35,
+            "rate": "42.9%"
+          },
+          "35-47.8%": {
+            "called": 102,
+            "of": 129,
+            "rate": "79.1%"
+          },
+          "47.8-70%": {
+            "called": 277,
+            "of": 310,
+            "rate": "89.4%"
+          },
+          "70-95%": {
+            "called": 173,
+            "of": 194,
+            "rate": "89.2%"
+          },
+          "95-100%": {
+            "called": 225,
+            "of": 246,
+            "rate": "91.5%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 453,
+            "of": 492,
+            "rate": "92.1%"
+          },
+          "RNA": {
+            "called": 268,
+            "of": 369,
+            "rate": "72.6%"
+          },
+          "RT": {
+            "called": 4,
+            "of": 4,
+            "rate": "100.0%"
+          },
+          "unlabelled": {
+            "called": 67,
+            "of": 69,
+            "rate": "97.1%"
+          }
+        }
+      },
+      "protein_tier@r222/timesplit_b500": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 14,
+            "of": 35,
+            "rate": "40.0%"
+          },
+          "35-47.8%": {
+            "called": 94,
+            "of": 129,
+            "rate": "72.9%"
+          },
+          "47.8-70%": {
+            "called": 256,
+            "of": 310,
+            "rate": "82.6%"
+          },
+          "70-95%": {
+            "called": 181,
+            "of": 194,
+            "rate": "93.3%"
+          },
+          "95-100%": {
+            "called": 242,
+            "of": 246,
+            "rate": "98.4%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 424,
+            "of": 492,
+            "rate": "86.2%"
+          },
+          "RNA": {
+            "called": 301,
+            "of": 369,
+            "rate": "81.6%"
+          },
+          "RT": {
+            "called": 4,
+            "of": 4,
+            "rate": "100.0%"
+          },
+          "unlabelled": {
+            "called": 58,
+            "of": 69,
+            "rate": "84.1%"
+          }
+        }
+      },
+      "protein_tier@r222/timesplit_b5000": {
+        "by_bin": {
+          "20-25%": {
+            "called": 1,
+            "of": 2,
+            "rate": "50.0%"
+          },
+          "25-35%": {
+            "called": 29,
+            "of": 35,
+            "rate": "82.9%"
+          },
+          "35-47.8%": {
+            "called": 125,
+            "of": 129,
+            "rate": "96.9%"
+          },
+          "47.8-70%": {
+            "called": 309,
+            "of": 310,
+            "rate": "99.7%"
+          },
+          "70-95%": {
+            "called": 194,
+            "of": 194,
+            "rate": "100.0%"
+          },
+          "95-100%": {
+            "called": 246,
+            "of": 246,
+            "rate": "100.0%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 490,
+            "of": 492,
+            "rate": "99.6%"
+          },
+          "RNA": {
+            "called": 343,
+            "of": 369,
+            "rate": "93.0%"
+          },
+          "RT": {
+            "called": 4,
+            "of": 4,
+            "rate": "100.0%"
+          },
+          "unlabelled": {
+            "called": 67,
+            "of": 69,
+            "rate": "97.1%"
+          }
+        }
+      },
+      "protein_tier@r222/timesplit_whole": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 25,
+            "of": 35,
+            "rate": "71.4%"
+          },
+          "35-47.8%": {
+            "called": 123,
+            "of": 129,
+            "rate": "95.3%"
+          },
+          "47.8-70%": {
+            "called": 292,
+            "of": 310,
+            "rate": "94.2%"
+          },
+          "70-95%": {
+            "called": 190,
+            "of": 194,
+            "rate": "97.9%"
+          },
+          "95-100%": {
+            "called": 239,
+            "of": 246,
+            "rate": "97.2%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 480,
+            "of": 492,
+            "rate": "97.6%"
+          },
+          "RNA": {
+            "called": 316,
+            "of": 369,
+            "rate": "85.6%"
+          },
+          "RT": {
+            "called": 4,
+            "of": 4,
+            "rate": "100.0%"
+          },
+          "unlabelled": {
+            "called": 69,
+            "of": 69,
+            "rate": "100.0%"
+          }
+        }
+      },
+      "protein_tier@r238/timesplit_b1500": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 10,
+            "of": 35,
+            "rate": "28.6%"
+          },
+          "35-47.8%": {
+            "called": 92,
+            "of": 129,
+            "rate": "71.3%"
+          },
+          "47.8-70%": {
+            "called": 224,
+            "of": 310,
+            "rate": "72.3%"
+          },
+          "70-95%": {
+            "called": 158,
+            "of": 194,
+            "rate": "81.4%"
+          },
+          "95-100%": {
+            "called": 212,
+            "of": 246,
+            "rate": "86.2%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 409,
+            "of": 492,
+            "rate": "83.1%"
+          },
+          "RNA": {
+            "called": 220,
+            "of": 369,
+            "rate": "59.6%"
+          },
+          "RT": {
+            "called": 4,
+            "of": 4,
+            "rate": "100.0%"
+          },
+          "unlabelled": {
+            "called": 63,
+            "of": 69,
+            "rate": "91.3%"
+          }
+        }
+      },
+      "protein_tier@r238/timesplit_whole": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 25,
+            "of": 35,
+            "rate": "71.4%"
+          },
+          "35-47.8%": {
+            "called": 123,
+            "of": 129,
+            "rate": "95.3%"
+          },
+          "47.8-70%": {
+            "called": 292,
+            "of": 310,
+            "rate": "94.2%"
+          },
+          "70-95%": {
+            "called": 190,
+            "of": 194,
+            "rate": "97.9%"
+          },
+          "95-100%": {
+            "called": 239,
+            "of": 246,
+            "rate": "97.2%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 480,
+            "of": 492,
+            "rate": "97.6%"
+          },
+          "RNA": {
+            "called": 316,
+            "of": 369,
+            "rate": "85.6%"
+          },
+          "RT": {
+            "called": 4,
+            "of": 4,
+            "rate": "100.0%"
+          },
+          "unlabelled": {
+            "called": 69,
+            "of": 69,
+            "rate": "100.0%"
+          }
+        }
+      },
+      "protein_tier@r97/timesplit_b1500": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 10,
+            "of": 35,
+            "rate": "28.6%"
+          },
+          "35-47.8%": {
+            "called": 92,
+            "of": 129,
+            "rate": "71.3%"
+          },
+          "47.8-70%": {
+            "called": 224,
+            "of": 310,
+            "rate": "72.3%"
+          },
+          "70-95%": {
+            "called": 158,
+            "of": 194,
+            "rate": "81.4%"
+          },
+          "95-100%": {
+            "called": 212,
+            "of": 246,
+            "rate": "86.2%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 409,
+            "of": 492,
+            "rate": "83.1%"
+          },
+          "RNA": {
+            "called": 220,
+            "of": 369,
+            "rate": "59.6%"
+          },
+          "RT": {
+            "called": 4,
+            "of": 4,
+            "rate": "100.0%"
+          },
+          "unlabelled": {
+            "called": 63,
+            "of": 69,
+            "rate": "91.3%"
+          }
+        }
+      },
+      "protein_tier@r97/timesplit_whole": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 25,
+            "of": 35,
+            "rate": "71.4%"
+          },
+          "35-47.8%": {
+            "called": 123,
+            "of": 129,
+            "rate": "95.3%"
+          },
+          "47.8-70%": {
+            "called": 292,
+            "of": 310,
+            "rate": "94.2%"
+          },
+          "70-95%": {
+            "called": 190,
+            "of": 194,
+            "rate": "97.9%"
+          },
+          "95-100%": {
+            "called": 239,
+            "of": 246,
+            "rate": "97.2%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 480,
+            "of": 492,
+            "rate": "97.6%"
+          },
+          "RNA": {
+            "called": 316,
+            "of": 369,
+            "rate": "85.6%"
+          },
+          "RT": {
+            "called": 4,
+            "of": 4,
+            "rate": "100.0%"
+          },
+          "unlabelled": {
+            "called": 69,
+            "of": 69,
+            "rate": "100.0%"
+          }
+        }
+      },
+      "protein_tier@rFAM/timesplit_b1500": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 10,
+            "of": 35,
+            "rate": "28.6%"
+          },
+          "35-47.8%": {
+            "called": 92,
+            "of": 129,
+            "rate": "71.3%"
+          },
+          "47.8-70%": {
+            "called": 224,
+            "of": 310,
+            "rate": "72.3%"
+          },
+          "70-95%": {
+            "called": 158,
+            "of": 194,
+            "rate": "81.4%"
+          },
+          "95-100%": {
+            "called": 212,
+            "of": 246,
+            "rate": "86.2%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 409,
+            "of": 492,
+            "rate": "83.1%"
+          },
+          "RNA": {
+            "called": 220,
+            "of": 369,
+            "rate": "59.6%"
+          },
+          "RT": {
+            "called": 4,
+            "of": 4,
+            "rate": "100.0%"
+          },
+          "unlabelled": {
+            "called": 63,
+            "of": 69,
+            "rate": "91.3%"
+          }
+        }
+      },
+      "protein_tier@rFAM/timesplit_b3000": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 15,
+            "of": 35,
+            "rate": "42.9%"
+          },
+          "35-47.8%": {
+            "called": 102,
+            "of": 129,
+            "rate": "79.1%"
+          },
+          "47.8-70%": {
+            "called": 277,
+            "of": 310,
+            "rate": "89.4%"
+          },
+          "70-95%": {
+            "called": 173,
+            "of": 194,
+            "rate": "89.2%"
+          },
+          "95-100%": {
+            "called": 225,
+            "of": 246,
+            "rate": "91.5%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 453,
+            "of": 492,
+            "rate": "92.1%"
+          },
+          "RNA": {
+            "called": 268,
+            "of": 369,
+            "rate": "72.6%"
+          },
+          "RT": {
+            "called": 4,
+            "of": 4,
+            "rate": "100.0%"
+          },
+          "unlabelled": {
+            "called": 67,
+            "of": 69,
+            "rate": "97.1%"
+          }
+        }
+      },
+      "protein_tier@rFAM/timesplit_whole": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 25,
+            "of": 35,
+            "rate": "71.4%"
+          },
+          "35-47.8%": {
+            "called": 123,
+            "of": 129,
+            "rate": "95.3%"
+          },
+          "47.8-70%": {
+            "called": 292,
+            "of": 310,
+            "rate": "94.2%"
+          },
+          "70-95%": {
+            "called": 190,
+            "of": 194,
+            "rate": "97.9%"
+          },
+          "95-100%": {
+            "called": 239,
+            "of": 246,
+            "rate": "97.2%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 480,
+            "of": 492,
+            "rate": "97.6%"
+          },
+          "RNA": {
+            "called": 316,
+            "of": 369,
+            "rate": "85.6%"
+          },
+          "RT": {
+            "called": 4,
+            "of": 4,
+            "rate": "100.0%"
+          },
+          "unlabelled": {
+            "called": 69,
+            "of": 69,
+            "rate": "100.0%"
+          }
+        }
+      },
+      "virsorter2@r222/timesplit_b1500": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 3,
+            "of": 35,
+            "rate": "8.6%"
+          },
+          "35-47.8%": {
+            "called": 58,
+            "of": 129,
+            "rate": "45.0%"
+          },
+          "47.8-70%": {
+            "called": 172,
+            "of": 310,
+            "rate": "55.5%"
+          },
+          "70-95%": {
+            "called": 103,
+            "of": 194,
+            "rate": "53.1%"
+          },
+          "95-100%": {
+            "called": 199,
+            "of": 246,
+            "rate": "80.9%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 366,
+            "of": 492,
+            "rate": "74.4%"
+          },
+          "RNA": {
+            "called": 114,
+            "of": 369,
+            "rate": "30.9%"
+          },
+          "RT": {
+            "called": 2,
+            "of": 4,
+            "rate": "50.0%"
+          },
+          "unlabelled": {
+            "called": 53,
+            "of": 69,
+            "rate": "76.8%"
+          }
+        }
+      },
+      "virsorter2@r222/timesplit_b3000": {
+        "by_bin": {
+          "20-25%": {
+            "called": 0,
+            "of": 2,
+            "rate": "0.0%"
+          },
+          "25-35%": {
+            "called": 9,
+            "of": 35,
+            "rate": "25.7%"
+          },
+          "35-47.8%": {
+            "called": 82,
+            "of": 129,
+            "rate": "63.6%"
+          },
+          "47.8-70%": {
+            "called": 235,
+            "of": 310,
+            "rate": "75.8%"
+          },
+          "70-95%": {
+            "called": 140,
+            "of": 194,
+            "rate": "72.2%"
+          },
+          "95-100%": {
+            "called": 237,
+            "of": 246,
+            "rate": "96.3%"
+          },
+          "no hit": {
+            "called": 0,
+            "of": 18,
+            "rate": "0.0%"
+          }
+        },
+        "by_class": {
+          "DNA": {
+            "called": 465,
+            "of": 492,
+            "rate": "94.5%"
+          },
+          "RNA": {
+            "called": 174,
+            "of": 369,
+            "rate": "47.2%"
+          },
+          "RT": {
+            "called": 3,
+            "of": 4,
+            "rate": "75.0%"
+          },
+          "unlabelled": {
+            "called": 61,
+            "of": 69,
+            "rate": "88.4%"
+          }
+        }
+      }
+    },
+    "published_anchor": {
+      "how_published_rows_are_pooled": "The deposit carries one row per REPLICATE - up to a dozen per condition - so the raw table is not a comparison, it is a sample. Pooled per (group, length, tool) as n, median and observed min-max, the same way this repo reports a multi-seed run: an observed spread, never a standard deviation, because the sampling error of a handful of replicates swamps the dispersion it would be estimating.",
+      "limit": "The deposit's RNA folder holds 365 contigs of which only 2 are at or above 5,000 nt, so VirSorter2's published `RNA-non-refseq*` recall at the 5 kb band (0.988) cannot have been computed on this folder alone. The anchor is therefore usable at the 1.5 kb and 3 kb bands and not at 5 kb, and the asterisk in the published group name is unexplained in the deposit.",
+      "measured_here": {
+        "genomad/1500": "91.2%",
+        "genomad/3000": "99.7%",
+        "jaeger_default/1500": "0.0%",
+        "jaeger_default/3000": "83.5%",
+        "jaeger_relaxed/1500": "51.2%",
+        "jaeger_relaxed/3000": "56.2%",
+        "protein_tier/1500": "100.0%",
+        "protein_tier/3000": "99.2%",
+        "protein_tier/whole": "100.0%",
+        "virsorter2/1500": "78.6%",
+        "virsorter2/3000": "98.6%",
+        "virsorter2/whole": "100.0%"
+      },
+      "published": [
+        {
+          "group": "RNA-non-refseq*",
+          "length": "1.5kbp",
+          "n": 5,
+          "precision_median": 0.875,
+          "recall_max": 0.7,
+          "recall_median": 0.54,
+          "recall_min": 0.5,
+          "tool": "dvf"
+        },
+        {
+          "group": "RNA-non-refseq*",
+          "length": "1.5kbp",
+          "n": 5,
+          "precision_median": 0.941,
+          "recall_max": 0.44,
+          "recall_median": 0.4,
+          "recall_min": 0.32,
+          "tool": "vf"
+        },
+        {
+          "group": "RNA-non-refseq*",
+          "length": "1.5kbp",
+          "n": 5,
+          "precision_median": 0.808,
+          "recall_max": 0.42,
+          "recall_median": 0.36,
+          "recall_min": 0.3,
+          "tool": "vs2"
+        },
+        {
+          "group": "RNA-non-refseq*",
+          "length": "3kbp",
+          "n": 5,
+          "precision_median": 0.895,
+          "recall_max": 0.68,
+          "recall_median": 0.58,
+          "recall_min": 0.48,
+          "tool": "dvf"
+        },
+        {
+          "group": "RNA-non-refseq*",
+          "length": "3kbp",
+          "n": 5,
+          "precision_median": 0.871,
+          "recall_max": 0.56,
+          "recall_median": 0.54,
+          "recall_min": 0.44,
+          "tool": "vf"
+        },
+        {
+          "group": "RNA-non-refseq*",
+          "length": "3kbp",
+          "n": 5,
+          "precision_median": 0.913,
+          "recall_max": 0.9,
+          "recall_median": 0.88,
+          "recall_min": 0.78,
+          "tool": "vs2"
+        },
+        {
+          "group": "RNA-non-refseq*",
+          "length": "5kbp",
+          "n": 5,
+          "precision_median": 0.853,
+          "recall_max": 0.64,
+          "recall_median": 0.6,
+          "recall_min": 0.46,
+          "tool": "dvf"
+        },
+        {
+          "group": "RNA-non-refseq*",
+          "length": "5kbp",
+          "n": 5,
+          "precision_median": 0.917,
+          "recall_max": 0.5,
+          "recall_median": 0.48,
+          "recall_min": 0.38,
+          "tool": "vf"
+        },
+        {
+          "group": "RNA-non-refseq*",
+          "length": "5kbp",
+          "n": 5,
+          "precision_median": 0.909,
+          "recall_max": 1.0,
+          "recall_median": 1.0,
+          "recall_min": 0.96,
+          "tool": "vs2"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "1.5kbp",
+          "n": 5,
+          "precision_median": 0.812,
+          "recall_max": 0.68,
+          "recall_median": 0.6,
+          "recall_min": 0.52,
+          "tool": "dvf"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "1.5kbp",
+          "n": 5,
+          "precision_median": 0.867,
+          "recall_max": 0.44,
+          "recall_median": 0.34,
+          "recall_min": 0.26,
+          "tool": "vf"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "1.5kbp",
+          "n": 5,
+          "precision_median": 0.826,
+          "recall_max": 0.54,
+          "recall_median": 0.4,
+          "recall_min": 0.26,
+          "tool": "vs2"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "10kbp",
+          "n": 5,
+          "precision_median": 0.917,
+          "recall_max": 0.92,
+          "recall_median": 0.88,
+          "recall_min": 0.88,
+          "tool": "dvf"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "10kbp",
+          "n": 5,
+          "precision_median": 0.941,
+          "recall_max": 0.5,
+          "recall_median": 0.4,
+          "recall_min": 0.32,
+          "tool": "vf"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "10kbp",
+          "n": 5,
+          "precision_median": 0.926,
+          "recall_max": 1.0,
+          "recall_median": 0.98,
+          "recall_min": 0.9,
+          "tool": "vs2"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "20kbp",
+          "n": 5,
+          "precision_median": 0.873,
+          "recall_max": 0.98,
+          "recall_median": 0.96,
+          "recall_min": 0.9,
+          "tool": "dvf"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "20kbp",
+          "n": 5,
+          "precision_median": 1.0,
+          "recall_max": 0.98,
+          "recall_median": 0.9,
+          "recall_min": 0.86,
+          "tool": "vf"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "20kbp",
+          "n": 5,
+          "precision_median": 0.962,
+          "recall_max": 1.0,
+          "recall_median": 1.0,
+          "recall_min": 1.0,
+          "tool": "vs2"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "3kbp",
+          "n": 5,
+          "precision_median": 0.872,
+          "recall_max": 0.7,
+          "recall_median": 0.68,
+          "recall_min": 0.66,
+          "tool": "dvf"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "3kbp",
+          "n": 5,
+          "precision_median": 0.824,
+          "recall_max": 0.56,
+          "recall_median": 0.38,
+          "recall_min": 0.28,
+          "tool": "vf"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "3kbp",
+          "n": 5,
+          "precision_median": 0.878,
+          "recall_max": 0.76,
+          "recall_median": 0.7,
+          "recall_min": 0.64,
+          "tool": "vs2"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "5kbp",
+          "n": 5,
+          "precision_median": 0.864,
+          "recall_max": 0.76,
+          "recall_median": 0.68,
+          "recall_min": 0.6,
+          "tool": "dvf"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "5kbp",
+          "n": 5,
+          "precision_median": 0.875,
+          "recall_max": 0.42,
+          "recall_median": 0.4,
+          "recall_min": 0.34,
+          "tool": "vf"
+        },
+        {
+          "group": "RNA-refseq",
+          "length": "5kbp",
+          "n": 5,
+          "precision_median": 0.893,
+          "recall_max": 1.0,
+          "recall_median": 0.9,
+          "recall_min": 0.8,
+          "tool": "vs2"
+        }
+      ],
+      "the_operating_points_are_not_the_same": "VirSorter2 runs here with all five groups included and --min-score 0.5, because an RNA-dominated query set handed its two-group default cannot be scored at all. Their published figure is their own paper's configuration, which this run does not reproduce and did not try to. So a gap in either direction is first a difference of operating point, and only after that a difference of harness - and never evidence about the tool, whose threshold dominates its database by an order of magnitude.",
+      "what_this_is": "VirSorter2's own deposited recall for the RNA groups, beside what this harness measures on the same deposited sequences. A large gap is a statement about this harness BEFORE it is a statement about any tool."
+    },
+    "region_contest": {
+      "by_arm": {
+        "neg_plasmid_b1500": {
+          "asked": 995,
+          "called_after": 188,
+          "called_before": 377,
+          "rate_after": 0.188945,
+          "rate_before": 0.378894,
+          "removed": 189
+        },
+        "nonrefseq_RNA": {
+          "asked": 365,
+          "called_after": 365,
+          "called_before": 365,
+          "rate_after": 1.0,
+          "rate_before": 1.0,
+          "removed": 0
+        },
+        "timesplit_b1500": {
+          "asked": 934,
+          "called_after": 874,
+          "called_before": 874,
+          "rate_after": 0.93576,
+          "rate_before": 0.93576,
+          "removed": 0
+        },
+        "timesplit_b3000": {
+          "asked": 934,
+          "called_after": 894,
+          "called_before": 896,
+          "rate_after": 0.957173,
+          "rate_before": 0.959315,
+          "removed": 2
+        },
+        "timesplit_whole": {
+          "asked": 934,
+          "called_after": 911,
+          "called_before": 911,
+          "rate_after": 0.975375,
+          "rate_before": 0.975375,
+          "removed": 0
+        }
+      },
+      "comparator": {
+        "reused": "/home/user/stage/work_contest/sprot_nonviral.fasta"
+      },
+      "production_point": {
+        "margin_bits": 0.0,
+        "overlap": 0.5
+      },
+      "rule": "A viral call is reported for a contig region only where the best viral HSP over that region has a strictly higher bitscore than the best CELLULAR HSP overlapping at least `overlap` of it, by at least `margin` bits. Where no cellular HSP overlaps, the viral hit stands. The per-contig call is then the best surviving viral HSP, as before.",
+      "what_this_is": "hapax as it now ships. The protein tier rows above are the pre-rule route, kept because they are what results/bench_matched/ reports and the only column a reader can line up against it."
+    },
+    "tool_arm": [
+      {
+        "answered": 995,
+        "arm": "neg_plasmid_b1500",
+        "asked": 995,
+        "called": 379,
+        "calls_dir": "/home/user/stage/out_r222",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_neg_plasmid_b1500",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "38.1%",
+        "rate_of_asked": "38.1%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 995,
+        "arm": "neg_plasmid_b1500_shuffled",
+        "asked": 995,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r222",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_neg_plasmid_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA",
+        "asked": 365,
+        "called": 365,
+        "calls_dir": "/home/user/stage/out_r222",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_nonrefseq_RNA",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "100.0%",
+        "rate_of_asked": "100.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA_shuffled",
+        "asked": 365,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r222",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_nonrefseq_RNA_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b1500",
+        "asked": 934,
+        "called": 875,
+        "calls_dir": "/home/user/stage/out_r222",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_timesplit_b1500",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "93.7%",
+        "rate_of_asked": "93.7%",
+        "seconds": 0.1,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b1500_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r222",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_timesplit_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b3000",
+        "asked": 934,
+        "called": 896,
+        "calls_dir": "/home/user/stage/out_r222",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_timesplit_b3000",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "95.9%",
+        "rate_of_asked": "95.9%",
+        "seconds": 0.1,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b3000_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r222",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_timesplit_b3000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_whole",
+        "asked": 934,
+        "called": 911,
+        "calls_dir": "/home/user/stage/out_r222",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_timesplit_whole",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "97.5%",
+        "rate_of_asked": "97.5%",
+        "seconds": 0.1,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_whole_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r222",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_timesplit_whole_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 1000,
+        "arm": "neg_plasmid_b500",
+        "asked": 1000,
+        "called": 188,
+        "calls_dir": "/home/user/stage/out_r222b",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_neg_plasmid_b500",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "18.8%",
+        "rate_of_asked": "18.8%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 899,
+        "arm": "neg_plasmid_b5000",
+        "asked": 899,
+        "called": 647,
+        "calls_dir": "/home/user/stage/out_r222b",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_neg_plasmid_b5000",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "72.0%",
+        "rate_of_asked": "72.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 899,
+        "arm": "neg_plasmid_b5000_shuffled",
+        "asked": 899,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r222b",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_neg_plasmid_b5000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 1000,
+        "arm": "neg_plasmid_b500_shuffled",
+        "asked": 1000,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r222b",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_neg_plasmid_b500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA_b1500",
+        "asked": 365,
+        "called": 365,
+        "calls_dir": "/home/user/stage/out_r222b",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_nonrefseq_RNA_b1500",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "100.0%",
+        "rate_of_asked": "100.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA_b1500_shuffled",
+        "asked": 365,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r222b",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_nonrefseq_RNA_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 363,
+        "arm": "nonrefseq_RNA_b3000",
+        "asked": 363,
+        "called": 363,
+        "calls_dir": "/home/user/stage/out_r222b",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_nonrefseq_RNA_b3000",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "100.0%",
+        "rate_of_asked": "100.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 363,
+        "arm": "nonrefseq_RNA_b3000_shuffled",
+        "asked": 363,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r222b",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_nonrefseq_RNA_b3000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b500",
+        "asked": 934,
+        "called": 787,
+        "calls_dir": "/home/user/stage/out_r222b",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_timesplit_b500",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "84.3%",
+        "rate_of_asked": "84.3%",
+        "seconds": 0.1,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b5000",
+        "asked": 934,
+        "called": 904,
+        "calls_dir": "/home/user/stage/out_r222b",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_timesplit_b5000",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "96.8%",
+        "rate_of_asked": "96.8%",
+        "seconds": 0.1,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b5000_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r222b",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_timesplit_b5000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b500_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r222b",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r222_timesplit_b500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 995,
+        "arm": "neg_plasmid_b1500",
+        "asked": 995,
+        "called": 340,
+        "calls_dir": "/home/user/stage/out_r97",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r97_neg_plasmid_b1500",
+        "index": "r97",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "34.2%",
+        "rate_of_asked": "34.2%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 995,
+        "arm": "neg_plasmid_b1500_shuffled",
+        "asked": 995,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r97",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r97_neg_plasmid_b1500_shuffled",
+        "index": "r97",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA",
+        "asked": 365,
+        "called": 365,
+        "calls_dir": "/home/user/stage/out_r97",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r97_nonrefseq_RNA",
+        "index": "r97",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "100.0%",
+        "rate_of_asked": "100.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA_b1500",
+        "asked": 365,
+        "called": 304,
+        "calls_dir": "/home/user/stage/out_r97",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r97_nonrefseq_RNA_b1500",
+        "index": "r97",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "83.3%",
+        "rate_of_asked": "83.3%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA_b1500_shuffled",
+        "asked": 365,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r97",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r97_nonrefseq_RNA_b1500_shuffled",
+        "index": "r97",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 363,
+        "arm": "nonrefseq_RNA_b3000",
+        "asked": 363,
+        "called": 360,
+        "calls_dir": "/home/user/stage/out_r97",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r97_nonrefseq_RNA_b3000",
+        "index": "r97",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "99.2%",
+        "rate_of_asked": "99.2%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 363,
+        "arm": "nonrefseq_RNA_b3000_shuffled",
+        "asked": 363,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r97",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r97_nonrefseq_RNA_b3000_shuffled",
+        "index": "r97",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA_shuffled",
+        "asked": 365,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r97",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r97_nonrefseq_RNA_shuffled",
+        "index": "r97",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b1500",
+        "asked": 934,
+        "called": 863,
+        "calls_dir": "/home/user/stage/out_r97",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r97_timesplit_b1500",
+        "index": "r97",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "92.4%",
+        "rate_of_asked": "92.4%",
+        "seconds": 0.1,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b1500_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r97",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r97_timesplit_b1500_shuffled",
+        "index": "r97",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_whole",
+        "asked": 934,
+        "called": 910,
+        "calls_dir": "/home/user/stage/out_r97",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r97_timesplit_whole",
+        "index": "r97",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "97.4%",
+        "rate_of_asked": "97.4%",
+        "seconds": 0.1,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_whole_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_r97",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r97_timesplit_whole_shuffled",
+        "index": "r97",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 995,
+        "arm": "neg_plasmid_b1500",
+        "asked": 995,
+        "called": 379,
+        "calls_dir": "/home/user/stage/out_r238",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r238_neg_plasmid_b1500",
+        "index": "r238",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "38.1%",
+        "rate_of_asked": "38.1%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA_b1500",
+        "asked": 365,
+        "called": 365,
+        "calls_dir": "/home/user/stage/out_r238",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r238_nonrefseq_RNA_b1500",
+        "index": "r238",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "100.0%",
+        "rate_of_asked": "100.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b1500",
+        "asked": 934,
+        "called": 933,
+        "calls_dir": "/home/user/stage/out_r238",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r238_timesplit_b1500",
+        "index": "r238",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "99.9%",
+        "rate_of_asked": "99.9%",
+        "seconds": 0.1,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_whole",
+        "asked": 934,
+        "called": 933,
+        "calls_dir": "/home/user/stage/out_r238",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_r238_timesplit_whole",
+        "index": "r238",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "99.9%",
+        "rate_of_asked": "99.9%",
+        "seconds": 0.1,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 995,
+        "arm": "neg_plasmid_b1500",
+        "asked": 995,
+        "called": 361,
+        "calls_dir": "/home/user/stage/out_fam",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_rFAM_neg_plasmid_b1500",
+        "index": "rFAM",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "36.3%",
+        "rate_of_asked": "36.3%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 995,
+        "arm": "neg_plasmid_b1500_shuffled",
+        "asked": 995,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_fam",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_rFAM_neg_plasmid_b1500_shuffled",
+        "index": "rFAM",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b1500",
+        "asked": 934,
+        "called": 696,
+        "calls_dir": "/home/user/stage/out_fam",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_rFAM_timesplit_b1500",
+        "index": "rFAM",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "74.5%",
+        "rate_of_asked": "74.5%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b1500_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_fam",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_rFAM_timesplit_b1500_shuffled",
+        "index": "rFAM",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b3000",
+        "asked": 934,
+        "called": 792,
+        "calls_dir": "/home/user/stage/out_fam",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_rFAM_timesplit_b3000",
+        "index": "rFAM",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "84.8%",
+        "rate_of_asked": "84.8%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_whole",
+        "asked": 934,
+        "called": 869,
+        "calls_dir": "/home/user/stage/out_fam",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_rFAM_timesplit_whole",
+        "index": "rFAM",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "93.0%",
+        "rate_of_asked": "93.0%",
+        "seconds": 0.1,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_whole_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_fam",
+        "calls_outside_answered": 0,
+        "calls_stem": "protein_tier_rFAM_timesplit_whole_shuffled",
+        "index": "rFAM",
+        "index_is_a_label_only": false,
+        "label": "protein_tier",
+        "note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "protein_tier"
+      },
+      {
+        "answered": 1000,
+        "arm": "neg_plasmid_b500",
+        "asked": 1000,
+        "called": 4,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_neg_plasmid_b500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "0.4%",
+        "rate_of_asked": "0.4%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 899,
+        "arm": "neg_plasmid_b5000",
+        "asked": 899,
+        "called": 39,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_neg_plasmid_b5000",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "4.3%",
+        "rate_of_asked": "4.3%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 899,
+        "arm": "neg_plasmid_b5000_shuffled",
+        "asked": 899,
+        "called": 1,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_neg_plasmid_b5000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "0.1%",
+        "rate_of_asked": "0.1%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 1000,
+        "arm": "neg_plasmid_b500_shuffled",
+        "asked": 1000,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_neg_plasmid_b500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA_b1500",
+        "asked": 365,
+        "called": 333,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_nonrefseq_RNA_b1500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "91.2%",
+        "rate_of_asked": "91.2%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA_b1500_shuffled",
+        "asked": 365,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_nonrefseq_RNA_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 363,
+        "arm": "nonrefseq_RNA_b3000",
+        "asked": 363,
+        "called": 362,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_nonrefseq_RNA_b3000",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "99.7%",
+        "rate_of_asked": "99.7%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 363,
+        "arm": "nonrefseq_RNA_b3000_shuffled",
+        "asked": 363,
+        "called": 56,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_nonrefseq_RNA_b3000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "15.4%",
+        "rate_of_asked": "15.4%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b500",
+        "asked": 934,
+        "called": 153,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_timesplit_b500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "16.4%",
+        "rate_of_asked": "16.4%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b5000",
+        "asked": 934,
+        "called": 751,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_timesplit_b5000",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "80.4%",
+        "rate_of_asked": "80.4%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b5000_shuffled",
+        "asked": 934,
+        "called": 29,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_timesplit_b5000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "3.1%",
+        "rate_of_asked": "3.1%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 934,
+        "arm": "timesplit_b500_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "genomad_timesplit_b500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "genomad",
+        "note": null,
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "genomad"
+      },
+      {
+        "answered": 0,
+        "arm": "neg_plasmid_b500",
+        "asked": 1000,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_neg_plasmid_b500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+        "rate_of_answered": "0/0",
+        "rate_of_asked": "0.0%",
+        "seconds": 4.4,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 899,
+        "arm": "neg_plasmid_b5000",
+        "asked": 899,
+        "called": 264,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_neg_plasmid_b5000",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": null,
+        "rate_of_answered": "29.4%",
+        "rate_of_asked": "29.4%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 899,
+        "arm": "neg_plasmid_b5000_shuffled",
+        "asked": 899,
+        "called": 2,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_neg_plasmid_b5000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": null,
+        "rate_of_answered": "0.2%",
+        "rate_of_asked": "0.2%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 0,
+        "arm": "neg_plasmid_b500_shuffled",
+        "asked": 1000,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_neg_plasmid_b500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+        "rate_of_answered": "0/0",
+        "rate_of_asked": "0.0%",
+        "seconds": 4.1,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 0,
+        "arm": "nonrefseq_RNA_b1500",
+        "asked": 365,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_nonrefseq_RNA_b1500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+        "rate_of_answered": "0/0",
+        "rate_of_asked": "0.0%",
+        "seconds": 4.2,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 0,
+        "arm": "nonrefseq_RNA_b1500_shuffled",
+        "asked": 365,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_nonrefseq_RNA_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+        "rate_of_answered": "0/0",
+        "rate_of_asked": "0.0%",
+        "seconds": 4.1,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 363,
+        "arm": "nonrefseq_RNA_b3000",
+        "asked": 363,
+        "called": 303,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_nonrefseq_RNA_b3000",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": null,
+        "rate_of_answered": "83.5%",
+        "rate_of_asked": "83.5%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 363,
+        "arm": "nonrefseq_RNA_b3000_shuffled",
+        "asked": 363,
+        "called": 2,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_nonrefseq_RNA_b3000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": null,
+        "rate_of_answered": "0.6%",
+        "rate_of_asked": "0.6%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 0,
+        "arm": "timesplit_b500",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_timesplit_b500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+        "rate_of_answered": "0/0",
+        "rate_of_asked": "0.0%",
+        "seconds": 4.1,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 848,
+        "arm": "timesplit_b5000",
+        "asked": 934,
+        "called": 557,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_timesplit_b5000",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": null,
+        "rate_of_answered": "65.7%",
+        "rate_of_asked": "59.6%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 848,
+        "arm": "timesplit_b5000_shuffled",
+        "asked": 934,
+        "called": 9,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_timesplit_b5000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": null,
+        "rate_of_answered": "1.1%",
+        "rate_of_asked": "1.0%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 0,
+        "arm": "timesplit_b500_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_default_timesplit_b500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_default",
+        "note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+        "rate_of_answered": "0/0",
+        "rate_of_asked": "0.0%",
+        "seconds": 4.1,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 1000,
+        "arm": "neg_plasmid_b500",
+        "asked": 1000,
+        "called": 250,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_neg_plasmid_b500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "25.0%",
+        "rate_of_asked": "25.0%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 899,
+        "arm": "neg_plasmid_b5000",
+        "asked": 899,
+        "called": 181,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_neg_plasmid_b5000",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "20.1%",
+        "rate_of_asked": "20.1%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 899,
+        "arm": "neg_plasmid_b5000_shuffled",
+        "asked": 899,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_neg_plasmid_b5000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 1000,
+        "arm": "neg_plasmid_b500_shuffled",
+        "asked": 1000,
+        "called": 14,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_neg_plasmid_b500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "1.4%",
+        "rate_of_asked": "1.4%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA_b1500",
+        "asked": 365,
+        "called": 187,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_nonrefseq_RNA_b1500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "51.2%",
+        "rate_of_asked": "51.2%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA_b1500_shuffled",
+        "asked": 365,
+        "called": 1,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_nonrefseq_RNA_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "0.3%",
+        "rate_of_asked": "0.3%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 363,
+        "arm": "nonrefseq_RNA_b3000",
+        "asked": 363,
+        "called": 204,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_nonrefseq_RNA_b3000",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "56.2%",
+        "rate_of_asked": "56.2%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 363,
+        "arm": "nonrefseq_RNA_b3000_shuffled",
+        "asked": 363,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_nonrefseq_RNA_b3000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 933,
+        "arm": "timesplit_b500",
+        "asked": 934,
+        "called": 438,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_timesplit_b500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "46.9%",
+        "rate_of_asked": "46.9%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 933,
+        "arm": "timesplit_b5000",
+        "asked": 934,
+        "called": 459,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_timesplit_b5000",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "49.2%",
+        "rate_of_asked": "49.1%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 933,
+        "arm": "timesplit_b5000_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_timesplit_b5000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 933,
+        "arm": "timesplit_b500_shuffled",
+        "asked": 934,
+        "called": 28,
+        "calls_dir": "/home/user/stage/out_cmp",
+        "calls_outside_answered": 0,
+        "calls_stem": "jaeger_relaxed_timesplit_b500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "jaeger_relaxed",
+        "note": null,
+        "rate_of_answered": "3.0%",
+        "rate_of_asked": "3.0%",
+        "seconds": 0.0,
+        "tool": "jaeger"
+      },
+      {
+        "answered": 584,
+        "arm": "neg_plasmid_b1500",
+        "asked": 995,
+        "called": 115,
+        "calls_dir": "/home/user/stage/out_vs2",
+        "calls_outside_answered": 0,
+        "calls_stem": "virsorter2_neg_plasmid_b1500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "virsorter2",
+        "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
+        "rate_of_answered": "19.7%",
+        "rate_of_asked": "11.6%",
+        "seconds": 0.0,
+        "tool": "virsorter2"
+      },
+      {
+        "answered": 198,
+        "arm": "neg_plasmid_b1500_shuffled",
+        "asked": 995,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_vs2",
+        "calls_outside_answered": 0,
+        "calls_stem": "virsorter2_neg_plasmid_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "virsorter2",
+        "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "virsorter2"
+      },
+      {
+        "answered": 365,
+        "arm": "nonrefseq_RNA",
+        "asked": 365,
+        "called": 365,
+        "calls_dir": "/home/user/stage/out_vs2",
+        "calls_outside_answered": 0,
+        "calls_stem": "virsorter2_nonrefseq_RNA",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "virsorter2",
+        "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
+        "rate_of_answered": "100.0%",
+        "rate_of_asked": "100.0%",
+        "seconds": 0.0,
+        "tool": "virsorter2"
+      },
+      {
+        "answered": 182,
+        "arm": "nonrefseq_RNA_b1500",
+        "asked": 365,
+        "called": 287,
+        "calls_dir": "/home/user/stage/out_vs2",
+        "calls_outside_answered": 105,
+        "calls_stem": "virsorter2_nonrefseq_RNA_b1500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "virsorter2",
+        "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
+        "rate_of_answered": "n/a (calls not a subset)",
+        "rate_of_asked": "78.6%",
+        "seconds": 457.6,
+        "tool": "virsorter2"
+      },
+      {
+        "answered": 57,
+        "arm": "nonrefseq_RNA_b1500_shuffled",
+        "asked": 365,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_vs2",
+        "calls_outside_answered": 0,
+        "calls_stem": "virsorter2_nonrefseq_RNA_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "virsorter2",
+        "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 239.2,
+        "tool": "virsorter2"
+      },
+      {
+        "answered": 363,
+        "arm": "nonrefseq_RNA_b3000",
+        "asked": 363,
+        "called": 358,
+        "calls_dir": "/home/user/stage/out_vs2",
+        "calls_outside_answered": 0,
+        "calls_stem": "virsorter2_nonrefseq_RNA_b3000",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "virsorter2",
+        "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
+        "rate_of_answered": "98.6%",
+        "rate_of_asked": "98.6%",
+        "seconds": 709.6,
+        "tool": "virsorter2"
+      },
+      {
+        "answered": 237,
+        "arm": "nonrefseq_RNA_b3000_shuffled",
+        "asked": 363,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_vs2",
+        "calls_outside_answered": 0,
+        "calls_stem": "virsorter2_nonrefseq_RNA_b3000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "virsorter2",
+        "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 278.2,
+        "tool": "virsorter2"
+      },
+      {
+        "answered": 290,
+        "arm": "nonrefseq_RNA_shuffled",
+        "asked": 365,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_vs2",
+        "calls_outside_answered": 0,
+        "calls_stem": "virsorter2_nonrefseq_RNA_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "virsorter2",
+        "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "virsorter2"
+      },
+      {
+        "answered": 375,
+        "arm": "timesplit_b1500",
+        "asked": 934,
+        "called": 535,
+        "calls_dir": "/home/user/stage/out_vs2",
+        "calls_outside_answered": 160,
+        "calls_stem": "virsorter2_timesplit_b1500",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "virsorter2",
+        "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
+        "rate_of_answered": "n/a (calls not a subset)",
+        "rate_of_asked": "57.3%",
+        "seconds": 0.0,
+        "tool": "virsorter2"
+      },
+      {
+        "answered": 155,
+        "arm": "timesplit_b1500_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_vs2",
+        "calls_outside_answered": 0,
+        "calls_stem": "virsorter2_timesplit_b1500_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "virsorter2",
+        "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "virsorter2"
+      },
+      {
+        "answered": 714,
+        "arm": "timesplit_b3000",
+        "asked": 934,
+        "called": 703,
+        "calls_dir": "/home/user/stage/out_vs2",
+        "calls_outside_answered": 0,
+        "calls_stem": "virsorter2_timesplit_b3000",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "virsorter2",
+        "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
+        "rate_of_answered": "98.5%",
+        "rate_of_asked": "75.3%",
+        "seconds": 0.0,
+        "tool": "virsorter2"
+      },
+      {
+        "answered": 531,
+        "arm": "timesplit_b3000_shuffled",
+        "asked": 934,
+        "called": 0,
+        "calls_dir": "/home/user/stage/out_vs2",
+        "calls_outside_answered": 0,
+        "calls_stem": "virsorter2_timesplit_b3000_shuffled",
+        "index": "r222",
+        "index_is_a_label_only": true,
+        "label": "virsorter2",
+        "note": "null means VirSorter2's featurisation table is absent, so how much of the arm it was willing to score is unknown. It is not filled in from the calls: a refusal and a negative are different.",
+        "rate_of_answered": "0.0%",
+        "rate_of_asked": "0.0%",
+        "seconds": 0.0,
+        "tool": "virsorter2"
+      }
+    ]
+  }
+}

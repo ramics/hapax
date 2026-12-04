@@ -329,3 +329,22 @@ def test_every_tool_cache_is_keyed_on_the_work_directory_not_the_out_directory()
     assert "done = log.exists() and (" not in src
     # and VirSorter2's reuse is recorded rather than being read as a 12-second run
     assert '"seconds": secs, "reused": done}' in src
+
+
+def test_a_second_invocation_cannot_silently_drop_the_first_ones_results(tmp_path):
+    """The manifest is per INVOCATION. Two invocations sharing one `--out` meant the second
+    replaced the first's results while the directory still looked complete - the report
+    read 48 of 88 rows and the 40 missing ones were the headline arms. The write refuses
+    and names what would be lost, because an arm measured and then dropped from the
+    manifest reads exactly like an arm nobody asked about.
+    """
+    import subprocess
+    prior = {"results": {"genomad/timesplit_whole": {"called": 807}}, "arms": {}}
+    (tmp_path / "tools_s1.json").write_text(json.dumps(prior))
+    src = (ROOT / "experiments/public_bench_tools.py").read_text()
+    assert "lost = sorted(set(prior) - set(manifest[\"results\"]))" in src
+    assert "raise SystemExit(" in src
+    # and the runner must not re-introduce the loop that provoked it
+    runner = (ROOT / "experiments/public_bench_run.sh").read_text()
+    assert 'for SET in "$CORE" "$REST"' not in runner
+    assert "$(mkarm $CORE $REST)" in runner

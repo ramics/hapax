@@ -1,0 +1,32 @@
+{
+  "catalog": "/home/user/stage/work/viral_r222.tsv",
+  "families_not_in_the_dump": [],
+  "families_resolved_to_a_taxid": 76,
+  "index": {
+    "catalog_protein_accessions": 499056,
+    "dropped": 184162,
+    "kept": 498919
+  },
+  "protein_accessions_dropped": 184176,
+  "protein_accessions_kept": 499056,
+  "provenance": {
+    "code_sha256": "6dde85636f1a4c99",
+    "git_sha": "934d78ac92572f99d1465502b56322ac406076d0",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/public_bench_labels.py": "db242f2963c5287d",
+      "experiments/public_bench_sets.py": "f137aaaeb2e61fa5",
+      "experiments/public_benchmarks.py": "5b9b7068a15916f5",
+      "experiments/shuffle_control.py": "1185d0c48296a803"
+    },
+    "script_sha256": "595f59802258512b",
+    "tree_dirty": false
+  },
+  "query_families": 76,
+  "seed": 1,
+  "taxids_under_those_families": 33718,
+  "the_asymmetry": "geNomad's markers, VirSorter2's classifiers and Jaeger's weights still know these families and cannot be made to forget them, so this arm handicaps hapax alone.",
+  "what_is_not_removed": "anything above family. The order, class and phylum stay, so this is 'no member of this family is in the database', not 'nothing related is'.",
+  "why_one_index_and_not_76": "76 leave-one-out indexes is 76 DIAMOND databases and 76 searches. Holding all query families out at once makes the arm harder than leave-one-out, so its retention is a LOWER bound on the per-family number."
+}

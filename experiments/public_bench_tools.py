@@ -369,7 +369,25 @@ def main() -> None:
                 print(json.dumps(manifest["results"][f"virsorter2/{arm}"]), flush=True)
 
     manifest["provenance"] = provenance.provenance(__file__)
-    (args.out / f"tools_s{args.seed}.json").write_text(
+    # A manifest is per INVOCATION, so a second invocation sharing one --out silently
+    # replaces the first one's results and the directory still looks complete. That
+    # happened: the comparator stage ran two arm sets into one --out in a loop and the
+    # report then read 48 of 88 rows, with the 40 missing ones being exactly the headline
+    # arms. Refuse rather than overwrite, and name what would have been lost - an arm that
+    # was measured and then dropped from the manifest is indistinguishable from an arm
+    # that was never asked for.
+    out_path = args.out / f"tools_s{args.seed}.json"
+    if out_path.exists():
+        prior = json.loads(out_path.read_text()).get("results", {})
+        lost = sorted(set(prior) - set(manifest["results"]))
+        if lost:
+            raise SystemExit(
+                f"{out_path} already holds {len(lost)} tool-arm result(s) this invocation "
+                f"did not measure, and writing would drop them: {lost[:6]}"
+                f"{' ...' if len(lost) > 6 else ''}. Give this invocation its own --out, "
+                f"or pass every arm in one invocation. A manifest missing an arm that was "
+                f"measured reads the same as one for an arm nobody asked about.")
+    out_path.write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     print(f"wrote {args.out}/tools_s{args.seed}.json "
           f"({len(manifest['results'])} tool-arm results)")

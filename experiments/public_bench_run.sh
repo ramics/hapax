@@ -121,13 +121,17 @@ python3 -I experiments/public_bench_tools.py --sets "$S/sets" --out "$S/out_fam"
 #         42,098-marker set: the full 227,897-profile index does not allocate in 15 GB
 #         (mmseqs does not split a profile target). That costs geNomad sensitivity and is
 #         stated wherever its number appears.
-for SET in "$CORE" "$REST"; do
-  PATH=$S/mamba/envs/genomad/bin:$PATH python3 -I experiments/public_bench_tools.py \
-    --sets "$S/sets" --out "$S/out_cmp" --work "$S/work_cmp" --seed 1 --threads 4 \
-    --diamond "$DIAMOND" --index r222="$S/sets/index_r222.faa" --index-for-others r222 \
-    --genomad "$GENOMAD" --genomad-db "$S/db/genomad/genomad_db" --genomad-minimal \
-    --jaeger "$JAEGER" $(mkarm $SET)
-done
+#         ONE invocation over every arm, not a loop over two arm sets into one --out: the
+#         manifest is per invocation, so the second pass replaced the first's results and
+#         the report read 48 of 88 rows with the 40 missing ones being the headline arms.
+#         `public_bench_tools.py` now refuses that write, and this is the shape that does
+#         not provoke it. Resumability comes from the per-arm caches, not from splitting
+#         the invocation.
+PATH=$S/mamba/envs/genomad/bin:$PATH python3 -I experiments/public_bench_tools.py \
+  --sets "$S/sets" --out "$S/out_cmp" --work "$S/work_cmp" --seed 1 --threads 4 \
+  --diamond "$DIAMOND" --index r222="$S/sets/index_r222.faa" --index-for-others r222 \
+  --genomad "$GENOMAD" --genomad-db "$S/db/genomad/genomad_db" --genomad-minimal \
+  --jaeger "$JAEGER" $(mkarm $CORE $REST)
 
 # ---- 6. the production rule's column. The protein tier is the route
 #         results/bench_matched/ reports and so the only one a reader can line up against
