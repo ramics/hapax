@@ -1,0 +1,135 @@
+{
+  "amendments": [
+    {
+      "cost": "VirSorter2 has no r30/r40 column on the grown panel. Stated wherever its row appears.",
+      "what": "VirSorter2 is run on r00, r20 and the shuffled null only, not all six rungs.",
+      "when": "2026-12-04, after staging and before any retention number was read",
+      "why": "Its cost scales with sequence - ~273 s per Mbp measured in results/opensource_bench/ - and the grown ladder is 49 MB, so six rungs at two settings is ~7.5 h of VirSorter2 on 4 shared vCPUs. r00 is the control that has to be read first and r20 is the declared operating point; r30 and r40 for VirSorter2 stay as results/bench_matched/ measured them on the 12-genome panel and are not re-measured here. This is a cost decision about which rungs exist, taken before any rung was read, and it is an amendment rather than an edit because a declaration that is quietly rewritten is not one."
+    },
+    {
+      "cost": "Wall clock. The full set at --splits 8 is roughly 8x the passes for the same search.",
+      "what": "geNomad's FULL 227,897-profile marker set DOES run in this 15 GB container, via `genomad annotate --splits 8`. So the full-marker arm is run here and no EC2 instance is launched for it.",
+      "when": "2026-12-04, while staging, before any retention number was read",
+      "why": "TOOLS.md and the staging notes record that the full index 'does not allocate in 15 GB' because `mmseqs prefilter` dies in IndexTable::initMemory, and that `--split` does not help because mmseqs does not split a profile TARGET. That is true of mmseqs's own --split. geNomad's `--splits` splits the QUERY into N passes, which is a different flag reaching the same memory ceiling from the other side: measured here, 8 splits hold at ~6 GB resident and write one prefilter_db_tmp per split. TOOLS.md is corrected by this run rather than left as it stands."
+    },
+    {
+      "cost": "Nothing. Every tool already writes a per-sequence score, so the curve comes out of runs already made and no tool is re-run for it. That is also the catch: the curve thresholds a tool's SCORE and cannot re-impose a filter the preset removed, so a geNomad point on this curve is 'relaxed, plus a score floor' and is labelled as that rather than as geNomad at some setting it has a flag for.",
+      "what": "Every tool is additionally read as a CURVE over its own threshold, not only at two settings. For each tool: retention at r20, the shuffled-null rate and the background rate, as a function of its own per-sequence score (geNomad virus_score, Jaeger phage_score, VirSorter2 max_score, hapax DIAMOND bitscore).",
+      "when": "2026-12-04, after reading geNomad's two reduced-marker readings and BEFORE reading any other tool's, which is stated because it is the honest order",
+      "why": "geNomad's `--relaxed` preset lifts r20 retention from 54.0% to 89.5% and its SHUFFLED null from 1.0% to 60.5% at the same time, and its r40 then reads higher than its r20 - the decay axis going the wrong way, which is the tell. The declaration's own rule says that setting bought nothing. But 'the one flag that would close the gap is unusable' is a worse answer than it looks: the preset disables the post-classification filters AND leaves the score floor at 0, and those are two different knobs. The fair question is what each tool's BEST usable point is, and the fair way to ask it is the whole curve rather than a threshold this run picks. No threshold is chosen here: the curve is reported, and the headline is read at the two points that need no choice - where the tool's shuffled null is 0, and at the tool's own published default."
+    },
+    {
+      "cost": "The first reading of (a) was reported to Imo before it was corrected, and the correction was sent in the same words. results/dna_arm/ REPORT.md Section 6 carries both.",
+      "what": "Two corrections to amendment 2 and to what this file says about `genomad annotate --splits`. (a) `-s 7.5` on the FULL marker set is not refused: it completes at `--splits 48`, and the earlier conclusion that the target index simply does not fit came from two failures at 8 and at mmseqs' own --split rather than from the knob. (b) This file asserted that geNomad's `--splits` splits the QUERY. geNomad's own help says only \"split the data for the MMseqs2 search\" and does not say which side, so neither direction is claimed any more - what is measured is the resident memory and the number of prefilter passes.",
+      "when": "2026-12-04, after the -s 7.5 arms were read",
+      "why": "A declaration is not improved by being edited, so the wrong sentence stays above and this says what replaces it. (a) matters because it decides whether geNomad's best documented configuration is in the comparison at all, and it is: the arm it enables is genomad_full_s75. (b) matters less for any number but is the same class of error as the ones this repo keeps withdrawing - a mechanism inferred from an effect and then written down as if read."
+    }
+  ],
+  "background": {
+    "arm": "a seeded random sample of 2,000 contigs from `background_taxonomic` - the production assembly's Kraken2-named, protein-coding contigs, membership decided by the NUCLEOTIDE routes alone so the protein route being tested can fire on them (results/viral_calls/ carries that construction and the fact that the first version of it could not fail)",
+    "what_it_cannot_say": "a contig Kraken2 placed outside Viruses is not established as non-viral, and a bacterial contig carrying a prophage genuinely contains viral protein. So this is an upper bound on each tool's false-call rate, by name, exactly as in results/bench_matched/ \u00a73.",
+    "why_a_sample": "the full 7,046-contig arm through VirSorter2 at four settings is ~13 h per setting. 2,000 contigs is ~1 Mbp. The cost is a wider interval on every specificity number, which is stated beside each one rather than hidden."
+  },
+  "holdout_tiers": {
+    "how_identity_is_measured": "DIAMOND blastp of the panel's CDS translations against the index, --very-sensitive, --max-target-seqs 0 (every hit, not the best), identity over the aligned region. An index protein is removed if ANY panel protein reaches the tier's identity against it.",
+    "tiers": [
+      {
+        "name": "none",
+        "removes": "nothing - the production index"
+      },
+      {
+        "name": "self",
+        "removes": "the panel genomes' own CDS accessions and byte-identical duplicates - the published arm, re-run on the wider panel so it is comparable"
+      },
+      {
+        "name": "id90",
+        "removes": "self, plus every index protein aligning to any panel protein at >=90% identity - same-strain neighbourhood"
+      },
+      {
+        "name": "id70",
+        "removes": "self, plus >=70% - roughly same-species to same-genus"
+      },
+      {
+        "name": "id50",
+        "removes": "self, plus >=50% - past hapax's own 47.8% operating point"
+      },
+      {
+        "name": "id30",
+        "removes": "self, plus >=30% - the whole recognisable neighbourhood"
+      }
+    ],
+    "what_this_arm_is_NOT": "symmetric. geNomad's markers, VirSorter2's classifiers and Jaeger's weights were all trained on public viral sequence that includes these genomes, and no equivalent removal is possible for any of them. So the removal tiers stress hapax and nothing else, and a table comparing hapax-at-id50 to geNomad-with-everything is a one-sided stress test and must be labelled as one. It is run because Imo's question is whether the margin is real, and this is the direction that can refuse it.",
+    "why": "the one arm that can answer Imo's 'not settings?' from hapax's side. hapax searches RefSeq viral and the panel IS RefSeq, so its retention is partly its index holding the answer. The published arm removes the panel genomes' own proteins and says in its docstring that it leaves congeners in."
+  },
+  "kill_and_withdrawal_conditions": {
+    "a_tool_that_misses_r00": "a tool that fails to call an unmutated published genome is misconfigured or out of scope, and its ladder below r00 is not readable. Jaeger called 4 of 12 in results/bench_matched/ for exactly this reason. r00 is read first, per type, every time.",
+    "the_DNA_question": "if hapax at any removal tier is below every competitor on DNA at r20, that is reported as hapax being behind on DNA, not as a property of the panel.",
+    "the_RNA_margin": "if geNomad at full markers + --relaxed reaches hapax's self-removed RNA retention at r20, the RNA margin is a settings artefact and the report says so in its first paragraph, in those words, and results/bench_matched/'s headline is corrected rather than reconciled.",
+    "the_sensitive_settings": "a competitor's sensitive setting is only reported as a gain if its shuffled null stays at 0 and its background false-call rate is quoted beside it. A setting that lifts retention and the null together is reported as buying nothing."
+  },
+  "ladder": {
+    "mutator": "spike_holdout.mutate, imported, uniform substitution, no indels and no selection - an upper bound on what any tool retains at a given distance, not evolution",
+    "null": "the unmutated genomes through shuffle_control.dinuc_shuffle, 5 seeds, scored by every tool at every setting. r00-only rather than per-rung: results/bench_matched/ already reports 0.0% at every rung for every tool, and the composition a shuffle preserves does not depend on the rung. Declared as a reduction in the null's coverage, not as an improvement.",
+    "operating_point": "r20, which results/bench_matched/ measured at a median 50.4% realised amino-acid identity against hapax's own 47.8% operating point. Every headline here is read at r20.",
+    "realised_identity": "re-measured on THIS panel by searching each rung against the panel's own CDS translations, length-weighted per genome. The 50.4% figure belongs to the 12-genome panel and is not assumed to carry over.",
+    "rungs": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "seeds": 5,
+    "why_the_null_is_load_bearing_here": "This arm deliberately runs competitors at settings that are MORE sensitive than their defaults, and a tool at --min-score 0 can reach 100% retention by calling everything. A sensitivity number is therefore reported only beside (a) its shuffled null at the same setting and (b) its false-call rate on the real-background sample at the same setting. A setting whose null rises with its sensitivity bought nothing and the table must say so."
+  },
+  "panel": {
+    "composition": "40 genomes, 20 DNA and 20 RNA, 17 declared DNA families and 16 RNA families, 1,768 nt to 330,611 nt. A superset of the 12 in experiments/panel_genomes.json, flagged, so every number here reads against results/bench_matched/.",
+    "file": "experiments/dna_panel.json",
+    "two_near_pairs_on_purpose": "Norovirus GI/GII are one declared species and Enterovirus A / Rhinovirus A one genus. 40 genomes are therefore not 40 independent draws, and any binomial interval quoted here is optimistic by that much."
+  },
+  "predictions": {
+    "P1_DNA": "On the grown DNA arm at r20, hapax (self-removed) and geNomad at its most sensitive setting land within 10 points of each other, and hapax is NOT ahead by more than that. The 3-genome arm's 100%-vs-93.3% is not expected to survive 20 genomes.",
+    "P2_RNA": "The RNA gap narrows but survives: geNomad at full markers + --relaxed + -s 7.5 rises above its published 35.6% at r20 and stays below hapax's self-removed figure on the same panel. If it reaches or passes it, the RNA margin was settings and this report withdraws it in those words.",
+    "P3_Jaeger_RNA": "Jaeger stays at or near 0% on RNA with --rc 0 --pc 0.01. Its zero is scope, not threshold. If lowering the thresholds moves it materially, the published Jaeger RNA column was a setting.",
+    "P4_removal": "hapax's retention falls monotonically across the removal tiers and crosses geNomad's best setting somewhere between id70 and id50 on RNA. Below id50 hapax has no advantage left, because its route is homology and there is nothing left to be homologous to.",
+    "P5_what_limits_DNA": "The DNA genomes hapax loses first are the ones with the fewest proteins in the index and the shortest genomes, not the ones with the most divergent genes - i.e. index coverage, not thresholds.",
+    "note": "written before the run so the result can refuse them. A prediction that cannot be wrong is not one."
+  },
+  "question": "results/bench_matched/ found that hapax's whole margin over geNomad, VirSorter2 and Jaeger is an RNA margin, and that on DNA viruses it is not ahead. Imo asked two things on 2026-12-04: look at DNA viruses, and 'can we get the false calls right down without losing sensitivity' (a sibling thread owns the second). Imo also doubted the RNA result itself: '100% vs 36% feels like a huge difference... not settings?'. This arm answers the DNA question and red-teams the RNA one in the same run, because they are the same measurement read two ways.",
+  "status": "PRE-DECLARATION. Written and committed before any arm of this experiment was run. Nothing below was chosen after seeing a result; the manifest carries this file's sha256 so that can be checked.",
+  "tool_settings": {
+    "genomad": {
+      "most_sensitive": "FULL marker database (227,897 profiles, requires >15 GB so an EC2 instance), annotate -s 7.5, summary --relaxed (disables every post-classification filter). Also run reduced-db --relaxed locally, so the marker set and the filters can be separated.",
+      "published": "--use-minimal-db, annotate -s 4.2 (default), summary at defaults (--min-score 0.7, --max-fdr 0.1, all marker and hallmark floors on)"
+    },
+    "hapax_protein_tier": {
+      "most_sensitive": "the same at --very-sensitive and bitscore 40, the most sensitive point results/bench_matched/ \u00a73 found usable on its declared grid",
+      "published": "DIAMOND blastx against RefSeq viral viral.1.protein.faa.gz, --sensitive, operating bitscore 50, no coverage floor"
+    },
+    "jaeger": {
+      "most_sensitive": "--fsize 500 --stride 400 --min-len 500 --dynamic-stride --rc 0 --pc 0.01 (its two actual decision thresholds, never previously moved)",
+      "published": "defaults, and separately --fsize 500 --stride 400 --min-len 500"
+    },
+    "principle": "Each tool is run at TWO points: the setting results/bench_matched/ used, and its most sensitive documented setting. Both appear as separate rows. A tool read at one setting for sensitivity and another for specificity is not read at all - that defect is already on this repo's record (results/bench_matched/ \u00a7Jaeger).",
+    "virsorter2": {
+      "most_sensitive": "the same five groups with --min-score 0 --min-length 0 --viral-gene-enrich-off",
+      "published": "--include-groups dsDNAphage,ssDNA,RNA,NCLDV,lavidaviridae --min-score 0.5"
+    }
+  },
+  "what_this_arm_does_not_do": [
+    "It does not touch the cascade's false-call rate or the region contest - a sibling thread owns that, and this arm's code is in separate files (experiments/dna_arm.py, experiments/dna_panel.json, this file) and writes to results/dna_arm/ only.",
+    "It measures sensitivity on a substitution ladder and a specificity upper bound on a 2,000-contig sample. It is not a specificity benchmark.",
+    "It says nothing about giant viruses: nothing over 350 kb is in the panel, for VirSorter2 cost, and experiments/dna_panel.json says so.",
+    "It does not measure gene order, genome-level cues or any other signal the competitors use. Whether those would add anything is named as open and not answered here."
+  ],
+  "what_was_wrong_with_the_answer_already_on_the_record": {
+    "Jaeger's score thresholds were never moved": "Both published Jaeger settings vary only the window (--fsize/--stride/--min-len). `--rc` (reliability, default 0.1) and `--pc` (phage probability, default 0.5) are its actual decision thresholds and were never lowered. Jaeger's 0% on RNA may still be scope rather than setting - it is a phage-versus-host classifier and an RNA virus is not one of its classes - but that has to be measured, not assumed.",
+    "VirSorter2 was run at its default score": "`--min-score 0.5` is the default; 0 is available. Its five groups WERE passed, which was the one handicap already removed.",
+    "geNomad was run on its REDUCED marker set": "`--use-minimal-db`, 42,098 of 227,897 profiles, because the full index does not allocate in 15 GB. geNomad's own documentation says this costs sensitivity. The per-type RNA/DNA split has NEVER been measured on the full marker set - the published full-marker column is an aggregate only.",
+    "geNomad was run with its post-classification filters ON": "`genomad summary` defaults are --min-score 0.7 and --max-fdr 0.1 plus seven marker and hallmark floors. `--relaxed` disables all of them and was never passed. The published RNA number is geNomad filtered, not geNomad at its limit.",
+    "geNomad's marker search sensitivity was left at its default": "`annotate -s 4.2`, range x>=0. Higher annotates more proteins.",
+    "the held-out index removes the genomes and not their relatives": "`opensource_bench_protein_tier.self_removed_fasta` says so in its own docstring: 'this arm is the genome itself is not in the database, not nothing related is'. So hapax's 91.1% RNA at r20 with its genomes removed is retention against SURVIVING RELATIVES, and the honest version of Imo's question - does the margin survive when the neighbourhood is removed too - has not been asked.",
+    "the_DNA_arm_was_three_genomes": "93.3% DNA retention is 14 of 15 rung sequences from phiX174, one mastadenovirus and one crAss-like phage. One genome moves it 6.7 points. No DNA conclusion can be drawn from it in either direction, including the conclusion that hapax is behind."
+  }
+}
