@@ -299,6 +299,35 @@ def survivor_shape(kept: list[str], viral: dict, cellular: dict, lengths: dict, 
     return out
 
 
+def _control_arm_sentence(index: str | None) -> str:
+    """Why the control arm exists, naming the comparator THIS run used.
+
+    This sentence named Swiss-Prot unconditionally, which was true of every run that
+    existed when it was written and became a false claim sitting beside a real number the
+    first time a second comparator was controlled - `results/false_call_cut/` arm A, whose
+    control is unfiltered UniRef50, not Swiss-Prot. CLAUDE.md applies the
+    generated-from-committed-files rule to figures; the claims beside the numbers are
+    usually larger, so this one is assembled from the index the run was given.
+
+    It also no longer asserts that the control DID cost sensitivity. Whether it did is in
+    `uncontrolled_comparator` per rung, and a manifest that states the outcome of a
+    measurement it is reporting is a bias statement dressed as provenance.
+    """
+    if index is None:
+        return ("No control arm was run: neither --control-cellular-hits nor "
+                "--panel-control-cellular-hits was given, so nothing here shows the rule "
+                "is capable of rejecting a genuine virus.")
+    what = ("Swiss-Prot as shipped, 3.14% viral by entry"
+            if index == "sprot" else
+            "the viral material the controlled comparator removed, put back")
+    return (f"The uncontrolled comparator is `{index}` - {what}. On the panel it must be "
+            f"ABLE to cost sensitivity, and what it cost is reported per rung under "
+            f"`uncontrolled_comparator`: that is the evidence the contest can reject a "
+            f"genuine virus, so a controlled arm's zero cost is a property of the "
+            f"comparator rather than a rule that never fires. A zero cost with no arm that "
+            f"can produce a non-zero one is not a measurement.")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--viral-hits", action="append", default=[], metavar="ARM=PATH")
@@ -466,12 +495,9 @@ def main() -> None:
         "control_cellular_index": (args.control_cellular_index
                                    if (args.control_cellular_hits
                                        or args.panel_control_cellular_hits) else None),
-        "what_the_control_arm_is_for": (
-            "The uncontrolled comparator is Swiss-Prot as shipped, 3.14% viral by entry. On "
-            "the panel it must COST sensitivity, and it does: that is the evidence that the "
-            "contest can reject a genuine virus, so the controlled arm's zero cost is a "
-            "property of the comparator rather than a rule that never fires. A zero cost "
-            "with no arm that can produce a non-zero one is not a measurement."),
+        "what_the_control_arm_is_for": _control_arm_sentence(
+            args.control_cellular_index
+            if (args.control_cellular_hits or args.panel_control_cellular_hits) else None),
         "rule": rule(),
         # The rule's own content hash, so "pre-declared" is checkable rather than asserted:
         # a grid edited between the declaration and the run changes this.
