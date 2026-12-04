@@ -281,13 +281,32 @@ def main() -> None:
                     # dozens of tool invocations in a container that can be interrupted,
                     # and the alternative to reuse is a run that has to be babysat. A
                     # cache hit is recorded in the row so a reader can tell.
-                    done = log.exists() and (
-                        JAEGER_DECLINED_ALL in _flat(log.read_text())
-                        or any(od.rglob("*_jaeger.tsv")))
+                    #
+                    # THE CACHE DECISION IS A PROPERTY OF `--work`, NEVER OF `--out`.
+                    # Jaeger refuses to write into a directory that already holds its
+                    # output and exits 1 with "output file exists", so a decision taken
+                    # from the log in `--out` desynchronises the moment the same arm is
+                    # re-run under a different `--out` - which is exactly what happened:
+                    # the arm had run once with its log in another directory, the predicate
+                    # read "not done", and Jaeger then refused the work directory it had
+                    # itself filled. A refusal of the whole arm leaves no table at all, so
+                    # it gets a marker file in the same work directory rather than being
+                    # inferred from a log that may not be beside it.
+                    declined_marker = od / "jaeger_declined_whole_arm.txt"
+                    done = declined_marker.exists() or any(od.rglob("*_jaeger.tsv"))
                     secs = 0.0 if done else run(
                         [str(args.jaeger), "predict", "-i", str(fa), "-o", str(od),
                          *extra], log, tolerate=JAEGER_DECLINED_ALL)
-                    if JAEGER_DECLINED_ALL in _flat(log.read_text()):
+                    if not done and log.exists() and \
+                            JAEGER_DECLINED_ALL in _flat(log.read_text()):
+                        declined_marker.write_text(
+                            f"{JAEGER_DECLINED_ALL}\narm={arm}\nsetting={name}\n"
+                            "Jaeger exits 1 and writes nothing when every record in the "
+                            "input is below its window. This file is that refusal, kept "
+                            "beside the work directory so a re-run under a different "
+                            "--out reads it as a refusal rather than as work still to do."
+                            "\n")
+                    if declined_marker.exists():
                         row = {"tool": "jaeger", "setting": name, "arm": arm,
                                "asked": manifest["arms"][arm]["asked"],
                                "answered": 0, "called": 0, "seconds": secs,
@@ -322,11 +341,18 @@ def main() -> None:
                 print(json.dumps(manifest["results"][f"genomad/{arm}"]), flush=True)
             if args.virsorter:
                 od = args.work / f"vs2_{arm}"
-                secs = run([str(args.virsorter), "run", "-w", str(od), "-i", str(fa),
-                            "-j", str(args.threads), "--min-score", "0.5",
-                            "--min-length", str(args.virsorter_min_len),
-                            "--include-groups", VS2_GROUPS, "--use-conda-off", "all"],
-                           args.out / f"log_vs2_{arm}.txt")
+                # Explicitly cached, for an honest `seconds`. VirSorter2 drives snakemake,
+                # which already skips a rule whose output exists, so a re-entered arm
+                # finishes in seconds and would be recorded as a tool that scored 934
+                # genomes in twelve of them. Stating the reuse is the difference between a
+                # cheap re-run and a benchmark that quietly claims a speed it never had.
+                done = (od / "final-viral-score.tsv").exists()
+                secs = 0.0 if done else run(
+                    [str(args.virsorter), "run", "-w", str(od), "-i", str(fa),
+                     "-j", str(args.threads), "--min-score", "0.5",
+                     "--min-length", str(args.virsorter_min_len),
+                     "--include-groups", VS2_GROUPS, "--use-conda-off", "all"],
+                    args.out / f"log_vs2_{arm}.txt")
                 p = PARSERS["virsorter2"](od)
                 manifest["results"][f"virsorter2/{arm}"] = {
                     "tool": "virsorter2", "arm": arm,
@@ -337,7 +363,7 @@ def main() -> None:
                                      "absent, so how much of the arm it was willing to "
                                      "score is unknown. It is not filled in from the "
                                      "calls: a refusal and a negative are different.",
-                    "called": len(p["calls"]), "seconds": secs}
+                    "called": len(p["calls"]), "seconds": secs, "reused": done}
                 (args.out / f"calls_virsorter2_{arm}.txt").write_text(
                     "".join(f"{c}\n" for c in sorted(p["calls"])))
                 print(json.dumps(manifest["results"][f"virsorter2/{arm}"]), flush=True)

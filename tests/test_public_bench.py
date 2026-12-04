@@ -312,3 +312,20 @@ def test_the_contest_reads_the_rule_out_of_its_declaration():
     assert "the_rule" in region_contest.rule()
     contest = (ROOT / "experiments/public_bench_contest.py").read_text()
     assert 'region_contest.rule()["the_rule"]' in contest
+
+
+def test_every_tool_cache_is_keyed_on_the_work_directory_not_the_out_directory():
+    """Jaeger exits 1 with "output file exists" rather than overwriting, so a cache
+    predicate read from the log in `--out` desynchronises the moment the same arm is
+    re-run under a different `--out`: the predicate says "not done" and Jaeger then
+    refuses the work directory it filled itself. That stopped a full re-run. A whole-arm
+    refusal writes no table at all, so it leaves a marker beside the work directory
+    instead of being inferred from a log that may not be there.
+    """
+    src = (ROOT / "experiments/public_bench_tools.py").read_text()
+    assert 'declined_marker = od / "jaeger_declined_whole_arm.txt"' in src
+    assert "done = declined_marker.exists() or any(od.rglob" in src
+    # the old predicate, which read the log in --out, must not come back
+    assert "done = log.exists() and (" not in src
+    # and VirSorter2's reuse is recorded rather than being read as a 12-second run
+    assert '"seconds": secs, "reused": done}' in src
