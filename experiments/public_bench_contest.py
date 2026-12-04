@@ -97,7 +97,10 @@ def main() -> None:
     args.work.mkdir(parents=True, exist_ok=True)
     overlap, margin = region_contest.production_point()
     manifest = {"seed": args.seed, "index": args.index,
-                "rule": region_contest.rule()["rule"],
+                # `the_rule`, not `rule`: the key the declaration actually uses. A KeyError here
+                # stopped the stage, which is the right failure - reading the rule out of the
+                # declaration rather than restating it is the point of the file.
+                "rule": region_contest.rule()["the_rule"],
                 "production_point": {"overlap": overlap, "margin_bits": margin},
                 "operating_bitscore": args.operating_bitscore, "arms": {}}
 

@@ -289,3 +289,26 @@ def test_jaegers_whole_arm_refusal_is_matched_through_its_own_line_wrapping():
                "    < 2000bp\n")
     assert tools.JAEGER_DECLINED_ALL not in wrapped
     assert tools.JAEGER_DECLINED_ALL in tools._flat(wrapped)
+
+
+def test_a_rate_over_100_percent_is_refused_not_printed():
+    """VirSorter2 reads 535 calls against a 375-sequence scored census on the same arm,
+    because the calls come from `final-viral-score.tsv` and the census from
+    `iter-0/all.pdg.gff.ftr`. The numerator is not drawn from the denominator, so the
+    fraction is not a recall - and `142.7%` is a number a reader has to reverse-engineer
+    before distrusting it. `results/dna_arm/` recorded exactly that as a defect.
+    """
+    assert report.rate(535, 375) == report.NOT_A_SUPERSET
+    assert report.rate(375, 375) == "100.0%"
+    assert report.rate(374, 375) == "99.7%"
+
+
+def test_the_contest_reads_the_rule_out_of_its_declaration():
+    """The declared key is `the_rule`. Restating the rule in the manifest instead of
+    reading it from the file is what the declaration exists to prevent, so the read has to
+    be against the real key - a KeyError here stopped a stage, which was the right
+    failure."""
+    import region_contest
+    assert "the_rule" in region_contest.rule()
+    contest = (ROOT / "experiments/public_bench_contest.py").read_text()
+    assert 'region_contest.rule()["the_rule"]' in contest

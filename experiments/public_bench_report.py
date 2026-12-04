@@ -103,9 +103,26 @@ def leak_census(best: dict, asked: int) -> dict:
     }
 
 
+NOT_A_SUPERSET = "n/a (calls not a subset)"
+
+
 def rate(called: int, denom) -> str:
+    """A fraction, or a statement of why there is not one. Never a number over 100%.
+
+    `denom is None` is a tool that did not say how much it was willing to score;
+    `denom == 0` is a tool that scored nothing, which is not a 0% recall but an empty
+    denominator. And `called > denom` is neither: it means the numerator is not drawn from
+    the denominator, which for VirSorter2 is the actual case - its calls come from
+    `final-viral-score.tsv` while its scored census comes from `iter-0/all.pdg.gff.ftr`,
+    and 535 of 934 genomes are called while 375 appear in the feature table. The rate over
+    `asked` is the interpretable one there; this one is refused rather than printed as
+    142.7%, which is a number a reader would have to reverse-engineer to distrust.
+    `results/dna_arm/` recorded exactly that over-100% rate as a reporting defect.
+    """
     if denom in (None, 0):
         return "—" if denom is None else "0/0"
+    if called > denom:
+        return NOT_A_SUPERSET
     return f"{100.0 * called / denom:.1f}%"
 
 
@@ -268,6 +285,11 @@ def main() -> None:
                 "called": res["called"],
                 "rate_of_asked": rate(res["called"], res["asked"]),
                 "rate_of_answered": rate(res["called"], res.get("answered")),
+                # How far outside the scored census the calls fall, so that a refused rate
+                # carries its size rather than only its refusal.
+                "calls_outside_answered": (
+                    max(0, res["called"] - res["answered"])
+                    if isinstance(res.get("answered"), int) else None),
                 "seconds": res.get("seconds"),
                 "note": res.get("answered_note"),
                 "calls_dir": str(src), "calls_stem": stem})
