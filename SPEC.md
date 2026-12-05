@@ -840,6 +840,11 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | At the gathering cutoff the per-band control reads **1 false placement in 8,299 shuffled genes**, in one band, against 0.49–0.71% at E < 1e-3 — so the floor can come down at the first operating point and not the second | `results/family_floor/` |
 | **22 genes carry a viral structural role raw, 12 survive their band's control, and 10 of those 12 sit on contigs under 1,000 nt** (ssRNA phage maturation and coat proteins, 339–809 nt), so the published census missed them for want of asking rather than for want of signal | `results/family_floor/` |
 | **A band-wide maximum over `family_bits_per_pos` is not a control.** It is a ratio, so the maximum is set by the shortest model the null hit: one 13-position repeat (`CXCXC`, PF03128) at 1.2737 withdrew 1,557 of 1,758 real calls against models of median length 127. The channel judges a call only against null placements on models within 2× its own and declines where there are none; both readings are reported (3,437 matched, 1,947 band-wide) | `results/family_floor/` |
+| **The only exact partition of the production assembly**, mutually exclusive and asserted to sum in contigs AND in bases: 742 reported viral calls / 5,062 viral hits the gates refuse / 14,934 named background / 12,951 named by the index the run never opened / 3,361 residue contigs with a family / 58 structural only / 173 whose own control could not keep the call / 7,899 nothing reached = 45,180 | `results/contig_fates/` |
+| The 12,951-contig Swiss-Prot slice is **counted, not subtracted**: the generator refuses unless that set is disjoint from the 20,738 the cascade named and the 11,491 that survive, and unless the three tile the committed 24,442 exactly | `results/contig_fates/`, over `results/redefine_pile/` |
+| **Nothing in the residue is too short for the instrument.** A 60 aa gene needs 183 nt and the assembler's floor is 200, so all 2,802 residue contigs with no gene called are ones the gene caller looked at and declined; length explains the placement RATE (20.18% at ≤299 nt to 37.78% at 750–999) and not whether anything could be asked | `results/contig_fates/`, `results/family_floor/` |
+| **Low complexity is not what the residue is.** Over the 8,130 unplaced contigs the tandem-repeat channel's MAXIMUM (0.6393) sits below its bar (0.80) and the 16-mer duplicate channel clears 0.50 on 78 of 7,869; the reference-free join flag, 95% sensitive on planted joins, fires on 1 | `results/contig_fates/`, `results/unknown_census/` |
+| A mobile-element shape is **undeterminable where nothing placed** — 64 genes on 64 contigs by family description, and no description to read on the other 8,130 — so it is reported for the placed residue and is not a category of any partition | `results/contig_fates/` |
 | A calibrated 3Di structure-token profile reads **0.374** of held-out superfamily members below 10% identity at a matched 1e-3 false-positive rate, against **0.082** for a properly served amino-acid profile and 0.293 for the same tokens through HMMER's amino-acid calibration — and **loses above 20% identity** (0.404 against 0.665) | `ramics/cognate` PR 12, `notes/deep_families.md` §9-§10; 1,803 SCOPe ASTRAL-40 superfamily-holdout splits |
 | The calibration is the prior, not the aligner: of the 0.409 gained below 15%, the mat3di emission prior is 0.211, the 3Di-aware training alignment 0.007 and not significant, and a 3Di null with an amino-acid prior is **worse** than the fully amino-acid arm | `ramics/cognate` PR 12, `notes/deep_families.md` §10c |
 | Foldseek's own aligner beats every profile in every identity band (0.645 below 10%) and needs coordinates a contig does not have, which is the only reason the token route exists | `ramics/cognate` PR 12, `notes/deep_families.md` §9 |
@@ -1047,6 +1052,16 @@ section exists to prevent.
     of false-call rate, with UniRef50 at 41M entries measuring worse on both axes. The
     archaeal gap is a VIRAL-index gap and `results/archaeal_gap/` closes the reachable part
     of it for 2.4 MB.
+30. **"The residue is short junk the gene caller cannot read."** The intuitive account of the
+    unidentified pile, and it is arithmetically false: a 60-residue gene needs 183 nt, the
+    assembler's own floor is 200 nt, so **not one** of the 11,491 residue contigs is too
+    short to carry the gene the family sort asks for, and the 2,802 with no gene called are
+    ones pyrodigal looked at and declined. Low complexity does not rescue the reading either
+    — the tandem-repeat channel's maximum over the pile sits *below* its bar. What length
+    does explain is the placement rate, which is a sensitivity ceiling and a different
+    claim. Any proposal that begins by discarding the short end of the residue is
+    discarding the part where 10 of the 12 surviving viral-role calls were found
+    (`results/family_floor/`). Measured: `results/contig_fates/`.
 
 ---
 
