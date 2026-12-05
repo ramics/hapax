@@ -855,6 +855,12 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | All 110 of the contest's survivors carry **exactly one** viral region at a median 637 nt, and 24 of them are mobile-element proteins; the class the cut reaches is **host genes deposited in viral records** — ubiquitin, elongation factor 2, a ribosomal protein L19p in an *E. coli* phage | `results/false_call_cut/` |
 | What is left is **not all error**: 9 of the 32 survivors are at ≥97% identity to a named virus, and excluding that stratum the rate is **23/7,046 = 0.33%**, mostly transposases at 25–50% identity | `results/false_call_cut/` |
 | A **60x wider** cellular comparator (UniRef50, 41,045,899 entries, viral clusters removed by taxonomy lineage) reaches **0.596%** — still worse than the 0.454% above — and costs recognition at **every** rung, including 1 of 3 DNA genomes at zero divergence: roughly **10 points of in-index and 21 points of held-out r20 retention per point of false-call rate** (§11.25) | `results/false_call_cut/` |
+| **36 of the 82 ICTV archaeal-host virus families have ZERO proteins in hapax's index**, which is `viral.1.protein.faa.gz` and nothing else; 16 of the 160 distant-range panel genomes are archaeal, 10% of the panel and 4 of its 18 misses at `id35`, and archaeal retention runs **15 points behind** the rest of the panel there (75.0% against 90.3%) and 18 behind at `id25` | `results/archaeal_gap/` |
+| Adding the INSDC proteins of those families is **9,963 proteins, not the ~20,700 a GenBank-minus-RefSeq count suggests**: of 33,785 fetched, 23,822 were already in the index (8,913 by accession, **14,909 by byte-identical sequence**, because a RefSeq entry is derived from an INSDC record). Index 722,823 → **732,786 (+1.38%)**, 2.4 MB | `results/archaeal_gap/` |
+| That addition is worth **+1 genome of 160 shipped** at `self`, `id50` and `id35`, **+3 on the ICTV family holdout**, and **0 at `id25`**; every gain is archaeal and every gain is DNA, with the non-archaeal and RNA columns moving by zero at every tier. At the bare protein tier archaeal misses fall 3 → 1 at `id35` — **both Lokiarchaeia viruses recovered**, which is the acquisition arm `results/dna_gap/` named | `results/archaeal_gap/` |
+| It is **free on specificity**: the real non-viral background rate is unchanged to the resolution of BOTH denominators at every tier (10/2,000 = 0.50% and 6/269 = 2.2305% at `id35`, identical in both arms) and the shuffled null reads **0 on 5 seeds in both arms**. The one measured cost is the ICTV family holdout getting leakier, **5.0% → 6.25%** | `results/archaeal_gap/` |
+| **The gates, not the index, cap what acquisition buys.** At `id35` the bare search recovers two archaeal genomes and the shipped cascade keeps one — SkuldV3 is dropped by the **region contest**, not the witness — and at `id25` the bare tier recovers one and the cascade keeps none. Of four bare-tier archaeal recoveries across tiers the gates pass two, which is `results/dna_gap/`'s finding reached from the other side | `results/archaeal_gap/` |
+| **A gate is a barrier given the SUBJECT the index offered, not an absolute one.** *Methanocaldococcus fervens* tailed virus 1 was predicted unreachable by any index content because the bare search already called it and the gates killed it; the addition recovers it at `self`, `id50` and the family holdout by giving the contest a **different viral subject for the same region**. That declared prediction (P3) failed and the failure is the finding | `results/archaeal_gap/` |
 
 ---
 
@@ -995,6 +1001,16 @@ section exists to prevent.
     genomes in the panel are small, so "a genome carries many genes" is false of exactly
     the arm the whole margin lives in. A length filter wearing a corroboration argument
     (`results/false_call_cut/`).
+
+27. **Archaeal cellular proteomes in the cellular comparator.** Declared dead before it
+    was proposed, on three measurements: Swiss-Prot already holds **19,926 archaeal proteins**
+    (3.46% of 576,073 reviewed), so the comparator is not archaea-blind; the one archaeal
+    genome the gates kill outright is killed *by* a cellular explanation, and archaeal viruses
+    share machinery with their hosts, so widening that side moves more of them into the same
+    failure; and §11.25 already priced comparator width at ~10 points of retention per point
+    of false-call rate, with UniRef50 at 41M entries measuring worse on both axes. The
+    archaeal gap is a VIRAL-index gap and `results/archaeal_gap/` closes the reachable part
+    of it for 2.4 MB.
 
 ---
 
@@ -1177,6 +1193,30 @@ genes the cascade cannot reach, at 0 of 176 nulls, and that stage has never been
 a removal-defined identity band. Running it on this panel's `id15` tier - where the protein
 route reads 0 of 160 - is the one arm that could put a number on the band this tool is
 pointed at.
+
+### 12.13 What is left of the archaeal gap is two refusals and a metagenomic question
+
+`results/archaeal_gap/` closed the reachable part: 9,963 INSDC proteins, +1 genome shipped
+at `id35`, +3 on the family holdout, zero false-call cost. What it did not reach is named
+rather than left open-ended.
+
+**Two genomes are refusals, not gaps.** *Clavavirus yamagawaense* is missed at every tier
+including `self`, in both arms, and by geNomad, VirSorter2 and Jaeger alike — there is
+nothing deposited for it, and no acquisition reaches it. SkuldV3 is found by the search and
+dropped by the **region contest**, so it belongs to §11.25's exchange rate and not to this
+section.
+
+**The open question is whether a metagenomic source can be held out at all.** IMG/VR v5 /
+MetaVR (~24M uncultivated genomes) answers this container with 403 and needs a JGI account,
+and the Asgard virome deposit for the Lokiarchaeia neighbourhood is a figshare share link
+with no stated data licence under a CC BY-NC-ND article. Both were deferred by name. The
+obstacle is not access: a metagenomic index overlaps both this project's own wastewater
+queries and geNomad's markers, so **neither the holdout nor the competitor comparison is
+clean against it**, and the identity-tier instrument cannot fix that because it removes by
+alignment and a shared assembly is not a relative. **The experiment that would settle it**
+is a removal keyed on the SOURCE library rather than on identity — drop every UViG from any
+run sharing a sample with the query — and whether that is even expressible against IMG/VR's
+metadata is the first thing to check, before any download is requested.
 
 ---
 

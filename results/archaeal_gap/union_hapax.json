@@ -1,0 +1,3218 @@
+{
+  "no_gate_classify_contigs": {
+    "none": {
+      "index_proteins_removed": 0,
+      "all": {
+        "[50,101)": {
+          "asked": 160,
+          "called": 160,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        }
+      },
+      "DNA": {
+        "[50,101)": {
+          "asked": 80,
+          "called": 80,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        }
+      },
+      "RNA": {
+        "[50,101)": {
+          "asked": 80,
+          "called": 80,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        }
+      },
+      "DNA_at_most_10kb": {
+        "[50,101)": {
+          "asked": 22,
+          "called": 22,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        }
+      },
+      "RNA_at_most_10kb": {
+        "[50,101)": {
+          "asked": 54,
+          "called": 54,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        }
+      },
+      "called_total": 160,
+      "shuffled_null": {
+        "per_seed": [
+          {
+            "file": "h_shuffled_s1_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s2_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s3_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s4_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s5_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          }
+        ],
+        "observed_spread_percent": [
+          0.0,
+          0.0
+        ],
+        "note": "five seeds give an honest RANGE and a useless variance; this is an observed spread, not an estimate of dispersion (CLAUDE.md)"
+      },
+      "background_taxonomic": {
+        "arm": "background_taxonomic, 2,000-contig sample",
+        "asked": 2000,
+        "called": 362,
+        "rate_over_asked_percent": 18.1
+      },
+      "background_taxonomic_at_least_1500nt": {
+        "arm": "background_taxonomic, >=1,500 nt",
+        "asked": 269,
+        "called": 105,
+        "rate_over_asked_percent": 39.0335
+      }
+    },
+    "self": {
+      "index_proteins_removed": 8510,
+      "all": {
+        "[50,101)": {
+          "asked": 96,
+          "called": 96,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[35,50)": {
+          "asked": 29,
+          "called": 29,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 10,
+          "called": 10,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 19,
+          "called": 19,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 6,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_043030.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_079068.1"
+          ]
+        }
+      },
+      "DNA": {
+        "[50,101)": {
+          "asked": 52,
+          "called": 52,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[35,50)": {
+          "asked": 17,
+          "called": 17,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 6,
+          "called": 6,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 4,
+          "called": 4,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 1,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_043030.1"
+          ]
+        }
+      },
+      "RNA": {
+        "[50,101)": {
+          "asked": 44,
+          "called": 44,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[35,50)": {
+          "asked": 12,
+          "called": 12,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 15,
+          "called": 15,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 5,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_079068.1"
+          ]
+        },
+        "[30,35)": {
+          "asked": 4,
+          "called": 4,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        }
+      },
+      "DNA_at_most_10kb": {
+        "[50,101)": {
+          "asked": 13,
+          "called": 13,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[35,50)": {
+          "asked": 6,
+          "called": 6,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 1,
+          "called": 1,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 1,
+          "called": 1,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 1,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_043030.1"
+          ]
+        }
+      },
+      "RNA_at_most_10kb": {
+        "[50,101)": {
+          "asked": 27,
+          "called": 27,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[35,50)": {
+          "asked": 11,
+          "called": 11,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 7,
+          "called": 7,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 5,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_079068.1"
+          ]
+        },
+        "[30,35)": {
+          "asked": 4,
+          "called": 4,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        }
+      },
+      "called_total": 154,
+      "shuffled_null": {
+        "per_seed": [
+          {
+            "file": "h_shuffled_s1_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s2_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s3_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s4_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s5_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          }
+        ],
+        "observed_spread_percent": [
+          0.0,
+          0.0
+        ],
+        "note": "five seeds give an honest RANGE and a useless variance; this is an observed spread, not an estimate of dispersion (CLAUDE.md)"
+      },
+      "background_taxonomic": {
+        "arm": "background_taxonomic, 2,000-contig sample",
+        "asked": 2000,
+        "called": 357,
+        "rate_over_asked_percent": 17.85
+      },
+      "background_taxonomic_at_least_1500nt": {
+        "arm": "background_taxonomic, >=1,500 nt",
+        "asked": 269,
+        "called": 101,
+        "rate_over_asked_percent": 37.5465
+      }
+    },
+    "id50": {
+      "index_proteins_removed": 57064,
+      "all": {
+        "[35,50)": {
+          "asked": 104,
+          "called": 104,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 7,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_038908.1",
+            "NC_043030.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_079068.1"
+          ]
+        },
+        "[30,35)": {
+          "asked": 24,
+          "called": 23,
+          "retention_percent": 95.8,
+          "report_as": "percent",
+          "missed": [
+            "NC_139403.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 25,
+          "called": 25,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        }
+      },
+      "DNA": {
+        "[35,50)": {
+          "asked": 55,
+          "called": 55,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 2,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_038908.1",
+            "NC_043030.1"
+          ]
+        },
+        "[30,35)": {
+          "asked": 16,
+          "called": 15,
+          "retention_percent": 93.8,
+          "report_as": "percent",
+          "missed": [
+            "NC_139403.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 7,
+          "called": 7,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        }
+      },
+      "RNA": {
+        "[35,50)": {
+          "asked": 49,
+          "called": 49,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 8,
+          "called": 8,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 18,
+          "called": 18,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 5,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_079068.1"
+          ]
+        }
+      },
+      "DNA_at_most_10kb": {
+        "[35,50)": {
+          "asked": 17,
+          "called": 17,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 2,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_038908.1",
+            "NC_043030.1"
+          ]
+        },
+        "[30,35)": {
+          "asked": 2,
+          "called": 1,
+          "retention_percent": 50.0,
+          "report_as": "list",
+          "missed": [
+            "NC_139403.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 1,
+          "called": 1,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        }
+      },
+      "RNA_at_most_10kb": {
+        "[35,50)": {
+          "asked": 34,
+          "called": 34,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 7,
+          "called": 7,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 8,
+          "called": 8,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 5,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_079068.1"
+          ]
+        }
+      },
+      "called_total": 152,
+      "shuffled_null": {
+        "per_seed": [
+          {
+            "file": "h_shuffled_s1_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s2_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s3_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s4_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s5_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          }
+        ],
+        "observed_spread_percent": [
+          0.0,
+          0.0
+        ],
+        "note": "five seeds give an honest RANGE and a useless variance; this is an observed spread, not an estimate of dispersion (CLAUDE.md)"
+      },
+      "background_taxonomic": {
+        "arm": "background_taxonomic, 2,000-contig sample",
+        "asked": 2000,
+        "called": 350,
+        "rate_over_asked_percent": 17.5
+      },
+      "background_taxonomic_at_least_1500nt": {
+        "arm": "background_taxonomic, >=1,500 nt",
+        "asked": 269,
+        "called": 101,
+        "rate_over_asked_percent": 37.5465
+      }
+    },
+    "id35": {
+      "index_proteins_removed": 104509,
+      "all": {
+        "[30,35)": {
+          "asked": 93,
+          "called": 92,
+          "retention_percent": 98.9,
+          "report_as": "percent",
+          "missed": [
+            "NC_139403.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 59,
+          "called": 59,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 8,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_038908.1",
+            "NC_043030.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1"
+          ]
+        }
+      },
+      "DNA": {
+        "[30,35)": {
+          "asked": 50,
+          "called": 49,
+          "retention_percent": 98.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_139403.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 28,
+          "called": 28,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 2,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_038908.1",
+            "NC_043030.1"
+          ]
+        }
+      },
+      "RNA": {
+        "[30,35)": {
+          "asked": 43,
+          "called": 43,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 31,
+          "called": 31,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 6,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1"
+          ]
+        }
+      },
+      "DNA_at_most_10kb": {
+        "[30,35)": {
+          "asked": 15,
+          "called": 14,
+          "retention_percent": 93.3,
+          "report_as": "percent",
+          "missed": [
+            "NC_139403.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 5,
+          "called": 5,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 2,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_038908.1",
+            "NC_043030.1"
+          ]
+        }
+      },
+      "RNA_at_most_10kb": {
+        "[30,35)": {
+          "asked": 29,
+          "called": 29,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 19,
+          "called": 19,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 6,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1"
+          ]
+        }
+      },
+      "called_total": 151,
+      "shuffled_null": {
+        "per_seed": [
+          {
+            "file": "h_shuffled_s1_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s2_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s3_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s4_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s5_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          }
+        ],
+        "observed_spread_percent": [
+          0.0,
+          0.0
+        ],
+        "note": "five seeds give an honest RANGE and a useless variance; this is an observed spread, not an estimate of dispersion (CLAUDE.md)"
+      },
+      "background_taxonomic": {
+        "arm": "background_taxonomic, 2,000-contig sample",
+        "asked": 2000,
+        "called": 339,
+        "rate_over_asked_percent": 16.95
+      },
+      "background_taxonomic_at_least_1500nt": {
+        "arm": "background_taxonomic, >=1,500 nt",
+        "asked": 269,
+        "called": 101,
+        "rate_over_asked_percent": 37.5465
+      }
+    },
+    "id25": {
+      "index_proteins_removed": 161286,
+      "all": {
+        "[20,30)": {
+          "asked": 128,
+          "called": 121,
+          "retention_percent": 94.5,
+          "report_as": "percent",
+          "missed": [
+            "NC_020470.1",
+            "NC_020869.1",
+            "NC_030884.1",
+            "NC_042347.1",
+            "NC_076993.1",
+            "NC_138414.1",
+            "NC_139175.1"
+          ]
+        },
+        "no measurable relative": {
+          "asked": 30,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_001557.1",
+            "NC_001946.1",
+            "NC_003327.2",
+            "NC_007818.1",
+            "NC_016759.1",
+            "NC_024458.1",
+            "NC_029923.1",
+            "NC_038908.1",
+            "NC_039225.1",
+            "NC_040341.1",
+            "NC_040361.1",
+            "NC_043030.1",
+            "NC_043430.1",
+            "NC_043683.1",
+            "NC_046958.1",
+            "NC_046960.1",
+            "NC_055203.1",
+            "NC_055538.1",
+            "NC_074644.1",
+            "NC_076111.1"
+          ]
+        },
+        "[10,20)": {
+          "asked": 2,
+          "called": 1,
+          "retention_percent": 50.0,
+          "report_as": "list",
+          "missed": [
+            "NC_033289.1"
+          ]
+        }
+      },
+      "DNA": {
+        "[20,30)": {
+          "asked": 70,
+          "called": 66,
+          "retention_percent": 94.3,
+          "report_as": "percent",
+          "missed": [
+            "NC_020869.1",
+            "NC_030884.1",
+            "NC_042347.1",
+            "NC_076993.1"
+          ]
+        },
+        "no measurable relative": {
+          "asked": 10,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_003327.2",
+            "NC_007818.1",
+            "NC_038908.1",
+            "NC_040341.1",
+            "NC_043030.1",
+            "NC_043683.1",
+            "NC_074644.1",
+            "NC_076111.1",
+            "NC_135462.1",
+            "NC_139403.1"
+          ]
+        }
+      },
+      "RNA": {
+        "no measurable relative": {
+          "asked": 20,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_001557.1",
+            "NC_001946.1",
+            "NC_016759.1",
+            "NC_024458.1",
+            "NC_029923.1",
+            "NC_039225.1",
+            "NC_040361.1",
+            "NC_043430.1",
+            "NC_046958.1",
+            "NC_046960.1",
+            "NC_055203.1",
+            "NC_055538.1",
+            "NC_076615.1",
+            "NC_076677.1",
+            "NC_076747.1",
+            "NC_076907.1",
+            "NC_078126.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 58,
+          "called": 55,
+          "retention_percent": 94.8,
+          "report_as": "percent",
+          "missed": [
+            "NC_020470.1",
+            "NC_138414.1",
+            "NC_139175.1"
+          ]
+        },
+        "[10,20)": {
+          "asked": 2,
+          "called": 1,
+          "retention_percent": 50.0,
+          "report_as": "list",
+          "missed": [
+            "NC_033289.1"
+          ]
+        }
+      },
+      "DNA_at_most_10kb": {
+        "[20,30)": {
+          "asked": 14,
+          "called": 14,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 8,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_003327.2",
+            "NC_007818.1",
+            "NC_038908.1",
+            "NC_040341.1",
+            "NC_043030.1",
+            "NC_043683.1",
+            "NC_135462.1",
+            "NC_139403.1"
+          ]
+        }
+      },
+      "RNA_at_most_10kb": {
+        "no measurable relative": {
+          "asked": 16,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_001557.1",
+            "NC_001946.1",
+            "NC_016759.1",
+            "NC_024458.1",
+            "NC_029923.1",
+            "NC_039225.1",
+            "NC_043430.1",
+            "NC_055203.1",
+            "NC_076615.1",
+            "NC_076677.1",
+            "NC_076747.1",
+            "NC_076907.1",
+            "NC_078126.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 37,
+          "called": 34,
+          "retention_percent": 91.9,
+          "report_as": "percent",
+          "missed": [
+            "NC_020470.1",
+            "NC_138414.1",
+            "NC_139175.1"
+          ]
+        },
+        "[10,20)": {
+          "asked": 1,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_033289.1"
+          ]
+        }
+      },
+      "called_total": 122,
+      "shuffled_null": {
+        "per_seed": [
+          {
+            "file": "h_shuffled_s1_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s2_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s3_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s4_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s5_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          }
+        ],
+        "observed_spread_percent": [
+          0.0,
+          0.0
+        ],
+        "note": "five seeds give an honest RANGE and a useless variance; this is an observed spread, not an estimate of dispersion (CLAUDE.md)"
+      },
+      "background_taxonomic": {
+        "arm": "background_taxonomic, 2,000-contig sample",
+        "asked": 2000,
+        "called": 295,
+        "rate_over_asked_percent": 14.75
+      },
+      "background_taxonomic_at_least_1500nt": {
+        "arm": "background_taxonomic, >=1,500 nt",
+        "asked": 269,
+        "called": 91,
+        "rate_over_asked_percent": 33.829
+      }
+    },
+    "id15": {
+      "index_proteins_removed": 170941,
+      "all": {
+        "no measurable relative": {
+          "asked": 160,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_001447.1",
+            "NC_001557.1",
+            "NC_001946.1",
+            "NC_001978.3",
+            "NC_001989.1",
+            "NC_002469.1",
+            "NC_002628.3",
+            "NC_002643.1",
+            "NC_003225.3",
+            "NC_003327.2",
+            "NC_003555.1",
+            "NC_003629.1",
+            "NC_003691.1",
+            "NC_003823.1",
+            "NC_003907.2",
+            "NC_004161.1",
+            "NC_004540.1",
+            "NC_006558.1",
+            "NC_007027.1",
+            "NC_007447.1"
+          ]
+        }
+      },
+      "DNA": {
+        "no measurable relative": {
+          "asked": 80,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_001447.1",
+            "NC_001978.3",
+            "NC_002628.3",
+            "NC_002643.1",
+            "NC_003225.3",
+            "NC_003327.2",
+            "NC_003907.2",
+            "NC_004540.1",
+            "NC_007818.1",
+            "NC_008695.1",
+            "NC_009452.1",
+            "NC_009514.1",
+            "NC_018861.1",
+            "NC_018874.1",
+            "NC_019408.1",
+            "NC_020158.1",
+            "NC_020869.1",
+            "NC_021319.1",
+            "NC_021328.1",
+            "NC_021471.1"
+          ]
+        }
+      },
+      "RNA": {
+        "no measurable relative": {
+          "asked": 80,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_001557.1",
+            "NC_001946.1",
+            "NC_001989.1",
+            "NC_002469.1",
+            "NC_003555.1",
+            "NC_003629.1",
+            "NC_003691.1",
+            "NC_003823.1",
+            "NC_004161.1",
+            "NC_006558.1",
+            "NC_007027.1",
+            "NC_007447.1",
+            "NC_007647.1",
+            "NC_009251.1",
+            "NC_009528.2",
+            "NC_010437.1",
+            "NC_012812.1",
+            "NC_013108.1",
+            "NC_014126.1",
+            "NC_016759.1"
+          ]
+        }
+      },
+      "DNA_at_most_10kb": {
+        "no measurable relative": {
+          "asked": 22,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_002643.1",
+            "NC_003327.2",
+            "NC_004540.1",
+            "NC_007818.1",
+            "NC_027059.1",
+            "NC_030475.1",
+            "NC_038512.1",
+            "NC_038908.1",
+            "NC_040341.1",
+            "NC_043030.1",
+            "NC_043167.1",
+            "NC_043683.1",
+            "NC_055056.1",
+            "NC_055523.1",
+            "NC_055575.1",
+            "NC_076426.1",
+            "NC_076477.1",
+            "NC_131267.1",
+            "NC_135462.1",
+            "NC_137537.1"
+          ]
+        }
+      },
+      "RNA_at_most_10kb": {
+        "no measurable relative": {
+          "asked": 54,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_001557.1",
+            "NC_001946.1",
+            "NC_002469.1",
+            "NC_003555.1",
+            "NC_003629.1",
+            "NC_003691.1",
+            "NC_003823.1",
+            "NC_007027.1",
+            "NC_009251.1",
+            "NC_013108.1",
+            "NC_014126.1",
+            "NC_016759.1",
+            "NC_018613.1",
+            "NC_020470.1",
+            "NC_024115.1",
+            "NC_024458.1",
+            "NC_024685.1",
+            "NC_029923.1",
+            "NC_031326.1",
+            "NC_032272.1"
+          ]
+        }
+      },
+      "called_total": 0,
+      "shuffled_null": {
+        "per_seed": [
+          {
+            "file": "h_shuffled_s1_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s2_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s3_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s4_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s5_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          }
+        ],
+        "observed_spread_percent": [
+          0.0,
+          0.0
+        ],
+        "note": "five seeds give an honest RANGE and a useless variance; this is an observed spread, not an estimate of dispersion (CLAUDE.md)"
+      },
+      "background_taxonomic": {
+        "arm": "background_taxonomic, 2,000-contig sample",
+        "asked": 2000,
+        "called": 255,
+        "rate_over_asked_percent": 12.75
+      },
+      "background_taxonomic_at_least_1500nt": {
+        "arm": "background_taxonomic, >=1,500 nt",
+        "asked": 269,
+        "called": 86,
+        "rate_over_asked_percent": 31.9703
+      }
+    },
+    "family_holdout": {
+      "index_proteins_removed": 8510,
+      "all": {
+        "[50,101)": {
+          "asked": 16,
+          "called": 16,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 16,
+          "called": 1,
+          "retention_percent": 6.2,
+          "report_as": "percent",
+          "missed": [
+            "NC_009251.1",
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_032272.1",
+            "NC_038908.1",
+            "NC_043030.1",
+            "NC_043430.1",
+            "NC_044960.1",
+            "NC_055203.1",
+            "NC_078114.1",
+            "NC_078359.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1",
+            "NC_139403.1"
+          ]
+        },
+        "[35,50)": {
+          "asked": 52,
+          "called": 52,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 25,
+          "called": 25,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 50,
+          "called": 48,
+          "retention_percent": 96.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_003327.2",
+            "NC_013108.1"
+          ]
+        },
+        "[10,20)": {
+          "asked": 1,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_033289.1"
+          ]
+        }
+      },
+      "DNA": {
+        "[50,101)": {
+          "asked": 10,
+          "called": 10,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 4,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_038908.1",
+            "NC_043030.1",
+            "NC_044960.1",
+            "NC_139403.1"
+          ]
+        },
+        "[35,50)": {
+          "asked": 41,
+          "called": 41,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 16,
+          "called": 16,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 9,
+          "called": 8,
+          "retention_percent": 88.9,
+          "report_as": "count",
+          "missed": [
+            "NC_003327.2"
+          ]
+        }
+      },
+      "RNA": {
+        "[30,35)": {
+          "asked": 9,
+          "called": 9,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[35,50)": {
+          "asked": 11,
+          "called": 11,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 41,
+          "called": 40,
+          "retention_percent": 97.6,
+          "report_as": "percent",
+          "missed": [
+            "NC_013108.1"
+          ]
+        },
+        "no measurable relative": {
+          "asked": 12,
+          "called": 1,
+          "retention_percent": 8.3,
+          "report_as": "percent",
+          "missed": [
+            "NC_009251.1",
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_032272.1",
+            "NC_043430.1",
+            "NC_055203.1",
+            "NC_078114.1",
+            "NC_078359.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1"
+          ]
+        },
+        "[50,101)": {
+          "asked": 6,
+          "called": 6,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[10,20)": {
+          "asked": 1,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_033289.1"
+          ]
+        }
+      },
+      "DNA_at_most_10kb": {
+        "[50,101)": {
+          "asked": 4,
+          "called": 4,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 3,
+          "called": 3,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 4,
+          "called": 3,
+          "retention_percent": 75.0,
+          "report_as": "list",
+          "missed": [
+            "NC_003327.2"
+          ]
+        },
+        "[35,50)": {
+          "asked": 8,
+          "called": 8,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 3,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_038908.1",
+            "NC_043030.1",
+            "NC_139403.1"
+          ]
+        }
+      },
+      "RNA_at_most_10kb": {
+        "[30,35)": {
+          "asked": 6,
+          "called": 6,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[35,50)": {
+          "asked": 9,
+          "called": 9,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 22,
+          "called": 21,
+          "retention_percent": 95.5,
+          "report_as": "percent",
+          "missed": [
+            "NC_013108.1"
+          ]
+        },
+        "no measurable relative": {
+          "asked": 12,
+          "called": 1,
+          "retention_percent": 8.3,
+          "report_as": "percent",
+          "missed": [
+            "NC_009251.1",
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_032272.1",
+            "NC_043430.1",
+            "NC_055203.1",
+            "NC_078114.1",
+            "NC_078359.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1"
+          ]
+        },
+        "[50,101)": {
+          "asked": 4,
+          "called": 4,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        },
+        "[10,20)": {
+          "asked": 1,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_033289.1"
+          ]
+        }
+      },
+      "called_total": 142,
+      "shuffled_null": {
+        "per_seed": [
+          {
+            "file": "h_shuffled_s1_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s2_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s3_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s4_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s5_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          }
+        ],
+        "observed_spread_percent": [
+          0.0,
+          0.0
+        ],
+        "note": "five seeds give an honest RANGE and a useless variance; this is an observed spread, not an estimate of dispersion (CLAUDE.md)"
+      },
+      "background_taxonomic": {
+        "arm": "background_taxonomic, 2,000-contig sample",
+        "asked": 2000,
+        "called": 357,
+        "rate_over_asked_percent": 17.85
+      },
+      "background_taxonomic_at_least_1500nt": {
+        "arm": "background_taxonomic, >=1,500 nt",
+        "asked": 269,
+        "called": 101,
+        "rate_over_asked_percent": 37.5465
+      }
+    }
+  },
+  "evalue_1e-5_region_contest": {
+    "none": {
+      "index_proteins_removed": 0,
+      "all": {
+        "[50,101)": {
+          "asked": 160,
+          "called": 160,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        }
+      },
+      "DNA": {
+        "[50,101)": {
+          "asked": 80,
+          "called": 80,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        }
+      },
+      "RNA": {
+        "[50,101)": {
+          "asked": 80,
+          "called": 80,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        }
+      },
+      "DNA_at_most_10kb": {
+        "[50,101)": {
+          "asked": 22,
+          "called": 22,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        }
+      },
+      "RNA_at_most_10kb": {
+        "[50,101)": {
+          "asked": 54,
+          "called": 54,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        }
+      },
+      "called_total": 160,
+      "shuffled_null": {
+        "per_seed": [
+          {
+            "file": "h_shuffled_s1_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s2_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s3_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s4_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s5_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          }
+        ],
+        "observed_spread_percent": [
+          0.0,
+          0.0
+        ],
+        "note": "five seeds give an honest RANGE and a useless variance; this is an observed spread, not an estimate of dispersion (CLAUDE.md)"
+      },
+      "background_taxonomic": {
+        "arm": "background_taxonomic, 2,000-contig sample",
+        "asked": 2000,
+        "called": 362,
+        "rate_over_asked_percent": 18.1
+      },
+      "background_taxonomic_at_least_1500nt": {
+        "arm": "background_taxonomic, >=1,500 nt",
+        "asked": 269,
+        "called": 104,
+        "rate_over_asked_percent": 38.6617
+      }
+    },
+    "self": {
+      "index_proteins_removed": 8510,
+      "all": {
+        "[50,101)": {
+          "asked": 96,
+          "called": 96,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[35,50)": {
+          "asked": 29,
+          "called": 29,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 10,
+          "called": 10,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 19,
+          "called": 19,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 6,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_043030.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_079068.1"
+          ]
+        }
+      },
+      "DNA": {
+        "[50,101)": {
+          "asked": 52,
+          "called": 52,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[35,50)": {
+          "asked": 17,
+          "called": 17,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 6,
+          "called": 6,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 4,
+          "called": 4,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 1,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_043030.1"
+          ]
+        }
+      },
+      "RNA": {
+        "[50,101)": {
+          "asked": 44,
+          "called": 44,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[35,50)": {
+          "asked": 12,
+          "called": 12,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 15,
+          "called": 15,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 5,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_079068.1"
+          ]
+        },
+        "[30,35)": {
+          "asked": 4,
+          "called": 4,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        }
+      },
+      "DNA_at_most_10kb": {
+        "[50,101)": {
+          "asked": 13,
+          "called": 13,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[35,50)": {
+          "asked": 6,
+          "called": 6,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 1,
+          "called": 1,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 1,
+          "called": 1,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 1,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_043030.1"
+          ]
+        }
+      },
+      "RNA_at_most_10kb": {
+        "[50,101)": {
+          "asked": 27,
+          "called": 27,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[35,50)": {
+          "asked": 11,
+          "called": 11,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 7,
+          "called": 7,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 5,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_079068.1"
+          ]
+        },
+        "[30,35)": {
+          "asked": 4,
+          "called": 4,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        }
+      },
+      "called_total": 154,
+      "shuffled_null": {
+        "per_seed": [
+          {
+            "file": "h_shuffled_s1_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s2_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s3_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s4_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s5_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          }
+        ],
+        "observed_spread_percent": [
+          0.0,
+          0.0
+        ],
+        "note": "five seeds give an honest RANGE and a useless variance; this is an observed spread, not an estimate of dispersion (CLAUDE.md)"
+      },
+      "background_taxonomic": {
+        "arm": "background_taxonomic, 2,000-contig sample",
+        "asked": 2000,
+        "called": 357,
+        "rate_over_asked_percent": 17.85
+      },
+      "background_taxonomic_at_least_1500nt": {
+        "arm": "background_taxonomic, >=1,500 nt",
+        "asked": 269,
+        "called": 100,
+        "rate_over_asked_percent": 37.1747
+      }
+    },
+    "id50": {
+      "index_proteins_removed": 57064,
+      "all": {
+        "[35,50)": {
+          "asked": 104,
+          "called": 104,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 7,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_038908.1",
+            "NC_043030.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_079068.1"
+          ]
+        },
+        "[30,35)": {
+          "asked": 24,
+          "called": 23,
+          "retention_percent": 95.8,
+          "report_as": "percent",
+          "missed": [
+            "NC_139403.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 25,
+          "called": 24,
+          "retention_percent": 96.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_020869.1"
+          ]
+        }
+      },
+      "DNA": {
+        "[35,50)": {
+          "asked": 55,
+          "called": 55,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 2,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_038908.1",
+            "NC_043030.1"
+          ]
+        },
+        "[30,35)": {
+          "asked": 16,
+          "called": 15,
+          "retention_percent": 93.8,
+          "report_as": "percent",
+          "missed": [
+            "NC_139403.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 7,
+          "called": 6,
+          "retention_percent": 85.7,
+          "report_as": "count",
+          "missed": [
+            "NC_020869.1"
+          ]
+        }
+      },
+      "RNA": {
+        "[35,50)": {
+          "asked": 49,
+          "called": 49,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 8,
+          "called": 8,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 18,
+          "called": 18,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 5,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_079068.1"
+          ]
+        }
+      },
+      "DNA_at_most_10kb": {
+        "[35,50)": {
+          "asked": 17,
+          "called": 17,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 2,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_038908.1",
+            "NC_043030.1"
+          ]
+        },
+        "[30,35)": {
+          "asked": 2,
+          "called": 1,
+          "retention_percent": 50.0,
+          "report_as": "list",
+          "missed": [
+            "NC_139403.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 1,
+          "called": 1,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        }
+      },
+      "RNA_at_most_10kb": {
+        "[35,50)": {
+          "asked": 34,
+          "called": 34,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 7,
+          "called": 7,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 8,
+          "called": 8,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 5,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_079068.1"
+          ]
+        }
+      },
+      "called_total": 151,
+      "shuffled_null": {
+        "per_seed": [
+          {
+            "file": "h_shuffled_s1_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s2_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s3_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s4_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s5_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          }
+        ],
+        "observed_spread_percent": [
+          0.0,
+          0.0
+        ],
+        "note": "five seeds give an honest RANGE and a useless variance; this is an observed spread, not an estimate of dispersion (CLAUDE.md)"
+      },
+      "background_taxonomic": {
+        "arm": "background_taxonomic, 2,000-contig sample",
+        "asked": 2000,
+        "called": 350,
+        "rate_over_asked_percent": 17.5
+      },
+      "background_taxonomic_at_least_1500nt": {
+        "arm": "background_taxonomic, >=1,500 nt",
+        "asked": 269,
+        "called": 100,
+        "rate_over_asked_percent": 37.1747
+      }
+    },
+    "id35": {
+      "index_proteins_removed": 104509,
+      "all": {
+        "[30,35)": {
+          "asked": 93,
+          "called": 92,
+          "retention_percent": 98.9,
+          "report_as": "percent",
+          "missed": [
+            "NC_139403.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 59,
+          "called": 57,
+          "retention_percent": 96.6,
+          "report_as": "percent",
+          "missed": [
+            "NC_020869.1",
+            "NC_076993.1"
+          ]
+        },
+        "no measurable relative": {
+          "asked": 8,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_038908.1",
+            "NC_043030.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1"
+          ]
+        }
+      },
+      "DNA": {
+        "[30,35)": {
+          "asked": 50,
+          "called": 49,
+          "retention_percent": 98.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_139403.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 28,
+          "called": 26,
+          "retention_percent": 92.9,
+          "report_as": "percent",
+          "missed": [
+            "NC_020869.1",
+            "NC_076993.1"
+          ]
+        },
+        "no measurable relative": {
+          "asked": 2,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_038908.1",
+            "NC_043030.1"
+          ]
+        }
+      },
+      "RNA": {
+        "[30,35)": {
+          "asked": 43,
+          "called": 43,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 31,
+          "called": 31,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 6,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1"
+          ]
+        }
+      },
+      "DNA_at_most_10kb": {
+        "[30,35)": {
+          "asked": 15,
+          "called": 14,
+          "retention_percent": 93.3,
+          "report_as": "percent",
+          "missed": [
+            "NC_139403.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 5,
+          "called": 5,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 2,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_038908.1",
+            "NC_043030.1"
+          ]
+        }
+      },
+      "RNA_at_most_10kb": {
+        "[30,35)": {
+          "asked": 29,
+          "called": 29,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 19,
+          "called": 19,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 6,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_055203.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1"
+          ]
+        }
+      },
+      "called_total": 149,
+      "shuffled_null": {
+        "per_seed": [
+          {
+            "file": "h_shuffled_s1_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s2_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s3_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s4_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s5_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          }
+        ],
+        "observed_spread_percent": [
+          0.0,
+          0.0
+        ],
+        "note": "five seeds give an honest RANGE and a useless variance; this is an observed spread, not an estimate of dispersion (CLAUDE.md)"
+      },
+      "background_taxonomic": {
+        "arm": "background_taxonomic, 2,000-contig sample",
+        "asked": 2000,
+        "called": 339,
+        "rate_over_asked_percent": 16.95
+      },
+      "background_taxonomic_at_least_1500nt": {
+        "arm": "background_taxonomic, >=1,500 nt",
+        "asked": 269,
+        "called": 100,
+        "rate_over_asked_percent": 37.1747
+      }
+    },
+    "id25": {
+      "index_proteins_removed": 161286,
+      "all": {
+        "[20,30)": {
+          "asked": 128,
+          "called": 120,
+          "retention_percent": 93.8,
+          "report_as": "percent",
+          "missed": [
+            "NC_020470.1",
+            "NC_020869.1",
+            "NC_021319.1",
+            "NC_030884.1",
+            "NC_042347.1",
+            "NC_076993.1",
+            "NC_138414.1",
+            "NC_139175.1"
+          ]
+        },
+        "no measurable relative": {
+          "asked": 30,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_001557.1",
+            "NC_001946.1",
+            "NC_003327.2",
+            "NC_007818.1",
+            "NC_016759.1",
+            "NC_024458.1",
+            "NC_029923.1",
+            "NC_038908.1",
+            "NC_039225.1",
+            "NC_040341.1",
+            "NC_040361.1",
+            "NC_043030.1",
+            "NC_043430.1",
+            "NC_043683.1",
+            "NC_046958.1",
+            "NC_046960.1",
+            "NC_055203.1",
+            "NC_055538.1",
+            "NC_074644.1",
+            "NC_076111.1"
+          ]
+        },
+        "[10,20)": {
+          "asked": 2,
+          "called": 1,
+          "retention_percent": 50.0,
+          "report_as": "list",
+          "missed": [
+            "NC_033289.1"
+          ]
+        }
+      },
+      "DNA": {
+        "[20,30)": {
+          "asked": 70,
+          "called": 65,
+          "retention_percent": 92.9,
+          "report_as": "percent",
+          "missed": [
+            "NC_020869.1",
+            "NC_021319.1",
+            "NC_030884.1",
+            "NC_042347.1",
+            "NC_076993.1"
+          ]
+        },
+        "no measurable relative": {
+          "asked": 10,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_003327.2",
+            "NC_007818.1",
+            "NC_038908.1",
+            "NC_040341.1",
+            "NC_043030.1",
+            "NC_043683.1",
+            "NC_074644.1",
+            "NC_076111.1",
+            "NC_135462.1",
+            "NC_139403.1"
+          ]
+        }
+      },
+      "RNA": {
+        "no measurable relative": {
+          "asked": 20,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_001557.1",
+            "NC_001946.1",
+            "NC_016759.1",
+            "NC_024458.1",
+            "NC_029923.1",
+            "NC_039225.1",
+            "NC_040361.1",
+            "NC_043430.1",
+            "NC_046958.1",
+            "NC_046960.1",
+            "NC_055203.1",
+            "NC_055538.1",
+            "NC_076615.1",
+            "NC_076677.1",
+            "NC_076747.1",
+            "NC_076907.1",
+            "NC_078126.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 58,
+          "called": 55,
+          "retention_percent": 94.8,
+          "report_as": "percent",
+          "missed": [
+            "NC_020470.1",
+            "NC_138414.1",
+            "NC_139175.1"
+          ]
+        },
+        "[10,20)": {
+          "asked": 2,
+          "called": 1,
+          "retention_percent": 50.0,
+          "report_as": "list",
+          "missed": [
+            "NC_033289.1"
+          ]
+        }
+      },
+      "DNA_at_most_10kb": {
+        "[20,30)": {
+          "asked": 14,
+          "called": 14,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 8,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "count",
+          "missed": [
+            "NC_003327.2",
+            "NC_007818.1",
+            "NC_038908.1",
+            "NC_040341.1",
+            "NC_043030.1",
+            "NC_043683.1",
+            "NC_135462.1",
+            "NC_139403.1"
+          ]
+        }
+      },
+      "RNA_at_most_10kb": {
+        "no measurable relative": {
+          "asked": 16,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_001557.1",
+            "NC_001946.1",
+            "NC_016759.1",
+            "NC_024458.1",
+            "NC_029923.1",
+            "NC_039225.1",
+            "NC_043430.1",
+            "NC_055203.1",
+            "NC_076615.1",
+            "NC_076677.1",
+            "NC_076747.1",
+            "NC_076907.1",
+            "NC_078126.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1"
+          ]
+        },
+        "[20,30)": {
+          "asked": 37,
+          "called": 34,
+          "retention_percent": 91.9,
+          "report_as": "percent",
+          "missed": [
+            "NC_020470.1",
+            "NC_138414.1",
+            "NC_139175.1"
+          ]
+        },
+        "[10,20)": {
+          "asked": 1,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_033289.1"
+          ]
+        }
+      },
+      "called_total": 121,
+      "shuffled_null": {
+        "per_seed": [
+          {
+            "file": "h_shuffled_s1_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s2_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s3_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s4_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s5_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          }
+        ],
+        "observed_spread_percent": [
+          0.0,
+          0.0
+        ],
+        "note": "five seeds give an honest RANGE and a useless variance; this is an observed spread, not an estimate of dispersion (CLAUDE.md)"
+      },
+      "background_taxonomic": {
+        "arm": "background_taxonomic, 2,000-contig sample",
+        "asked": 2000,
+        "called": 295,
+        "rate_over_asked_percent": 14.75
+      },
+      "background_taxonomic_at_least_1500nt": {
+        "arm": "background_taxonomic, >=1,500 nt",
+        "asked": 269,
+        "called": 90,
+        "rate_over_asked_percent": 33.4572
+      }
+    },
+    "id15": {
+      "index_proteins_removed": 170941,
+      "all": {
+        "no measurable relative": {
+          "asked": 160,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_001447.1",
+            "NC_001557.1",
+            "NC_001946.1",
+            "NC_001978.3",
+            "NC_001989.1",
+            "NC_002469.1",
+            "NC_002628.3",
+            "NC_002643.1",
+            "NC_003225.3",
+            "NC_003327.2",
+            "NC_003555.1",
+            "NC_003629.1",
+            "NC_003691.1",
+            "NC_003823.1",
+            "NC_003907.2",
+            "NC_004161.1",
+            "NC_004540.1",
+            "NC_006558.1",
+            "NC_007027.1",
+            "NC_007447.1"
+          ]
+        }
+      },
+      "DNA": {
+        "no measurable relative": {
+          "asked": 80,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_001447.1",
+            "NC_001978.3",
+            "NC_002628.3",
+            "NC_002643.1",
+            "NC_003225.3",
+            "NC_003327.2",
+            "NC_003907.2",
+            "NC_004540.1",
+            "NC_007818.1",
+            "NC_008695.1",
+            "NC_009452.1",
+            "NC_009514.1",
+            "NC_018861.1",
+            "NC_018874.1",
+            "NC_019408.1",
+            "NC_020158.1",
+            "NC_020869.1",
+            "NC_021319.1",
+            "NC_021328.1",
+            "NC_021471.1"
+          ]
+        }
+      },
+      "RNA": {
+        "no measurable relative": {
+          "asked": 80,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_001557.1",
+            "NC_001946.1",
+            "NC_001989.1",
+            "NC_002469.1",
+            "NC_003555.1",
+            "NC_003629.1",
+            "NC_003691.1",
+            "NC_003823.1",
+            "NC_004161.1",
+            "NC_006558.1",
+            "NC_007027.1",
+            "NC_007447.1",
+            "NC_007647.1",
+            "NC_009251.1",
+            "NC_009528.2",
+            "NC_010437.1",
+            "NC_012812.1",
+            "NC_013108.1",
+            "NC_014126.1",
+            "NC_016759.1"
+          ]
+        }
+      },
+      "DNA_at_most_10kb": {
+        "no measurable relative": {
+          "asked": 22,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_002643.1",
+            "NC_003327.2",
+            "NC_004540.1",
+            "NC_007818.1",
+            "NC_027059.1",
+            "NC_030475.1",
+            "NC_038512.1",
+            "NC_038908.1",
+            "NC_040341.1",
+            "NC_043030.1",
+            "NC_043167.1",
+            "NC_043683.1",
+            "NC_055056.1",
+            "NC_055523.1",
+            "NC_055575.1",
+            "NC_076426.1",
+            "NC_076477.1",
+            "NC_131267.1",
+            "NC_135462.1",
+            "NC_137537.1"
+          ]
+        }
+      },
+      "RNA_at_most_10kb": {
+        "no measurable relative": {
+          "asked": 54,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_001557.1",
+            "NC_001946.1",
+            "NC_002469.1",
+            "NC_003555.1",
+            "NC_003629.1",
+            "NC_003691.1",
+            "NC_003823.1",
+            "NC_007027.1",
+            "NC_009251.1",
+            "NC_013108.1",
+            "NC_014126.1",
+            "NC_016759.1",
+            "NC_018613.1",
+            "NC_020470.1",
+            "NC_024115.1",
+            "NC_024458.1",
+            "NC_024685.1",
+            "NC_029923.1",
+            "NC_031326.1",
+            "NC_032272.1"
+          ]
+        }
+      },
+      "called_total": 0,
+      "shuffled_null": {
+        "per_seed": [
+          {
+            "file": "h_shuffled_s1_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s2_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s3_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s4_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s5_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          }
+        ],
+        "observed_spread_percent": [
+          0.0,
+          0.0
+        ],
+        "note": "five seeds give an honest RANGE and a useless variance; this is an observed spread, not an estimate of dispersion (CLAUDE.md)"
+      },
+      "background_taxonomic": {
+        "arm": "background_taxonomic, 2,000-contig sample",
+        "asked": 2000,
+        "called": 255,
+        "rate_over_asked_percent": 12.75
+      },
+      "background_taxonomic_at_least_1500nt": {
+        "arm": "background_taxonomic, >=1,500 nt",
+        "asked": 269,
+        "called": 85,
+        "rate_over_asked_percent": 31.5985
+      }
+    },
+    "family_holdout": {
+      "index_proteins_removed": 8510,
+      "all": {
+        "[50,101)": {
+          "asked": 16,
+          "called": 16,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 16,
+          "called": 1,
+          "retention_percent": 6.2,
+          "report_as": "percent",
+          "missed": [
+            "NC_009251.1",
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_032272.1",
+            "NC_038908.1",
+            "NC_043030.1",
+            "NC_043430.1",
+            "NC_044960.1",
+            "NC_055203.1",
+            "NC_078114.1",
+            "NC_078359.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1",
+            "NC_139403.1"
+          ]
+        },
+        "[35,50)": {
+          "asked": 52,
+          "called": 52,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 25,
+          "called": 25,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 50,
+          "called": 47,
+          "retention_percent": 94.0,
+          "report_as": "percent",
+          "missed": [
+            "NC_003327.2",
+            "NC_013108.1",
+            "NC_020869.1"
+          ]
+        },
+        "[10,20)": {
+          "asked": 1,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_033289.1"
+          ]
+        }
+      },
+      "DNA": {
+        "[50,101)": {
+          "asked": 10,
+          "called": 10,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 4,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_038908.1",
+            "NC_043030.1",
+            "NC_044960.1",
+            "NC_139403.1"
+          ]
+        },
+        "[35,50)": {
+          "asked": 41,
+          "called": 41,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 16,
+          "called": 16,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 9,
+          "called": 7,
+          "retention_percent": 77.8,
+          "report_as": "count",
+          "missed": [
+            "NC_003327.2",
+            "NC_020869.1"
+          ]
+        }
+      },
+      "RNA": {
+        "[30,35)": {
+          "asked": 9,
+          "called": 9,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[35,50)": {
+          "asked": 11,
+          "called": 11,
+          "retention_percent": 100.0,
+          "report_as": "percent",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 41,
+          "called": 40,
+          "retention_percent": 97.6,
+          "report_as": "percent",
+          "missed": [
+            "NC_013108.1"
+          ]
+        },
+        "no measurable relative": {
+          "asked": 12,
+          "called": 1,
+          "retention_percent": 8.3,
+          "report_as": "percent",
+          "missed": [
+            "NC_009251.1",
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_032272.1",
+            "NC_043430.1",
+            "NC_055203.1",
+            "NC_078114.1",
+            "NC_078359.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1"
+          ]
+        },
+        "[50,101)": {
+          "asked": 6,
+          "called": 6,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[10,20)": {
+          "asked": 1,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_033289.1"
+          ]
+        }
+      },
+      "DNA_at_most_10kb": {
+        "[50,101)": {
+          "asked": 4,
+          "called": 4,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        },
+        "[30,35)": {
+          "asked": 3,
+          "called": 3,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 4,
+          "called": 3,
+          "retention_percent": 75.0,
+          "report_as": "list",
+          "missed": [
+            "NC_003327.2"
+          ]
+        },
+        "[35,50)": {
+          "asked": 8,
+          "called": 8,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "no measurable relative": {
+          "asked": 3,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_038908.1",
+            "NC_043030.1",
+            "NC_139403.1"
+          ]
+        }
+      },
+      "RNA_at_most_10kb": {
+        "[30,35)": {
+          "asked": 6,
+          "called": 6,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[35,50)": {
+          "asked": 9,
+          "called": 9,
+          "retention_percent": 100.0,
+          "report_as": "count",
+          "missed": []
+        },
+        "[20,30)": {
+          "asked": 22,
+          "called": 21,
+          "retention_percent": 95.5,
+          "report_as": "percent",
+          "missed": [
+            "NC_013108.1"
+          ]
+        },
+        "no measurable relative": {
+          "asked": 12,
+          "called": 1,
+          "retention_percent": 8.3,
+          "report_as": "percent",
+          "missed": [
+            "NC_009251.1",
+            "NC_016759.1",
+            "NC_029923.1",
+            "NC_032272.1",
+            "NC_043430.1",
+            "NC_055203.1",
+            "NC_078114.1",
+            "NC_078359.1",
+            "NC_078572.1",
+            "NC_078728.1",
+            "NC_079068.1"
+          ]
+        },
+        "[50,101)": {
+          "asked": 4,
+          "called": 4,
+          "retention_percent": 100.0,
+          "report_as": "list",
+          "missed": []
+        },
+        "[10,20)": {
+          "asked": 1,
+          "called": 0,
+          "retention_percent": 0.0,
+          "report_as": "list",
+          "missed": [
+            "NC_033289.1"
+          ]
+        }
+      },
+      "called_total": 141,
+      "shuffled_null": {
+        "per_seed": [
+          {
+            "file": "h_shuffled_s1_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s2_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s3_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s4_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          },
+          {
+            "file": "h_shuffled_s5_union.tsv",
+            "called": 0,
+            "asked": 160,
+            "rate_percent": 0.0
+          }
+        ],
+        "observed_spread_percent": [
+          0.0,
+          0.0
+        ],
+        "note": "five seeds give an honest RANGE and a useless variance; this is an observed spread, not an estimate of dispersion (CLAUDE.md)"
+      },
+      "background_taxonomic": {
+        "arm": "background_taxonomic, 2,000-contig sample",
+        "asked": 2000,
+        "called": 357,
+        "rate_over_asked_percent": 17.85
+      },
+      "background_taxonomic_at_least_1500nt": {
+        "arm": "background_taxonomic, >=1,500 nt",
+        "asked": 269,
+        "called": 100,
+        "rate_over_asked_percent": 37.1747
+      }
+    }
+  }
+}

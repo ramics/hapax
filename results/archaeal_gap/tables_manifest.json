@@ -1,0 +1,39 @@
+{
+  "script": "experiments/archaeal_gap_tables.py",
+  "git_sha": "f7711a9f73475a0e3ef3fc672c87d5d24e755448",
+  "tree_dirty": false,
+  "git_sha_source": "repo",
+  "script_sha256": "9b19d9d5a5ff2d20",
+  "modules_sha256": {
+    "experiments/provenance.py": "392798d6f6b2b2f4"
+  },
+  "code_sha256": "cb211e6b14059da0",
+  "seed": 1,
+  "inputs": [
+    "addition_manifest.json",
+    "archaeal_addition_family.json",
+    "build_manifest.json",
+    "compare.json",
+    "compare_manifest.json",
+    "familymap_census.json",
+    "panel_manifest.json",
+    "refseq_only_axis.json",
+    "refseq_only_cascade.json",
+    "refseq_only_cascade_manifest.json",
+    "refseq_only_distance_manifest.json",
+    "refseq_only_hapax.json",
+    "refseq_only_hapax_manifest.json",
+    "split_manifest.json",
+    "sprot_census.json",
+    "union_axis.json",
+    "union_cascade.json",
+    "union_cascade_manifest.json",
+    "union_distance_manifest.json",
+    "union_hapax.json",
+    "union_hapax_manifest.json",
+    "verify_arm.json",
+    "witness_subjects.json"
+  ],
+  "out": "results/archaeal_gap/TABLES.md",
+  "bytes": 5663
+}
