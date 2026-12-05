@@ -1,0 +1,409 @@
+{
+  "what_this_measures": "how often the panel's DNA/RNA label, which is the GenBank LOCUS molecule word, disagrees with the record's own ICTV placement. The molecule word names what was sequenced, so an RNA virus deposited as a cDNA clone reads DNA.",
+  "rule": {
+    "rna_genome_taxa": [
+      "Riboviria",
+      "Ribozyviria"
+    ],
+    "not_counted_either_way": [
+      "Pararnavirae"
+    ],
+    "why": "a reverse-transcribing virus has both molecules and a one-word label cannot be right about both; those records are listed, not scored"
+  },
+  "panel_n": 160,
+  "band_n": 152,
+  "disagreements": [
+    {
+      "accession": "NC_139403.1",
+      "family": "Kolmioviridae",
+      "label_in_panel": "DNA",
+      "locus_molecule_word": "DNA",
+      "genes": 1,
+      "length": 1687,
+      "realised_identity_at_band_tier": 34.7,
+      "in_band": true,
+      "lineage": "Viruses; Ribozyviria; Kolmioviridae; Donvirus; Donvirus odontotermitis"
+    },
+    {
+      "accession": "NC_043167.1",
+      "family": "Potyviridae",
+      "label_in_panel": "DNA",
+      "locus_molecule_word": "DNA",
+      "genes": 1,
+      "length": 1934,
+      "realised_identity_at_band_tier": 31.7,
+      "in_band": true,
+      "lineage": "Viruses; Riboviria; Orthornavirae; Pisuviricota; Stelpaviricetes; Patatavirales; Potyviridae; Potyvirus; Potyvirus polianthis"
+    },
+    {
+      "accession": "NC_043683.1",
+      "family": "Botourmiaviridae",
+      "label_in_panel": "DNA",
+      "locus_molecule_word": "DNA",
+      "genes": 1,
+      "length": 2364,
+      "realised_identity_at_band_tier": 31.2,
+      "in_band": true,
+      "lineage": "Viruses; Riboviria; Orthornavirae; Lenarviricota; Miaviricetes; Ourlivirales; Botourmiaviridae; Magoulivirus; Magoulivirus oryzae"
+    },
+    {
+      "accession": "NC_055056.1",
+      "family": "Fiersviridae",
+      "label_in_panel": "DNA",
+      "locus_molecule_word": "DNA",
+      "genes": 3,
+      "length": 3669,
+      "realised_identity_at_band_tier": 34.8,
+      "in_band": true,
+      "lineage": "Viruses; Riboviria; Orthornavirae; Lenarviricota; Leviviricetes; Norzivirales; Fiersviridae; Pepevirus; Pepevirus persistens"
+    }
+  ],
+  "reverse_transcribing_not_scored": [
+    {
+      "accession": "NC_004540.1",
+      "family": "Caulimoviridae",
+      "label_in_panel": "DNA",
+      "locus_molecule_word": "DNA",
+      "genes": 3,
+      "length": 7591,
+      "realised_identity_at_band_tier": 32.64,
+      "in_band": true,
+      "lineage": "Viruses; Riboviria; Pararnavirae; Artverviricota; Revtraviricetes; Ortervirales; Caulimoviridae; Badnavirus"
+    },
+    {
+      "accession": "NC_038512.1",
+      "family": "Metaviridae",
+      "label_in_panel": "DNA",
+      "locus_molecule_word": "DNA",
+      "genes": 3,
+      "length": 7510,
+      "realised_identity_at_band_tier": 29.75,
+      "in_band": true,
+      "lineage": "Viruses; Riboviria; Pararnavirae; Artverviricota; Revtraviricetes; Ortervirales; Metaviridae; Errantivirus; Errantivirus trichoplusiae"
+    },
+    {
+      "accession": "NC_031326.1",
+      "family": "Retroviridae",
+      "label_in_panel": "RNA",
+      "locus_molecule_word": "RNA",
+      "genes": 4,
+      "length": 8126,
+      "realised_identity_at_band_tier": 32.47,
+      "in_band": true,
+      "lineage": "Viruses; Riboviria; Pararnavirae; Artverviricota; Revtraviricetes; Ortervirales; Retroviridae; Orthoretrovirinae; Betaretrovirus"
+    },
+    {
+      "accession": "NC_038379.1",
+      "family": "Caulimoviridae",
+      "label_in_panel": "RNA",
+      "locus_molecule_word": "RNA",
+      "genes": 9,
+      "length": 13221,
+      "realised_identity_at_band_tier": 33.01,
+      "in_band": true,
+      "lineage": "Viruses; Riboviria; Pararnavirae; Artverviricota; Revtraviricetes; Ortervirales; Caulimoviridae; Badnavirus; Badnavirus zetainflatheobromae"
+    }
+  ],
+  "retention_by_corrected_type": {
+    "genomad_full": {
+      "as_committed": {
+        "DNA": {
+          "called": 73,
+          "n": 78,
+          "retention_percent": 93.6
+        },
+        "RNA": {
+          "called": 65,
+          "n": 74,
+          "retention_percent": 87.8
+        }
+      },
+      "corrected": {
+        "DNA": {
+          "called": 70,
+          "n": 74,
+          "retention_percent": 94.6
+        },
+        "RNA": {
+          "called": 68,
+          "n": 78,
+          "retention_percent": 87.2
+        }
+      }
+    },
+    "genomad_minimal": {
+      "as_committed": {
+        "DNA": {
+          "called": 69,
+          "n": 78,
+          "retention_percent": 88.5
+        },
+        "RNA": {
+          "called": 63,
+          "n": 74,
+          "retention_percent": 85.1
+        }
+      },
+      "corrected": {
+        "DNA": {
+          "called": 66,
+          "n": 74,
+          "retention_percent": 89.2
+        },
+        "RNA": {
+          "called": 66,
+          "n": 78,
+          "retention_percent": 84.6
+        }
+      }
+    },
+    "virsorter2_all5": {
+      "as_committed": {
+        "DNA": {
+          "called": 72,
+          "n": 78,
+          "retention_percent": 92.3
+        },
+        "RNA": {
+          "called": 57,
+          "n": 74,
+          "retention_percent": 77.0
+        }
+      },
+      "corrected": {
+        "DNA": {
+          "called": 69,
+          "n": 74,
+          "retention_percent": 93.2
+        },
+        "RNA": {
+          "called": 60,
+          "n": 78,
+          "retention_percent": 76.9
+        }
+      }
+    },
+    "hapax_tier_id35": {
+      "as_committed": {
+        "DNA": {
+          "called": 75,
+          "n": 78,
+          "retention_percent": 96.2
+        },
+        "RNA": {
+          "called": 74,
+          "n": 74,
+          "retention_percent": 100.0
+        }
+      },
+      "corrected": {
+        "DNA": {
+          "called": 72,
+          "n": 74,
+          "retention_percent": 97.3
+        },
+        "RNA": {
+          "called": 77,
+          "n": 78,
+          "retention_percent": 98.7
+        }
+      }
+    },
+    "hapax_cascade_id35": {
+      "as_committed": {
+        "DNA": {
+          "called": 74,
+          "n": 78,
+          "retention_percent": 94.9
+        },
+        "RNA": {
+          "called": 74,
+          "n": 74,
+          "retention_percent": 100.0
+        }
+      },
+      "corrected": {
+        "DNA": {
+          "called": 71,
+          "n": 74,
+          "retention_percent": 95.9
+        },
+        "RNA": {
+          "called": 77,
+          "n": 78,
+          "retention_percent": 98.7
+        }
+      }
+    }
+  },
+  "single_gene_records_in_band": [
+    {
+      "accession": "NC_139403.1",
+      "label_in_panel": "DNA",
+      "family": "Kolmioviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_043167.1",
+      "label_in_panel": "DNA",
+      "family": "Potyviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_043683.1",
+      "label_in_panel": "DNA",
+      "family": "Botourmiaviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_040417.1",
+      "label_in_panel": "RNA",
+      "family": "Secoviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_076747.1",
+      "label_in_panel": "RNA",
+      "family": "Botourmiaviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_013108.1",
+      "label_in_panel": "RNA",
+      "family": "Fimoviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_040457.1",
+      "label_in_panel": "RNA",
+      "family": "Partitiviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_078126.1",
+      "label_in_panel": "RNA",
+      "family": "Polymycoviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_078114.1",
+      "label_in_panel": "RNA",
+      "family": "Spinareoviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_009251.1",
+      "label_in_panel": "RNA",
+      "family": "Sedoreoviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_007647.1",
+      "label_in_panel": "RNA",
+      "family": "Endornaviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_078359.1",
+      "label_in_panel": "RNA",
+      "family": "Phenuiviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_033726.1",
+      "label_in_panel": "RNA",
+      "family": "Flaviviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_012812.1",
+      "label_in_panel": "RNA",
+      "family": "Pestiviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_032272.1",
+      "label_in_panel": "RNA",
+      "family": "Qinviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_007027.1",
+      "label_in_panel": "RNA",
+      "family": "Picobirnaviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_024685.1",
+      "label_in_panel": "RNA",
+      "family": "Parahypoviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_076907.1",
+      "label_in_panel": "RNA",
+      "family": "Yadokariviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_034408.1",
+      "label_in_panel": "RNA",
+      "family": "Mayoviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_033289.1",
+      "label_in_panel": "RNA",
+      "family": "Yueviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_043430.1",
+      "label_in_panel": "RNA",
+      "family": "Tonesaviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_003823.1",
+      "label_in_panel": "RNA",
+      "family": "Monocitiviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_077146.1",
+      "label_in_panel": "RNA",
+      "family": "Tulasviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_043499.1",
+      "label_in_panel": "RNA",
+      "family": "Wupedeviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_001557.1",
+      "label_in_panel": "RNA",
+      "family": "Tomosaviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_040361.1",
+      "label_in_panel": "RNA",
+      "family": "Mononiviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_076677.1",
+      "label_in_panel": "RNA",
+      "family": "Rhizouliviridae",
+      "rna_genome_by_lineage": true
+    },
+    {
+      "accession": "NC_030651.1",
+      "label_in_panel": "RNA",
+      "family": "Solinviviridae",
+      "rna_genome_by_lineage": true
+    }
+  ]
+}

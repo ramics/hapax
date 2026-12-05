@@ -1,0 +1,3214 @@
+{
+  "band": [
+    "[20,30)",
+    "[30,35)"
+  ],
+  "band_tier": "id35",
+  "n_in_band": 152,
+  "tools_refused_for_truncated_lists": {
+    "jaeger_default": "its `missed` lists are truncated, so per-genome calls are not recoverable from the committed report",
+    "jaeger_short": "its `missed` lists are truncated, so per-genome calls are not recoverable from the committed report",
+    "virsorter2_default2": "its `missed` lists are truncated, so per-genome calls are not recoverable from the committed report"
+  },
+  "genome_census": {
+    "DNA": {
+      "n": 78,
+      "median_genes": 50.5,
+      "median_length": 36149.0,
+      "fraction_with_at_most_one_relative_percent": 9.0
+    },
+    "RNA": {
+      "n": 74,
+      "median_genes": 2.0,
+      "median_length": 6814.5,
+      "fraction_with_at_most_one_relative_percent": 39.2
+    }
+  },
+  "by_gene_count": {
+    "20+": {
+      "n": 55,
+      "called": {
+        "genomad_full": 53,
+        "genomad_minimal": 51,
+        "hapax_cascade_id35": 52,
+        "hapax_tier_id35": 53,
+        "virsorter2_all5": 53
+      },
+      "DNA": 55,
+      "RNA": 0
+    },
+    "2-4": {
+      "n": 45,
+      "called": {
+        "genomad_full": 41,
+        "genomad_minimal": 40,
+        "hapax_cascade_id35": 45,
+        "hapax_tier_id35": 45,
+        "virsorter2_all5": 38
+      },
+      "DNA": 13,
+      "RNA": 32
+    },
+    "5-19": {
+      "n": 24,
+      "called": {
+        "genomad_full": 23,
+        "genomad_minimal": 22,
+        "hapax_cascade_id35": 24,
+        "hapax_tier_id35": 24,
+        "virsorter2_all5": 20
+      },
+      "DNA": 7,
+      "RNA": 17
+    },
+    "1": {
+      "n": 28,
+      "called": {
+        "genomad_full": 21,
+        "genomad_minimal": 19,
+        "hapax_cascade_id35": 27,
+        "hapax_tier_id35": 27,
+        "virsorter2_all5": 18
+      },
+      "DNA": 3,
+      "RNA": 25
+    }
+  },
+  "by_gene_count_and_type": {
+    "20+/DNA": {
+      "n": 55,
+      "called": {
+        "genomad_full": 53,
+        "genomad_minimal": 51,
+        "hapax_cascade_id35": 52,
+        "hapax_tier_id35": 53,
+        "virsorter2_all5": 53
+      },
+      "DNA": 55,
+      "RNA": 0
+    },
+    "2-4/DNA": {
+      "n": 13,
+      "called": {
+        "genomad_full": 12,
+        "genomad_minimal": 10,
+        "hapax_cascade_id35": 13,
+        "hapax_tier_id35": 13,
+        "virsorter2_all5": 12
+      },
+      "DNA": 13,
+      "RNA": 0
+    },
+    "5-19/DNA": {
+      "n": 7,
+      "called": {
+        "genomad_full": 6,
+        "genomad_minimal": 6,
+        "hapax_cascade_id35": 7,
+        "hapax_tier_id35": 7,
+        "virsorter2_all5": 5
+      },
+      "DNA": 7,
+      "RNA": 0
+    },
+    "1/DNA": {
+      "n": 3,
+      "called": {
+        "genomad_full": 2,
+        "genomad_minimal": 2,
+        "hapax_cascade_id35": 2,
+        "hapax_tier_id35": 2,
+        "virsorter2_all5": 2
+      },
+      "DNA": 3,
+      "RNA": 0
+    },
+    "5-19/RNA": {
+      "n": 17,
+      "called": {
+        "genomad_full": 17,
+        "genomad_minimal": 16,
+        "hapax_cascade_id35": 17,
+        "hapax_tier_id35": 17,
+        "virsorter2_all5": 15
+      },
+      "DNA": 0,
+      "RNA": 17
+    },
+    "2-4/RNA": {
+      "n": 32,
+      "called": {
+        "genomad_full": 29,
+        "genomad_minimal": 30,
+        "hapax_cascade_id35": 32,
+        "hapax_tier_id35": 32,
+        "virsorter2_all5": 26
+      },
+      "DNA": 0,
+      "RNA": 32
+    },
+    "1/RNA": {
+      "n": 25,
+      "called": {
+        "genomad_full": 19,
+        "genomad_minimal": 17,
+        "hapax_cascade_id35": 25,
+        "hapax_tier_id35": 25,
+        "virsorter2_all5": 16
+      },
+      "DNA": 0,
+      "RNA": 25
+    }
+  },
+  "by_homology_breadth": {
+    ">=5": {
+      "n": 57,
+      "called": {
+        "genomad_full": 57,
+        "genomad_minimal": 55,
+        "hapax_cascade_id35": 57,
+        "hapax_tier_id35": 57,
+        "virsorter2_all5": 56
+      },
+      "DNA": 50,
+      "RNA": 7
+    },
+    "2-4": {
+      "n": 59,
+      "called": {
+        "genomad_full": 54,
+        "genomad_minimal": 52,
+        "hapax_cascade_id35": 58,
+        "hapax_tier_id35": 59,
+        "virsorter2_all5": 49
+      },
+      "DNA": 21,
+      "RNA": 38
+    },
+    "<=1": {
+      "n": 36,
+      "called": {
+        "genomad_full": 27,
+        "genomad_minimal": 25,
+        "hapax_cascade_id35": 33,
+        "hapax_tier_id35": 33,
+        "virsorter2_all5": 24
+      },
+      "DNA": 7,
+      "RNA": 29
+    }
+  },
+  "by_homology_breadth_and_type": {
+    ">=5/DNA": {
+      "n": 50,
+      "called": {
+        "genomad_full": 50,
+        "genomad_minimal": 48,
+        "hapax_cascade_id35": 50,
+        "hapax_tier_id35": 50,
+        "virsorter2_all5": 49
+      },
+      "DNA": 50,
+      "RNA": 0
+    },
+    "2-4/DNA": {
+      "n": 21,
+      "called": {
+        "genomad_full": 19,
+        "genomad_minimal": 17,
+        "hapax_cascade_id35": 20,
+        "hapax_tier_id35": 21,
+        "virsorter2_all5": 18
+      },
+      "DNA": 21,
+      "RNA": 0
+    },
+    "<=1/DNA": {
+      "n": 7,
+      "called": {
+        "genomad_full": 4,
+        "genomad_minimal": 4,
+        "hapax_cascade_id35": 4,
+        "hapax_tier_id35": 4,
+        "virsorter2_all5": 5
+      },
+      "DNA": 7,
+      "RNA": 0
+    },
+    "2-4/RNA": {
+      "n": 38,
+      "called": {
+        "genomad_full": 35,
+        "genomad_minimal": 35,
+        "hapax_cascade_id35": 38,
+        "hapax_tier_id35": 38,
+        "virsorter2_all5": 31
+      },
+      "DNA": 0,
+      "RNA": 38
+    },
+    "<=1/RNA": {
+      "n": 29,
+      "called": {
+        "genomad_full": 23,
+        "genomad_minimal": 21,
+        "hapax_cascade_id35": 29,
+        "hapax_tier_id35": 29,
+        "virsorter2_all5": 19
+      },
+      "DNA": 0,
+      "RNA": 29
+    },
+    ">=5/RNA": {
+      "n": 7,
+      "called": {
+        "genomad_full": 7,
+        "genomad_minimal": 7,
+        "hapax_cascade_id35": 7,
+        "hapax_tier_id35": 7,
+        "virsorter2_all5": 7
+      },
+      "DNA": 0,
+      "RNA": 7
+    }
+  },
+  "gene_count_crossed_with_length": {
+    ">1 gene/>=3kb": {
+      "n": 117,
+      "called": {
+        "genomad_full": 111,
+        "genomad_minimal": 107,
+        "hapax_cascade_id35": 114,
+        "hapax_tier_id35": 115,
+        "virsorter2_all5": 104
+      },
+      "DNA": 68,
+      "RNA": 49
+    },
+    ">1 gene/<3kb": {
+      "n": 7,
+      "called": {
+        "genomad_full": 6,
+        "genomad_minimal": 6,
+        "hapax_cascade_id35": 7,
+        "hapax_tier_id35": 7,
+        "virsorter2_all5": 7
+      },
+      "DNA": 7,
+      "RNA": 0
+    },
+    "1 gene/<3kb": {
+      "n": 12,
+      "called": {
+        "genomad_full": 5,
+        "genomad_minimal": 3,
+        "hapax_cascade_id35": 11,
+        "hapax_tier_id35": 11,
+        "virsorter2_all5": 5
+      },
+      "DNA": 3,
+      "RNA": 9
+    },
+    "1 gene/>=3kb": {
+      "n": 16,
+      "called": {
+        "genomad_full": 16,
+        "genomad_minimal": 16,
+        "hapax_cascade_id35": 16,
+        "hapax_tier_id35": 16,
+        "virsorter2_all5": 13
+      },
+      "DNA": 0,
+      "RNA": 16
+    }
+  },
+  "type_and_breadth_effects": {
+    "genomad_full": {
+      "type_effect_raw": {
+        "DNA_called": 73,
+        "DNA_n": 78,
+        "RNA_called": 65,
+        "RNA_n": 74,
+        "p": 0.2685
+      },
+      "type_effect_within_breadth": {
+        "<=1": {
+          "DNA_called": 4,
+          "DNA_n": 7,
+          "RNA_called": 23,
+          "RNA_n": 29,
+          "p": 0.3327
+        },
+        "2-4": {
+          "DNA_called": 19,
+          "DNA_n": 21,
+          "RNA_called": 35,
+          "RNA_n": 38,
+          "p": 1.0
+        },
+        ">=5": {
+          "DNA_called": 50,
+          "DNA_n": 50,
+          "RNA_called": 7,
+          "RNA_n": 7,
+          "p": 1.0
+        }
+      },
+      "breadth_effect": {
+        "narrow_called": 27,
+        "narrow_n": 36,
+        "wide_called": 111,
+        "wide_n": 116,
+        "p": 0.0008
+      }
+    },
+    "genomad_minimal": {
+      "type_effect_raw": {
+        "DNA_called": 69,
+        "DNA_n": 78,
+        "RNA_called": 63,
+        "RNA_n": 74,
+        "p": 0.6341
+      },
+      "type_effect_within_breadth": {
+        "<=1": {
+          "DNA_called": 4,
+          "DNA_n": 7,
+          "RNA_called": 21,
+          "RNA_n": 29,
+          "p": 0.6499
+        },
+        "2-4": {
+          "DNA_called": 17,
+          "DNA_n": 21,
+          "RNA_called": 35,
+          "RNA_n": 38,
+          "p": 0.2333
+        },
+        ">=5": {
+          "DNA_called": 48,
+          "DNA_n": 50,
+          "RNA_called": 7,
+          "RNA_n": 7,
+          "p": 1.0
+        }
+      },
+      "breadth_effect": {
+        "narrow_called": 25,
+        "narrow_n": 36,
+        "wide_called": 107,
+        "wide_n": 116,
+        "p": 0.0011
+      }
+    },
+    "hapax_cascade_id35": {
+      "type_effect_raw": {
+        "DNA_called": 74,
+        "DNA_n": 78,
+        "RNA_called": 74,
+        "RNA_n": 74,
+        "p": 0.1206
+      },
+      "type_effect_within_breadth": {
+        "<=1": {
+          "DNA_called": 4,
+          "DNA_n": 7,
+          "RNA_called": 29,
+          "RNA_n": 29,
+          "p": 0.0049
+        },
+        "2-4": {
+          "DNA_called": 20,
+          "DNA_n": 21,
+          "RNA_called": 38,
+          "RNA_n": 38,
+          "p": 0.3559
+        },
+        ">=5": {
+          "DNA_called": 50,
+          "DNA_n": 50,
+          "RNA_called": 7,
+          "RNA_n": 7,
+          "p": 1.0
+        }
+      },
+      "breadth_effect": {
+        "narrow_called": 33,
+        "narrow_n": 36,
+        "wide_called": 115,
+        "wide_n": 116,
+        "p": 0.0415
+      }
+    },
+    "hapax_tier_id35": {
+      "type_effect_raw": {
+        "DNA_called": 75,
+        "DNA_n": 78,
+        "RNA_called": 74,
+        "RNA_n": 74,
+        "p": 0.2456
+      },
+      "type_effect_within_breadth": {
+        "<=1": {
+          "DNA_called": 4,
+          "DNA_n": 7,
+          "RNA_called": 29,
+          "RNA_n": 29,
+          "p": 0.0049
+        },
+        "2-4": {
+          "DNA_called": 21,
+          "DNA_n": 21,
+          "RNA_called": 38,
+          "RNA_n": 38,
+          "p": 1.0
+        },
+        ">=5": {
+          "DNA_called": 50,
+          "DNA_n": 50,
+          "RNA_called": 7,
+          "RNA_n": 7,
+          "p": 1.0
+        }
+      },
+      "breadth_effect": {
+        "narrow_called": 33,
+        "narrow_n": 36,
+        "wide_called": 116,
+        "wide_n": 116,
+        "p": 0.0124
+      }
+    },
+    "virsorter2_all5": {
+      "type_effect_raw": {
+        "DNA_called": 72,
+        "DNA_n": 78,
+        "RNA_called": 57,
+        "RNA_n": 74,
+        "p": 0.0119
+      },
+      "type_effect_within_breadth": {
+        "<=1": {
+          "DNA_called": 5,
+          "DNA_n": 7,
+          "RNA_called": 19,
+          "RNA_n": 29,
+          "p": 1.0
+        },
+        "2-4": {
+          "DNA_called": 18,
+          "DNA_n": 21,
+          "RNA_called": 31,
+          "RNA_n": 38,
+          "p": 1.0
+        },
+        ">=5": {
+          "DNA_called": 49,
+          "DNA_n": 50,
+          "RNA_called": 7,
+          "RNA_n": 7,
+          "p": 1.0
+        }
+      },
+      "breadth_effect": {
+        "narrow_called": 24,
+        "narrow_n": 36,
+        "wide_called": 105,
+        "wide_n": 116,
+        "p": 0.0012
+      }
+    }
+  },
+  "gene_mix_standardisation": {
+    "genomad_full": {
+      "RNA": {
+        "raw_percent": 87.8,
+        "at_other_gene_mix_percent": 91.6,
+        "strata_the_other_type_has_and_this_one_does_not": [
+          "20+"
+        ],
+        "why_that_matters": "those weights are dropped and the denominator renormalised, so the counterfactual is over the strata both types populate, not over all four"
+      },
+      "DNA": {
+        "raw_percent": 93.6,
+        "at_other_gene_mix_percent": 82.1,
+        "strata_the_other_type_has_and_this_one_does_not": [],
+        "why_that_matters": "those weights are dropped and the denominator renormalised, so the counterfactual is over the strata both types populate, not over all four"
+      }
+    },
+    "genomad_minimal": {
+      "RNA": {
+        "raw_percent": 85.1,
+        "at_other_gene_mix_percent": 90.5,
+        "strata_the_other_type_has_and_this_one_does_not": [
+          "20+"
+        ],
+        "why_that_matters": "those weights are dropped and the denominator renormalised, so the counterfactual is over the strata both types populate, not over all four"
+      },
+      "DNA": {
+        "raw_percent": 88.5,
+        "at_other_gene_mix_percent": 75.5,
+        "strata_the_other_type_has_and_this_one_does_not": [],
+        "why_that_matters": "those weights are dropped and the denominator renormalised, so the counterfactual is over the strata both types populate, not over all four"
+      }
+    },
+    "hapax_cascade_id35": {
+      "RNA": {
+        "raw_percent": 100.0,
+        "at_other_gene_mix_percent": 100.0,
+        "strata_the_other_type_has_and_this_one_does_not": [
+          "20+"
+        ],
+        "why_that_matters": "those weights are dropped and the denominator renormalised, so the counterfactual is over the strata both types populate, not over all four"
+      },
+      "DNA": {
+        "raw_percent": 94.9,
+        "at_other_gene_mix_percent": 88.7,
+        "strata_the_other_type_has_and_this_one_does_not": [],
+        "why_that_matters": "those weights are dropped and the denominator renormalised, so the counterfactual is over the strata both types populate, not over all four"
+      }
+    },
+    "hapax_tier_id35": {
+      "RNA": {
+        "raw_percent": 100.0,
+        "at_other_gene_mix_percent": 100.0,
+        "strata_the_other_type_has_and_this_one_does_not": [
+          "20+"
+        ],
+        "why_that_matters": "those weights are dropped and the denominator renormalised, so the counterfactual is over the strata both types populate, not over all four"
+      },
+      "DNA": {
+        "raw_percent": 96.2,
+        "at_other_gene_mix_percent": 88.7,
+        "strata_the_other_type_has_and_this_one_does_not": [],
+        "why_that_matters": "those weights are dropped and the denominator renormalised, so the counterfactual is over the strata both types populate, not over all four"
+      }
+    },
+    "virsorter2_all5": {
+      "RNA": {
+        "raw_percent": 77.0,
+        "at_other_gene_mix_percent": 81.1,
+        "strata_the_other_type_has_and_this_one_does_not": [
+          "20+"
+        ],
+        "why_that_matters": "those weights are dropped and the denominator renormalised, so the counterfactual is over the strata both types populate, not over all four"
+      },
+      "DNA": {
+        "raw_percent": 92.3,
+        "at_other_gene_mix_percent": 78.8,
+        "strata_the_other_type_has_and_this_one_does_not": [],
+        "why_that_matters": "those weights are dropped and the denominator renormalised, so the counterfactual is over the strata both types populate, not over all four"
+      }
+    }
+  },
+  "genomad_index_ablation": {
+    "what_moved": "geNomad's marker set, 42,098 profiles against 227,897, with its decision rule and every other flag held fixed",
+    "by_homology_breadth": {
+      "<=1": {
+        "n": 36,
+        "minimal": 25,
+        "full": 27,
+        "hapax_cascade": 33
+      },
+      "2-4": {
+        "n": 59,
+        "minimal": 52,
+        "full": 54,
+        "hapax_cascade": 58
+      },
+      ">=5": {
+        "n": 57,
+        "minimal": 55,
+        "full": 57,
+        "hapax_cascade": 57
+      }
+    }
+  },
+  "per_genome": [
+    {
+      "accession": "NC_139403.1",
+      "family": "Kolmioviridae",
+      "kind": "DNA",
+      "length": 1687,
+      "genes": 1,
+      "realised_identity": 34.7,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 0,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 0,
+        "hapax_tier_id35": 0,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_043167.1",
+      "family": "Potyviridae",
+      "kind": "DNA",
+      "length": 1934,
+      "genes": 1,
+      "realised_identity": 31.7,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_043683.1",
+      "family": "Botourmiaviridae",
+      "kind": "DNA",
+      "length": 2364,
+      "genes": 1,
+      "realised_identity": 31.2,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_076477.1",
+      "family": "Genomoviridae",
+      "kind": "DNA",
+      "length": 2198,
+      "genes": 2,
+      "realised_identity": 34.11,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_138336.1",
+      "family": "Kanorauviridae",
+      "kind": "DNA",
+      "length": 2656,
+      "genes": 2,
+      "realised_identity": 29.85,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_076426.1",
+      "family": "Smacoviridae",
+      "kind": "DNA",
+      "length": 2546,
+      "genes": 2,
+      "realised_identity": 34.2,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_131267.1",
+      "family": "Pecoviridae",
+      "kind": "DNA",
+      "length": 2862,
+      "genes": 2,
+      "realised_identity": 30.52,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_135462.1",
+      "family": "Endolinaviridae",
+      "kind": "DNA",
+      "length": 2793,
+      "genes": 2,
+      "realised_identity": 33.18,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_004540.1",
+      "family": "Caulimoviridae",
+      "kind": "DNA",
+      "length": 7591,
+      "genes": 3,
+      "realised_identity": 32.64,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_030475.1",
+      "family": "Adamaviridae",
+      "kind": "DNA",
+      "length": 2369,
+      "genes": 3,
+      "realised_identity": 29.23,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 0,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_027059.1",
+      "family": "Anelloviridae",
+      "kind": "DNA",
+      "length": 2872,
+      "genes": 3,
+      "realised_identity": 32.5,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_055056.1",
+      "family": "Fiersviridae",
+      "kind": "DNA",
+      "length": 3669,
+      "genes": 3,
+      "realised_identity": 34.8,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_038512.1",
+      "family": "Metaviridae",
+      "kind": "DNA",
+      "length": 7510,
+      "genes": 3,
+      "realised_identity": 29.75,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_055523.1",
+      "family": "Redondoviridae",
+      "kind": "DNA",
+      "length": 3056,
+      "genes": 3,
+      "realised_identity": 24.65,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_040341.1",
+      "family": "Pieniviridae",
+      "kind": "DNA",
+      "length": 6357,
+      "genes": 3,
+      "realised_identity": 29.77,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_055575.1",
+      "family": "Polyomaviridae",
+      "kind": "DNA",
+      "length": 5112,
+      "genes": 4,
+      "realised_identity": 32.0,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 4,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_137537.1",
+      "family": "Gandrviridae",
+      "kind": "DNA",
+      "length": 6405,
+      "genes": 6,
+      "realised_identity": 32.31,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_007818.1",
+      "family": "Eubullaviridae",
+      "kind": "DNA",
+      "length": 6068,
+      "genes": 10,
+      "realised_identity": 29.43,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_002643.1",
+      "family": "Betagokushoviridae",
+      "kind": "DNA",
+      "length": 4594,
+      "genes": 11,
+      "realised_identity": 32.53,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 5,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_076111.1",
+      "family": "Eupolintoviridae",
+      "kind": "DNA",
+      "length": 12754,
+      "genes": 12,
+      "realised_identity": 26.51,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 4,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_003327.2",
+      "family": "Inoviridae",
+      "kind": "DNA",
+      "length": 6882,
+      "genes": 14,
+      "realised_identity": 33.96,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_001447.1",
+      "family": "Plasmaviridae",
+      "kind": "DNA",
+      "length": 11965,
+      "genes": 14,
+      "realised_identity": 24.0,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 0,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_105837.1",
+      "family": "Dishuiviroviridae",
+      "kind": "DNA",
+      "length": 24744,
+      "genes": 16,
+      "realised_identity": 27.18,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 9,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_042121.1",
+      "family": "Corticoviridae",
+      "kind": "DNA",
+      "length": 10584,
+      "genes": 20,
+      "realised_identity": 31.66,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 4,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_028256.1",
+      "family": "Guttaviridae",
+      "kind": "DNA",
+      "length": 13769,
+      "genes": 21,
+      "realised_identity": 25.76,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 0,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_076993.1",
+      "family": "Skuldviridae",
+      "kind": "DNA",
+      "length": 11465,
+      "genes": 24,
+      "realised_identity": 25.4,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 0,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 0,
+        "hapax_tier_id35": 0,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_020869.1",
+      "family": "Phypoliviridae",
+      "kind": "DNA",
+      "length": 26407,
+      "genes": 24,
+      "realised_identity": 25.31,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 0,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_071002.1",
+      "family": "Rountreeviridae",
+      "kind": "DNA",
+      "length": 18058,
+      "genes": 25,
+      "realised_identity": 31.45,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 15,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_139445.1",
+      "family": "Omnilimnoviroviridae",
+      "kind": "DNA",
+      "length": 23379,
+      "genes": 25,
+      "realised_identity": 30.32,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 10,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_044960.1",
+      "family": "Adenoviridae",
+      "kind": "DNA",
+      "length": 34080,
+      "genes": 29,
+      "realised_identity": 33.78,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 19,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_049974.1",
+      "family": "Salasmaviridae",
+      "kind": "DNA",
+      "length": 21781,
+      "genes": 34,
+      "realised_identity": 31.67,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 18,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_002628.3",
+      "family": "Leisingerviridae",
+      "kind": "DNA",
+      "length": 31007,
+      "genes": 37,
+      "realised_identity": 31.13,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 10,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_042347.1",
+      "family": "Ovaliviridae",
+      "kind": "DNA",
+      "length": 23219,
+      "genes": 38,
+      "realised_identity": 27.52,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_111528.1",
+      "family": "Saffermanviridae",
+      "kind": "DNA",
+      "length": 41561,
+      "genes": 42,
+      "realised_identity": 28.22,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 17,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_074641.1",
+      "family": "Fervensviridae",
+      "kind": "DNA",
+      "length": 31202,
+      "genes": 43,
+      "realised_identity": 28.32,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 4,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_030884.1",
+      "family": "Rudiviridae",
+      "kind": "DNA",
+      "length": 32995,
+      "genes": 45,
+      "realised_identity": 30.85,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 15,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_074644.1",
+      "family": "Verdandiviridae",
+      "kind": "DNA",
+      "length": 19940,
+      "genes": 45,
+      "realised_identity": 28.2,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 0,
+        "hapax_tier_id35": 0,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_048135.1",
+      "family": "Autotranscriptaviridae",
+      "kind": "DNA",
+      "length": 39767,
+      "genes": 48,
+      "realised_identity": 33.5,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 27,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_062750.1",
+      "family": "Helgolandviridae",
+      "kind": "DNA",
+      "length": 37547,
+      "genes": 48,
+      "realised_identity": 28.63,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 17,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_001978.3",
+      "family": "Colingsworthviridae",
+      "kind": "DNA",
+      "length": 41491,
+      "genes": 53,
+      "realised_identity": 31.3,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 24,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_048829.1",
+      "family": "Winoviridae",
+      "kind": "DNA",
+      "length": 34751,
+      "genes": 53,
+      "realised_identity": 29.89,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 22,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_021471.1",
+      "family": "Shortaselviridae",
+      "kind": "DNA",
+      "length": 32189,
+      "genes": 53,
+      "realised_identity": 30.52,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 11,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_009452.1",
+      "family": "Ampullaviridae",
+      "kind": "DNA",
+      "length": 23814,
+      "genes": 57,
+      "realised_identity": 28.87,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 10,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_009514.1",
+      "family": "Zimmerviridae",
+      "kind": "DNA",
+      "length": 47021,
+      "genes": 60,
+      "realised_identity": 30.82,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 35,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_073198.1",
+      "family": "Sarkviridae",
+      "kind": "DNA",
+      "length": 42503,
+      "genes": 60,
+      "realised_identity": 31.32,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 39,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_003907.2",
+      "family": "Zobellviridae",
+      "kind": "DNA",
+      "length": 46012,
+      "genes": 67,
+      "realised_identity": 26.74,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 24,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_133254.1",
+      "family": "Armatusviridae",
+      "kind": "DNA",
+      "length": 51140,
+      "genes": 67,
+      "realised_identity": 29.02,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 15,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_071029.1",
+      "family": "Casidaviridae",
+      "kind": "DNA",
+      "length": 43471,
+      "genes": 68,
+      "realised_identity": 32.86,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 36,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_008695.1",
+      "family": "Graaviviridae",
+      "kind": "DNA",
+      "length": 42271,
+      "genes": 70,
+      "realised_identity": 30.88,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 11,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_079186.1",
+      "family": "Chaseviridae",
+      "kind": "DNA",
+      "length": 53372,
+      "genes": 73,
+      "realised_identity": 32.24,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 40,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_041930.1",
+      "family": "Berryhillviridae",
+      "kind": "DNA",
+      "length": 49879,
+      "genes": 74,
+      "realised_identity": 31.94,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 43,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_055903.1",
+      "family": "Darmviridae",
+      "kind": "DNA",
+      "length": 98667,
+      "genes": 74,
+      "realised_identity": 29.35,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 49,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_135452.1",
+      "family": "Konodaiviridae",
+      "kind": "DNA",
+      "length": 57601,
+      "genes": 76,
+      "realised_identity": 29.24,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 27,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_054972.1",
+      "family": "Schitoviridae",
+      "kind": "DNA",
+      "length": 73413,
+      "genes": 81,
+      "realised_identity": 32.59,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 50,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_054893.1",
+      "family": "Drexlerviridae",
+      "kind": "DNA",
+      "length": 49847,
+      "genes": 85,
+      "realised_identity": 32.53,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 55,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_042028.1",
+      "family": "Hirszfeldviridae",
+      "kind": "DNA",
+      "length": 45159,
+      "genes": 85,
+      "realised_identity": 32.05,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 33,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_021319.1",
+      "family": "Saparoviridae",
+      "kind": "DNA",
+      "length": 54291,
+      "genes": 86,
+      "realised_identity": 29.58,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 13,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_062772.1",
+      "family": "Suoliviridae",
+      "kind": "DNA",
+      "length": 99704,
+      "genes": 99,
+      "realised_identity": 29.49,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 57,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_021802.1",
+      "family": "Assiduviridae",
+      "kind": "DNA",
+      "length": 53664,
+      "genes": 106,
+      "realised_identity": 28.96,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 29,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_033778.1",
+      "family": "Filamentoviridae",
+      "kind": "DNA",
+      "length": 111453,
+      "genes": 108,
+      "realised_identity": 26.57,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 22,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_055826.1",
+      "family": "Naomviridae",
+      "kind": "DNA",
+      "length": 75087,
+      "genes": 108,
+      "realised_identity": 30.47,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 35,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_070988.1",
+      "family": "Mtkvariviridae",
+      "kind": "DNA",
+      "length": 76964,
+      "genes": 118,
+      "realised_identity": 31.84,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 53,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_062763.1",
+      "family": "Hafunaviridae",
+      "kind": "DNA",
+      "length": 75181,
+      "genes": 118,
+      "realised_identity": 30.49,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 40,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_018874.1",
+      "family": "Malacoherpesviridae",
+      "kind": "DNA",
+      "length": 211518,
+      "genes": 118,
+      "realised_identity": 26.55,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 53,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_021792.1",
+      "family": "Pachyviridae",
+      "kind": "DNA",
+      "length": 72961,
+      "genes": 121,
+      "realised_identity": 30.42,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 31,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_023848.1",
+      "family": "Iridoviridae",
+      "kind": "DNA",
+      "length": 163023,
+      "genes": 131,
+      "realised_identity": 30.56,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 82,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_018861.1",
+      "family": "Connertonviridae",
+      "kind": "DNA",
+      "length": 133572,
+      "genes": 162,
+      "realised_identity": 30.06,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 79,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_020158.1",
+      "family": "Druskaviridae",
+      "kind": "DNA",
+      "length": 102319,
+      "genes": 173,
+      "realised_identity": 28.57,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 43,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_003225.3",
+      "family": "Nimaviridae",
+      "kind": "DNA",
+      "length": 309286,
+      "genes": 177,
+      "realised_identity": 31.39,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 10,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_062751.1",
+      "family": "Molycolviridae",
+      "kind": "DNA",
+      "length": 124695,
+      "genes": 200,
+      "realised_identity": 28.14,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 43,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_043129.1",
+      "family": "Phycodnaviridae",
+      "kind": "DNA",
+      "length": 173451,
+      "genes": 242,
+      "realised_identity": 31.32,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 137,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_070885.1",
+      "family": "Pootjesviridae",
+      "kind": "DNA",
+      "length": 154206,
+      "genes": 255,
+      "realised_identity": 31.0,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 112,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_021328.1",
+      "family": "Halomagnusviridae",
+      "kind": "DNA",
+      "length": 143855,
+      "genes": 281,
+      "realised_identity": 29.67,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 50,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_070950.1",
+      "family": "Chimalliviridae",
+      "kind": "DNA",
+      "length": 253383,
+      "genes": 300,
+      "realised_identity": 31.31,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 157,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_019408.1",
+      "family": "Jeanschmidtviridae",
+      "kind": "DNA",
+      "length": 223720,
+      "genes": 350,
+      "realised_identity": 31.63,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 107,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_025412.1",
+      "family": "Marseilleviridae",
+      "kind": "DNA",
+      "length": 369360,
+      "genes": 403,
+      "realised_identity": 28.99,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 212,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_075136.1",
+      "family": "Allomimiviridae",
+      "kind": "DNA",
+      "length": 668031,
+      "genes": 653,
+      "realised_identity": 28.94,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 164,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_075367.1",
+      "family": "Mimiviridae",
+      "kind": "DNA",
+      "length": 1224839,
+      "genes": 1062,
+      "realised_identity": 30.48,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 622,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_040417.1",
+      "family": "Secoviridae",
+      "kind": "RNA",
+      "length": 5963,
+      "genes": 1,
+      "realised_identity": 32.2,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_076747.1",
+      "family": "Botourmiaviridae",
+      "kind": "RNA",
+      "length": 2546,
+      "genes": 1,
+      "realised_identity": 33.8,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_013108.1",
+      "family": "Fimoviridae",
+      "kind": "RNA",
+      "length": 1559,
+      "genes": 1,
+      "realised_identity": 34.4,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 0,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_040457.1",
+      "family": "Partitiviridae",
+      "kind": "RNA",
+      "length": 1893,
+      "genes": 1,
+      "realised_identity": 33.3,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_078126.1",
+      "family": "Polymycoviridae",
+      "kind": "RNA",
+      "length": 1970,
+      "genes": 1,
+      "realised_identity": 34.2,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 0,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_078114.1",
+      "family": "Spinareoviridae",
+      "kind": "RNA",
+      "length": 2120,
+      "genes": 1,
+      "realised_identity": 24.5,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_009251.1",
+      "family": "Sedoreoviridae",
+      "kind": "RNA",
+      "length": 1652,
+      "genes": 1,
+      "realised_identity": 20.3,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 0,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_007647.1",
+      "family": "Endornaviridae",
+      "kind": "RNA",
+      "length": 13952,
+      "genes": 1,
+      "realised_identity": 33.9,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_078359.1",
+      "family": "Phenuiviridae",
+      "kind": "RNA",
+      "length": 3720,
+      "genes": 1,
+      "realised_identity": 22.5,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_033726.1",
+      "family": "Flaviviridae",
+      "kind": "RNA",
+      "length": 10269,
+      "genes": 1,
+      "realised_identity": 31.8,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_012812.1",
+      "family": "Pestiviridae",
+      "kind": "RNA",
+      "length": 12337,
+      "genes": 1,
+      "realised_identity": 33.4,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_032272.1",
+      "family": "Qinviridae",
+      "kind": "RNA",
+      "length": 5620,
+      "genes": 1,
+      "realised_identity": 27.2,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_007027.1",
+      "family": "Picobirnaviridae",
+      "kind": "RNA",
+      "length": 1745,
+      "genes": 1,
+      "realised_identity": 29.5,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 0,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_024685.1",
+      "family": "Parahypoviridae",
+      "kind": "RNA",
+      "length": 9760,
+      "genes": 1,
+      "realised_identity": 23.7,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_076907.1",
+      "family": "Yadokariviridae",
+      "kind": "RNA",
+      "length": 4474,
+      "genes": 1,
+      "realised_identity": 33.0,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_034408.1",
+      "family": "Mayoviridae",
+      "kind": "RNA",
+      "length": 5349,
+      "genes": 1,
+      "realised_identity": 30.2,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_033289.1",
+      "family": "Yueviridae",
+      "kind": "RNA",
+      "length": 6556,
+      "genes": 1,
+      "realised_identity": 29.0,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_043430.1",
+      "family": "Tonesaviridae",
+      "kind": "RNA",
+      "length": 1221,
+      "genes": 1,
+      "realised_identity": 32.7,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 0,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_003823.1",
+      "family": "Monocitiviridae",
+      "kind": "RNA",
+      "length": 6099,
+      "genes": 1,
+      "realised_identity": 26.1,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_077146.1",
+      "family": "Tulasviridae",
+      "kind": "RNA",
+      "length": 12286,
+      "genes": 1,
+      "realised_identity": 34.0,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_043499.1",
+      "family": "Wupedeviridae",
+      "kind": "RNA",
+      "length": 6952,
+      "genes": 1,
+      "realised_identity": 26.2,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_001557.1",
+      "family": "Tomosaviridae",
+      "kind": "RNA",
+      "length": 1239,
+      "genes": 1,
+      "realised_identity": 32.2,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 0,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_040361.1",
+      "family": "Mononiviridae",
+      "kind": "RNA",
+      "length": 41178,
+      "genes": 1,
+      "realised_identity": 27.0,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_076677.1",
+      "family": "Rhizouliviridae",
+      "kind": "RNA",
+      "length": 4104,
+      "genes": 1,
+      "realised_identity": 28.9,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_030651.1",
+      "family": "Solinviviridae",
+      "kind": "RNA",
+      "length": 10913,
+      "genes": 1,
+      "realised_identity": 25.0,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_139175.1",
+      "family": "Orthototiviridae",
+      "kind": "RNA",
+      "length": 4712,
+      "genes": 2,
+      "realised_identity": 34.5,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_078312.1",
+      "family": "Arenaviridae",
+      "kind": "RNA",
+      "length": 3560,
+      "genes": 2,
+      "realised_identity": 30.7,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_076820.1",
+      "family": "Fusariviridae",
+      "kind": "RNA",
+      "length": 6643,
+      "genes": 2,
+      "realised_identity": 32.33,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_139207.1",
+      "family": "Spiciviridae",
+      "kind": "RNA",
+      "length": 7592,
+      "genes": 2,
+      "realised_identity": 33.64,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_032902.1",
+      "family": "Artiviridae",
+      "kind": "RNA",
+      "length": 7691,
+      "genes": 2,
+      "realised_identity": 28.14,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_018613.1",
+      "family": "Marnaviridae",
+      "kind": "RNA",
+      "length": 8877,
+      "genes": 2,
+      "realised_identity": 34.26,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_139137.1",
+      "family": "Fusagraviridae",
+      "kind": "RNA",
+      "length": 9368,
+      "genes": 2,
+      "realised_identity": 33.14,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_003691.1",
+      "family": "Nodaviridae",
+      "kind": "RNA",
+      "length": 3011,
+      "genes": 2,
+      "realised_identity": 33.9,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_035070.1",
+      "family": "Amalgaviridae",
+      "kind": "RNA",
+      "length": 3420,
+      "genes": 2,
+      "realised_identity": 26.83,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_138478.1",
+      "family": "Trimbiviridae",
+      "kind": "RNA",
+      "length": 4913,
+      "genes": 2,
+      "realised_identity": 30.77,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 0,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_139185.1",
+      "family": "Phlegiviridae",
+      "kind": "RNA",
+      "length": 10922,
+      "genes": 2,
+      "realised_identity": 28.4,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_003555.1",
+      "family": "Giardiaviridae",
+      "kind": "RNA",
+      "length": 6277,
+      "genes": 2,
+      "realised_identity": 28.2,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_138479.1",
+      "family": "Unambiviridae",
+      "kind": "RNA",
+      "length": 4541,
+      "genes": 2,
+      "realised_identity": 30.97,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 0,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_020470.1",
+      "family": "Tymoviridae",
+      "kind": "RNA",
+      "length": 6337,
+      "genes": 3,
+      "realised_identity": 34.23,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_044046.1",
+      "family": "Caliciviridae",
+      "kind": "RNA",
+      "length": 7543,
+      "genes": 3,
+      "realised_identity": 27.53,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_074613.1",
+      "family": "Steitzviridae",
+      "kind": "RNA",
+      "length": 3941,
+      "genes": 3,
+      "realised_identity": 34.62,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_006558.1",
+      "family": "Togaviridae",
+      "kind": "RNA",
+      "length": 11597,
+      "genes": 3,
+      "realised_identity": 32.64,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_074172.1",
+      "family": "Solspiviridae",
+      "kind": "RNA",
+      "length": 4036,
+      "genes": 3,
+      "realised_identity": 34.3,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_002469.1",
+      "family": "Astroviridae",
+      "kind": "RNA",
+      "length": 6440,
+      "genes": 3,
+      "realised_identity": 31.37,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_001946.1",
+      "family": "Betaflexiviridae",
+      "kind": "RNA",
+      "length": 8372,
+      "genes": 3,
+      "realised_identity": 34.65,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_036586.1",
+      "family": "Mesoniviridae",
+      "kind": "RNA",
+      "length": 20106,
+      "genes": 3,
+      "realised_identity": 29.26,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_138414.1",
+      "family": "Duinviridae",
+      "kind": "RNA",
+      "length": 3986,
+      "genes": 3,
+      "realised_identity": 28.75,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_055939.1",
+      "family": "Aliusviridae",
+      "kind": "RNA",
+      "length": 14130,
+      "genes": 3,
+      "realised_identity": 31.89,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_076615.1",
+      "family": "Gammaflexiviridae",
+      "kind": "RNA",
+      "length": 9221,
+      "genes": 3,
+      "realised_identity": 23.66,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_076502.1",
+      "family": "Crepuscuviridae",
+      "kind": "RNA",
+      "length": 12047,
+      "genes": 3,
+      "realised_identity": 25.57,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_031326.1",
+      "family": "Retroviridae",
+      "kind": "RNA",
+      "length": 8126,
+      "genes": 4,
+      "realised_identity": 32.47,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 4,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_076862.1",
+      "family": "Artoviridae",
+      "kind": "RNA",
+      "length": 11542,
+      "genes": 4,
+      "realised_identity": 31.49,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 4,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_076915.1",
+      "family": "Lispiviridae",
+      "kind": "RNA",
+      "length": 12361,
+      "genes": 4,
+      "realised_identity": 34.21,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_078674.1",
+      "family": "Kitaviridae",
+      "kind": "RNA",
+      "length": 4411,
+      "genes": 4,
+      "realised_identity": 25.67,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 4,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_055538.1",
+      "family": "Medioniviridae",
+      "kind": "RNA",
+      "length": 25068,
+      "genes": 4,
+      "realised_identity": 25.07,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_014126.1",
+      "family": "Carmotetraviridae",
+      "kind": "RNA",
+      "length": 6155,
+      "genes": 4,
+      "realised_identity": 27.41,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_048215.1",
+      "family": "Roniviridae",
+      "kind": "RNA",
+      "length": 26769,
+      "genes": 4,
+      "realised_identity": 25.81,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 0,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_024458.1",
+      "family": "Alphaflexiviridae",
+      "kind": "RNA",
+      "length": 6677,
+      "genes": 5,
+      "realised_identity": 34.72,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 4,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_024115.1",
+      "family": "Pseudototiviridae",
+      "kind": "RNA",
+      "length": 5193,
+      "genes": 5,
+      "realised_identity": 26.68,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_009528.2",
+      "family": "Rhabdoviridae",
+      "kind": "RNA",
+      "length": 11930,
+      "genes": 5,
+      "realised_identity": 33.4,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 5,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_003629.1",
+      "family": "Solemoviridae",
+      "kind": "RNA",
+      "length": 5706,
+      "genes": 5,
+      "realised_identity": 33.32,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 5,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_076249.1",
+      "family": "Nyamiviridae",
+      "kind": "RNA",
+      "length": 9851,
+      "genes": 5,
+      "realised_identity": 32.44,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_046960.1",
+      "family": "Nanghoshaviridae",
+      "kind": "RNA",
+      "length": 13162,
+      "genes": 5,
+      "realised_identity": 25.2,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_116760.1",
+      "family": "Pistolviridae",
+      "kind": "RNA",
+      "length": 6351,
+      "genes": 5,
+      "realised_identity": 32.6,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_039225.1",
+      "family": "Benyviridae",
+      "kind": "RNA",
+      "length": 4615,
+      "genes": 6,
+      "realised_identity": 31.42,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 4,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 0
+      }
+    },
+    {
+      "accession": "NC_035450.1",
+      "family": "Polycipiviridae",
+      "kind": "RNA",
+      "length": 11851,
+      "genes": 6,
+      "realised_identity": 30.99,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 2,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_007447.1",
+      "family": "Tobaniviridae",
+      "kind": "RNA",
+      "length": 28475,
+      "genes": 6,
+      "realised_identity": 29.32,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 0,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_025345.1",
+      "family": "Sunviridae",
+      "kind": "RNA",
+      "length": 17187,
+      "genes": 6,
+      "realised_identity": 27.28,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 3,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_046958.1",
+      "family": "Olifoviridae",
+      "kind": "RNA",
+      "length": 15301,
+      "genes": 6,
+      "realised_identity": 24.5,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 1,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_010437.1",
+      "family": "Coronaviridae",
+      "kind": "RNA",
+      "length": 28326,
+      "genes": 7,
+      "realised_identity": 33.13,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 7,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_004161.1",
+      "family": "Filoviridae",
+      "kind": "RNA",
+      "length": 18891,
+      "genes": 9,
+      "realised_identity": 30.94,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 7,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_038379.1",
+      "family": "Caulimoviridae",
+      "kind": "RNA",
+      "length": 13221,
+      "genes": 9,
+      "realised_identity": 33.01,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 6,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_001989.1",
+      "family": "Pneumoviridae",
+      "kind": "RNA",
+      "length": 15140,
+      "genes": 11,
+      "realised_identity": 29.33,
+      "band": "[20,30)",
+      "proteins_with_a_relative": 5,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    },
+    {
+      "accession": "NC_038292.1",
+      "family": "Arteriviridae",
+      "kind": "RNA",
+      "length": 15264,
+      "genes": 12,
+      "realised_identity": 32.64,
+      "band": "[30,35)",
+      "proteins_with_a_relative": 7,
+      "called": {
+        "genomad_full": 1,
+        "genomad_minimal": 1,
+        "hapax_cascade_id35": 1,
+        "hapax_tier_id35": 1,
+        "virsorter2_all5": 1
+      }
+    }
+  ],
+  "this_arm_is_exploratory": "The stratification of the committed call lists by gene count and homology breadth was EXPLORATORY: it was computed and read before this file was written, which is why it is reported as a description of where the margin sits and not as a tested prediction. The rule ablation above was declared before it ran."
+}
