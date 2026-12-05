@@ -5,6 +5,14 @@ Pre-declared in [`../../experiments/tool_adjudication.json`](../../experiments/t
 call set had been re-derived at all. Generated tables:
 [`TABLES.md`](TABLES.md). Seed 1, one 4-vCPU container, **$0**.
 
+Every invocation, staging included, is
+[`../../experiments/tool_adjudication_run.sh`](../../experiments/tool_adjudication_run.sh),
+and the tables come from `experiments/tool_adjudication_tables.py`. The whole thing is
+about 25 minutes of DIAMOND and pyhmmer on four threads once the indexes are down; none of
+geNomad, VirSorter2 or Jaeger is re-run, because their call lists and their per-band scored
+censuses are committed under `results/opensource_bench/` and re-running them at another
+operating point would make this a different experiment.
+
 `results/opensource_bench/` ended on the gap this closes: *"nothing adjudicates between
 the tools' residue calls: geNomad's 66 and Jaeger's 682 are different contigs, and the
 overlap is the next measurement."* Imo's question on top of it was whether a call only

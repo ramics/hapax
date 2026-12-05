@@ -1,0 +1,50 @@
+{
+  "contigs_called": [
+    "candidate_withheld",
+    "leak_already_referenced"
+  ],
+  "declaration_sha256_16": "dc5150b2d3166b38",
+  "expected_published_hit": {
+    "aln": 620,
+    "bits": 812.0,
+    "pident": 66.5,
+    "subject": "YP_010771404.1"
+  },
+  "found": [
+    {
+      "aln": 620,
+      "bits": 812.0,
+      "pident": 66.5,
+      "subject": "YP_010771404.1"
+    }
+  ],
+  "kept": true,
+  "matches_to_the_digit": true,
+  "provenance": {
+    "code_sha256": "b721de81c1553841",
+    "git_sha": "82b0a84cca0a6e2d4140b97c2d74fa8c1fa12e65",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/conserved_positions.py": "9c4629766d0a8bd6",
+      "experiments/divergent_contig_workup.py": "6e45def80af2c350",
+      "experiments/false_call_cut.py": "0776f56faec90e39",
+      "experiments/family_sort.py": "b275445b4583d7f4",
+      "experiments/library_facts.py": "057c46d53c7a3abd",
+      "experiments/loud.py": "f4092b57016034c2",
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/reference_classes.py": "703ce8eaee3ad9ad",
+      "experiments/region_contest.py": "34e7bbb1e683e68a",
+      "experiments/search_hits.py": "bf8df74ed64dbe91",
+      "experiments/shuffle_control.py": "1185d0c48296a803",
+      "experiments/survivor_census.py": "7ed4ec42d41f1743",
+      "experiments/viral_call_arms.py": "218fcf23e4717b64"
+    },
+    "script_sha256": "2485bf739523ffdc",
+    "tree_dirty": false
+  },
+  "stage_counts": {
+    "bare": 2,
+    "contested": 2,
+    "shipped": 2
+  }
+}
