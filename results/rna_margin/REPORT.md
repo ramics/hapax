@@ -232,10 +232,19 @@ within-stratum nulls at 2–4 and 5–19 genes, and the fragment ladder in §4.
 6. **The stratification was exploratory.** It was computed and read before
    `experiments/rna_margin.json` was written, which that file records. Only the rule ablation
    was pre-declared, and one of its predictions failed (§2).
-7. **The specificity arms are one library's background** (`results/prod_SRR34217566/`), two
+7. **A one-genome difference between these cells and another run's is not a difference.**
+   Band membership here is read from `results/distant_range/axis.json`, the committed axis, so
+   the 78/74 split matches the published report exactly. A re-staged search of the same query
+   against the same index does not reproduce the HSP count to the row — `results/dna_gap/`
+   records 227,900 against the published 227,902 — which moves realised identities by
+   0.02–0.5 points and can reclassify a genome across the 30% or 35% boundary. That is why
+   the bare tier reads 75/78 of band DNA here and 74/78 when pooled from a re-staged axis:
+   one genome, binned differently, same call rule. Nothing at this resolution is quotable as
+   a difference between the two reports.
+8. **The specificity arms are one library's background** (`results/prod_SRR34217566/`), two
    denominators, both reported. The ≥1,500 nt arm holds 269 contigs and its rates are coarse.
-8. **geNomad's marker content for the genomes it misses is untested** (§3).
-9. **hapax's false-call rate is still ~3.7× geNomad's** after both extra stages (§5).
+9. **geNomad's marker content for the genomes it misses is untested** (§3).
+10. **hapax's false-call rate is still ~3.7× geNomad's** after both extra stages (§5).
 
 ## 9. What this means for the tool
 
