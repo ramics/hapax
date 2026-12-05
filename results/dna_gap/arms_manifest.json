@@ -1,0 +1,69 @@
+{
+  "script": "experiments/dna_gap.py",
+  "git_sha": "caa87588aaa7015e3c62cca754fc6cbb3b0ab562",
+  "tree_dirty": false,
+  "git_sha_source": "repo",
+  "script_sha256": "a649b0bb723874d7",
+  "modules_sha256": {
+    "experiments/berlin_io.py": "2357f8fa390b9b2a",
+    "experiments/codon_assembler/experiments/common.py": "4fe666dfe8bc5766",
+    "experiments/distant_range.py": "bac6840b7e548e90",
+    "experiments/dna_arm.py": "5264268c497e711f",
+    "experiments/false_call_cut.py": "0776f56faec90e39",
+    "experiments/library_facts.py": "057c46d53c7a3abd",
+    "experiments/loud.py": "f4092b57016034c2",
+    "experiments/matched_specificity.py": "fa76e1cdd6a0ff61",
+    "experiments/opensource_bench.py": "7d82ec47f0c5e3c4",
+    "experiments/opensource_bench_protein_tier.py": "866440ecc2a6bd73",
+    "experiments/opensource_bench_report.py": "d52e87c11cfd6e87",
+    "experiments/provenance.py": "392798d6f6b2b2f4",
+    "experiments/reference_classes.py": "703ce8eaee3ad9ad",
+    "experiments/region_contest.py": "34e7bbb1e683e68a",
+    "experiments/residue_report.py": "2000082e2ec24120",
+    "experiments/search_hits.py": "bf8df74ed64dbe91",
+    "experiments/shuffle_control.py": "1185d0c48296a803",
+    "experiments/spike_holdout.py": "edb9fe7af6a5d06c",
+    "experiments/subtract_known.py": "8fe97eb5c6c50170",
+    "experiments/viral_call_arms.py": "218fcf23e4717b64"
+  },
+  "code_sha256": "dd47eca7b6fab958",
+  "seed": 1,
+  "declaration_sha256": "e818915d6b8a921f6a19a2e857d90e262eec96b5cb213d754c9dc112f1fdadd3",
+  "distant_range_declaration_sha256": "a4becdc4f8e6d8c61de79102d70091f3b64e0fbc25124b97920321540e74e9df",
+  "panel_sha256": "8994b07039f96782c02e4a9bee4d5d0613332efb2bf970df7f3916d176cd2a7a",
+  "region_contest_rule_sha256": "f670d0ebffba52d24e30aab71e12d31a45ccca7f6054c293c8fc2e4e758bc620",
+  "false_call_cut_rule_sha256": "dbc21f2dbcbee75fcf08468132673579dff4560e15cf51f90528607e3406c625",
+  "operating_point": {
+    "contest_overlap": 0.5,
+    "contest_margin": 0.0,
+    "witness_overlap": 0.5,
+    "witness_margin": 0,
+    "operating_bitscore": 50.0
+  },
+  "tiers": [
+    "self",
+    "id50",
+    "id35",
+    "id25"
+  ],
+  "settings": {
+    "shipped": {
+      "region_restricted_bitscore": false,
+      "witness_fallback": false
+    },
+    "A_witness_fallback": {
+      "region_restricted_bitscore": false,
+      "witness_fallback": true
+    },
+    "B_region_restricted": {
+      "region_restricted_bitscore": true,
+      "witness_fallback": false
+    },
+    "A_and_B": {
+      "region_restricted_bitscore": true,
+      "witness_fallback": true
+    }
+  },
+  "cellular_index": "sprot_nonviral",
+  "the_control": "`shipped` is the same code path as results/distant_range/cascade.json and must reproduce it; verify_scale_off_equals_shipped additionally asserts the unscaled contest IS region_contest.contest, survivor set and chosen call, contig by contig"
+}

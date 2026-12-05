@@ -855,6 +855,11 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | All 110 of the contest's survivors carry **exactly one** viral region at a median 637 nt, and 24 of them are mobile-element proteins; the class the cut reaches is **host genes deposited in viral records** — ubiquitin, elongation factor 2, a ribosomal protein L19p in an *E. coli* phage | `results/false_call_cut/` |
 | What is left is **not all error**: 9 of the 32 survivors are at ≥97% identity to a named virus, and excluding that stratum the rate is **23/7,046 = 0.33%**, mostly transposases at 25–50% identity | `results/false_call_cut/` |
 | A **60x wider** cellular comparator (UniRef50, 41,045,899 entries, viral clusters removed by taxonomy lineage) reaches **0.596%** — still worse than the 0.454% above — and costs recognition at **every** rung, including 1 of 3 DNA genomes at zero divergence: roughly **10 points of in-index and 21 points of held-out r20 retention per point of false-call rate** (§11.25) | `results/false_call_cut/` |
+| **hapax's DNA deficit in the distant range is its own false-call rule, not its search.** At a measured 20–30% amino-acid identity the bare protein tier calls **90.6% (29/32)** of DNA genomes — above geNomad's 87.9%, VirSorter2's 84.8% and Jaeger's 84.8% — and the two gates take it to **78.1%**: the region contest costs 6.2 points and the subject witness 6.3. On RNA in the same band the two gates cost **0.0 points** (100% at all three stages). Both gates ask whether a *cellular* protein explains the sequence better, and a phage, a polinton or a giant virus shares genes with cellular life where an RNA virus hands the search one polyprotein — so the whole bill for a 34-fold specificity gain (16.95% → 0.50% of real non-viral background) is charged to DNA | `results/dna_gap/` |
+| **The subject witness was only ever asked about one region per contig, and asking it about each surviving row is free.** The contest computes and returns every region that passed it; the witness saw the argmax, so a contig whose best row named a subject with a better cellular explanation was dropped whole. Refusing a *row* instead recovers 2 of 160 panel genomes at the band tier and 3 at `id25`, **loses nothing at any of four tiers**, holds the shuffled null at 0 on five seeds, and costs **one contig in two thousand** of real background (0.50% → 0.55%). Shipped as the default in `viral_calls.calls_from_rows`; `--no-witness-fallback` reproduces the older reports | `results/dna_gap/` |
+| The fallback has **two** mechanisms and the declaration named one: a survivor list is per **HSP**, not per non-overlapping region, so it reaches another region of the contig *or* another index protein over the same region. The one RNA genome it recovered came by the second — which is why the prediction that it could not touch RNA was wrong | `results/dna_gap/mechanism.json` |
+| Of the six DNA genomes still unreported in that cell, **three are an acquisition problem** (two Asgard-archaeal viruses and an algal virus with no relative the search reaches at bitscore 50), two lose the contest on **every** region, and one — a polinton — has every surviving row refused by the witness. The reachable part of the cell was one genome | `results/dna_gap/` |
+| **A retention percentage from the removal instrument carries a ±1-genome binning jitter.** Re-staged from a byte-identical RefSeq release, the cascade's call set is identical genome by genome at `none`, `self`, `id50`, `id35` and `id15` and on every background and null arm, yet the published 78.8% (26/33) reads as 78.1% (25/32): DIAMOND returns 227,900 HSPs against 227,902, which moves realised identities by 0.02–0.5 points and reclassifies a genome across the 30% and 35% boundaries. **The call set is the measurement; the band is a label on it** | `results/dna_gap/` |
 
 ---
 
@@ -995,6 +1000,17 @@ section exists to prevent.
     genomes in the panel are small, so "a genome carries many genes" is false of exactly
     the arm the whole margin lives in. A length filter wearing a corroboration argument
     (`results/false_call_cut/`).
+27. **Scaling the region contest's bitscores to the contested region.** The contest admits
+    as a rival every cellular HSP covering ≥50% of the *viral* HSP's span and then compares
+    **raw** bitscores, so a cellular alignment ten times longer carries bits it earned
+    outside the region into the comparison. That is a real defect of the quantity, and
+    fixing it is **dominated**: scaling both sides by the fraction of their own span inside
+    the overlap recovers **nothing** at any of four tiers, **loses** a DNA genome at `id25`,
+    and raises the false-call rate on the ≥1,500 nt background arm from 2.2305% to 2.6022%.
+    Not a trade — there is no operating point at which it is worth having. The control that
+    makes this readable is that with the scaling off the path is asserted to **be**
+    `region_contest.contest`, survivor set and chosen call, contig by contig, on all 160
+    panel genomes and all 2,000 background contigs (`results/dna_gap/`).
 
 ---
 
@@ -1177,6 +1193,28 @@ genes the cascade cannot reach, at 0 of 176 nulls, and that stage has never been
 a removal-defined identity band. Running it on this panel's `id15` tier - where the protein
 route reads 0 of 160 - is the one arm that could put a number on the band this tool is
 pointed at.
+
+### 12.13 Two DNA genomes lose the region contest on every region, and nothing here reaches them
+
+`results/dna_gap/` closed the reachable part of the DNA cell and named what is left. Three of
+the six remaining misses at 20–30% identity are acquisition, and one is a polinton whose every
+surviving row the witness refuses — §11.25 already measured that widening the comparator makes
+that case worse, not better. **The two that are neither are Plasmavirus L2 (a mycoplasma phage)
+and Methanocaldococcus fervens tailed virus 1 (an archaeal phage), where a cellular protein in
+Swiss-Prot's non-viral half explains *every* region better than the viral hit does.** No
+fallback reaches them, because there is no surviving region to fall back to.
+
+**The experiment that would settle it, and why it has not been run.** The comparator is a NAME
+test: it drops the 18,111 of 576,073 Swiss-Prot entries whose description names a virus, phage,
+viridae or viroid, and keeps every genuinely-cellular host homologue of a phage gene. The arm is
+to make the comparator a **provenance** test instead — drop entries whose source record is a
+prophage region, from an annotation of prophage coordinates rather than from the description
+string — and re-measure both genomes and the 0.50% background rate. What makes it expensive is
+that no such annotation exists for Swiss-Prot as a file; it would have to be produced, and
+§11.25 is the standing warning that every comparator change measured so far has traded
+recognition for rate at about 10 points per point. **Until it runs, these two are recorded as a
+known, named, structural loss of the cellular-comparator design rather than as a gap to be
+re-proposed.**
 
 ---
 

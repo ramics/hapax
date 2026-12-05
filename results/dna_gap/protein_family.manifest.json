@@ -1,0 +1,21 @@
+{
+  "script": "experiments/protein_family_map.py",
+  "git_sha": "caa87588aaa7015e3c62cca754fc6cbb3b0ab562",
+  "tree_dirty": false,
+  "git_sha_source": "repo",
+  "script_sha256": "9bb7fb87c1b2954a",
+  "modules_sha256": {
+    "experiments/provenance.py": "392798d6f6b2b2f4"
+  },
+  "code_sha256": "61243b22d0289d85",
+  "seed": 1,
+  "gpff": "/home/user/stage/refseq/viral.1.protein.gpff.gz",
+  "gpff_sha256": "a24c6c069fcf263aab1764770a47cebbad3aaef8ef03561ec057b741e8434f2c",
+  "census": {
+    "records": 722823,
+    "placed": 443102,
+    "unplaced": 279721
+  },
+  "families": 338,
+  "why_unplaced_are_omitted": "an unplaced protein stays in every family-held-out index, so the holdout removes less than it claims and flatters hapax - recorded, not corrected"
+}
