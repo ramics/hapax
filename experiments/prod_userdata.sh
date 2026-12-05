@@ -105,6 +105,9 @@ for f in hapax.py requirements.txt experiments/prod_run.sh experiments/trim_mate
          experiments/trim_from_prefix.py experiments/megahit_rename.py \
          experiments/nontemplate_prefix_map.py experiments/classify_contigs.py \
          experiments/path_settings.py experiments/subtract_known.py \
+         experiments/sprot_nonviral.py experiments/witness_subjects.py \
+         experiments/region_contest.py experiments/false_call_cut.py \
+         experiments/viral_calls.py experiments/search_hits.py \
          experiments/libraries.json experiments/stage_references.json; do
   test -f "/opt/hapax/$f" || die "the payload has no $f"
 done
@@ -337,21 +340,48 @@ du -sh /opt/hapax/db/* > /opt/hapax/log-db.txt 2>&1 || true
 
 # The two protein indexes of the cascade's last two tiers, in that order: RefSeq viral
 # proteins then Swiss-Prot. `divergent` requires exactly these two and in this order.
-if [ ! -s /opt/hapax/prot/viral.dmnd ]; then
+# THE FASTAS ARE REQUIRED EVEN WHEN THE INDEXES ARE CACHED. They used to be a side effect
+# of building the index, so on a warm instance - where `viral.dmnd` already exists and the
+# download block is skipped - the FASTA was absent. Two things now need it after the index
+# exists: the subject witness reads the viral records a call names, and the comparator
+# below is filtered from the Swiss-Prot FASTA. So each download is its own guard.
+if [ ! -s /opt/hapax/prot/viral.1.protein.faa.gz ]; then
   curl -fsSL --retry 5 -o /opt/hapax/prot/viral.1.protein.faa.gz \
     "https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.1.protein.faa.gz" \
     || die "RefSeq viral proteins did not download"
+fi
+if [ ! -s /opt/hapax/prot/uniprot_sprot.fasta.gz ]; then
+  curl -fsSL --retry 5 -o /opt/hapax/prot/uniprot_sprot.fasta.gz \
+    "https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz" \
+    || die "Swiss-Prot did not download"
+fi
+if [ ! -s /opt/hapax/prot/viral.dmnd ]; then
   /opt/hapax/bin/diamond makedb --in /opt/hapax/prot/viral.1.protein.faa.gz \
     --db /opt/hapax/prot/viral.dmnd --threads "$THREADS" >/dev/null \
     || die "diamond makedb failed on the viral proteins"
 fi
 if [ ! -s /opt/hapax/prot/sprot.dmnd ]; then
-  curl -fsSL --retry 5 -o /opt/hapax/prot/uniprot_sprot.fasta.gz \
-    "https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz" \
-    || die "Swiss-Prot did not download"
   /opt/hapax/bin/diamond makedb --in /opt/hapax/prot/uniprot_sprot.fasta.gz \
     --db /opt/hapax/prot/sprot.dmnd --threads "$THREADS" >/dev/null \
     || die "diamond makedb failed on Swiss-Prot"
+fi
+
+# THE WITNESS'S COMPARATOR, which is NOT the index above. Swiss-Prot as shipped is 3.14%
+# viral by entry, and a comparator that can answer with a virus makes the subject-witness
+# test virus-against-virus on exactly the material it must not reject. The filter is
+# experiments/sprot_nonviral.py - imported, not re-typed here - and it raises rather than
+# writing a small index if the download was truncated. results/false_call_cut/ measures the
+# rule this feeds at 1.56% -> 0.45% false viral calls with every ladder rung unchanged.
+if [ ! -s /opt/hapax/prot/sprot_nonviral.dmnd ]; then
+  "$PY" -I experiments/sprot_nonviral.py \
+    --sprot /opt/hapax/prot/uniprot_sprot.fasta.gz \
+    --out /opt/hapax/prot/sprot_nonviral.fasta \
+    --census /opt/hapax/prot/sprot_nonviral_census.json \
+    || die "the Swiss-Prot non-viral filter failed; the witness has no comparator"
+  /opt/hapax/bin/diamond makedb --in /opt/hapax/prot/sprot_nonviral.fasta \
+    --db /opt/hapax/prot/sprot_nonviral.dmnd --threads "$THREADS" >/dev/null \
+    || die "diamond makedb failed for the witness comparator"
+  rm -f /opt/hapax/prot/sprot_nonviral.fasta
 fi
 
 # ---------------------------------------------------------------- the run itself
@@ -388,6 +418,8 @@ ACC="$ACC" S="$S" OUT="/opt/hapax/out/prod_$ACC" ASSEMBLY_FA="$ASSEMBLY_FA" \
   K2_DB_CONTIGS="/opt/hapax/db/@@K2_DB_CONTIGS@@.d" \
   SILVA="$SSU $LSU" \
   DMND="/opt/hapax/prot/viral.dmnd /opt/hapax/prot/sprot.dmnd" \
+  VIRAL_FAA="viral=/opt/hapax/prot/viral.1.protein.faa.gz" \
+  WITNESS_DB="/opt/hapax/prot/sprot_nonviral.dmnd" \
   AFTER_SEED='aws s3 cp /opt/hapax/out/ '"$OUTS3"'/ --recursive --region '"$REGION"' || true' \
   AFTER_ASSEMBLY='gzip -c "$CONTIGS" > /opt/hapax/sample_contigs.fa.gz && aws s3 cp /opt/hapax/sample_contigs.fa.gz '"$OUTS3"'/sample_contigs.fa.gz --region '"$REGION"' || true' \
   bash experiments/prod_run.sh || die "prod_run.sh exited non-zero; its manifests say where" 1

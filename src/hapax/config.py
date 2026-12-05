@@ -61,8 +61,18 @@ SCHEMA = {
     # name is written into every row of `contig_identification.json`. Reducing the list to
     # its first member for the contig stage, or running the contig stage four times, would
     # both report something other than what the config states.
+    # `witness` is the subject witness's CELLULAR comparator, and it is a separate key
+    # from `sprot` on purpose: Swiss-Prot as shipped is 3.14% viral by entry, and a
+    # comparator that can answer with a virus turns the test into virus-against-virus on
+    # exactly the material it must not reject - 58 points of r20 RNA retention
+    # (`results/region_contest/`'s control arm). Declared, the rule runs and the false
+    # viral-call rate on real protein-coding background is 0.45%; left out, the stage
+    # records the rule as not run with its reason and the rate is `results/region_contest/`'s
+    # 1.56%, which is the same convention `nonviral_control` below follows. The shell
+    # production recipes REQUIRE it rather than allowing the omission, because an
+    # unattended paid run has nobody to read the reason.
     "databases": {"nucleotide", "protein", "rrna", "classifier", "classifier_contigs",
-                  "cross_sample", "spacers", "pfam", "sprot", "protein_fasta",
+                  "cross_sample", "spacers", "pfam", "sprot", "protein_fasta", "witness",
                   # `nonviral_control` is the family-sort stage's BIAS control: non-viral
                   # nucleotide sequence, which says what the two arms read on real
                   # sequence for the wrong reason. It is a separate key and has no default
