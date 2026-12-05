@@ -142,12 +142,23 @@ def specificity_table(hapax: dict, competitors: dict, cascade: dict | None) -> l
             out.append(f"| {label} | did not run: {e['why'][:60]} | — | — | — |")
             continue
         sp = e["shuffled_null"]["observed_spread_percent"]
+        # A SPREAD OVER ONE SEED IS NOT A SPREAD OVER FIVE, and printing "0.0-0.0%" for both
+        # is how "the tool declined four of the five null arms" becomes "the tool reads zero
+        # on noise". VirSorter2 scored only seed 1 here, which the declaration anticipated
+        # (amendment 2), so the seed census travels with the number instead of being a line
+        # in the prose that a reader of the table never sees.
+        seen = e["shuffled_null"].get("seeds_the_tool_actually_saw") or []
+        null = ("%s-%s%%" % (sp[0], sp[1])) if sp else "not run"
+        if sp and len(seen) < 5:
+            null += f" (only seed{'s' if len(seen) != 1 else ''} {', '.join(map(str, seen))} scored)"
         bg = e["background_taxonomic"]
         bgl = e["background_taxonomic_at_least_1500nt"]
+        scored = (bg.get("rate_over_scored_percent", "—") if "withheld" not in bg
+                  else "withheld")
         out.append(
-            f"| {label} | {('%s-%s%%' % (sp[0], sp[1])) if sp else 'not run'} | "
+            f"| {label} | {null} | "
             f"{bg['rate_over_asked_percent']}% | "
-            f"{bg.get('rate_over_scored_percent', '—') if 'withheld' not in bg else 'withheld'} | "
+            f"{scored}{'%' if isinstance(scored, (int, float)) else ''} | "
             f"{bgl['rate_over_asked_percent']}% |")
     out += ["", "The real non-viral arm is an UPPER bound in both directions: a contig "
                 "Kraken2 placed outside Viruses is not established as non-viral, and a "

@@ -66,16 +66,31 @@ reference touched (TABLES.md §3g–3m):
 | **hapax, shipped cascade** (lower bound) | **78.8%** (33) | 95.6% (45) | **100.0%** (31) | **97.7%** (43) |
 | geNomad, full 227,897 markers (upper bound) | **87.9%** (33) | **97.8%** (45) | 90.3% (31) | 86.0% (43) |
 | geNomad, reduced marker set | 81.8% (33) | 93.3% (45) | 87.1% (31) | 83.7% (43) |
+| VirSorter2, all five groups (upper bound) | **84.8%** (33) | **97.8%** (45) | 74.2% (31) | 79.1% (43) |
+| VirSorter2, default two groups | **84.8%** (33) | 91.1% (45) | 48.4% (31) | 41.9% (43) |
 | Jaeger, defaults | **84.8%** (33) | 66.7% (45) | 19.4% (31) | 20.9% (43) |
 | Jaeger, `--fsize 500` | 51.5% (33) | 55.6% (45) | 9.7% (31) | 16.3% (43) |
 
-**Where hapax loses, plainly: on DNA in the band it is behind geNomad at both bins — 78.8%
-against 87.9% at 20–30% — and behind Jaeger's defaults too at 20–30%, 78.8% against 84.8%.**
+**Where hapax loses, plainly: on DNA in the band it is behind every other tool in the table
+at 20–30% — 78.8% against geNomad's 87.9% and against 84.8% for both VirSorter2 and Jaeger at
+their defaults — and behind geNomad and VirSorter2 at 30–35% as well, 95.6% against 97.8%.**
 Prediction P2 said hapax's retention would cross a competitor's on DNA inside the band; it
-does, and lower than predicted.
+crosses all three, and lower than predicted. `results/dna_arm/` found the DNA comparator to
+be VirSorter2 rather than geNomad; on real divergence the two are level on DNA, 84.8% and
+87.9% at 20–30% and 97.8% each at 30–35%, so the comparator on this axis is whichever of them
+a reader prefers and hapax is behind both.
 
-**On RNA it keeps the whole margin**: 100% against geNomad's 90.3% at 20–30%, and the
-length-matched cell (RNA ≤10 kb, TABLES.md §3j/§3m) is 100% / 100% against 89.5% / 79.3%. So
+**On DNA, VirSorter2's two operating points are the same number in the band.** Its default
+two groups cost it nothing at 20–30% (84.8% either way) and 6.7 points at 30–35% (91.1%
+against 97.8%) — against 26 to 37 points on RNA, where the groups it does not load are the
+ones that would score those genomes. That is the same structure `results/opensource_bench/`
+recorded on the production assembly, where the default two groups cost 42 of 110 calls and 54
+of the 110 sat in the RNA group.
+
+**On RNA it keeps the whole margin**: 100% against geNomad's 90.3% and VirSorter2's 74.2% at
+20–30%, and the
+length-matched cell (RNA ≤10 kb, TABLES.md §3j/§3m) is 100% / 100% against geNomad's
+89.5% / 79.3% and VirSorter2's 68.4% / 69.0%. So
 the margin at the real operating point is an **RNA margin**, which is what
 `results/dna_arm/` found by the other route, now on 160 genomes instead of 40 and without a
 mutated base.
@@ -139,6 +154,8 @@ not dominate real divergence, and any geNomad number quoted from a ladder carrie
 | hapax protein tier alone | 0.0–0.0% | 18.10% | 39.03% |
 | **hapax shipped cascade** | **0 of 160** | **0.55%** | 2.23% |
 | geNomad, full markers | 1.875–4.375% | **0.15%** | **1.86%** |
+| VirSorter2, all five groups | 0.0% (one seed scored) | 0.25% | 4.09% |
+| VirSorter2, default two groups | 0.0% (one seed scored) | 0.15% | **1.12%** |
 | Jaeger, defaults | 0.0–1.25% | 0.15% | 2.23% |
 
 Three things in that table matter more than the ordering.
@@ -150,13 +167,22 @@ reproducing on an arm neither was built from. Reporting 18.10% beside geNomad's 
 have been a comparison against a version of hapax that does not exist, in the direction that
 flatters the competitor, and it is on this side of the table.
 
-**geNomad still beats the shipped cascade about 3.7-fold on real background**, and that
-stands. On the ≥1,500 nt arm hapax's advantage over Jaeger reverses and geNomad is ahead of
-both.
+**geNomad still beats the shipped cascade about 3.7-fold on real background**, and so does
+VirSorter2's default pair at the same 0.15%; VirSorter2 at five groups reads 0.25%, still
+below the cascade's 0.55%. That ordering stands. On the ≥1,500 nt arm hapax's advantage over
+Jaeger reverses, geNomad is ahead of both, and VirSorter2's default pair is ahead of
+everything at 1.12% — though that arm's finest resolution is 0.372%, so it cannot separate
+1.12% from 1.86%.
 
 **The nulls are not interchangeable with the real negative, and here they disagree in
 opposite directions.** hapax reads 0 on dinucleotide-shuffled sequence at every tier and all
-five seeds while geNomad reads 1.9–4.4%; on real background the order flips. A null says what
+five seeds while geNomad reads 1.9–4.4%; on real background the order flips. **VirSorter2's
+null is one seed, not five**, and it is reported that way: it scored 136 of 160 shuffled
+sequences on seed 1 and nothing at all on seeds 2–5, which the declaration anticipated
+(amendment 2). A spread over one seed is not a spread over five, and 0.0–0.0% printed for
+both is how *the tool declined four of the five null arms* reads as *the tool reads zero on
+noise* — so the seed census travels inside the table cell (TABLES.md §4), not in prose beside
+it. A null says what
 a field reads on meaningless input; a bias statement says what it reads on real input for the
 wrong reason, and only the second can be removed by a control.
 
@@ -202,6 +228,22 @@ the 160 real ones.
 `classify_contigs.py` applies no gate while `region_contest.read_hsps` uses E=1e-5 and the
 mismatch is open. It is worth at most 1.6 points of retention in the band — 96.9% against 95.3% at 20–30% for the bare tier, identical at 30–35% — and nothing qualitative;
 every number carries its gate in the manifest rather than inheriting the mismatch.
+
+**VirSorter2's second pass reuses the first pass's gene search, and that is recorded rather
+than hidden.** Its expensive step is one `hmmsearch -T 30` of the run's 13,997 called
+proteins against the shipped 84,390-model `combined.hmm`, about four core-hours. The two
+passes' `all.pdg.faa` are byte-identical (md5 `c26799d79b06c63b`) and the database and
+settings are the shipped ones, so the five-group pass's table *is* the default-two pass's
+table; it was copied across instead of recomputed, and everything downstream of it —
+featurisation, both classifiers, the calls — ran for real in each workdir.
+
+**That reuse was checked against the thing it could have been mistaken for.** The five-group
+pass's `final-viral-score.tsv` carries a score column per group, so the default-two result
+looks derivable as `max(dsDNAphage, ssDNA) ≥ 0.5` without running anything. It is not:
+derived and run agree on 106 of 107 calls and **disagree in both directions on one genome
+each**. The columns are not quite independent of which groups were loaded, so an operating
+point taken off another run's columns is right to about one part in a hundred and wrong in a
+way no manifest would show. Both passes were run.
 
 ## 8. The second distance instrument, and why it cannot replace the first
 

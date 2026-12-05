@@ -182,6 +182,8 @@ The length-matched cell.
 | genomad_minimal | — | 84.4% (54/64) | 88.6% (78/88) | — | — | **1/8** |
 | jaeger_default | — | 53.1% (34/64) | 44.3% (39/88) | — | — | **0/8** |
 | jaeger_short | — | 31.2% (20/64) | 36.4% (32/88) | — | — | **0/8** |
+| virsorter2_all5 | — | 79.7% (51/64) | 88.6% (78/88) | — | — | **0/8** |
+| virsorter2_default2 | — | 67.2% (43/64) | 67.0% (59/88) | — | — | **0/8** |
 
 Every cell here is an UPPER bound. These tools' references were NOT stripped, and the band label is each genome's distance to HAPAX's stripped index, not to theirs - geNomad's 227,897 marker profiles, VirSorter2's classifiers and Jaeger's weights cannot be held out by anything done here. This is the asymmetry the declaration names as this design's real weakness.
 
@@ -193,6 +195,8 @@ Every cell here is an UPPER bound. These tools' references were NOT stripped, an
 | genomad_minimal | — | 81.8% (27/33) | 93.3% (42/45) | — | — | **0/2** |
 | jaeger_default | — | 84.8% (28/33) | 66.7% (30/45) | — | — | **0/2** |
 | jaeger_short | — | 51.5% (17/33) | 55.6% (25/45) | — | — | **0/2** |
+| virsorter2_all5 | — | 84.8% (28/33) | 97.8% (44/45) | — | — | **0/2** |
+| virsorter2_default2 | — | 84.8% (28/33) | 91.1% (41/45) | — | — | **0/2** |
 
 hapax's DNA cells in 3g sit BELOW geNomad's here in the band, and below Jaeger's at 20-30%. That is a loss and it is reported as one.
 
@@ -204,6 +208,8 @@ hapax's DNA cells in 3g sit BELOW geNomad's here in the band, and below Jaeger's
 | genomad_minimal | — | 87.1% (27/31) | 83.7% (36/43) | — | — | **1/6** |
 | jaeger_default | — | 19.4% (6/31) | 20.9% (9/43) | — | — | **0/6** |
 | jaeger_short | — | 9.7% (3/31) | 16.3% (7/43) | — | — | **0/6** |
+| virsorter2_all5 | — | 74.2% (23/31) | 79.1% (34/43) | — | — | **0/6** |
+| virsorter2_default2 | — | 48.4% (15/31) | 41.9% (18/43) | — | — | **0/6** |
 
 The margin at the operating point is an RNA margin, which is what results/dna_arm/ found by another route.
 
@@ -215,6 +221,8 @@ The margin at the operating point is an RNA margin, which is what results/dna_ar
 | genomad_minimal | — | 84.2% (16/19) | 75.9% (22/29) | — | — | **1/6** |
 | jaeger_default | — | 15.8% (3/19) | 24.1% (7/29) | — | — | **0/6** |
 | jaeger_short | — | 10.5% (2/19) | 20.7% (6/29) | — | — | **0/6** |
+| virsorter2_all5 | — | 68.4% (13/19) | 69.0% (20/29) | — | — | **0/6** |
+| virsorter2_default2 | — | 42.1% (8/19) | 34.5% (10/29) | — | — | **0/6** |
 
 Length-matched, so this column is about nucleic-acid type rather than size.
 
@@ -227,10 +235,12 @@ Both denominators, always: over contigs ASKED and over contigs the tool was will
 | hapax protein tier alone, no removal | 0.0-0.0% | 18.1% | (searches everything) | 39.0335% |
 | hapax cascade `none`, + region contest + subject witness | 0 calls of 160 (seed 1) | 0.55% | (searches everything) | 2.2305% |
 | hapax cascade `id35`, + region contest + subject witness | 0 calls of 160 (seed 1) | 0.5% | (searches everything) | 2.2305% |
-| genomad_full | 1.875-4.375% | 0.15% | 0.15 | 1.8587% |
-| genomad_minimal | 1.875-3.75% | 0.1% | 0.1 | 2.6022% |
-| jaeger_default | 0.0-1.25% | 0.15% | 9.375 | 2.2305% |
-| jaeger_short | 0.0-0.0% | 2.4% | 6.2992 | 3.7175% |
+| genomad_full | 1.875-4.375% | 0.15% | 0.15% | 1.8587% |
+| genomad_minimal | 1.875-3.75% | 0.1% | 0.1% | 2.6022% |
+| jaeger_default | 0.0-1.25% | 0.15% | 9.375% | 2.2305% |
+| jaeger_short | 0.0-0.0% | 2.4% | 6.2992% | 3.7175% |
+| virsorter2_all5 | 0.0-0.0% (only seed 1 scored) | 0.25% | 3.5971% | 4.0892% |
+| virsorter2_default2 | 0.0-0.0% (only seed 1 scored) | 0.15% | 2.1898% | 1.1152% |
 
 The real non-viral arm is an UPPER bound in both directions: a contig Kraken2 placed outside Viruses is not established as non-viral, and a bacterial contig carrying a prophage genuinely contains viral protein. The >=1,500 nt arm is the whole 269-contig pool, so its finest resolution is 0.372% and it cannot separate a tool at 0.2% from one at 0.4%.
 

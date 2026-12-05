@@ -1,7 +1,7 @@
 {
   "script": "experiments/distant_range.py report",
-  "git_sha": "5d054512aebc820340ad74f94e137d640b83b3d1-dirty",
-  "tree_dirty": true,
+  "git_sha": "f5a645aa1b2197621fe24dc55f3eab004cf43f4f",
+  "tree_dirty": false,
   "git_sha_source": "repo",
   "script_sha256": "bac6840b7e548e90",
   "modules_sha256": {
@@ -33,7 +33,9 @@
     "genomad_full:genomad:/home/user/wk/dr/tools/genomad_full",
     "genomad_minimal:genomad:/home/user/wk/dr/tools/genomad_minimal",
     "jaeger_default:jaeger:/home/user/wk/dr/tools/jaeger_default",
-    "jaeger_short:jaeger:/home/user/wk/dr/tools/jaeger_short"
+    "jaeger_short:jaeger:/home/user/wk/dr/tools/jaeger_short",
+    "virsorter2_all5:virsorter2:/home/user/wk/dr/tools/vs2_all5",
+    "virsorter2_default2:virsorter2:/home/user/wk/dr/tools/vs2_default2"
   ],
   "band_tier": "id35",
   "null_seeds": 5
