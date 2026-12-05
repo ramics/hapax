@@ -103,6 +103,21 @@ CLAIMS = (
                 "results/README.md": ["**94.10%**"]},
     ),
     Claim(
+        # THE SHIPPED REPORT'S OWN COPY OF THE SAME CASCADE. The claim above asserts the
+        # re-run directory; this one asserts the November pass it reproduces, and the
+        # prose side is the reworked report, which quotes the cascade in its summary
+        # table. Both directories are asserted because the agreement between them IS the
+        # reproduction, and a test that read only one could not see it break.
+        label="Szeged SRR34217566, the shipped pass: 94.10%, residue 5.90%, tier 3 3.05%",
+        files=tuple(f"results/prod_SRR34217566/run_s{s}/tiers.json" for s in range(1, 6)),
+        expect={"seeds": 5, "union": 94.10, "union_low": 92.40, "union_high": 96.54,
+                "residue": 5.90, "tier3": 3.05},
+        quoted={"results/prod_SRR34217566/REPORT.md":
+                ["**94.10%** (92.40–96.54 over 5 seeds)", "**5.90%** (3.46–7.60)",
+                 "**3.05%** (2.11–3.74)"],
+                "results/README.md": ["**94.10%**"]},
+    ),
+    Claim(
         label="Yeongdok SRR23702504: 78.42%, residue 21.58%, tier 3 11.74%",
         files=tuple(f"results/prod_SRR23702504/run_s{s}/tiers.json" for s in range(1, 6)),
         expect={"seeds": 5, "union": 78.42, "union_low": 78.31, "union_high": 78.59,

@@ -325,6 +325,49 @@ def main() -> int:
                 w(f"| {k} | {v:,} |" if isinstance(v, int) else f"| {k} | {v} |")
         w("")
 
+        # THE SPLIT ABOVE IS THE RUN'S OWN AND IT IS LOW. results/contig_fates/ re-derives
+        # it with the declared index that was never handed over, at the same operating
+        # point, and partitions the whole assembly. Printing the re-derived figure HERE is
+        # the only way the tables and the report beside them cannot disagree: before this,
+        # TABLES.md said 45.90% and every sentence citing it had to carry the correction
+        # by hand, which is the drift this generator exists to prevent. Absent directory
+        # means absent rows, never a silently uncorrected table.
+        fates = load(Path(__file__).resolve().parents[1]
+                      / "results/contig_fates/contig_fates_s1.json")
+        if fates and fates.get("total_contigs") == cid.get("contigs"):
+            idr = fates["identification_re_derived"]
+            w("### Re-derived over both declared protein indexes")
+            w("")
+            w("| identification | contigs | of the assembly | of the bases |")
+            w("|---|---|---|---|")
+            w(f"| re-derived, both indexes | {idr['contigs_named']:,} | "
+              f"{100 * idr['contig_share']:.2f}% | {100 * idr['base_share']:.2f}% |")
+            w(f"| as this run recorded it | {cid['identified']['contigs']:,} | "
+              f"{100 * cid['identified_frac']:.2f}% | "
+              f"{100 * cid['identified_bases_frac']:.2f}% |")
+            w("")
+            w("| fate of every contig | contigs | share | bases |")
+            w("|---|---|---|---|")
+            for name in fates["priority_order"]:
+                w(f"| {name} | {fates['fates'][name]:,} | "
+                  f"{100 * fates['fate_shares'][name]:.2f}% | "
+                  f"{fates['fate_bases'][name]:,} |")
+            w(f"| **total** | **{fates['total_contigs']:,}** | **100.00%** | "
+              f"**{fates['total_bases']:,}** |")
+            w("")
+            w("| why a residue contig is unidentified | contigs | share of the residue |")
+            w("|---|---|---|")
+            for name, n in fates["residue"]["causes"].items():
+                w(f"| {name} | {n:,} | "
+                  f"{100 * fates['residue']['cause_shares'][name]:.2f}% |")
+            w(f"| **total** | **{fates['residue']['contigs']:,}** | **100.00%** |")
+            w("")
+            w("Both partitions are mutually exclusive and are asserted to sum, in contigs "
+              "and in bases, by `experiments/contig_fates.py`. Neither is a novelty score "
+              "and neither is an accuracy: see `results/contig_fates/REPORT.md` for the "
+              "bounds that travel with them.")
+            w("")
+
     # ---- the cascade, across seeds, with the operating point it was read at
     tiers = [(p.name, load(p / "tiers.json"), load(p / "tier_table.json")) for p in runs]
     have = [(n, t, tt) for n, t, tt in tiers if t]
