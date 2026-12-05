@@ -1,0 +1,52 @@
+{
+  "script": "experiments/distant_range_panel.py",
+  "git_sha": "d53e3eacc80394f8e3fd7bdfb1a3755bb592b0a3",
+  "tree_dirty": false,
+  "git_sha_source": "repo",
+  "script_sha256": "a53b554a53157219",
+  "modules_sha256": {
+    "experiments/provenance.py": "392798d6f6b2b2f4"
+  },
+  "code_sha256": "87af9637a4d2da20",
+  "seed": 1,
+  "parameters": {
+    "per_type": 80,
+    "min_proteins": 1,
+    "min_length": 500,
+    "gbff": "/home/user/stage/refseq/viral.1.genomic.gbff.gz",
+    "fna": "/home/user/stage/refseq/viral.1.1.genomic.fna.gz"
+  },
+  "declaration_sha256": "a4becdc4f8e6d8c61de79102d70091f3b64e0fbc25124b97920321540e74e9df",
+  "release": {
+    "gbff": "viral.1.genomic.gbff.gz",
+    "gbff_sha256": "c2a2f2cbc40add4a872c495ce1abdaa8f94f3db17a0cac5907aa8ea4bd4b5d57",
+    "fna": "viral.1.1.genomic.fna.gz",
+    "fna_sha256": "7db0872d4b2b6859633318a0ad7999e8b45bfbd47c797415e8c3a21435e56c0b"
+  },
+  "census": {
+    "records_in_release": 19641,
+    "unplaced_at_family_rank": 5640,
+    "molecule_word_not_declared": 0,
+    "molecule_words_seen": {
+      "RNA": 7492,
+      "ss-RNA": 1251,
+      "ss-DNA": 844,
+      "DNA": 9333,
+      "ds-RNA": 405,
+      "cRNA": 314,
+      "ms-DNA": 2
+    },
+    "below_min_proteins_or_length": 122,
+    "min_proteins": 1,
+    "min_length": 500,
+    "eligible": 13879
+  },
+  "chosen": 160,
+  "families": 158,
+  "files": {
+    "genomes_written": 160,
+    "genome_fasta": "/home/user/wk/dr/panel_genomes.fna",
+    "protein_fasta": "/home/user/wk/dr/panel_cds_aa.faa",
+    "proteins_written": 7446
+  }
+}

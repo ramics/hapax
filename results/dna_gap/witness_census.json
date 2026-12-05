@@ -1,0 +1,13 @@
+{
+  "found_in_the_index": 134265,
+  "hit_tables": [
+    "/home/user/wk/dr/hits/genome_blastx.tsv",
+    "/home/user/wk/dr/hits/background_viral.tsv",
+    "/home/user/wk/dr/hits/background_long_viral.tsv"
+  ],
+  "implicated": 134265,
+  "named_but_absent_count": 0,
+  "named_but_absent_from_the_index": [],
+  "significance": 1e-05,
+  "viral_faa": "/home/user/stage/refseq/viral.1.protein.faa.gz"
+}

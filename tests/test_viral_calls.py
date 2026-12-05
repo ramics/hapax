@@ -513,3 +513,87 @@ def test_the_witness_cannot_resurrect_a_call_the_contest_removed():
     assert calls == []
     assert census["region_contest"]["rows"][
         "removed: a cellular hit explains the region better"] == 1
+
+
+# ------------------------------------------- 8. the witness refuses a ROW, not a contig
+#
+# `results/dna_gap/` measured what asking the witness about the argmax alone costs: the
+# contest returns every region that passed it, the witness saw one of them, and a contig
+# whose best row named a subject with a better cellular explanation was dropped whole. The
+# bill was charged to DNA, 12.5 points of retention at 20-30% identity against 0.0 of RNA,
+# because both gates ask whether a cellular protein explains the sequence better and an RNA
+# virus is one polyprotein with no cellular counterpart.
+#
+# Each case below is a synthetic one whose answer is known in advance, and each is a way the
+# fallback could be wrong rather than a re-reading of the arm's own output.
+def _witnessable(contig, subject, bits, qstart, qend, sstart, send):
+    """One contested viral row with a subject span, which is what the witness needs."""
+    return row(contig, "viral", bits, 60.0, subject_or_taxon=subject,
+               qstart=str(qstart), qend=str(qend), sstart=str(sstart), send=str(send))
+
+
+def test_the_witness_falls_back_to_another_region_of_the_same_contig():
+    """The Marseillevirus case: the best row is refused, a non-overlapping row is not."""
+    rows = [_witnessable("c1", "HOSTLIKE", 300, 1, 300, 1, 100),
+            _witnessable("c1", "CAPSID", 200, 1000, 1300, 1, 100)]
+    subject_cellular = {"HOSTLIKE": [{"subject": "UBIQUITIN", "bits": 900.0,
+                                      "qs": 1, "qe": 100}]}
+    calls, census = viral_calls.calls_from_rows(
+        rows, operating_bitscore=50.0, subject_cellular=subject_cellular)
+    assert [c["subject"] for c in calls] == ["CAPSID"]
+    assert census["subject_witness"]["fallback_to_the_next_surviving_row"] is True
+    assert census["subject_witness"]["rows"]["rows refused by the witness"] == 1
+    # With the fallback off, the same input loses the contig - which is the behaviour
+    # results/false_call_cut/ and results/distant_range/ measured, and the reason both
+    # numbers stay readable.
+    off, off_census = viral_calls.calls_from_rows(
+        rows, operating_bitscore=50.0, subject_cellular=subject_cellular,
+        witness_fallback=False)
+    assert off == []
+    assert off_census["subject_witness"]["fallback_to_the_next_surviving_row"] is False
+
+
+def test_the_witness_falls_back_to_another_subject_over_the_same_region():
+    """The Saumarez Reef case, which the declaration predicted could not happen.
+
+    A survivor list is per HSP and not per non-overlapping region, so the fallback reaches
+    another index protein over the SAME span. This is the mechanism that recovered an RNA
+    genome after `experiments/dna_gap.json` predicted arm A could not touch RNA.
+    """
+    rows = [_witnessable("c1", "POLY_A", 300, 1, 10000, 1, 3000),
+            _witnessable("c1", "POLY_B", 250, 1, 10000, 1, 3000)]
+    subject_cellular = {"POLY_A": [{"subject": "CELL_POLYMERASE", "bits": 900.0,
+                                    "qs": 1, "qe": 3000}]}
+    calls, _ = viral_calls.calls_from_rows(
+        rows, operating_bitscore=50.0, subject_cellular=subject_cellular)
+    assert [c["subject"] for c in calls] == ["POLY_B"]
+
+
+def test_the_contig_is_still_refused_when_every_surviving_row_is():
+    """The adintovirus case: the fallback is not a way out of the rule.
+
+    If it were, the rule would be unable to fail, which is the defect
+    [[cognate-control-must-be-able-to-fail]] records twice over.
+    """
+    rows = [_witnessable("c1", "INTEGRASE", 300, 1, 300, 1, 100),
+            _witnessable("c1", "PROTEASE", 200, 1000, 1300, 1, 100)]
+    subject_cellular = {
+        "INTEGRASE": [{"subject": "TRANSPOSASE", "bits": 900.0, "qs": 1, "qe": 100}],
+        "PROTEASE": [{"subject": "HOST_PROTEASE", "bits": 800.0, "qs": 1, "qe": 100}]}
+    calls, census = viral_calls.calls_from_rows(
+        rows, operating_bitscore=50.0, subject_cellular=subject_cellular)
+    assert calls == []
+    assert census["subject_witness"]["rows"][
+        "removed: the subject has a better cellular explanation"] == 1
+    assert census["subject_witness"]["rows"]["rows refused by the witness"] == 2
+
+
+def test_the_fallback_changes_nothing_when_the_best_row_is_not_refused():
+    """The common case has to be untouched, or the arm is a rewrite and not a fallback."""
+    rows = [_witnessable("c1", "CAPSID", 300, 1, 300, 1, 100),
+            _witnessable("c1", "TAIL", 200, 1000, 1300, 1, 100)]
+    on, _ = viral_calls.calls_from_rows(rows, operating_bitscore=50.0,
+                                        subject_cellular={})
+    off, _ = viral_calls.calls_from_rows(rows, operating_bitscore=50.0,
+                                         subject_cellular={}, witness_fallback=False)
+    assert [c["subject"] for c in on] == ["CAPSID"] == [c["subject"] for c in off]

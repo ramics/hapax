@@ -1,0 +1,69 @@
+{
+  "status": "PRE-DECLARATION. Written and committed before any arm of this experiment was run, and before any number for any rule below was read. What had ALREADY been read when it was written is listed under `what_was_already_known`, because a declaration that hides its starting point is not one.",
+
+  "question": "results/distant_range/ measured hapax's shipped cascade at 78.8% of the 33 DNA genomes in the 20-30% realised-identity band against geNomad's 87.9%, VirSorter2's 84.8% and Jaeger's 84.8%, and at 95.6% against 97.8% at 30-35%, while reading 100% and 97.7% of RNA in the same bands against 90.3% and 86.0%. Why are DNA genomes missed, and can the gap be closed without losing the RNA margin or raising the false-call rate above the 0.55% the cascade reads on real non-viral background?",
+
+  "what_was_already_known": {
+    "the_decomposition": "Read from the committed outputs of results/distant_range/ before any rule below was written, and it is the whole reason the rules below are about the GATES and not about the search. Of the 7 DNA genomes the cascade misses at 20-30%: the bare protein tier (results/distant_range/report.json, arm `no_gate_classify_contigs`, tier id35) finds 31 of 33 and misses only NC_074644.1 and NC_076993.1. The other 5 are lost inside hapax's own false-call cascade - 2 to the region contest (NC_001447.1, NC_074641.1, from cascade.json's after_region_contest.lost), 2 to the subject witness (NC_025412.1, NC_076111.1, kept by the contest and absent from the cascade's calls) and 1 (NC_020869.1) at the arm's E=1e-5 gate rather than the tier's ungated one. On RNA the same gates cost one genome in the whole panel (NC_033726.1, at 30-35%).",
+    "what_the_five_are": "Plasmavirus L2 (Plasmaviridae, a mycoplasma phage), Methanocaldococcus fervens tailed virus 1 (Fervensviridae, an archaeal phage), Marseillevirus 'Melbournevirus' (Marseilleviridae, 369,360 nt, 403 proteins), Terrapene box turtle adintovirus (Eupolintoviridae, a polinton-like element) and Tetraselmis viridis virus S1. Every one is a genome whose genes have close cellular counterparts, which is what both gates are built to reject. The two genuinely unfound genomes are both Lokiarchaeia (Asgard archaeal) viruses.",
+    "that_this_was_predicted_in_writing": "CLAUDE.md and results/distant_range/cascade_manifest.json both already carry the sentence: the comparator is a NAME test, so prophage genes annotated as bacterial stay in it and the rule refuses some genuine prophage-borne calls, 'stated, not separated'. This experiment separates it.",
+    "the_surviving_false_calls_carry_one_region": "results/false_call_cut/ records that all 110 contest survivors on the Kraken2 arm carry EXACTLY ONE viral region at a median 637 nt. That number is the reason arm A below is predicted to be nearly free on specificity, and it is also the way that prediction can fail."
+  },
+
+  "the_defect_each_arm_names": {
+    "arm_A": "The subject witness is applied to ONE region per contig - the contest's argmax - although the contest has already computed, and returns, every region that survived it (`region_contest.contest()['survivors']`). `false_call_cut.witness_refuses(call, ...)` takes that single call. So a genome whose best-scoring surviving region names a subject with a better cellular explanation is dropped entirely, and every other region the contest passed is never asked. For a one-polyprotein RNA virus there is one region and nothing changes. For a 403-protein giant virus there are many, and one refusable argmax discards all of them.",
+    "arm_B": "The region contest compares raw bitscores across alignments of unequal span. `rivals` is every cellular HSP overlapping at least 50% of the VIRAL HSP's span, and the winner is the higher raw bitscore. A cellular HSP ten times longer than the viral one carries the bits it earned OUTSIDE the contested region into the comparison and wins a region it merely spans. That is not a threshold being wrong; it is the quantity being wrong."
+  },
+
+  "arms": {
+    "A_witness_over_the_survivor_list": {
+      "rule": "Refuse a region, not a genome. Walk the contest's survivors in decreasing bitscore; the contig's call is the first whose subject the witness does NOT refuse. The contig is refused only when the witness refuses every survivor. Nothing else changes: the same witness, the same comparator, the same overlap 0.5 and margin 0, the same operating bitscore 50.",
+      "why_this_is_not_SPEC_11_23_or_11_26": "11.23 kills requiring TWO distinct subjects or 5% union coverage beside the best bitscore, and 11.26 kills requiring a second viral gene. Both ADD a requirement and both cost sensitivity. This arm adds no requirement and can only move a genome from refused to called: a genome with one surviving region behaves exactly as it does today, which is why it cannot cost RNA retention. It is the same rule applied to the set over which it was already computed. If it nonetheless costs background specificity, it is dead for the same reason those are, and that is the measurement.",
+      "implementation_constraint": "The survivor list comes from `region_contest.contest`, imported, and the refusal from `false_call_cut.witness_refuses`, imported. Neither rule is re-typed."
+    },
+    "B_region_restricted_bitscore_in_the_contest": {
+      "rule": "In the contest, compare each side's bits scaled to the contested region: bits * (overlap_length / that HSP's own span), for the viral HSP and for each cellular rival alike. Everything else unchanged. Reported at the same production point and over the same declared 12-point grid, so the arm is a change of QUANTITY and not a slide along the existing trade.",
+      "direction_is_not_predicted": "This makes the contest less strict for short viral HSPs inside long cellular ones and MORE strict for long viral HSPs inside short cellular ones, so the sign on both retention and false-call rate is genuinely unknown before the run. Stated so the result can refuse it."
+    },
+    "C_the_stage_curve_for_its_own_sake": {
+      "rule": "Not a fix. Report DNA and RNA retention in each band, and the false-call rate on both background arms and the shuffled null, at every stage of the cascade: bare protein tier, after the region contest, after the subject witness, and for arms A and B. This is the exchange rate the headline hides - whether hapax's DNA loss is a search-reach problem or the price of its own specificity - and it is reportable whether or not A and B buy anything.",
+      "why_it_is_declared_as_an_arm": "Because if A and B both fail, this is the result, and declaring it in advance is what stops it from being written up as a consolation."
+    }
+  },
+
+  "predictions": {
+    "P1_the_gap_is_the_gates_not_the_search": "The bare protein tier at id35 reads >= 90% of DNA at 20-30%, above geNomad's 87.9%, and the cascade's 78.8% is therefore a specificity price charged to DNA. Already strongly indicated by the decomposition above; it is here so the reproduction can refuse it.",
+    "P2_arm_A_recovers_two_DNA_genomes_and_no_RNA": "Arm A takes DNA 20-30% from 78.8% to 84.8% (26 -> 28 of 33) and 30-35% from 95.6% to at most 97.8%, leaves every RNA cell unchanged, and leaves the shuffled null at 0.",
+    "P3_arm_A_costs_under_0_1_points_of_false_call_rate": "Because the 110 contest survivors on the Kraken2 arm carry exactly one viral region each, arm A has almost nothing to fall back to on background: the real non-viral rate stays below 0.65%. If it rises above 1%, arm A is dead and is reported dead.",
+    "P4_arm_A_is_not_enough": "Even with arm A, hapax stays below geNomad's 87.9% on DNA at 20-30%. Closing that cell needs the two contest losses or the two unfound genomes, and the unfound two are Lokiarchaeia viruses with no reachable relative - an acquisition problem, not a method one.",
+    "P5_arm_B_trades_rather_than_wins": "Arm B moves the false-call rate and the DNA retention in the SAME direction, so it buys nothing at matched specificity, which is what every threshold on this cascade has done (SPEC 11.25, 11.26). If it moves them in opposite directions it is a free correction and ships."
+  },
+
+  "kill_and_withdrawal_conditions": {
+    "an_arm_that_raises_the_rate": "An arm whose real-background false-call rate exceeds the shipped cascade's 0.55% by more than 0.1 points on the 2,000-contig arm is reported as a loss and not shipped, whatever it does for DNA. The 2,000-contig arm is the denominator, because the >=1,500 nt arm's 269 members cannot resolve below 0.372% at all (results/distant_range/, trap 3).",
+    "an_arm_that_costs_RNA": "Any arm that loses a single RNA genome in any band is reported with that genome named, and does not ship.",
+    "the_null_must_be_able_to_fire": "Every arm is run on the five dinucleotide-shuffled seeds from experiments/shuffle_control.py, imported. If an arm reads 0.00% on the null while the same search finds HSPs on the real genomes, that is checked as a defect before it is believed.",
+    "nothing_helps": "If A, B and every variant of them fail, the report says plainly that the DNA cell cannot be closed by this cascade's gates, records arm C's curve, and the gap goes to SPEC 12 as an open question rather than being re-described as a success."
+  },
+
+  "what_this_will_not_claim": {
+    "not_a_tool_ranking": "The competitors' columns are taken unchanged from results/distant_range/. Nothing is re-run for them, and their asymmetry stands as that report declares it: hapax's index is stripped and theirs is not, so hapax's column is a lower bound and every competitor's an upper bound.",
+    "not_an_RNA_explanation": "Why hapax does better on RNA is a separate question being measured elsewhere. This experiment measures the DNA side and reports RNA only as the control that must not move.",
+    "not_below_20_percent": "The 20% floor of a translated pairwise search (SPEC 12.12) is unchanged by anything here. No arm is reported as reaching below it."
+  },
+
+  "reproduction": {
+    "why_this_is_also_a_reproduction": "The hapax side of results/distant_range/ is re-staged from scratch in a fresh container: the RefSeq viral release downloaded byte-identical (gbff sha256 c2a2f2cb..., fna sha256 7db0872d...), experiments/distant_range_panel.py regenerated experiments/distant_panel.json with no diff, and every search is re-run. CLAUDE.md's rule is that a provenance change forces a re-run and the reproduction falls out free; here the re-run comes first and the reproduction falls out of it. Any disagreement with the published cascade numbers is chased before any arm is read, as a control disagreement.",
+    "what_is_NOT_re-run": "geNomad, VirSorter2 and Jaeger. Their numbers are taken from results/distant_range/report.json."
+  },
+
+  "cost": {
+    "declared": "$0. One 4-vCPU 15 GB container. There is no ladder and no competitor pass; the searches are one blastp of 7,446 panel proteins, one six-frame blastx of 160 genomes, and the negative arms, against the 722,823-protein viral index and the 557,962-entry non-viral Swiss-Prot half.",
+    "authorised": "Imo authorised up to $20 total, about $1.50 spent to date. Nothing here asks for any of it."
+  },
+  "seeds": 5,
+  "band_tier": "id35",
+  "declared_on": "2026-12-05",
+  "declared_by": "the thread Imo asked to merge the open PRs and then attack the DNA gap, before any arm ran",
+  "amendments": []
+}

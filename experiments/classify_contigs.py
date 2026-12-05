@@ -194,6 +194,16 @@ def main() -> None:
                          "manifest and viral_calls' census record that the rule did not "
                          "run, because a run that skipped it and a run where it removed "
                          "nothing look identical otherwise")
+    ap.add_argument("--no-witness-fallback", action="store_true",
+                    help="ask the subject witness about the best surviving region ALONE, "
+                         "which is what results/false_call_cut/ and "
+                         "results/distant_range/ were measured with. The default asks it "
+                         "about each surviving row in turn and calls the contig on the "
+                         "first it does not refuse, which results/dna_gap/ measured as "
+                         "recovering 2 of 160 panel genomes - 12.5 points of DNA retention "
+                         "at 20-30%% identity against 0.0 of RNA was the bill for the old "
+                         "behaviour - at 0.05 points of false-call rate and no loss at any "
+                         "tier. Passing this reproduces those two reports' numbers")
     ap.add_argument("--k2-confidence", type=float, nargs="+", default=[0.0, 0.05, 0.1, 0.2])
     ap.add_argument("--operating-confidence", type=float, default=0.1)
     ap.add_argument("--operating-bitscore", type=float, default=50.0)
@@ -614,7 +624,8 @@ def main() -> None:
           flush=True)
     viral_rows, viral_census = viral_calls.calls_from_rows(
         ev_rows, operating_bitscore=args.operating_bitscore,
-        subject_cellular=subject_cellular)
+        subject_cellular=subject_cellular,
+        witness_fallback=not args.no_witness_fallback)
     viral_calls.write_calls(vc_path, viral_rows)
     viral_contigs = {r["contig"] for r in viral_rows}
 

@@ -161,7 +161,8 @@ def _region_contested(call: dict, rivals: list[dict]) -> dict | None:
 
 def calls_from_rows(rows, *, operating_bitscore: float,
                     region_contest: bool = True,
-                    subject_cellular: dict | None = None) -> tuple[list[dict], dict]:
+                    subject_cellular: dict | None = None,
+                    witness_fallback: bool = True) -> tuple[list[dict], dict]:
     """Every viral call in an evidence table, with the census that makes zero readable.
 
     `rows` are dicts with at least `contig`, `route`, `index`, `bitscore` and `pident`;
@@ -236,32 +237,69 @@ def calls_from_rows(rows, *, operating_bitscore: float,
             surviving.append(kept_call)
     calls = surviving
 
-    # One call per contig: the best-scoring viral row, where two viral indexes both hit.
-    by_contig: dict[str, dict] = {}
+    # One call per contig, and ARM B inside that reduction rather than after it.
+    #
+    # WHY THE WITNESS IS ASKED MORE THAN ONCE PER CONTIG. It used to be asked about the
+    # argmax alone: reduce to the best-scoring surviving row, then witness that one row, so a
+    # contig whose best row named a subject with a better cellular explanation was dropped
+    # WHOLE and every other row the contest had passed was never asked about.
+    # `results/dna_gap/` measured what that costs, and it is not evenly spread: both gates
+    # ask whether a CELLULAR protein explains the sequence better, a phage or a polinton or a
+    # giant virus shares genes with cellular life, and an RNA virus hands the search one
+    # polyprotein with no cellular counterpart. So the whole bill was charged to DNA -
+    # 12.5 points of DNA retention at 20-30% amino-acid identity against 0.0 of RNA.
+    #
+    # Refusing a ROW instead of a contig recovers 2 of 160 panel genomes at the band tier and
+    # 3 at id25, loses NOTHING at any of four tiers, leaves the shuffled null at 0 on five
+    # seeds, and costs ONE contig in two thousand of real non-viral background: 0.50% ->
+    # 0.55%. It is not the genome-level agreement rule SPEC 11.23 killed or the corroboration
+    # rule 11.26 killed - both of those ADD a requirement and cost sensitivity, while this
+    # adds none and can only move a contig from refused to called.
+    #
+    # IT HAS TWO MECHANISMS AND ONLY ONE WAS PREDICTED: the surviving rows are per HSP, not
+    # per non-overlapping region, so the fallback reaches another region of the contig OR
+    # another index protein over the SAME region. `results/dna_gap/mechanism.json` records
+    # which fired for each genome it moved; the RNA one was the second.
+    #
+    # A census either way: "the witness did not run" and "the witness removed nothing" are
+    # different facts and an empty count cannot tell them apart.
+    by_contig_rows: dict[str, list[dict]] = collections.defaultdict(list)
     for call in calls:
-        prev = by_contig.get(call["contig"])
-        if prev is None or call["bitscore"] > prev["bitscore"]:
-            by_contig[call["contig"]] = call
-    kept = [by_contig[c] for c in sorted(by_contig)]
+        by_contig_rows[call["contig"]].append(call)
+    for rows_ in by_contig_rows.values():
+        rows_.sort(key=lambda c: -c["bitscore"])
 
-    # ARM B, on the best surviving region of each contig - which is exactly where
-    # `results/false_call_cut/` measured it, so the rule here and the rate there are the
-    # same rule. A census either way: "the witness did not run" and "the witness removed
-    # nothing" are different facts and an empty count cannot tell them apart.
     witness_census = collections.Counter()
     if subject_cellular is None:
+        kept = [rows_[0] for _, rows_ in sorted(by_contig_rows.items())]
         witness_census["not applied on this run: no subject-side search was supplied"] = \
             len(kept)
     else:
-        witnessed = []
-        for call in kept:
-            k = _subject_witnessed(call, subject_cellular)
-            if k is None:
-                witness_census["removed: the subject has a better cellular explanation"] += 1
-            else:
+        kept = []
+        for contig in sorted(by_contig_rows):
+            rows_ = by_contig_rows[contig] if witness_fallback \
+                else by_contig_rows[contig][:1]
+            refused = 0
+            for call in rows_:
+                k = _subject_witnessed(call, subject_cellular)
+                if k is None:
+                    refused += 1
+                    continue
                 witness_census[k["subject_witness"]] += 1
-                witnessed.append(k)
-        kept = witnessed
+                if refused:
+                    witness_census["kept on a later surviving row after the best was "
+                                   "refused"] += 1
+                kept.append(k)
+                break
+            else:
+                # The key is unchanged from before the fallback existed, so every reader of
+                # this census - results/false_call_cut/'s tables, the stage's own manifest -
+                # keeps working, and under the fallback it reads "every surviving row's
+                # subject had one" rather than "the best row's did". `rows refused by the
+                # witness` beside it is what separates the two.
+                witness_census["removed: the subject has a better cellular explanation"] += 1
+            if refused:
+                witness_census["rows refused by the witness"] += refused
 
     viral_indexes = sorted(i for i, c in classes.items()
                            if c in reference_classes.VIRAL_CLASSES)
@@ -287,6 +325,14 @@ def calls_from_rows(rows, *, operating_bitscore: float,
         "subject_witness": {
             "applied": subject_cellular is not None,
             "params_from": "experiments/false_call_cut.json, arm B production point",
+            "fallback_to_the_next_surviving_row": witness_fallback,
+            "what_the_fallback_is": (
+                "the witness refuses a ROW, not a contig: the call is the best surviving "
+                "row whose subject it does not refuse, and the contig is refused only when "
+                "it refuses every one. results/dna_gap/ measures this at +2 of 160 panel "
+                "genomes and +0.05 points of real-background false-call rate, losing "
+                "nothing at any tier. With it off, the witness sees the argmax alone, which "
+                "is what results/false_call_cut/ and results/distant_range/ measured"),
             "overlap_and_margin": (list(_witness_params())
                                    if subject_cellular is not None else None),
             "subjects_with_a_cellular_search": (len(subject_cellular)
