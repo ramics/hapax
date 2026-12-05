@@ -1148,7 +1148,35 @@ instruments disagreeing about a control is this repo's own stop condition, so it
 with both counts rather than reconciled by picking one. **The experiment**: decide whether
 `viral_calls.py` reports the gated or the ungated rule, and state it in §13.1 — the choice
 changes a published fraction on long contigs only, which is also why neither number is wrong
-so far (`results/dna_arm/` §7).
+so far (`results/dna_arm/` §7). **Measured again on real divergence** in
+`results/distant_range/`, where both gates were run on every removal tier rather than one
+being inherited: in the 20-35% band the gate is worth **at most 1.6 points** of retention
+(96.9% against 95.3% at 20-30%, identical at 30-35%), so it changes nothing qualitative
+there and the choice is still open.
+
+### 12.12 Below 20% identity there is nothing for the protein route to find
+
+Not an open question any more on the sensitivity side, and a sharper open one on the other.
+`results/distant_range/` populates 20-35% with 160 real unmutated published genomes by
+removing relatives from the index rather than mutating the query, and the band fills: 369
+genome/tier cells. **The band below it does not and cannot.** With every relative above 15%
+identity removed, 160 of 160 genomes have no findable relative, and the lowest realised
+identity any removal produces is **19.6%** - the floor of a translated pairwise search, not
+of the panel, because below about 20% there is no significant HSP for a removal either to
+take out or to find.
+
+So §12.11 of `results/public_bench/`'s reading is sharpened rather than answered: a positive
+set restricted to members with no relative above 30% identity would, for its sub-20% part,
+measure whether this cascade can fail to fire, which it must by construction. **The far
+regime is not a threshold problem for the protein route; it is out of its range.**
+
+**The experiment that is left** is therefore not a positive set for the protein tier. It is
+whether a profile or structural route reaches into 10-20% on real queries:
+`results/structure_sort/` already reports a calibrated 3Di profile reading 65 of the 322
+genes the cascade cannot reach, at 0 of 176 nulls, and that stage has never been run against
+a removal-defined identity band. Running it on this panel's `id15` tier - where the protein
+route reads 0 of 160 - is the one arm that could put a number on the band this tool is
+pointed at.
 
 ---
 
