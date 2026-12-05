@@ -1,0 +1,29 @@
+{
+  "status": "declared 2026-12-05, before any arm of the rule ablation was run",
+  "question": "WHY does hapax retain more RNA viruses than geNomad, VirSorter2 and Jaeger at a real 20-35% amino-acid identity, and where does that advantage stop? `results/distant_range/` measures THAT it does (RNA 20-30%: 100% against geNomad 90.3% and Jaeger 19.4%; DNA 20-30%: 78.8% against 87.9%, a loss). This experiment asks which property of the two designs produces that split, and reports it as a mechanism with an operating point rather than as a tool ranking.",
+  "the_two_candidate_causes": {
+    "the_rule": "hapax's decision is the single best protein alignment over a contig (classify_contigs.py: `blastx --max-target-seqs 1`, call at bitscore >= 50). geNomad's and VirSorter2's decisions are per-genome statistics AGGREGATED OVER GENES - marker enrichment with a gene-count term beside it. A statistic over genes has one observation on a genome that is one polyprotein, and no threshold fixes that. Prediction: the advantage is confined to queries that offer FEW independent homologies, and RNA viruses are over-represented there because most of them are one or two ORFs.",
+    "the_index": "RefSeq viral `viral.1.protein.faa.gz` (722,823 proteins) may simply cover RNA virus families better than geNomad's marker profiles or VirSorter2's five HMM groups do. Prediction: widening the index at a FIXED rule buys most of the margin."
+  },
+  "the_two_manipulations_are_orthogonal_and_both_are_run": {
+    "fix_the_rule_and_change_the_index": "geNomad's own `--use-minimal-db` (42,098 profiles) against its full set (227,897) is a 5.4x index change with geNomad's rule held fixed. Read from `results/distant_range/report.json`, already committed; no tool is re-run.",
+    "fix_the_index_and_change_the_rule": "hapax's own calls recomputed from ONE `blastx --max-target-seqs 0` table under three decision rules against the same stripped index: (a) BEST, the single best surviving bitscore >= 50, which is production; (b) TWO_SUBJECTS, at least two distinct surviving index proteins each at bitscore >= 50; (c) TWO_REGIONS, at least two non-overlapping query regions each with a surviving hit at bitscore >= 50 - the nearest thing to a per-gene observation that a gene-free caller can form. (b) and (c) are the agreement cue SPEC 11.23 declares dead on aggregate; this run asks what it costs PER TYPE and per homology breadth, which 11.23 did not report."
+  },
+  "predictions": {
+    "P1": "Under TWO_SUBJECTS at the id35 tier, hapax's RNA retention in the 20-35% band falls from 100% by at least 10 points, and its DNA retention falls by strictly less.",
+    "P2": "At least 80% of the genomes TWO_SUBJECTS loses have at most one protein with a surviving relative (`axis.json`'s proteins_with_a_relative, the blastp route).",
+    "P3": "TWO_SUBJECTS cuts the bare tier's real-background false-call rate (18.10% of the taxonomic background arm, `results/distant_range/`) by at least a third. If it does not, the single-hit rule is sensitivity bought for nothing and that is the finding.",
+    "P4_CONTROL": "BEST, computed from this run's own search, reproduces the committed `results/distant_range/` id35 call set GENOME BY GENOME. The search commands behind that run are not committed, so this is also the reproduction that establishes the baseline. If it does not reproduce, no ablation number is reported - a rule comparison against a baseline that is not the shipped baseline measures the search, not the rule."
+  },
+  "kill_condition": "If TWO_SUBJECTS costs hapax nothing on RNA, the rule is not the cause and the margin must be attributed to index content or to something unmeasured. That gets written up as it stands.",
+  "what_this_will_not_claim": [
+    "That geNomad's marker set does or does not contain a relative for the genomes it misses. That needs its gene table, which is not committed and is not re-run here. What is shown is that a public protein index DOES contain one for 8 of the 9 narrow-breadth genomes geNomad misses, and that widening geNomad's own marker set 5.4x recovers 2 of them.",
+    "Anything below 20% identity. `results/distant_range/` measures that a translated pairwise search has no significant HSP there, so the band holds 2 cells in the whole experiment.",
+    "A gene-count effect separated from a length effect. The two are collinear on real genomes (panel: DNA median 48 genes / 34.4 kb, RNA median 2 genes / 6.6 kb) and the misses sit at their intersection. Both are reported; neither is claimed to be the sole cause."
+  ],
+  "what_was_exploratory_and_what_was_declared": "The stratification of the committed call lists by gene count and homology breadth was EXPLORATORY: it was computed and read before this file was written, which is why it is reported as a description of where the margin sits and not as a tested prediction. The rule ablation above was declared before it ran.",
+  "cost": "$0. One 4-vCPU container, the RefSeq viral release and DIAMOND staged locally.",
+  "seeds": "The searches are deterministic given their inputs; the background and shuffled arms carry the 5 seeds `distant_range.py build` writes.",
+  "declared_on": "2026-12-05",
+  "declared_by": "the thread Imo asked to explain the RNA advantage"
+}

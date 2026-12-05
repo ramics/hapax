@@ -151,3 +151,19 @@ from SARS-CoV-2 collapsed entirely in three tools, recovered by none, with a fab
 measurement by [`pair_ladder/`](pair_ladder/REPORT.md), which replaced the one-pair-per-rung
 design; the ~3.8% fusion threshold `SPEC.md` cites is the successor's. Arm 2, the mixed
 community with bacterial background, has no successor — the live ladder is spike-only.
+
+## `rna_margin/` — why the RNA margin exists, and where it stops
+
+`experiments/rna_margin.py`, declared in `experiments/rna_margin.json`. The margin measured
+by `distant_range/` is **not an RNA margin but a narrow-evidence margin**: it is +6 of 36
+against geNomad and +9 of 36 against VirSorter2 among genomes with at most one protein
+having a surviving relative, and **zero** among genomes with five or more. Causal arm:
+giving hapax a two-region requirement costs **36.5 points of RNA retention and 6.5 of DNA**,
+89 on single-gene genomes. Widening geNomad's marker set 5.4x recovers 2 of 36 in the same
+cell, so it is the rule and not the index. The shipped cascade dominates the agreement cue
+on both axes (142/160 at 0.50% background against 117/160 at 0.85%). Regions are counted with
+`false_call_cut._non_overlapping`, imported: a local greedy-by-interval-end rule read 27 and
+5 points, a floor, and the shared best-first rule is what `false_call_cut/` already uses. Also found: **4 of
+`distant_panel.json`'s 160 DNA/RNA labels are wrong** — the field is the GenBank LOCUS
+molecule word and a cDNA deposit of an RNA virus reads DNA — which takes hapax's RNA cell
+off 100.0% to 98.7%, and the band holds **no single-gene record from a genuine DNA virus**.
