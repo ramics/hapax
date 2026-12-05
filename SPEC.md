@@ -791,6 +791,7 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | 4,850 of those 5,804 have a higher-scoring Swiss-Prot hit, so one evidence row per contig deleted the viral evidence before any class could be read off it | `results/viral_calls/` |
 | The viral route's false-call rate on real non-viral sequence from the same water: 0.25% on 10,906 ribosomal contigs, 17.4% on the 7,037 contigs Kraken2 placed outside Viruses | `results/viral_calls/` |
 | At the project's own operating point (r20, ~50% aa identity) the protein tier keeps **100%** of a twelve-genome panel and **93.3%** with those genomes held out of its index, against geNomad 50.0%, VirSorter2 45.0% and Jaeger 16.7% at best; every tool's shuffled rung is 0.0% | `results/bench_matched/` |
+| **"Held out of its index" is not a holdout for about a third of a panel**, and `results/public_bench/`'s leak census is what shows it: applied to a `self` removal, **30.6%** of the distant-range panel still has a ≥95%-identity relative left in the index. So the held-out columns above and in `results/dna_arm/` are an upper bound on retention by an amount that was never measured, for the reason `results/opensource_bench/` already stated in words - a relative one species away is almost as good as the record itself. Removing an accession is not removing a sequence | measured by the distant-range thread (hapax PR 82); census from `results/public_bench/` |
 | **On DNA the margin is real and the comparator is VirSorter2, not geNomad.** On 40 genomes across 33 families, at r20 (realised median 49.8% aa identity), hapax keeps **100%** of the 20 DNA genomes with its own removed from its index against VirSorter2's **89%** and geNomad's **77%** at full markers and its highest documented search sensitivity (`annotate -s 7.5`), both with nothing removed — so ~11 points, not the 26 a geNomad-only comparison gives | `results/dna_arm/`, panel declared in `experiments/dna_panel.json` |
 | **The published RNA headline was partly a marker-set artefact and is withdrawn.** geNomad's reduced 42,098-profile set costs **40 points** of r20 RNA retention (44% against 84% on the full 227,897-profile set, 86% at `-s 7.5`); `100 against 36` becomes **96 against 86** | `results/dna_arm/`, correcting `results/bench_matched/` |
 | **The FILTER presets trade the null one-for-one; the SEARCH knob does not.** geNomad `--relaxed` 95.5% retention / 60.5% shuffled null; VirSorter2 at `--min-score 0 --min-length 0 --viral-gene-enrich-off` 96.5% / **91.0%**, r00 unmoved, and **100.00% of the real background it could score**; Jaeger's `--rc`/`--pc` move nothing (argmax). The exception is `genomad annotate -s 7.5`, never moved in this repo before: r30 54.0% → **62.5%** and r40 16.5% → **29.5%** for a null of 0.5% → 1.0%, so it is free and it is geNomad's number from here on. The mechanism is structural: geNomad's decision is marker enrichment over genes and an RNA virus is one polyprotein — 1 gene, 0–3 markers, against DNA's 2–382 genes and 0–102 markers | `results/dna_arm/` (§11.22, §11.24) |
@@ -1487,6 +1488,14 @@ give. Two candidates, in order of what they would settle:
    catalogue is used: whether its own membership was decided by a search against the
    databases hapax indexes. A positive set selected for recognisability is a leak that no
    index date can remove.
+
+3. **Below 20% identity the question changes, and the protein route is not the instrument.**
+   The same thread's `id15` tier is where a profile or structural route would be tested, not
+   a pairwise search: `results/structure_sort/` reads a calibrated 3Di profile at 4.6x an
+   amino-acid profile below 10% identity, and `cognate`'s SCOP benchmark puts it at 5.6x
+   there with Foldseek itself at 12.1x and no crossover. So a sub-20% arm measures the
+   structural stage's retention, and measures the protein tier's **refusal**. Reporting one
+   as the other is how a tool that correctly declines gets written up as a tool that failed.
 
 Until one of those runs, **no claim about this tool below 35% identity is supported by a
 positive set**, and the directory says so in its own words rather than leaving the reader to
