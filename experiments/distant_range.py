@@ -50,7 +50,7 @@ import provenance
 import region_contest
 import search_hits
 import shuffle_control
-from dna_arm import PROD_CONTIGS, PROD_EVIDENCE, tier_removed
+from dna_arm import PROD_CONTIGS, PROD_EVIDENCE
 from opensource_bench import read_fasta, write_fasta
 from opensource_bench_report import PARSERS, SCORED_EVERYTHING, ToolOutputMissing
 from opensource_bench_protein_tier import self_removed_fasta
@@ -103,11 +103,13 @@ def removed_subjects(panel_hits: Path, min_identity: float,
                      program: str = "diamond_blastp") -> set[str]:
     """Index proteins a panel protein reaches at >= `min_identity` - the tier's removal set.
 
-    Same rule as `dna_arm.tier_removed`, which is imported and used for the one tier this
-    script rebuilds for real; this returns the SET so the equivalent filter can be applied to
-    a search that already ran. The two read the same hit table, so they cannot disagree about
-    which proteins the tier removes - only about whether filtering and rebuilding give the
-    same answer, which is what `verify_filter_equals_rebuild` tests.
+    THE SAME RULE AS `dna_arm.tier_removed`, AND THE ONLY COPY OF IT HERE. That function
+    chooses the subjects and writes the FASTA in one pass over one hit table; this experiment
+    needs the choice made over TWO tables, because hapax reaches the index by two routes and
+    a tier built from one of them leaks the other. So the choice lives here, as a set, and
+    both the hit filter and `verify_filter_equals_rebuild`'s real rebuild read it - one rule,
+    not two spellings of one. Importing `tier_removed` and adding a second removal beside it
+    is what produced the disagreement that check caught the first time it ran.
     """
     doomed: set[str] = set()
     for row in search_hits.read_hits(panel_hits, program=program):
@@ -245,6 +247,45 @@ def realised_identity(panel_hits: Path, removed: set[str], protein_family: dict[
     return out
 
 
+def leak_census(panel_hits: Path, removed: set[str], protein_family: dict[str, str],
+                hold_family: str | None, genome_proteins: dict[str, int],
+                *, identity: float = 95.0, aligned_aa: int = 50) -> dict:
+    """Per tier: the share of genomes that still have a near-identical relative in the index.
+
+    WHY A GRADED REMOVAL NEEDS THIS AND A DATE-BASED ONE NEEDS IT MORE. `results/public_bench/`
+    built the same census for its index dates and refuses its report when an arm declared
+    clean measures leaky. The failure it guards is different from the route leak this script
+    already fixed: a tier can be leakier than its NAME. `id35` promises nothing above 35%
+    identity, but it removes what a search can SEE at 35% - so a relative DIAMOND aligned at
+    30% while being 97% identical over a short conserved stretch is not removed, and the tier
+    reads as a 30% tier while holding a near-identical neighbour.
+
+    THE THRESHOLD PAIR IS THE POINT. Identity alone over a 12-residue motif is noise, so the
+    census is identity AND aligned length together, at 95% over 50 aa - the operating point
+    that directory used, taken unchanged so the two reports' censuses are comparable.
+    """
+    best: dict[str, dict] = {}
+    for row in search_hits.read_hits(panel_hits, program="diamond_blastp"):
+        s = row["sseqid"]
+        if s in removed:
+            continue
+        if hold_family is not None and genome_of_protein(s, protein_family) == hold_family:
+            continue
+        if row["pident"] < identity or row["length"] < aligned_aa:
+            continue
+        genome = parent_accession(row["qseqid"])
+        prev = best.get(genome)
+        if prev is None or row["bitscore"] > prev["bitscore"]:
+            best[genome] = row
+    leaky = sorted(set(best) & set(genome_proteins))
+    return {"operating_point": f">={identity}% identity over >={aligned_aa} aligned aa",
+            "genomes_with_a_near_identical_relative": len(leaky),
+            "of": len(genome_proteins),
+            "percent": round(100.0 * len(leaky) / len(genome_proteins), 2)
+            if genome_proteins else None,
+            "examples": leaky[:10]}
+
+
 def parent_accession(qseqid: str) -> str:
     """`lcl|NC_009514.1_prot_YP_001272514.1_1` -> `NC_009514.1`.
 
@@ -298,8 +339,8 @@ def hapax_calls(genome_hits: Path, removed: set[str], protein_family: dict[str, 
 
 
 def verify_filter_equals_rebuild(work: Path, index_faa: Path, panel_cds_aa: Path,
-                                 panel_hits: Path, genomes_fa: Path, tier: str,
-                                 diamond: str, threads: int,
+                                 panel_hits: Path, full_genome_hits: Path,
+                                 genomes_fa: Path, tier: str, diamond: str, threads: int,
                                  evalue_below: float | None) -> dict:
     """Rebuild ONE tier's index for real and assert the filter gives the same calls.
 
@@ -315,8 +356,36 @@ def verify_filter_equals_rebuild(work: Path, index_faa: Path, panel_cds_aa: Path
     work.mkdir(parents=True, exist_ok=True)
     self_faa = work / "index_self.faa"
     self_stats = self_removed_fasta(index_faa, panel_cds_aa, self_faa)
+    # THE REBUILD USES THE SAME REMOVAL SET AS THE FILTER, which is the whole point, and the
+    # first version did not: it built the index with `dna_arm.tier_removed`, whose rule reads
+    # ONE hit table, so the rebuilt index still held every relative that only the six-frame
+    # route reaches. The check then disagreed - 9 genomes called by the rebuild and not by the
+    # filter - and the disagreement was not about filtering versus rebuilding at all, it was
+    # the route-mismatch bug a second time, in the verification path. The control caught it,
+    # which is what it is for.
+    #
+    # `dna_arm.tier_removed` is therefore NOT imported here. It couples choosing the subjects
+    # to writing the FASTA, over one table; this experiment needs the choice made over two.
+    # `removed_subjects` is that choice in one place and both the filter and this rebuild
+    # read it, so there is one rule and not two spellings of one.
+    filters = tier_filters(panel_hits, full_genome_hits)
+    doomed = filters[tier]
     tier_faa = work / f"index_{tier}.faa"
-    tier_stats = tier_removed(self_faa, panel_hits, float(tier[2:]), tier_faa)
+    kept = dropped = 0
+    with self_faa.open() as fh, tier_faa.open("w") as o:
+        write = False
+        for line in fh:
+            if line.startswith(">"):
+                write = line[1:].split()[0] not in doomed
+                kept += write
+                dropped += not write
+            if write:
+                o.write(line)
+    if dropped == 0:
+        raise SystemExit(f"the {tier} removal took nothing out of the self-removed index, "
+                         f"so this rebuild is not a held-out index")
+    tier_stats = {"removal_set": len(doomed), "kept": kept, "dropped": dropped,
+                  "removal_is": "the union of what the blastp and the blastx routes reach"}
     db = work / f"index_{tier}"
     subprocess.run([diamond, "makedb", "--in", str(tier_faa), "-d", str(db), "--quiet"],
                    check=True)
@@ -325,9 +394,13 @@ def verify_filter_equals_rebuild(work: Path, index_faa: Path, panel_cds_aa: Path
                     "--sensitive", "--max-target-seqs", "0", "-p", str(threads), "--quiet",
                     *search_hits.outfmt_args(diamond=True)], check=True)
     rebuilt = hapax_calls(hits, set(), {}, None, OPERATING_BITSCORE, evalue_below)
-    filters = tier_filters(panel_hits)
-    filtered = hapax_calls(work / "genomes_vs_full.tsv" if (work / "genomes_vs_full.tsv").exists()
-                           else hits, filters[tier], {}, None, OPERATING_BITSCORE, evalue_below)
+    # The filtered side must read the FULL-index search, which is the whole point: the claim
+    # under test is that discarding rows from the full search equals searching a smaller
+    # index. An earlier version of this function fell back to the rebuilt search's own table
+    # when a file was missing, which compares a thing with itself and passes always - a
+    # control that cannot fail, which is the defect this check exists to catch elsewhere.
+    filtered = hapax_calls(full_genome_hits, doomed, {}, None, OPERATING_BITSCORE,
+                           evalue_below)
     only_rebuilt = sorted(set(rebuilt) - set(filtered))
     only_filtered = sorted(set(filtered) - set(rebuilt))
     return {"tier": tier, "self_removal": self_stats, "tier_removal": tier_stats,
@@ -411,6 +484,35 @@ def cmd_distance(args: argparse.Namespace) -> None:
             per_genome[genome] = one[genome]
         axis["family_holdout"] = per_genome
 
+    leaks = {}
+    for tier in TIERS:
+        leaks[tier] = leak_census(args.panel_hits, filters[tier], protein_family, None,
+                                  genome_proteins)
+    if families:
+        per_genome_leak = 0
+        for genome, family in families.items():
+            one = leak_census(args.panel_hits, filters["self"], protein_family, family,
+                              {genome: genome_proteins[genome]})
+            per_genome_leak += one["genomes_with_a_near_identical_relative"]
+        leaks["family_holdout"] = {
+            "operating_point": ">=95% identity over >=50 aligned aa",
+            "genomes_with_a_near_identical_relative": per_genome_leak,
+            "of": len(families),
+            "percent": round(100.0 * per_genome_leak / len(families), 2),
+            "examples": [],
+        }
+    # A tier whose name promises depth and whose census says otherwise is not a distant-range
+    # tier, and the report refuses rather than printing it with a caveat.
+    for tier, census in leaks.items():
+        nominal = float(tier[2:]) if tier.startswith("id") else None
+        if nominal is not None and nominal < 95.0 and census["percent"] > 0.0:
+            raise SystemExit(
+                f"tier {tier} promises nothing above {nominal}% identity and "
+                f"{census['genomes_with_a_near_identical_relative']} of {census['of']} "
+                f"genomes still have a relative at {census['operating_point']} "
+                f"(e.g. {census['examples'][:3]}). The tier is leakier than its label; no "
+                f"number from it is a distant-range number.")
+
     spread = {}
     for name, per in axis.items():
         vals = [v["identity"] for v in per.values() if v["identity"] is not None]
@@ -439,6 +541,13 @@ def cmd_distance(args: argparse.Namespace) -> None:
             "removes, not by rebuilding the index. Equivalent only because every search ran "
             "--max-target-seqs 0; `verify` rebuilds one tier for real and compares."),
         "spread": spread,
+        "leak_census": leaks,
+        "why_a_leak_census": (
+            "The same check results/public_bench/ runs on its index dates, at the same "
+            "operating point so the two are comparable. It guards a different failure from "
+            "the route leak: a tier removes what a search can SEE at its threshold, so a "
+            "relative aligned at 30% while being near-identical over a short conserved "
+            "stretch would survive a 35% tier and make it read deeper than it is."),
     }
     (args.out / "distance_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps(spread, indent=2))
@@ -974,6 +1083,28 @@ def cmd_cascade(args: argparse.Namespace) -> None:
     print(json.dumps(brief, indent=2))
 
 
+def cmd_verify(args: argparse.Namespace) -> None:
+    out = verify_filter_equals_rebuild(
+        args.work, args.index_faa, args.panel_cds_aa, args.panel_hits, args.genome_hits,
+        args.genomes_fa, args.tier, args.diamond, args.threads,
+        search_hits.SIGNIFICANCE_EVALUE if args.gate else None)
+    args.out.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "script": "experiments/distant_range.py verify",
+        **provenance.provenance(__file__),
+        "seed": args.seed,
+        "declaration_sha256": provenance._sha(DECLARATION),
+        "gate": "1e-5" if args.gate else "none",
+        **out,
+    }
+    (args.out / f"verify_{args.tier}.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print(json.dumps({k: v for k, v in out.items() if k != "tier_removal"}, indent=2))
+    if not out["agree"]:
+        raise SystemExit(
+            "the hit filter and the rebuilt index DISAGREE, so no tier number from this run "
+            "is a distant-range number: the filter is a shortcut that changed the answer")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1051,6 +1182,22 @@ def main() -> None:
     c.add_argument("--out", type=Path, required=True)
     c.add_argument("--seed", type=int, default=1)
     c.set_defaults(func=cmd_cascade)
+
+    v = sub.add_parser("verify", help="rebuild one tier's index and compare with the filter")
+    v.add_argument("--work", type=Path, required=True)
+    v.add_argument("--index-faa", type=Path, required=True)
+    v.add_argument("--panel-cds-aa", type=Path, required=True)
+    v.add_argument("--panel-hits", type=Path, required=True)
+    v.add_argument("--genome-hits", type=Path, required=True,
+                   help="the FULL-index blastx the filter is applied to")
+    v.add_argument("--genomes-fa", type=Path, required=True)
+    v.add_argument("--tier", default="id25")
+    v.add_argument("--diamond", default="diamond")
+    v.add_argument("--threads", type=int, default=2)
+    v.add_argument("--gate", action="store_true")
+    v.add_argument("--out", type=Path, required=True)
+    v.add_argument("--seed", type=int, default=1)
+    v.set_defaults(func=cmd_verify)
 
     args = ap.parse_args()
     args.func(args)

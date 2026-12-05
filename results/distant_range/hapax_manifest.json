@@ -1,0 +1,37 @@
+{
+  "script": "experiments/distant_range.py hapax",
+  "git_sha": "444da3b52b66a49f31b5c72c7ba404308689433c",
+  "tree_dirty": false,
+  "git_sha_source": "repo",
+  "script_sha256": "a85f3e0e9b6c4962",
+  "modules_sha256": {
+    "experiments/berlin_io.py": "2357f8fa390b9b2a",
+    "experiments/codon_assembler/experiments/common.py": "4fe666dfe8bc5766",
+    "experiments/dna_arm.py": "5264268c497e711f",
+    "experiments/library_facts.py": "057c46d53c7a3abd",
+    "experiments/loud.py": "f4092b57016034c2",
+    "experiments/matched_specificity.py": "fa76e1cdd6a0ff61",
+    "experiments/opensource_bench.py": "7d82ec47f0c5e3c4",
+    "experiments/opensource_bench_protein_tier.py": "866440ecc2a6bd73",
+    "experiments/opensource_bench_report.py": "bb2d65edd8d2e894",
+    "experiments/provenance.py": "392798d6f6b2b2f4",
+    "experiments/reference_classes.py": "703ce8eaee3ad9ad",
+    "experiments/residue_report.py": "2000082e2ec24120",
+    "experiments/search_hits.py": "bf8df74ed64dbe91",
+    "experiments/shuffle_control.py": "1185d0c48296a803",
+    "experiments/spike_holdout.py": "edb9fe7af6a5d06c",
+    "experiments/subtract_known.py": "8fe97eb5c6c50170",
+    "experiments/viral_call_arms.py": "218fcf23e4717b64"
+  },
+  "code_sha256": "23eed6821b448355",
+  "seed": 1,
+  "declaration_sha256": "c19f751f5027a6b34021086faaa9b58ea6c53241a3e288ef7dfb4dd6c4a3e568",
+  "panel_sha256": "8994b07039f96782c02e4a9bee4d5d0613332efb2bf970df7f3916d176cd2a7a",
+  "operating_bitscore": 50.0,
+  "significance_gates_run": {
+    "no_gate_classify_contigs": null,
+    "evalue_1e-5_region_contest": 1e-05
+  },
+  "why_both_gates": "SPEC 12.11: classify_contigs.py applies no gate and region_contest.read_hsps uses E=1e-5. Running one without saying which is how that mismatch is inherited.",
+  "what_this_column_is": "a LOWER bound on hapax. Its index is stripped at every tier and no competitor's reference is touched, so every competitor's number in this experiment is an UPPER bound against it."
+}

@@ -170,8 +170,10 @@ if [ ! -s "$OUT/vs2_config_done" ]; then
 fi
 vs2_run () {
   local tag=$1 groups=$2
-  local dir=$OUT/vs2_$tag
-  [ -s "$dir/done" ] && return 0
+  local dir="$OUT/vs2_$tag"
+  # `set -u` plus a `local dir=...` on the same line as other locals made `$dir` unbound in
+  # the skip test on some shells; assigning it on its own line and quoting it is the fix.
+  if [ -s "$dir/done" ]; then return 0; fi
   mkdir -p "$dir"
   step "virsorter2 $tag ($groups)"
   run_in_env "$TOOLS/env_vs2" "$VS2" run -w "$dir" -i "$VS2_IN" -j "$THREADS" --use-conda-off \
