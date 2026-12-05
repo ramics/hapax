@@ -1,19 +1,21 @@
 # What is in `experiments/`, and which of it may be touched
 
-Imo, 2026-12-03: the repo should look like a product. From outside, `experiments/` is 182
+Imo, 2026-12-03: the repo should look like a product. From outside, `experiments/` is 246
 scripts that all look alike. They are not alike: three different things are mixed in there
 and they have opposite handling rules. This page says which is which, and the census that
 derives it is `experiments/layout_census.py`, whose output is `experiments/LAYOUT.tsv`.
 
-Counts as of this page (`python3 experiments/layout_census.py --out experiments/LAYOUT.tsv`):
+Counts as regenerated 2026-12-05 (`python3 experiments/layout_census.py --out experiments/LAYOUT.tsv`).
+The counts this page first carried were typed on 2026-12-03 and were not regenerated as
+scripts landed, so they had drifted by 64 files; the table is the census's output, not prose:
 
 | class | files | rule |
 |---|---|---|
-| `product` | 29 | `hapax run` starts it, or a started script imports it. Breaking one breaks the tool. |
-| `package` | 10 | `src/hapax/` or `hapax.py` names it by path. Moving one breaks an install. |
-| `provenance` | 129 | a committed result names it and pins its hash. Removing one breaks the record. |
-| `test-pinned` | 2 | only a test names it: the two figure generators, held to their committed output. |
-| `support` | 12 | called only by another script in this directory. |
+| `product` | 41 | `hapax run` starts it, or a started script imports it. Breaking one breaks the tool. |
+| `package` | 11 | `src/hapax/` or `hapax.py` names it by path. Moving one breaks an install. |
+| `provenance` | 178 | a committed result names it and pins its hash. Removing one breaks the record. |
+| `test-pinned` | 5 | only a test names it, the figure generators among them, held to their committed output. |
+| `support` | 11 | called only by another script in this directory. |
 | `unreferenced` | 0 | nothing names it and no committed output is recorded for it. |
 
 A file can be in two of those at once, and the order above is the order of precedence. A
