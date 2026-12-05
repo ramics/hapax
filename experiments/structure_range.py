@@ -251,6 +251,16 @@ def build_library(tokens_file: Path, astral: Path, *, min_members: int, cap: int
 
     `permute` reassigns domains to groups of the same sizes at random, keeping the member
     counts and the domains and destroying only the grouping. That is the control arm.
+
+    THE RNG HANDED IN HERE IS A DEDICATED STREAM, AND THAT IS A FIX RATHER THAN A STYLE
+    CHOICE. `structure_sort.py` draws the member cap from the same `random.Random(seed)`
+    the shuffle arm has already drawn from, so at a FIXED SEED the 40 members of a large
+    superfamily depend on how many numbers the null consumed first -- which is to say the
+    library is a function of the null's size. Measured while reproducing that stage's
+    harness here: 69 of its 70 capped superfamilies get a different draw depending on
+    where the stream is, which moves 255 bit scores and swaps 2 of the 65 placements
+    while leaving the count at 65. `--library-rng structure_sort` replays that stage's
+    consumption order so the difference can be demonstrated rather than asserted.
     """
     corpus = json.loads(tokens_file.read_text())
     library_tokens = corpus["tokens"] if "tokens" in corpus else corpus
@@ -383,9 +393,23 @@ def main(argv: list[str] | None = None) -> int:
                     help="the observed 3Di corpus cognate's scripts/scop_tokens.py writes")
     ap.add_argument("--panel-genomes", type=Path)
     ap.add_argument("--panel-cds", type=Path)
+    ap.add_argument("--calls", type=Path,
+                    default=Path("results/structure_sort/structure_calls_s1.tsv"),
+                    help="only for --library-rng structure_sort and the harness arm")
+    ap.add_argument("--assembly", type=Path,
+                    default=Path("results/prod_SRR34217566/sample_contigs.fa.gz"),
+                    help="only for --library-rng structure_sort")
     ap.add_argument("--sets", default="real",
                     help="which query sets this scoring pass covers")
     ap.add_argument("--diamond", type=Path, default=Path("diamond"))
+    ap.add_argument("--library-rng", choices=("dedicated", "structure_sort"),
+                    default="dedicated",
+                    help="which rng stream the member cap is drawn from. `dedicated` is "
+                         "a stream of this stage's own, so the library does not depend on "
+                         "the null's size. `structure_sort` replays that stage's order -- "
+                         "the shuffle arm over its 253 contigs first -- which is what "
+                         "reproduces its committed table gene for gene and what "
+                         "demonstrates the coupling.")
     ap.add_argument("--min-members", type=int, default=2)
     ap.add_argument("--member-cap", type=int, default=40)
     ap.add_argument("--threads", type=int, default=os.cpu_count() or 4)
@@ -446,9 +470,20 @@ def main(argv: list[str] | None = None) -> int:
     if args.stage == "score":
         if not args.arm:
             raise SystemExit("--arm is required for --stage score")
+        replay = None
+        if args.library_rng == "structure_sort":
+            # The exact consumption order of `structure_sort.main`: the shuffle arm over
+            # the contigs its 322 genes came from, then the member cap off the same rng.
+            rows = list(csv.DictReader(args.calls.open(), delimiter="\t"))
+            contigs = sorted({r["orf"].rsplit("__orf", 1)[0] for r in rows})
+            assembly = SS.read_fasta(args.assembly)
+            _, replay = SS.shuffle_arm_counting_refusals(
+                {c: assembly[c] for c in contigs}, rng)
         library, library_tokens, seqs, library_census = build_library(
             args.scop_tokens, args.astral, min_members=args.min_members,
             cap=args.member_cap, rng=rng, permute=args.arm == "tdi_permuted")
+        library_census["library_rng"] = args.library_rng
+        library_census["rng_replay_census"] = replay
         queries: dict[str, str] = {}
         for name in args.sets.split(","):
             if not name:
