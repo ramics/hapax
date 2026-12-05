@@ -243,7 +243,8 @@ budget**, against the $1.52 worst case the dead-man timer bounded.
   residue calls are also Jaeger calls, which is **4.6×** what independence gives at the two
   measured rates, so the agreement is real — but 48 of 66 and 664 of 682 are called by one
   tool only, a Jaccard of 0.025. Two instruments pointing at the same pile find mostly
-  different things in it, and nothing here adjudicates.
+  different things in it, and nothing here adjudicates. **`results/tool_adjudication/` now does**, on the shipped call set
+  rather than on this bare tier, with each tool's scored census as the denominator.
 - **Not a kill condition, and not a vindication.** The cascade's protein tier is better on
   the ladder than either published tool, but it is answering the easier question (is this
   *named*) on sequence drawn from the database it searches. The honest reading is that these
