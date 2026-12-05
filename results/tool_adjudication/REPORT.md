@@ -161,6 +161,15 @@ restricted to the imported five-role vocabulary (`coat`, `capsid`, `maturation`,
 `movement`) and never to a regex over family descriptions, which `results/family_sort/`
 measured wrong.
 
+*One deviation from the declaration, in the direction of the right instrument.* The
+declaration said the family would be mapped to a role by
+`divergent_contig_workup.gene_role`; that function reads a **subject title** and the
+function that reads a **Pfam family** is `conserved_positions.role_of`, which is what
+`family_sort` itself applies and what is used here. `gene_role` is still used, on the
+viral subject's description, which is its own domain. The declaration named one of two
+imported functions wrongly and this is the correction, not a choice made after seeing the
+result — both were fixed before any family pass ran.
+
 | arm | contigs | real: a viral role | its own shuffled null |
 |---|---|---|---|
 | hapax-only (weak) | 383 | **15** | 0 |
