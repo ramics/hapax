@@ -689,6 +689,7 @@ def main() -> None:
     }
     if args.arm == "library":
         strict = out["adjudication"]["hapax_only_strict"]
+        A_shared = out["adjudication"]["shared_with_at_least_one"]
         weak = out["adjudication"]["hapax_only_weak"]
         rows = {r["contig"]: r for r in out["call_rows"]}
         out["hapax_only_rows"] = {
@@ -702,6 +703,11 @@ def main() -> None:
         (args.out / "hapax_only_strict.txt").write_text("".join(f"{c}\n" for c in strict))
         (args.out / "hapax_shipped_calls.txt").write_text(
             "".join(f"{c}\n" for c in sorted(hapax)))
+        # The shared set is written out too, because it is the POSITIVE arm of the family
+        # channel and a hand-made list would be the one input to this experiment that no
+        # script produced.
+        (args.out / "shared_calls.txt").write_text(
+            "".join(f"{c}\n" for c in A_shared))
         pool = [c for c in members["background_taxonomic"] if c not in hapax]
         neg, short = matched_negative(weak, pool, lengths, args.seed)
         (args.out / "negative_matched.txt").write_text("".join(f"{c}\n" for c in neg))
