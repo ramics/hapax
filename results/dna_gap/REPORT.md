@@ -125,7 +125,7 @@ scaled number would say nothing about scaling.
 **Dominated, not a trade.** It recovers nothing at any tier, **loses** NC_048829.1 at `id25`,
 and raises the false-call rate on the long-contig arm from 2.2305% to **2.6022%** and the
 contest's own background rate from 1.25% to 1.35%. There is no operating point at which it is
-worth having. It does not ship, and it goes to SPEC §11.
+worth having. It does not ship, and it goes to SPEC §11.28.
 
 ---
 
@@ -176,7 +176,9 @@ host genomes, and §11.25 already measured that widening the comparator makes th
 rather than better. It has **2** surviving HSPs over **1** region and the witness refuses
 both, so there is nothing for any fallback to reach.
 
-So the reachable part of this cell was **one genome**, and arm A has it.
+So the reachable part of this cell was **one genome**, and arm A has it. The two contest
+losses are recorded in SPEC §12.14 as a named, structural limit of the cellular-comparator
+design, with the one experiment that would settle them and why it has not been run.
 
 ---
 
@@ -244,9 +246,13 @@ rest rather than collapsing them into one pseudo-family.
   hapax's index is stripped and theirs is not, so hapax's column is a lower bound and every
   competitor's an upper bound.
 - **Not an explanation of the RNA margin.** Why hapax reads higher on RNA is measured in
-  `results/rna_margin/`. What this report adds to that question is one half of it from the
-  specificity side: **the cascade's false-call rule is free on RNA and costs 12.5 points on
-  DNA**, so part of the gap between the two columns is not a detection difference at all.
+  `results/rna_margin/`, which establishes by ablation that the margin is the single-hit
+  **rule** rather than the index and is confined to queries offering one alignable region
+  (SPEC §11.27). What this report adds is one half of it from the specificity side: **the
+  cascade's false-call rule is free on RNA and costs 12.5 points on DNA**, so part of the gap
+  between the two columns is not a detection difference at all. The two mechanisms are
+  independent — theirs explains the comparison against other tools, this one explains why
+  hapax's own two columns look further apart than its search is.
 - **Nothing below 20% identity.** SPEC §12.12's floor is untouched. The `no measurable
   relative` cell reads 0 called at every tier and every setting, which is the refusal working.
 - **Four of the panel's 160 nucleic-acid labels are wrong**, found by the `rna_margin` thread:

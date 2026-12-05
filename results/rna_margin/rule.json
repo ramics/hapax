@@ -1,0 +1,595 @@
+{
+  "control_P4": {
+    "tier": "id35",
+    "committed_calls": 149,
+    "this_run_calls": 149,
+    "only_committed": [],
+    "only_this_run": [],
+    "agree": true,
+    "why_this_gate": "the no-gate arm, because classify_contigs.py applies none and that is the shipped classifier"
+  },
+  "matched_specificity": {
+    "what_it_answers": "whether TWO_REGIONS' lost retention is just what any stricter setting costs. BEST is walked up a bitscore grid and read where its real-background rate matches TWO_REGIONS'; the comparison is then at one operating point on the negative arm rather than at one threshold.",
+    "two_regions_background_percent": 0.85,
+    "best_grid": [
+      {
+        "rule": "BEST",
+        "bitscore": 50,
+        "background_percent": 16.95,
+        "all": {
+          "called": 149,
+          "n": 152,
+          "retention_percent": 98.0
+        },
+        "DNA": {
+          "called": 75,
+          "n": 78,
+          "retention_percent": 96.2
+        },
+        "RNA": {
+          "called": 74,
+          "n": 74,
+          "retention_percent": 100.0
+        }
+      },
+      {
+        "rule": "BEST",
+        "bitscore": 60,
+        "background_percent": 13.65,
+        "all": {
+          "called": 148,
+          "n": 152,
+          "retention_percent": 97.4
+        },
+        "DNA": {
+          "called": 74,
+          "n": 78,
+          "retention_percent": 94.9
+        },
+        "RNA": {
+          "called": 74,
+          "n": 74,
+          "retention_percent": 100.0
+        }
+      },
+      {
+        "rule": "BEST",
+        "bitscore": 70,
+        "background_percent": 11.7,
+        "all": {
+          "called": 148,
+          "n": 152,
+          "retention_percent": 97.4
+        },
+        "DNA": {
+          "called": 74,
+          "n": 78,
+          "retention_percent": 94.9
+        },
+        "RNA": {
+          "called": 74,
+          "n": 74,
+          "retention_percent": 100.0
+        }
+      },
+      {
+        "rule": "BEST",
+        "bitscore": 80,
+        "background_percent": 9.7,
+        "all": {
+          "called": 142,
+          "n": 152,
+          "retention_percent": 93.4
+        },
+        "DNA": {
+          "called": 72,
+          "n": 78,
+          "retention_percent": 92.3
+        },
+        "RNA": {
+          "called": 70,
+          "n": 74,
+          "retention_percent": 94.6
+        }
+      },
+      {
+        "rule": "BEST",
+        "bitscore": 90,
+        "background_percent": 7.8,
+        "all": {
+          "called": 141,
+          "n": 152,
+          "retention_percent": 92.8
+        },
+        "DNA": {
+          "called": 71,
+          "n": 78,
+          "retention_percent": 91.0
+        },
+        "RNA": {
+          "called": 70,
+          "n": 74,
+          "retention_percent": 94.6
+        }
+      },
+      {
+        "rule": "BEST",
+        "bitscore": 100,
+        "background_percent": 6.9,
+        "all": {
+          "called": 139,
+          "n": 152,
+          "retention_percent": 91.4
+        },
+        "DNA": {
+          "called": 69,
+          "n": 78,
+          "retention_percent": 88.5
+        },
+        "RNA": {
+          "called": 70,
+          "n": 74,
+          "retention_percent": 94.6
+        }
+      },
+      {
+        "rule": "BEST",
+        "bitscore": 120,
+        "background_percent": 4.95,
+        "all": {
+          "called": 137,
+          "n": 152,
+          "retention_percent": 90.1
+        },
+        "DNA": {
+          "called": 68,
+          "n": 78,
+          "retention_percent": 87.2
+        },
+        "RNA": {
+          "called": 69,
+          "n": 74,
+          "retention_percent": 93.2
+        }
+      },
+      {
+        "rule": "BEST",
+        "bitscore": 150,
+        "background_percent": 3.2,
+        "all": {
+          "called": 126,
+          "n": 152,
+          "retention_percent": 82.9
+        },
+        "DNA": {
+          "called": 60,
+          "n": 78,
+          "retention_percent": 76.9
+        },
+        "RNA": {
+          "called": 66,
+          "n": 74,
+          "retention_percent": 89.2
+        }
+      },
+      {
+        "rule": "BEST",
+        "bitscore": 200,
+        "background_percent": 1.75,
+        "all": {
+          "called": 112,
+          "n": 152,
+          "retention_percent": 73.7
+        },
+        "DNA": {
+          "called": 54,
+          "n": 78,
+          "retention_percent": 69.2
+        },
+        "RNA": {
+          "called": 58,
+          "n": 74,
+          "retention_percent": 78.4
+        }
+      },
+      {
+        "rule": "BEST",
+        "bitscore": 300,
+        "background_percent": 0.45,
+        "all": {
+          "called": 73,
+          "n": 152,
+          "retention_percent": 48.0
+        },
+        "DNA": {
+          "called": 30,
+          "n": 78,
+          "retention_percent": 38.5
+        },
+        "RNA": {
+          "called": 43,
+          "n": 74,
+          "retention_percent": 58.1
+        }
+      },
+      {
+        "rule": "BEST",
+        "bitscore": 500,
+        "background_percent": 0.1,
+        "all": {
+          "called": 49,
+          "n": 152,
+          "retention_percent": 32.2
+        },
+        "DNA": {
+          "called": 18,
+          "n": 78,
+          "retention_percent": 23.1
+        },
+        "RNA": {
+          "called": 31,
+          "n": 74,
+          "retention_percent": 41.9
+        }
+      }
+    ]
+  },
+  "operating_point": {
+    "bitscore": 50.0,
+    "significance_gate": null,
+    "tier": "id35",
+    "index_proteins_removed": 102923,
+    "search": "DIAMOND blastx --sensitive --evalue 10 --max-target-seqs 0, against the same RefSeq viral index; --max-target-seqs 0 and not production's 1 because the production table keeps one subject per query and cannot be asked how many there were"
+  },
+  "panel": {
+    "all_160_the_cascade_denominator": {
+      "BEST": {
+        "called": 149,
+        "n": 160,
+        "retention_percent": 93.1
+      },
+      "TWO_SUBJECTS": {
+        "called": 146,
+        "n": 160,
+        "retention_percent": 91.2
+      },
+      "TWO_REGIONS": {
+        "called": 117,
+        "n": 160,
+        "retention_percent": 73.1
+      }
+    },
+    "all": {
+      "BEST": {
+        "called": 149,
+        "n": 152,
+        "retention_percent": 98.0
+      },
+      "TWO_SUBJECTS": {
+        "called": 146,
+        "n": 152,
+        "retention_percent": 96.1
+      },
+      "TWO_REGIONS": {
+        "called": 117,
+        "n": 152,
+        "retention_percent": 77.0
+      }
+    },
+    "DNA": {
+      "BEST": {
+        "called": 75,
+        "n": 78,
+        "retention_percent": 96.2
+      },
+      "TWO_SUBJECTS": {
+        "called": 75,
+        "n": 78,
+        "retention_percent": 96.2
+      },
+      "TWO_REGIONS": {
+        "called": 70,
+        "n": 78,
+        "retention_percent": 89.7
+      }
+    },
+    "RNA": {
+      "BEST": {
+        "called": 74,
+        "n": 74,
+        "retention_percent": 100.0
+      },
+      "TWO_SUBJECTS": {
+        "called": 71,
+        "n": 74,
+        "retention_percent": 95.9
+      },
+      "TWO_REGIONS": {
+        "called": 47,
+        "n": 74,
+        "retention_percent": 63.5
+      }
+    },
+    "by_gene_count": {
+      "1": {
+        "BEST": {
+          "called": 27,
+          "n": 28,
+          "retention_percent": 96.4
+        },
+        "TWO_SUBJECTS": {
+          "called": 24,
+          "n": 28,
+          "retention_percent": 85.7
+        },
+        "TWO_REGIONS": {
+          "called": 2,
+          "n": 28,
+          "retention_percent": 7.1
+        }
+      },
+      "2-4": {
+        "BEST": {
+          "called": 45,
+          "n": 45,
+          "retention_percent": 100.0
+        },
+        "TWO_SUBJECTS": {
+          "called": 45,
+          "n": 45,
+          "retention_percent": 100.0
+        },
+        "TWO_REGIONS": {
+          "called": 41,
+          "n": 45,
+          "retention_percent": 91.1
+        }
+      },
+      "5-19": {
+        "BEST": {
+          "called": 24,
+          "n": 24,
+          "retention_percent": 100.0
+        },
+        "TWO_SUBJECTS": {
+          "called": 24,
+          "n": 24,
+          "retention_percent": 100.0
+        },
+        "TWO_REGIONS": {
+          "called": 22,
+          "n": 24,
+          "retention_percent": 91.7
+        }
+      },
+      "20+": {
+        "BEST": {
+          "called": 53,
+          "n": 55,
+          "retention_percent": 96.4
+        },
+        "TWO_SUBJECTS": {
+          "called": 53,
+          "n": 55,
+          "retention_percent": 96.4
+        },
+        "TWO_REGIONS": {
+          "called": 52,
+          "n": 55,
+          "retention_percent": 94.5
+        }
+      }
+    },
+    "by_homology_breadth": {
+      "<=1": {
+        "BEST": {
+          "called": 33,
+          "n": 36,
+          "retention_percent": 91.7
+        },
+        "TWO_SUBJECTS": {
+          "called": 30,
+          "n": 36,
+          "retention_percent": 83.3
+        },
+        "TWO_REGIONS": {
+          "called": 3,
+          "n": 36,
+          "retention_percent": 8.3
+        }
+      },
+      "2-4": {
+        "BEST": {
+          "called": 59,
+          "n": 59,
+          "retention_percent": 100.0
+        },
+        "TWO_SUBJECTS": {
+          "called": 59,
+          "n": 59,
+          "retention_percent": 100.0
+        },
+        "TWO_REGIONS": {
+          "called": 57,
+          "n": 59,
+          "retention_percent": 96.6
+        }
+      },
+      ">=5": {
+        "BEST": {
+          "called": 57,
+          "n": 57,
+          "retention_percent": 100.0
+        },
+        "TWO_SUBJECTS": {
+          "called": 57,
+          "n": 57,
+          "retention_percent": 100.0
+        },
+        "TWO_REGIONS": {
+          "called": 57,
+          "n": 57,
+          "retention_percent": 100.0
+        }
+      }
+    }
+  },
+  "evidence_breadth_hapax_own_route": {
+    "DNA": {
+      "n": 78,
+      "median_distinct_subjects": 225.0,
+      "genomes_with_one_subject": 0,
+      "median_distinct_regions": 11.0,
+      "genomes_with_one_region": 5
+    },
+    "RNA": {
+      "n": 74,
+      "median_distinct_subjects": 66.5,
+      "genomes_with_one_subject": 3,
+      "median_distinct_regions": 2.0,
+      "genomes_with_one_region": 27
+    }
+  },
+  "genomes_TWO_SUBJECTS_loses": [
+    {
+      "accession": "NC_033289.1",
+      "kind": "RNA",
+      "genes": 1,
+      "length": 6556,
+      "family": "Yueviridae",
+      "proteins_with_a_relative": 1,
+      "distinct_surviving_subjects": 1,
+      "distinct_surviving_regions": 1
+    },
+    {
+      "accession": "NC_043430.1",
+      "kind": "RNA",
+      "genes": 1,
+      "length": 1221,
+      "family": "Tonesaviridae",
+      "proteins_with_a_relative": 1,
+      "distinct_surviving_subjects": 1,
+      "distinct_surviving_regions": 1
+    },
+    {
+      "accession": "NC_001557.1",
+      "kind": "RNA",
+      "genes": 1,
+      "length": 1239,
+      "family": "Tomosaviridae",
+      "proteins_with_a_relative": 1,
+      "distinct_surviving_subjects": 1,
+      "distinct_surviving_regions": 1
+    }
+  ],
+  "negatives": {
+    "background_taxonomic": {
+      "asked": 2000,
+      "BEST": {
+        "called": 339,
+        "rate_percent": 16.95
+      },
+      "TWO_SUBJECTS": {
+        "called": 247,
+        "rate_percent": 12.35
+      },
+      "TWO_REGIONS": {
+        "called": 17,
+        "rate_percent": 0.85
+      }
+    },
+    "background_taxonomic_at_least_1500nt": {
+      "asked": 269,
+      "BEST": {
+        "called": 101,
+        "rate_percent": 37.546
+      },
+      "TWO_SUBJECTS": {
+        "called": 86,
+        "rate_percent": 31.97
+      },
+      "TWO_REGIONS": {
+        "called": 28,
+        "rate_percent": 10.409
+      }
+    }
+  },
+  "shuffled_nulls": {
+    "s1": {
+      "asked": 160,
+      "BEST": {
+        "called": 0,
+        "rate_percent": 0.0
+      },
+      "TWO_SUBJECTS": {
+        "called": 0,
+        "rate_percent": 0.0
+      },
+      "TWO_REGIONS": {
+        "called": 0,
+        "rate_percent": 0.0
+      }
+    },
+    "s2": {
+      "asked": 160,
+      "BEST": {
+        "called": 0,
+        "rate_percent": 0.0
+      },
+      "TWO_SUBJECTS": {
+        "called": 0,
+        "rate_percent": 0.0
+      },
+      "TWO_REGIONS": {
+        "called": 0,
+        "rate_percent": 0.0
+      }
+    },
+    "s3": {
+      "asked": 160,
+      "BEST": {
+        "called": 0,
+        "rate_percent": 0.0
+      },
+      "TWO_SUBJECTS": {
+        "called": 0,
+        "rate_percent": 0.0
+      },
+      "TWO_REGIONS": {
+        "called": 0,
+        "rate_percent": 0.0
+      }
+    },
+    "s4": {
+      "asked": 160,
+      "BEST": {
+        "called": 0,
+        "rate_percent": 0.0
+      },
+      "TWO_SUBJECTS": {
+        "called": 0,
+        "rate_percent": 0.0
+      },
+      "TWO_REGIONS": {
+        "called": 0,
+        "rate_percent": 0.0
+      }
+    },
+    "s5": {
+      "asked": 160,
+      "BEST": {
+        "called": 0,
+        "rate_percent": 0.0
+      },
+      "TWO_SUBJECTS": {
+        "called": 0,
+        "rate_percent": 0.0
+      },
+      "TWO_REGIONS": {
+        "called": 0,
+        "rate_percent": 0.0
+      }
+    }
+  },
+  "how_to_read_the_negatives": "A rule that lifts retention and its false-call rate together buys nothing, which is what this repo measured for geNomad --relaxed and VirSorter2's open settings. The single-hit rule has to be read as the pair."
+}
