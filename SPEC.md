@@ -853,6 +853,10 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | **Seven genes carry a DNA/RNA polymerase fold with no Pfam family and no named relative at any threshold**, on contigs of 848–5,337 nt at 3–11x coverage. A fold is not a taxon: this is the 'like X' half of §1's combined signal and says nothing about distance (§11.18) | `results/structure_unknown/` |
 | The false viral-call rate on real protein-coding background is **0.454%** at the shipped operating point — 110 calls to 32 on 7,046 contigs, **38.6x** below the 17.53% the protein tier shipped before `results/region_contest/` — reached by refusing a call whose *viral subject* has a better cellular explanation over the subject's own matched span, at **zero** measured cost: every ladder rung identical to the contest, all / RNA / DNA, in-index and held-out, withheld genome kept, shuffled null 0 | `results/false_call_cut/` |
 | All 110 of the contest's survivors carry **exactly one** viral region at a median 637 nt, and 24 of them are mobile-element proteins; the class the cut reaches is **host genes deposited in viral records** — ubiquitin, elongation factor 2, a ribosomal protein L19p in an *E. coli* phage | `results/false_call_cut/` |
+| The RNA margin is **not an RNA margin**: on the 160-genome panel at 20-35% realised identity it is **+6 of 36** against geNomad and **+9 of 36** against VirSorter2 among genomes with at most one protein having a surviving relative, and **0 of 57** among genomes with five or more. geNomad's type effect over all 152 band genomes reads Fisher p=0.27; its breadth effect reads p=0.0008. VirSorter2's type effect is significant raw (p=0.012) and vanishes inside every breadth stratum | `results/rna_margin/` |
+| It is the **rule, not the index**. Giving hapax a two-region requirement against the same stripped index costs **36.5 points of RNA retention and 6.5 of DNA**, and 89 points on single-gene genomes (2 of 28 survive) — regions counted with `false_call_cut._non_overlapping`, imported, where a local greedy-by-interval-end rule read 27 and 5 points and was a floor; widening geNomad's own marker set 5.4x (42,098 to 227,897 profiles) with its rule untouched recovers **2 of 36** in the same cell. Independently, with type not varying at all, fragmentation to 500 nt costs geNomad 70 points and hapax 13 (`results/public_bench/`) | `results/rna_margin/` |
+| **Counting distinct index proteins is not counting observations**: one viral gene reaches a median of 66 index proteins on the RNA side and 225 on the DNA side, so a two-subject rule costs 4.1 points of RNA where a two-region rule costs 27. The pre-declared prediction that the two-subject rule would cost >=10 points failed for that reason | `results/rna_margin/` |
+| **4 of `experiments/distant_panel.json`'s 160 DNA/RNA labels are wrong.** The field is the GenBank LOCUS molecule word, which names the molecule that was sequenced, so a cDNA deposit of an RNA virus reads DNA: Kolmioviridae, Potyviridae, Botourmiaviridae, Fiersviridae. Correcting them takes hapax's RNA cell at 20-35% **off 100.0% to 98.7%** and leaves every ordering standing. All 28 single-gene records in the band are RNA viruses by lineage, so the panel holds **no single-gene record from a genuine DNA virus** | `results/rna_margin/` |
 | What is left is **not all error**: 9 of the 32 survivors are at ≥97% identity to a named virus, and excluding that stratum the rate is **23/7,046 = 0.33%**, mostly transposases at 25–50% identity | `results/false_call_cut/` |
 | A **60x wider** cellular comparator (UniRef50, 41,045,899 entries, viral clusters removed by taxonomy lineage) reaches **0.596%** — still worse than the 0.454% above — and costs recognition at **every** rung, including 1 of 3 DNA genomes at zero divergence: roughly **10 points of in-index and 21 points of held-out r20 retention per point of false-call rate** (§11.25) | `results/false_call_cut/` |
 
@@ -995,6 +999,16 @@ section exists to prevent.
     genomes in the panel are small, so "a genome carries many genes" is false of exactly
     the arm the whole margin lives in. A length filter wearing a corroboration argument
     (`results/false_call_cut/`).
+27. **"hapax is better on RNA viruses" as a mechanism.** True as a description of the
+    panel and wrong as an explanation, so it must not be used to predict where the
+    advantage will appear. The margin is confined to queries offering ONE piece of
+    alignable protein and is **zero** at five or more independent homologies; RNA records
+    are over-represented there (27 of 74 offer one region against 5 of 78 DNA records) and
+    that is the whole of the type effect that survives conditioning. Stated as a property
+    of the virus it also fails to cover the fragment axis, where type does not vary and the
+    same ordering appears. §11.26 reached the same mechanism from the false-call side on a
+    substitution ladder; `results/rna_margin/` reaches it from the sensitivity side on 160
+    unmutated genomes.
 
 ---
 
@@ -1177,6 +1191,31 @@ genes the cascade cannot reach, at 0 of 176 nulls, and that stage has never been
 a removal-defined identity band. Running it on this panel's `id15` tier - where the protein
 route reads 0 of 160 - is the one arm that could put a number on the band this tool is
 pointed at.
+
+### 12.13 The competitors' own decision rules cannot be ablated from outside
+
+`results/rna_margin/` establishes by ablation that hapax's advantage is its single-hit rule
+and not its index: the rule is moved on hapax's own calls against a fixed index, and
+geNomad's index is moved 5.4x against a fixed rule. What it does **not** do is move
+geNomad's or VirSorter2's rule, because neither exposes one - geNomad's flags move its
+marker set, its filter preset and its search sensitivity, and `--relaxed` moves its
+shuffled null to 60.5% (§11.22) rather than its aggregation. So the claim that the
+gene-aggregated statistic is *their* binding constraint is **inferred** from the
+stratification plus hapax's own ablation, and it is labelled that way in that report.
+
+Two experiments would settle it, both cheap and neither run:
+1. **geNomad's gene table on the genomes it misses.** Its `*_genes.tsv` names the markers
+   it found per gene. Reading it on the 9 narrow-breadth genomes it misses in the band says
+   whether its markers held a relative that its aggregation then discarded, or whether its
+   index never had one. A public protein index has one for 7 of those 9, so the two
+   readings are both live. This needs geNomad re-run at full markers on 160 genomes - the
+   expensive pass, ~7 minutes of mmseqs at `--splits 48` plus the modules, so cost is not
+   the obstacle; nobody has read the table.
+2. **geNomad's own aggregation, re-driven from that table.** Its score is computed from the
+   gene table by `aggregated-classification`, so a reader with the table can ask what its
+   call would have been under a one-marker rule. That is the matching ablation to hapax's,
+   on the other tool, and it is the only way to turn the inference above into a
+   measurement.
 
 ---
 
