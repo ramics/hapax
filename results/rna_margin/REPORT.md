@@ -258,8 +258,8 @@ on long, gene-rich genomes, where every tool here reads 96–100%.
 - `rule.json` — the decision-rule ablation, the P4 control and the matched-specificity grid.
 - `labels.json` — the panel's type labels against ICTV placement.
 - `TABLES.md` — generated; do not edit.
-- Every manifest here carries `git_sha d5b68c5`, the commit that holds the scripts, and the
-  same `script_sha256 b7da78eb807c6b20` — the arms were re-run from the committed tree so the
+- Every manifest here carries `git_sha 9e49d5f`, the commit that holds the scripts, and the
+  same `script_sha256` as that commit's `rna_margin.py` — the arms were re-run from the committed tree so the
   hash pins the code that ran rather than a draft of it. Two of the three record
   `tree_dirty: true`, which is unavoidable: the second and third arms write into a directory
   the first has already committed, so the tree is dirty by the time they stamp their
