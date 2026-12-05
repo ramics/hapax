@@ -1,0 +1,379 @@
+{
+  "script": "experiments/archaeal_addition.py",
+  "git_sha": "f7711a9f73475a0e3ef3fc672c87d5d24e755448",
+  "tree_dirty": false,
+  "git_sha_source": "repo",
+  "script_sha256": "ecd978ccfc84e4b5",
+  "modules_sha256": {
+    "experiments/distant_range_panel.py": "a53b554a53157219",
+    "experiments/provenance.py": "392798d6f6b2b2f4"
+  },
+  "code_sha256": "9df771f6d44a6495",
+  "seed": 1,
+  "declaration_sha256": "1fee015d2a2eab015ebb342d1555d85e996b2b3dafab6fe83ee249cae7d57676",
+  "snapshot_date": "2026-12-05",
+  "why_a_snapshot_date": "NCBI's holdings move daily. Every count here is what this run saw; a re-run on another day differs, and the date is what makes that visible rather than a disagreement nobody can place.",
+  "vmr": {
+    "file": "VMR_MSL41.v1.20260729.xlsx",
+    "sha256": "b79b5d82a1b3b8e9dd5e19afe8fe1a8f441267474918a7cefa8ae4913adf45bb",
+    "archaeal_host_families": 82
+  },
+  "index": {
+    "file": "viral.1.protein.faa.gz",
+    "sha256": "a26b0e9255493eb8843f88badbacfddbbfa8320fb4a8b2e2b11af8ba5993de73",
+    "proteins": 722823
+  },
+  "per_family": {
+    "Ahmunviridae": {
+      "protein_uids": 127,
+      "of_which_refseq": 51
+    },
+    "Ahpuchviridae": {
+      "protein_uids": 186,
+      "of_which_refseq": 93
+    },
+    "Altumviridae": {
+      "protein_uids": 172,
+      "of_which_refseq": 0
+    },
+    "Ampullaviridae": {
+      "protein_uids": 407,
+      "of_which_refseq": 177
+    },
+    "Anaerodiviridae": {
+      "protein_uids": 111,
+      "of_which_refseq": 39
+    },
+    "Aoguangviridae": {
+      "protein_uids": 258,
+      "of_which_refseq": 129
+    },
+    "Apasviridae": {
+      "protein_uids": 112,
+      "of_which_refseq": 0
+    },
+    "Armatusviridae": {
+      "protein_uids": 134,
+      "of_which_refseq": 67
+    },
+    "Assalcaviridae": {
+      "protein_uids": 84,
+      "of_which_refseq": 0
+    },
+    "Basaltiviridae": {
+      "protein_uids": 45,
+      "of_which_refseq": 0
+    },
+    "Bicaudaviridae": {
+      "protein_uids": 1448,
+      "of_which_refseq": 587
+    },
+    "Blefusviridae": {
+      "protein_uids": 56,
+      "of_which_refseq": 0
+    },
+    "Chaacviridae": {
+      "protein_uids": 114,
+      "of_which_refseq": 57
+    },
+    "Chiyouviridae": {
+      "protein_uids": 38,
+      "of_which_refseq": 0
+    },
+    "Clavaviridae": {
+      "protein_uids": 29,
+      "of_which_refseq": 14
+    },
+    "Clermontviridae": {
+      "protein_uids": 71,
+      "of_which_refseq": 0
+    },
+    "Dallocaviridae": {
+      "protein_uids": 206,
+      "of_which_refseq": 0
+    },
+    "Danacaviridae": {
+      "protein_uids": 173,
+      "of_which_refseq": 0
+    },
+    "Druskaviridae": {
+      "protein_uids": 1342,
+      "of_which_refseq": 499
+    },
+    "Ekchuahviridae": {
+      "protein_uids": 424,
+      "of_which_refseq": 212
+    },
+    "Eurekaviridae": {
+      "protein_uids": 29,
+      "of_which_refseq": 0
+    },
+    "Fervensviridae": {
+      "protein_uids": 86,
+      "of_which_refseq": 43
+    },
+    "Fuselloviridae": {
+      "protein_uids": 2087,
+      "of_which_refseq": 329
+    },
+    "Fuxiviridae": {
+      "protein_uids": 48,
+      "of_which_refseq": 0
+    },
+    "Globuloviridae": {
+      "protein_uids": 306,
+      "of_which_refseq": 149
+    },
+    "Graaviviridae": {
+      "protein_uids": 441,
+      "of_which_refseq": 125
+    },
+    "Gulliviridae": {
+      "protein_uids": 166,
+      "of_which_refseq": 0
+    },
+    "Guttaviridae": {
+      "protein_uids": 42,
+      "of_which_refseq": 21
+    },
+    "Hafunaviridae": {
+      "protein_uids": 6231,
+      "of_which_refseq": 1436
+    },
+    "Halicoviridae": {
+      "protein_uids": 29,
+      "of_which_refseq": 0
+    },
+    "Haloferuviridae": {
+      "protein_uids": 1771,
+      "of_which_refseq": 212
+    },
+    "Halomagnusviridae": {
+      "protein_uids": 562,
+      "of_which_refseq": 281
+    },
+    "Halspiviridae": {
+      "protein_uids": 105,
+      "of_which_refseq": 35
+    },
+    "Huangdiviridae": {
+      "protein_uids": 0,
+      "of_which_refseq": 0
+    },
+    "Infernusviridae": {
+      "protein_uids": 48,
+      "of_which_refseq": 0
+    },
+    "Itzamnaviridae": {
+      "protein_uids": 240,
+      "of_which_refseq": 120
+    },
+    "Jasonviridae": {
+      "protein_uids": 131,
+      "of_which_refseq": 0
+    },
+    "Kairosviridae": {
+      "protein_uids": 88,
+      "of_which_refseq": 44
+    },
+    "Krittikaviridae": {
+      "protein_uids": 83,
+      "of_which_refseq": 0
+    },
+    "Kunpengviridae": {
+      "protein_uids": 47,
+      "of_which_refseq": 0
+    },
+    "Leisingerviridae": {
+      "protein_uids": 186,
+      "of_which_refseq": 69
+    },
+    "Lilliviridae": {
+      "protein_uids": 70,
+      "of_which_refseq": 0
+    },
+    "Lipothrixviridae": {
+      "protein_uids": 1638,
+      "of_which_refseq": 638
+    },
+    "Lomiviridae": {
+      "protein_uids": 0,
+      "of_which_refseq": 0
+    },
+    "Lutetiaviridae": {
+      "protein_uids": 107,
+      "of_which_refseq": 0
+    },
+    "Madisaviridae": {
+      "protein_uids": 291,
+      "of_which_refseq": 74
+    },
+    "Nanicoviridae": {
+      "protein_uids": 38,
+      "of_which_refseq": 0
+    },
+    "Nanopleoviridae": {
+      "protein_uids": 15,
+      "of_which_refseq": 0
+    },
+    "Nipumfusiviridae": {
+      "protein_uids": 0,
+      "of_which_refseq": 0
+    },
+    "Ovaliviridae": {
+      "protein_uids": 126,
+      "of_which_refseq": 38
+    },
+    "Pigerviridae": {
+      "protein_uids": 72,
+      "of_which_refseq": 0
+    },
+    "Pleolipoviridae": {
+      "protein_uids": 810,
+      "of_which_refseq": 289
+    },
+    "Portogloboviridae": {
+      "protein_uids": 228,
+      "of_which_refseq": 91
+    },
+    "Pungoviridae": {
+      "protein_uids": 63,
+      "of_which_refseq": 0
+    },
+    "Pyrstoviridae": {
+      "protein_uids": 256,
+      "of_which_refseq": 88
+    },
+    "Quasboviridae": {
+      "protein_uids": 62,
+      "of_which_refseq": 0
+    },
+    "Rudiviridae": {
+      "protein_uids": 2098,
+      "of_which_refseq": 896
+    },
+    "Saladoviridae": {
+      "protein_uids": 46,
+      "of_which_refseq": 0
+    },
+    "Saparoviridae": {
+      "protein_uids": 348,
+      "of_which_refseq": 174
+    },
+    "Satyavativiridae": {
+      "protein_uids": 90,
+      "of_which_refseq": 0
+    },
+    "Seadebiviridae": {
+      "protein_uids": 273,
+      "of_which_refseq": 0
+    },
+    "Shortaselviridae": {
+      "protein_uids": 138,
+      "of_which_refseq": 53
+    },
+    "Simuloviridae": {
+      "protein_uids": 216,
+      "of_which_refseq": 87
+    },
+    "Skuldviridae": {
+      "protein_uids": 71,
+      "of_which_refseq": 24
+    },
+    "Soleiviridae": {
+      "protein_uids": 363,
+      "of_which_refseq": 127
+    },
+    "Speroviridae": {
+      "protein_uids": 98,
+      "of_which_refseq": 49
+    },
+    "Sphaerolipoviridae": {
+      "protein_uids": 452,
+      "of_which_refseq": 195
+    },
+    "Spiraviridae": {
+      "protein_uids": 114,
+      "of_which_refseq": 57
+    },
+    "Suolaviridae": {
+      "protein_uids": 142,
+      "of_which_refseq": 71
+    },
+    "Tenebraviridae": {
+      "protein_uids": 69,
+      "of_which_refseq": 0
+    },
+    "Thalassapleoviridae": {
+      "protein_uids": 132,
+      "of_which_refseq": 0
+    },
+    "Thaspiviridae": {
+      "protein_uids": 400,
+      "of_which_refseq": 149
+    },
+    "Tristromaviridae": {
+      "protein_uids": 325,
+      "of_which_refseq": 115
+    },
+    "Turriviridae": {
+      "protein_uids": 209,
+      "of_which_refseq": 70
+    },
+    "Ungulaviridae": {
+      "protein_uids": 181,
+      "of_which_refseq": 40
+    },
+    "Usuviridae": {
+      "protein_uids": 110,
+      "of_which_refseq": 0
+    },
+    "Verdandiviridae": {
+      "protein_uids": 244,
+      "of_which_refseq": 122
+    },
+    "Vertoviridae": {
+      "protein_uids": 781,
+      "of_which_refseq": 371
+    },
+    "Xigoviridae": {
+      "protein_uids": 16,
+      "of_which_refseq": 0
+    },
+    "Yamazakiviridae": {
+      "protein_uids": 106,
+      "of_which_refseq": 53
+    },
+    "Yangangviridae": {
+      "protein_uids": 205,
+      "of_which_refseq": 0
+    },
+    "Yanlukaviridae": {
+      "protein_uids": 68,
+      "of_which_refseq": 0
+    },
+    "txid451344": {
+      "protein_uids": 2878,
+      "of_which_refseq": null
+    },
+    "txid2136008": {
+      "protein_uids": 1573,
+      "of_which_refseq": null
+    }
+  },
+  "census": {
+    "fetched": 33785,
+    "dropped_accession_already_in_index": 8913,
+    "dropped_sequence_already_in_index": 14909,
+    "dropped_empty_sequence": 0,
+    "kept": 9963,
+    "kept_unplaced_at_family_rank": 3412
+  },
+  "families_represented_in_the_addition": 49,
+  "files": {
+    "faa": "/home/user/wk/ag/archaeal_addition.faa",
+    "proteins": 9963,
+    "bytes": 2422161,
+    "family_map": "/home/user/wk/ag/archaeal_addition_family.json"
+  }
+}

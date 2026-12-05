@@ -1,0 +1,7629 @@
+{
+  "none": {
+    "NC_009514.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 60,
+      "proteins": 60,
+      "aligned_aa": 14607,
+      "best_single_pident": 100.0
+    },
+    "NC_076477.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 513,
+      "best_single_pident": 100.0
+    },
+    "NC_044960.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 29,
+      "proteins": 29,
+      "aligned_aa": 11211,
+      "best_single_pident": 100.0
+    },
+    "NC_030884.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 45,
+      "proteins": 45,
+      "aligned_aa": 8767,
+      "best_single_pident": 100.0
+    },
+    "NC_007818.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 10,
+      "proteins": 10,
+      "aligned_aa": 1926,
+      "best_single_pident": 100.0
+    },
+    "NC_004540.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2238,
+      "best_single_pident": 100.0
+    },
+    "NC_023848.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 131,
+      "proteins": 131,
+      "aligned_aa": 40583,
+      "best_single_pident": 100.0
+    },
+    "NC_075367.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1061,
+      "proteins": 1062,
+      "aligned_aa": 337417,
+      "best_single_pident": 100.0
+    },
+    "NC_070950.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 300,
+      "proteins": 300,
+      "aligned_aa": 79607,
+      "best_single_pident": 100.0
+    },
+    "NC_138336.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 728,
+      "best_single_pident": 100.0
+    },
+    "NC_071029.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 68,
+      "proteins": 68,
+      "aligned_aa": 13413,
+      "best_single_pident": 100.0
+    },
+    "NC_055575.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 1620,
+      "best_single_pident": 100.0
+    },
+    "NC_076426.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 621,
+      "best_single_pident": 100.0
+    },
+    "NC_030475.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 619,
+      "best_single_pident": 100.0
+    },
+    "NC_079186.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 73,
+      "proteins": 73,
+      "aligned_aa": 16409,
+      "best_single_pident": 100.0
+    },
+    "NC_043129.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 242,
+      "proteins": 242,
+      "aligned_aa": 53843,
+      "best_single_pident": 100.0
+    },
+    "NC_073198.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 60,
+      "proteins": 60,
+      "aligned_aa": 12778,
+      "best_single_pident": 100.0
+    },
+    "NC_027059.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 937,
+      "best_single_pident": 100.0
+    },
+    "NC_048135.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 48,
+      "proteins": 48,
+      "aligned_aa": 11951,
+      "best_single_pident": 100.0
+    },
+    "NC_038908.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 121,
+      "best_single_pident": 100.0
+    },
+    "NC_054893.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 85,
+      "proteins": 85,
+      "aligned_aa": 15047,
+      "best_single_pident": 100.0
+    },
+    "NC_049974.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 34,
+      "proteins": 34,
+      "aligned_aa": 6796,
+      "best_single_pident": 100.0
+    },
+    "NC_071002.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 25,
+      "proteins": 25,
+      "aligned_aa": 5624,
+      "best_single_pident": 100.0
+    },
+    "NC_062772.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 99,
+      "proteins": 99,
+      "aligned_aa": 29332,
+      "best_single_pident": 100.0
+    },
+    "NC_070988.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 118,
+      "proteins": 118,
+      "aligned_aa": 22779,
+      "best_single_pident": 100.0
+    },
+    "NC_003327.2": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 14,
+      "proteins": 14,
+      "aligned_aa": 2039,
+      "best_single_pident": 100.0
+    },
+    "NC_054972.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 81,
+      "proteins": 81,
+      "aligned_aa": 22662,
+      "best_single_pident": 100.0
+    },
+    "NC_002628.3": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 37,
+      "proteins": 37,
+      "aligned_aa": 9124,
+      "best_single_pident": 100.0
+    },
+    "NC_111528.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 42,
+      "proteins": 42,
+      "aligned_aa": 12445,
+      "best_single_pident": 100.0
+    },
+    "NC_001978.3": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 53,
+      "proteins": 53,
+      "aligned_aa": 12454,
+      "best_single_pident": 100.0
+    },
+    "NC_002643.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 11,
+      "proteins": 11,
+      "aligned_aa": 1677,
+      "best_single_pident": 100.0
+    },
+    "NC_131267.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 740,
+      "best_single_pident": 100.0
+    },
+    "NC_041930.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 74,
+      "proteins": 74,
+      "aligned_aa": 15736,
+      "best_single_pident": 100.0
+    },
+    "NC_135462.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 780,
+      "best_single_pident": 100.0
+    },
+    "NC_062763.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 118,
+      "proteins": 118,
+      "aligned_aa": 22734,
+      "best_single_pident": 100.0
+    },
+    "NC_019408.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 350,
+      "proteins": 350,
+      "aligned_aa": 67509,
+      "best_single_pident": 100.0
+    },
+    "NC_048829.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 53,
+      "proteins": 53,
+      "aligned_aa": 11204,
+      "best_single_pident": 100.0
+    },
+    "NC_042028.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 85,
+      "proteins": 85,
+      "aligned_aa": 13582,
+      "best_single_pident": 100.0
+    },
+    "NC_042121.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 20,
+      "proteins": 20,
+      "aligned_aa": 3230,
+      "best_single_pident": 100.0
+    },
+    "NC_074644.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 45,
+      "proteins": 45,
+      "aligned_aa": 5983,
+      "best_single_pident": 100.0
+    },
+    "NC_008695.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 70,
+      "proteins": 70,
+      "aligned_aa": 13687,
+      "best_single_pident": 100.0
+    },
+    "NC_021792.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 121,
+      "proteins": 121,
+      "aligned_aa": 22434,
+      "best_single_pident": 100.0
+    },
+    "NC_070885.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 255,
+      "proteins": 255,
+      "aligned_aa": 48169,
+      "best_single_pident": 100.0
+    },
+    "NC_076111.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 12,
+      "proteins": 12,
+      "aligned_aa": 3743,
+      "best_single_pident": 100.0
+    },
+    "NC_003907.2": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 67,
+      "proteins": 67,
+      "aligned_aa": 14092,
+      "best_single_pident": 100.0
+    },
+    "NC_021802.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 106,
+      "proteins": 106,
+      "aligned_aa": 16524,
+      "best_single_pident": 100.0
+    },
+    "NC_018874.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 118,
+      "proteins": 118,
+      "aligned_aa": 57961,
+      "best_single_pident": 100.0
+    },
+    "NC_075136.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 653,
+      "proteins": 653,
+      "aligned_aa": 207242,
+      "best_single_pident": 100.0
+    },
+    "NC_020158.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 173,
+      "proteins": 173,
+      "aligned_aa": 32334,
+      "best_single_pident": 100.0
+    },
+    "NC_025412.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 403,
+      "proteins": 403,
+      "aligned_aa": 106392,
+      "best_single_pident": 100.0
+    },
+    "NC_018861.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 162,
+      "proteins": 162,
+      "aligned_aa": 41206,
+      "best_single_pident": 100.0
+    },
+    "NC_009452.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 57,
+      "proteins": 57,
+      "aligned_aa": 7730,
+      "best_single_pident": 100.0
+    },
+    "NC_137537.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 6,
+      "proteins": 6,
+      "aligned_aa": 1832,
+      "best_single_pident": 100.0
+    },
+    "NC_055903.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 74,
+      "proteins": 74,
+      "aligned_aa": 29474,
+      "best_single_pident": 100.0
+    },
+    "NC_021328.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 281,
+      "proteins": 281,
+      "aligned_aa": 42727,
+      "best_single_pident": 100.0
+    },
+    "NC_139403.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 195,
+      "best_single_pident": 100.0
+    },
+    "NC_043167.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 599,
+      "best_single_pident": 100.0
+    },
+    "NC_076993.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 24,
+      "proteins": 24,
+      "aligned_aa": 3234,
+      "best_single_pident": 100.0
+    },
+    "NC_043683.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 605,
+      "best_single_pident": 100.0
+    },
+    "NC_062750.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 48,
+      "proteins": 48,
+      "aligned_aa": 11439,
+      "best_single_pident": 100.0
+    },
+    "NC_055056.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1136,
+      "best_single_pident": 100.0
+    },
+    "NC_001447.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 14,
+      "proteins": 14,
+      "aligned_aa": 3273,
+      "best_single_pident": 100.0
+    },
+    "NC_135452.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 76,
+      "proteins": 76,
+      "aligned_aa": 17993,
+      "best_single_pident": 100.0
+    },
+    "NC_133254.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 67,
+      "proteins": 67,
+      "aligned_aa": 15831,
+      "best_single_pident": 100.0
+    },
+    "NC_105837.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 16,
+      "proteins": 16,
+      "aligned_aa": 6636,
+      "best_single_pident": 100.0
+    },
+    "NC_021471.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 53,
+      "proteins": 53,
+      "aligned_aa": 10139,
+      "best_single_pident": 100.0
+    },
+    "NC_038512.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1906,
+      "best_single_pident": 100.0
+    },
+    "NC_055523.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1079,
+      "best_single_pident": 100.0
+    },
+    "NC_020869.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 24,
+      "proteins": 24,
+      "aligned_aa": 8229,
+      "best_single_pident": 100.0
+    },
+    "NC_033778.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 108,
+      "proteins": 108,
+      "aligned_aa": 29859,
+      "best_single_pident": 100.0
+    },
+    "NC_028256.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 21,
+      "proteins": 21,
+      "aligned_aa": 4101,
+      "best_single_pident": 100.0
+    },
+    "NC_040341.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1626,
+      "best_single_pident": 100.0
+    },
+    "NC_042347.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 38,
+      "proteins": 38,
+      "aligned_aa": 6917,
+      "best_single_pident": 100.0
+    },
+    "NC_062751.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 200,
+      "proteins": 200,
+      "aligned_aa": 39286,
+      "best_single_pident": 100.0
+    },
+    "NC_021319.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 86,
+      "proteins": 86,
+      "aligned_aa": 17670,
+      "best_single_pident": 100.0
+    },
+    "NC_003225.3": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 177,
+      "proteins": 177,
+      "aligned_aa": 92853,
+      "best_single_pident": 100.0
+    },
+    "NC_074641.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 43,
+      "proteins": 43,
+      "aligned_aa": 9374,
+      "best_single_pident": 100.0
+    },
+    "NC_043030.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 14,
+      "proteins": 14,
+      "aligned_aa": 1553,
+      "best_single_pident": 100.0
+    },
+    "NC_055826.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 108,
+      "proteins": 108,
+      "aligned_aa": 23536,
+      "best_single_pident": 100.0
+    },
+    "NC_139445.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 25,
+      "proteins": 25,
+      "aligned_aa": 6731,
+      "best_single_pident": 100.0
+    },
+    "NC_024458.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 2186,
+      "best_single_pident": 100.0
+    },
+    "NC_020470.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2683,
+      "best_single_pident": 100.0
+    },
+    "NC_044046.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2490,
+      "best_single_pident": 100.0
+    },
+    "NC_139175.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1434,
+      "best_single_pident": 100.0
+    },
+    "NC_040417.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1935,
+      "best_single_pident": 100.0
+    },
+    "NC_076747.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 633,
+      "best_single_pident": 100.0
+    },
+    "NC_013108.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 314,
+      "best_single_pident": 100.0
+    },
+    "NC_078728.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 545,
+      "best_single_pident": 100.0
+    },
+    "NC_040457.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 586,
+      "best_single_pident": 100.0
+    },
+    "NC_010437.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 7,
+      "proteins": 7,
+      "aligned_aa": 13512,
+      "best_single_pident": 100.0
+    },
+    "NC_078126.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 614,
+      "best_single_pident": 100.0
+    },
+    "NC_024115.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 4,
+      "proteins": 5,
+      "aligned_aa": 2397,
+      "best_single_pident": 100.0
+    },
+    "NC_031326.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 2415,
+      "best_single_pident": 100.0
+    },
+    "NC_078114.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 673,
+      "best_single_pident": 100.0
+    },
+    "NC_074613.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1158,
+      "best_single_pident": 100.0
+    },
+    "NC_006558.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 4550,
+      "best_single_pident": 100.0
+    },
+    "NC_074172.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1205,
+      "best_single_pident": 100.0
+    },
+    "NC_009251.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 511,
+      "best_single_pident": 100.0
+    },
+    "NC_007647.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 4572,
+      "best_single_pident": 100.0
+    },
+    "NC_078359.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1239,
+      "best_single_pident": 100.0
+    },
+    "NC_078312.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1080,
+      "best_single_pident": 100.0
+    },
+    "NC_009528.2": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 3601,
+      "best_single_pident": 100.0
+    },
+    "NC_002469.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2957,
+      "best_single_pident": 100.0
+    },
+    "NC_076820.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2075,
+      "best_single_pident": 100.0
+    },
+    "NC_003629.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 2926,
+      "best_single_pident": 100.0
+    },
+    "NC_033726.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3422,
+      "best_single_pident": 100.0
+    },
+    "NC_001946.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2513,
+      "best_single_pident": 100.0
+    },
+    "NC_012812.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3899,
+      "best_single_pident": 100.0
+    },
+    "NC_139207.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1934,
+      "best_single_pident": 100.0
+    },
+    "NC_036586.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 5929,
+      "best_single_pident": 100.0
+    },
+    "NC_032902.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2483,
+      "best_single_pident": 100.0
+    },
+    "NC_138414.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1196,
+      "best_single_pident": 100.0
+    },
+    "NC_076862.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 3576,
+      "best_single_pident": 100.0
+    },
+    "NC_032272.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1797,
+      "best_single_pident": 100.0
+    },
+    "NC_076915.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 3225,
+      "best_single_pident": 100.0
+    },
+    "NC_078674.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 1328,
+      "best_single_pident": 100.0
+    },
+    "NC_018613.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2565,
+      "best_single_pident": 100.0
+    },
+    "NC_001989.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 11,
+      "proteins": 11,
+      "aligned_aa": 4498,
+      "best_single_pident": 100.0
+    },
+    "NC_038292.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 12,
+      "proteins": 12,
+      "aligned_aa": 5303,
+      "best_single_pident": 100.0
+    },
+    "NC_039225.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 6,
+      "proteins": 6,
+      "aligned_aa": 1629,
+      "best_single_pident": 100.0
+    },
+    "NC_029923.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 343,
+      "best_single_pident": 100.0
+    },
+    "NC_007027.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 534,
+      "best_single_pident": 100.0
+    },
+    "NC_035450.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 6,
+      "proteins": 6,
+      "aligned_aa": 3728,
+      "best_single_pident": 100.0
+    },
+    "NC_139137.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2719,
+      "best_single_pident": 100.0
+    },
+    "NC_024685.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 2848,
+      "best_single_pident": 100.0
+    },
+    "NC_003691.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1063,
+      "best_single_pident": 100.0
+    },
+    "NC_076249.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 3098,
+      "best_single_pident": 100.0
+    },
+    "NC_076907.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1155,
+      "best_single_pident": 100.0
+    },
+    "NC_004161.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 9,
+      "proteins": 9,
+      "aligned_aa": 5524,
+      "best_single_pident": 100.0
+    },
+    "NC_035070.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1440,
+      "best_single_pident": 100.0
+    },
+    "NC_034408.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1734,
+      "best_single_pident": 100.0
+    },
+    "NC_078572.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 111,
+      "best_single_pident": 100.0
+    },
+    "NC_007447.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 6,
+      "proteins": 6,
+      "aligned_aa": 13581,
+      "best_single_pident": 100.0
+    },
+    "NC_055939.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 4234,
+      "best_single_pident": 100.0
+    },
+    "NC_138478.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1357,
+      "best_single_pident": 100.0
+    },
+    "NC_033289.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 2104,
+      "best_single_pident": 100.0
+    },
+    "NC_139185.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 3401,
+      "best_single_pident": 100.0
+    },
+    "NC_076615.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2926,
+      "best_single_pident": 100.0
+    },
+    "NC_079068.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2145,
+      "best_single_pident": 100.0
+    },
+    "NC_043430.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 201,
+      "best_single_pident": 100.0
+    },
+    "NC_003823.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1820,
+      "best_single_pident": 100.0
+    },
+    "NC_055203.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 322,
+      "best_single_pident": 100.0
+    },
+    "NC_055538.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 11606,
+      "best_single_pident": 100.0
+    },
+    "NC_025345.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 6,
+      "proteins": 6,
+      "aligned_aa": 4847,
+      "best_single_pident": 100.0
+    },
+    "NC_016759.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1356,
+      "best_single_pident": 100.0
+    },
+    "NC_077146.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3894,
+      "best_single_pident": 100.0
+    },
+    "NC_003555.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2756,
+      "best_single_pident": 100.0
+    },
+    "NC_043499.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 2155,
+      "best_single_pident": 100.0
+    },
+    "NC_138479.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1363,
+      "best_single_pident": 100.0
+    },
+    "NC_001557.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 196,
+      "best_single_pident": 100.0
+    },
+    "NC_014126.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 3248,
+      "best_single_pident": 100.0
+    },
+    "NC_048215.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 12556,
+      "best_single_pident": 100.0
+    },
+    "NC_038379.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 9,
+      "proteins": 9,
+      "aligned_aa": 3965,
+      "best_single_pident": 100.0
+    },
+    "NC_040361.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 13556,
+      "best_single_pident": 100.0
+    },
+    "NC_046960.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 4251,
+      "best_single_pident": 100.0
+    },
+    "NC_076502.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 3581,
+      "best_single_pident": 100.0
+    },
+    "NC_076677.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1000,
+      "best_single_pident": 100.0
+    },
+    "NC_046958.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 6,
+      "proteins": 6,
+      "aligned_aa": 4907,
+      "best_single_pident": 100.0
+    },
+    "NC_116760.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 2705,
+      "best_single_pident": 100.0
+    },
+    "NC_030651.1": {
+      "identity": 100.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3614,
+      "best_single_pident": 100.0
+    }
+  },
+  "self": {
+    "NC_009514.1": {
+      "identity": 90.93,
+      "proteins_with_a_relative": 55,
+      "proteins": 60,
+      "aligned_aa": 12619,
+      "best_single_pident": 100.0
+    },
+    "NC_076477.1": {
+      "identity": 69.1,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 489,
+      "best_single_pident": 87.2
+    },
+    "NC_044960.1": {
+      "identity": 64.19,
+      "proteins_with_a_relative": 28,
+      "proteins": 29,
+      "aligned_aa": 8650,
+      "best_single_pident": 79.4
+    },
+    "NC_030884.1": {
+      "identity": 87.8,
+      "proteins_with_a_relative": 44,
+      "proteins": 45,
+      "aligned_aa": 8060,
+      "best_single_pident": 100.0
+    },
+    "NC_007818.1": {
+      "identity": 97.48,
+      "proteins_with_a_relative": 10,
+      "proteins": 10,
+      "aligned_aa": 1917,
+      "best_single_pident": 99.5
+    },
+    "NC_004540.1": {
+      "identity": 56.53,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2224,
+      "best_single_pident": 59.9
+    },
+    "NC_023848.1": {
+      "identity": 58.52,
+      "proteins_with_a_relative": 129,
+      "proteins": 131,
+      "aligned_aa": 38372,
+      "best_single_pident": 95.1
+    },
+    "NC_075367.1": {
+      "identity": 87.58,
+      "proteins_with_a_relative": 1044,
+      "proteins": 1062,
+      "aligned_aa": 329069,
+      "best_single_pident": 100.0
+    },
+    "NC_070950.1": {
+      "identity": 44.43,
+      "proteins_with_a_relative": 173,
+      "proteins": 300,
+      "aligned_aa": 57673,
+      "best_single_pident": 100.0
+    },
+    "NC_138336.1": {
+      "identity": 97.12,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 728,
+      "best_single_pident": 99.8
+    },
+    "NC_071029.1": {
+      "identity": 91.52,
+      "proteins_with_a_relative": 66,
+      "proteins": 68,
+      "aligned_aa": 13255,
+      "best_single_pident": 99.3
+    },
+    "NC_055575.1": {
+      "identity": 66.25,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 1520,
+      "best_single_pident": 75.3
+    },
+    "NC_076426.1": {
+      "identity": 70.09,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 616,
+      "best_single_pident": 95.2
+    },
+    "NC_030475.1": {
+      "identity": 48.85,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 483,
+      "best_single_pident": 67.1
+    },
+    "NC_079186.1": {
+      "identity": 72.69,
+      "proteins_with_a_relative": 63,
+      "proteins": 73,
+      "aligned_aa": 15252,
+      "best_single_pident": 93.8
+    },
+    "NC_043129.1": {
+      "identity": 66.13,
+      "proteins_with_a_relative": 223,
+      "proteins": 242,
+      "aligned_aa": 45083,
+      "best_single_pident": 94.6
+    },
+    "NC_073198.1": {
+      "identity": 98.75,
+      "proteins_with_a_relative": 60,
+      "proteins": 60,
+      "aligned_aa": 12781,
+      "best_single_pident": 100.0
+    },
+    "NC_027059.1": {
+      "identity": 48.43,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 801,
+      "best_single_pident": 57.1
+    },
+    "NC_048135.1": {
+      "identity": 85.4,
+      "proteins_with_a_relative": 46,
+      "proteins": 48,
+      "aligned_aa": 11058,
+      "best_single_pident": 97.4
+    },
+    "NC_038908.1": {
+      "identity": 71.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 116,
+      "best_single_pident": 71.6
+    },
+    "NC_054893.1": {
+      "identity": 85.53,
+      "proteins_with_a_relative": 80,
+      "proteins": 85,
+      "aligned_aa": 14634,
+      "best_single_pident": 98.9
+    },
+    "NC_049974.1": {
+      "identity": 95.63,
+      "proteins_with_a_relative": 33,
+      "proteins": 34,
+      "aligned_aa": 6623,
+      "best_single_pident": 100.0
+    },
+    "NC_071002.1": {
+      "identity": 94.97,
+      "proteins_with_a_relative": 25,
+      "proteins": 25,
+      "aligned_aa": 5605,
+      "best_single_pident": 100.0
+    },
+    "NC_062772.1": {
+      "identity": 75.45,
+      "proteins_with_a_relative": 92,
+      "proteins": 99,
+      "aligned_aa": 27725,
+      "best_single_pident": 100.0
+    },
+    "NC_070988.1": {
+      "identity": 95.8,
+      "proteins_with_a_relative": 118,
+      "proteins": 118,
+      "aligned_aa": 22876,
+      "best_single_pident": 100.0
+    },
+    "NC_003327.2": {
+      "identity": 92.68,
+      "proteins_with_a_relative": 13,
+      "proteins": 14,
+      "aligned_aa": 1857,
+      "best_single_pident": 99.0
+    },
+    "NC_054972.1": {
+      "identity": 95.36,
+      "proteins_with_a_relative": 79,
+      "proteins": 81,
+      "aligned_aa": 21750,
+      "best_single_pident": 99.6
+    },
+    "NC_002628.3": {
+      "identity": 68.3,
+      "proteins_with_a_relative": 33,
+      "proteins": 37,
+      "aligned_aa": 7626,
+      "best_single_pident": 99.4
+    },
+    "NC_111528.1": {
+      "identity": 93.48,
+      "proteins_with_a_relative": 41,
+      "proteins": 42,
+      "aligned_aa": 12323,
+      "best_single_pident": 99.7
+    },
+    "NC_001978.3": {
+      "identity": 79.13,
+      "proteins_with_a_relative": 49,
+      "proteins": 53,
+      "aligned_aa": 11795,
+      "best_single_pident": 98.6
+    },
+    "NC_002643.1": {
+      "identity": 42.01,
+      "proteins_with_a_relative": 5,
+      "proteins": 11,
+      "aligned_aa": 1181,
+      "best_single_pident": 50.1
+    },
+    "NC_131267.1": {
+      "identity": 37.4,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 609,
+      "best_single_pident": 46.2
+    },
+    "NC_041930.1": {
+      "identity": 91.28,
+      "proteins_with_a_relative": 74,
+      "proteins": 74,
+      "aligned_aa": 15716,
+      "best_single_pident": 100.0
+    },
+    "NC_135462.1": {
+      "identity": 71.12,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 633,
+      "best_single_pident": 86.0
+    },
+    "NC_062763.1": {
+      "identity": 97.67,
+      "proteins_with_a_relative": 117,
+      "proteins": 118,
+      "aligned_aa": 22618,
+      "best_single_pident": 100.0
+    },
+    "NC_019408.1": {
+      "identity": 87.65,
+      "proteins_with_a_relative": 334,
+      "proteins": 350,
+      "aligned_aa": 64655,
+      "best_single_pident": 100.0
+    },
+    "NC_048829.1": {
+      "identity": 72.78,
+      "proteins_with_a_relative": 32,
+      "proteins": 53,
+      "aligned_aa": 8414,
+      "best_single_pident": 99.8
+    },
+    "NC_042028.1": {
+      "identity": 88.99,
+      "proteins_with_a_relative": 76,
+      "proteins": 85,
+      "aligned_aa": 12324,
+      "best_single_pident": 99.7
+    },
+    "NC_042121.1": {
+      "identity": 91.48,
+      "proteins_with_a_relative": 17,
+      "proteins": 20,
+      "aligned_aa": 2637,
+      "best_single_pident": 99.5
+    },
+    "NC_074644.1": {
+      "identity": 60.63,
+      "proteins_with_a_relative": 9,
+      "proteins": 45,
+      "aligned_aa": 2359,
+      "best_single_pident": 81.3
+    },
+    "NC_008695.1": {
+      "identity": 58.72,
+      "proteins_with_a_relative": 48,
+      "proteins": 70,
+      "aligned_aa": 10244,
+      "best_single_pident": 87.0
+    },
+    "NC_021792.1": {
+      "identity": 91.44,
+      "proteins_with_a_relative": 93,
+      "proteins": 121,
+      "aligned_aa": 18697,
+      "best_single_pident": 100.0
+    },
+    "NC_070885.1": {
+      "identity": 90.97,
+      "proteins_with_a_relative": 251,
+      "proteins": 255,
+      "aligned_aa": 47487,
+      "best_single_pident": 100.0
+    },
+    "NC_076111.1": {
+      "identity": 31.39,
+      "proteins_with_a_relative": 4,
+      "proteins": 12,
+      "aligned_aa": 1042,
+      "best_single_pident": 41.4
+    },
+    "NC_003907.2": {
+      "identity": 30.67,
+      "proteins_with_a_relative": 28,
+      "proteins": 67,
+      "aligned_aa": 7322,
+      "best_single_pident": 49.7
+    },
+    "NC_021802.1": {
+      "identity": 66.15,
+      "proteins_with_a_relative": 76,
+      "proteins": 106,
+      "aligned_aa": 13229,
+      "best_single_pident": 99.4
+    },
+    "NC_018874.1": {
+      "identity": 29.33,
+      "proteins_with_a_relative": 56,
+      "proteins": 118,
+      "aligned_aa": 28485,
+      "best_single_pident": 53.9
+    },
+    "NC_075136.1": {
+      "identity": 38.49,
+      "proteins_with_a_relative": 203,
+      "proteins": 653,
+      "aligned_aa": 55883,
+      "best_single_pident": 100.0
+    },
+    "NC_020158.1": {
+      "identity": 82.45,
+      "proteins_with_a_relative": 145,
+      "proteins": 173,
+      "aligned_aa": 28464,
+      "best_single_pident": 100.0
+    },
+    "NC_025412.1": {
+      "identity": 90.41,
+      "proteins_with_a_relative": 392,
+      "proteins": 403,
+      "aligned_aa": 103719,
+      "best_single_pident": 100.0
+    },
+    "NC_018861.1": {
+      "identity": 95.61,
+      "proteins_with_a_relative": 160,
+      "proteins": 162,
+      "aligned_aa": 40729,
+      "best_single_pident": 100.0
+    },
+    "NC_009452.1": {
+      "identity": 74.05,
+      "proteins_with_a_relative": 52,
+      "proteins": 57,
+      "aligned_aa": 6746,
+      "best_single_pident": 100.0
+    },
+    "NC_137537.1": {
+      "identity": 40.35,
+      "proteins_with_a_relative": 3,
+      "proteins": 6,
+      "aligned_aa": 818,
+      "best_single_pident": 55.2
+    },
+    "NC_055903.1": {
+      "identity": 68.42,
+      "proteins_with_a_relative": 68,
+      "proteins": 74,
+      "aligned_aa": 27687,
+      "best_single_pident": 100.0
+    },
+    "NC_021328.1": {
+      "identity": 37.14,
+      "proteins_with_a_relative": 73,
+      "proteins": 281,
+      "aligned_aa": 16228,
+      "best_single_pident": 65.7
+    },
+    "NC_139403.1": {
+      "identity": 50.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 170,
+      "best_single_pident": 50.0
+    },
+    "NC_043167.1": {
+      "identity": 70.8,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 602,
+      "best_single_pident": 70.8
+    },
+    "NC_076993.1": {
+      "identity": 84.24,
+      "proteins_with_a_relative": 18,
+      "proteins": 24,
+      "aligned_aa": 2774,
+      "best_single_pident": 99.0
+    },
+    "NC_043683.1": {
+      "identity": 78.8,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 604,
+      "best_single_pident": 78.8
+    },
+    "NC_062750.1": {
+      "identity": 37.63,
+      "proteins_with_a_relative": 20,
+      "proteins": 48,
+      "aligned_aa": 4834,
+      "best_single_pident": 94.1
+    },
+    "NC_055056.1": {
+      "identity": 49.81,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1074,
+      "best_single_pident": 57.3
+    },
+    "NC_001447.1": {
+      "identity": 24.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 14,
+      "aligned_aa": 296,
+      "best_single_pident": 24.0
+    },
+    "NC_135452.1": {
+      "identity": 37.0,
+      "proteins_with_a_relative": 33,
+      "proteins": 76,
+      "aligned_aa": 8105,
+      "best_single_pident": 71.4
+    },
+    "NC_133254.1": {
+      "identity": 36.57,
+      "proteins_with_a_relative": 19,
+      "proteins": 67,
+      "aligned_aa": 3259,
+      "best_single_pident": 68.8
+    },
+    "NC_105837.1": {
+      "identity": 32.19,
+      "proteins_with_a_relative": 12,
+      "proteins": 16,
+      "aligned_aa": 3341,
+      "best_single_pident": 53.0
+    },
+    "NC_021471.1": {
+      "identity": 46.87,
+      "proteins_with_a_relative": 28,
+      "proteins": 53,
+      "aligned_aa": 6136,
+      "best_single_pident": 64.2
+    },
+    "NC_038512.1": {
+      "identity": 30.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 810,
+      "best_single_pident": 30.0
+    },
+    "NC_055523.1": {
+      "identity": 68.76,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 870,
+      "best_single_pident": 77.8
+    },
+    "NC_020869.1": {
+      "identity": 53.71,
+      "proteins_with_a_relative": 3,
+      "proteins": 24,
+      "aligned_aa": 568,
+      "best_single_pident": 100.0
+    },
+    "NC_033778.1": {
+      "identity": 27.37,
+      "proteins_with_a_relative": 23,
+      "proteins": 108,
+      "aligned_aa": 7333,
+      "best_single_pident": 47.6
+    },
+    "NC_028256.1": {
+      "identity": 41.63,
+      "proteins_with_a_relative": 4,
+      "proteins": 21,
+      "aligned_aa": 927,
+      "best_single_pident": 71.6
+    },
+    "NC_040341.1": {
+      "identity": 29.77,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 796,
+      "best_single_pident": 31.4
+    },
+    "NC_042347.1": {
+      "identity": 31.92,
+      "proteins_with_a_relative": 10,
+      "proteins": 38,
+      "aligned_aa": 2632,
+      "best_single_pident": 47.9
+    },
+    "NC_062751.1": {
+      "identity": 89.23,
+      "proteins_with_a_relative": 150,
+      "proteins": 200,
+      "aligned_aa": 32015,
+      "best_single_pident": 100.0
+    },
+    "NC_021319.1": {
+      "identity": 47.36,
+      "proteins_with_a_relative": 46,
+      "proteins": 86,
+      "aligned_aa": 10843,
+      "best_single_pident": 70.1
+    },
+    "NC_003225.3": {
+      "identity": 78.08,
+      "proteins_with_a_relative": 45,
+      "proteins": 177,
+      "aligned_aa": 18405,
+      "best_single_pident": 100.0
+    },
+    "NC_074641.1": {
+      "identity": 32.13,
+      "proteins_with_a_relative": 7,
+      "proteins": 43,
+      "aligned_aa": 1624,
+      "best_single_pident": 51.5
+    },
+    "NC_043030.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 14,
+      "why": "no surviving relative found"
+    },
+    "NC_055826.1": {
+      "identity": 37.38,
+      "proteins_with_a_relative": 40,
+      "proteins": 108,
+      "aligned_aa": 9798,
+      "best_single_pident": 75.6
+    },
+    "NC_139445.1": {
+      "identity": 40.53,
+      "proteins_with_a_relative": 15,
+      "proteins": 25,
+      "aligned_aa": 3444,
+      "best_single_pident": 80.0
+    },
+    "NC_024458.1": {
+      "identity": 77.48,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 2182,
+      "best_single_pident": 81.8
+    },
+    "NC_020470.1": {
+      "identity": 62.02,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2696,
+      "best_single_pident": 71.8
+    },
+    "NC_044046.1": {
+      "identity": 77.3,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2513,
+      "best_single_pident": 87.2
+    },
+    "NC_139175.1": {
+      "identity": 53.44,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1282,
+      "best_single_pident": 57.5
+    },
+    "NC_040417.1": {
+      "identity": 65.8,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1934,
+      "best_single_pident": 65.8
+    },
+    "NC_076747.1": {
+      "identity": 63.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 621,
+      "best_single_pident": 63.6
+    },
+    "NC_013108.1": {
+      "identity": 45.1,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 308,
+      "best_single_pident": 45.1
+    },
+    "NC_078728.1": {
+      "identity": 50.1,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 527,
+      "best_single_pident": 50.1
+    },
+    "NC_040457.1": {
+      "identity": 66.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 586,
+      "best_single_pident": 66.2
+    },
+    "NC_010437.1": {
+      "identity": 65.5,
+      "proteins_with_a_relative": 7,
+      "proteins": 7,
+      "aligned_aa": 13602,
+      "best_single_pident": 75.6
+    },
+    "NC_078126.1": {
+      "identity": 97.7,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 614,
+      "best_single_pident": 97.7
+    },
+    "NC_024115.1": {
+      "identity": 75.34,
+      "proteins_with_a_relative": 4,
+      "proteins": 5,
+      "aligned_aa": 2236,
+      "best_single_pident": 86.8
+    },
+    "NC_031326.1": {
+      "identity": 82.58,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 2423,
+      "best_single_pident": 85.5
+    },
+    "NC_078114.1": {
+      "identity": 80.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 676,
+      "best_single_pident": 80.6
+    },
+    "NC_074613.1": {
+      "identity": 53.95,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1107,
+      "best_single_pident": 62.5
+    },
+    "NC_006558.1": {
+      "identity": 83.03,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 4600,
+      "best_single_pident": 84.8
+    },
+    "NC_074172.1": {
+      "identity": 41.43,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1169,
+      "best_single_pident": 55.5
+    },
+    "NC_009251.1": {
+      "identity": 20.3,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 522,
+      "best_single_pident": 20.3
+    },
+    "NC_007647.1": {
+      "identity": 79.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 4584,
+      "best_single_pident": 79.4
+    },
+    "NC_078359.1": {
+      "identity": 81.1,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1237,
+      "best_single_pident": 81.1
+    },
+    "NC_078312.1": {
+      "identity": 80.06,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1083,
+      "best_single_pident": 83.6
+    },
+    "NC_009528.2": {
+      "identity": 92.15,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 3601,
+      "best_single_pident": 94.5
+    },
+    "NC_002469.1": {
+      "identity": 60.85,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2975,
+      "best_single_pident": 67.7
+    },
+    "NC_076820.1": {
+      "identity": 63.01,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2084,
+      "best_single_pident": 67.2
+    },
+    "NC_003629.1": {
+      "identity": 97.38,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 2926,
+      "best_single_pident": 98.9
+    },
+    "NC_033726.1": {
+      "identity": 73.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3427,
+      "best_single_pident": 73.4
+    },
+    "NC_001946.1": {
+      "identity": 71.92,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2537,
+      "best_single_pident": 78.4
+    },
+    "NC_012812.1": {
+      "identity": 73.3,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3896,
+      "best_single_pident": 73.3
+    },
+    "NC_139207.1": {
+      "identity": 44.3,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1617,
+      "best_single_pident": 51.9
+    },
+    "NC_036586.1": {
+      "identity": 91.28,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 5932,
+      "best_single_pident": 92.6
+    },
+    "NC_032902.1": {
+      "identity": 29.37,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1841,
+      "best_single_pident": 36.7
+    },
+    "NC_138414.1": {
+      "identity": 47.74,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1213,
+      "best_single_pident": 58.4
+    },
+    "NC_076862.1": {
+      "identity": 42.46,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 3315,
+      "best_single_pident": 47.1
+    },
+    "NC_032272.1": {
+      "identity": 27.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1649,
+      "best_single_pident": 27.2
+    },
+    "NC_076915.1": {
+      "identity": 57.37,
+      "proteins_with_a_relative": 2,
+      "proteins": 4,
+      "aligned_aa": 2374,
+      "best_single_pident": 61.3
+    },
+    "NC_078674.1": {
+      "identity": 36.06,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 765,
+      "best_single_pident": 49.3
+    },
+    "NC_018613.1": {
+      "identity": 39.49,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2629,
+      "best_single_pident": 39.9
+    },
+    "NC_001989.1": {
+      "identity": 83.01,
+      "proteins_with_a_relative": 11,
+      "proteins": 11,
+      "aligned_aa": 4417,
+      "best_single_pident": 99.3
+    },
+    "NC_038292.1": {
+      "identity": 56.82,
+      "proteins_with_a_relative": 10,
+      "proteins": 12,
+      "aligned_aa": 4931,
+      "best_single_pident": 77.6
+    },
+    "NC_039225.1": {
+      "identity": 63.95,
+      "proteins_with_a_relative": 6,
+      "proteins": 6,
+      "aligned_aa": 1612,
+      "best_single_pident": 82.2
+    },
+    "NC_029923.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_007027.1": {
+      "identity": 63.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 527,
+      "best_single_pident": 63.6
+    },
+    "NC_035450.1": {
+      "identity": 63.58,
+      "proteins_with_a_relative": 6,
+      "proteins": 6,
+      "aligned_aa": 3687,
+      "best_single_pident": 71.8
+    },
+    "NC_139137.1": {
+      "identity": 38.34,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2455,
+      "best_single_pident": 40.4
+    },
+    "NC_024685.1": {
+      "identity": 64.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 2905,
+      "best_single_pident": 64.4
+    },
+    "NC_003691.1": {
+      "identity": 46.8,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 803,
+      "best_single_pident": 46.8
+    },
+    "NC_076249.1": {
+      "identity": 78.34,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 3037,
+      "best_single_pident": 86.5
+    },
+    "NC_076907.1": {
+      "identity": 33.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 713,
+      "best_single_pident": 33.0
+    },
+    "NC_004161.1": {
+      "identity": 71.2,
+      "proteins_with_a_relative": 9,
+      "proteins": 9,
+      "aligned_aa": 5508,
+      "best_single_pident": 81.3
+    },
+    "NC_035070.1": {
+      "identity": 45.78,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1342,
+      "best_single_pident": 50.5
+    },
+    "NC_034408.1": {
+      "identity": 67.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1727,
+      "best_single_pident": 67.0
+    },
+    "NC_078572.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_007447.1": {
+      "identity": 94.06,
+      "proteins_with_a_relative": 6,
+      "proteins": 6,
+      "aligned_aa": 13581,
+      "best_single_pident": 97.9
+    },
+    "NC_055939.1": {
+      "identity": 79.57,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 4170,
+      "best_single_pident": 82.9
+    },
+    "NC_138478.1": {
+      "identity": 34.62,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1365,
+      "best_single_pident": 40.5
+    },
+    "NC_033289.1": {
+      "identity": 29.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 2112,
+      "best_single_pident": 29.0
+    },
+    "NC_139185.1": {
+      "identity": 28.4,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2839,
+      "best_single_pident": 32.0
+    },
+    "NC_076615.1": {
+      "identity": 40.56,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2911,
+      "best_single_pident": 48.0
+    },
+    "NC_079068.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_043430.1": {
+      "identity": 51.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 202,
+      "best_single_pident": 51.0
+    },
+    "NC_003823.1": {
+      "identity": 26.1,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 506,
+      "best_single_pident": 26.1
+    },
+    "NC_055203.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_055538.1": {
+      "identity": 25.07,
+      "proteins_with_a_relative": 3,
+      "proteins": 4,
+      "aligned_aa": 7971,
+      "best_single_pident": 30.1
+    },
+    "NC_025345.1": {
+      "identity": 27.28,
+      "proteins_with_a_relative": 3,
+      "proteins": 6,
+      "aligned_aa": 1762,
+      "best_single_pident": 28.7
+    },
+    "NC_016759.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_077146.1": {
+      "identity": 85.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3893,
+      "best_single_pident": 85.4
+    },
+    "NC_003555.1": {
+      "identity": 28.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 394,
+      "best_single_pident": 28.2
+    },
+    "NC_043499.1": {
+      "identity": 26.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 987,
+      "best_single_pident": 26.2
+    },
+    "NC_138479.1": {
+      "identity": 31.93,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1315,
+      "best_single_pident": 36.6
+    },
+    "NC_001557.1": {
+      "identity": 51.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 192,
+      "best_single_pident": 51.0
+    },
+    "NC_014126.1": {
+      "identity": 32.94,
+      "proteins_with_a_relative": 2,
+      "proteins": 4,
+      "aligned_aa": 1072,
+      "best_single_pident": 37.2
+    },
+    "NC_048215.1": {
+      "identity": 86.31,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 12579,
+      "best_single_pident": 89.2
+    },
+    "NC_038379.1": {
+      "identity": 96.47,
+      "proteins_with_a_relative": 6,
+      "proteins": 9,
+      "aligned_aa": 3565,
+      "best_single_pident": 99.1
+    },
+    "NC_040361.1": {
+      "identity": 27.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 452,
+      "best_single_pident": 27.0
+    },
+    "NC_046960.1": {
+      "identity": 25.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 5,
+      "aligned_aa": 1143,
+      "best_single_pident": 25.2
+    },
+    "NC_076502.1": {
+      "identity": 25.57,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 1657,
+      "best_single_pident": 25.8
+    },
+    "NC_076677.1": {
+      "identity": 69.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 998,
+      "best_single_pident": 69.2
+    },
+    "NC_046958.1": {
+      "identity": 26.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 6,
+      "aligned_aa": 2529,
+      "best_single_pident": 26.6
+    },
+    "NC_116760.1": {
+      "identity": 36.97,
+      "proteins_with_a_relative": 3,
+      "proteins": 5,
+      "aligned_aa": 1540,
+      "best_single_pident": 54.8
+    },
+    "NC_030651.1": {
+      "identity": 25.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3054,
+      "best_single_pident": 25.0
+    }
+  },
+  "id50": {
+    "NC_009514.1": {
+      "identity": 41.02,
+      "proteins_with_a_relative": 47,
+      "proteins": 60,
+      "aligned_aa": 10637,
+      "best_single_pident": 49.7
+    },
+    "NC_076477.1": {
+      "identity": 49.3,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 442,
+      "best_single_pident": 49.7
+    },
+    "NC_044960.1": {
+      "identity": 46.36,
+      "proteins_with_a_relative": 27,
+      "proteins": 29,
+      "aligned_aa": 8500,
+      "best_single_pident": 49.9
+    },
+    "NC_030884.1": {
+      "identity": 41.2,
+      "proteins_with_a_relative": 40,
+      "proteins": 45,
+      "aligned_aa": 7562,
+      "best_single_pident": 49.8
+    },
+    "NC_007818.1": {
+      "identity": 41.57,
+      "proteins_with_a_relative": 7,
+      "proteins": 10,
+      "aligned_aa": 1701,
+      "best_single_pident": 49.6
+    },
+    "NC_004540.1": {
+      "identity": 47.41,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2234,
+      "best_single_pident": 49.3
+    },
+    "NC_023848.1": {
+      "identity": 41.54,
+      "proteins_with_a_relative": 115,
+      "proteins": 131,
+      "aligned_aa": 36223,
+      "best_single_pident": 49.8
+    },
+    "NC_075367.1": {
+      "identity": 39.99,
+      "proteins_with_a_relative": 918,
+      "proteins": 1062,
+      "aligned_aa": 270691,
+      "best_single_pident": 49.9
+    },
+    "NC_070950.1": {
+      "identity": 39.62,
+      "proteins_with_a_relative": 171,
+      "proteins": 300,
+      "aligned_aa": 57707,
+      "best_single_pident": 49.9
+    },
+    "NC_138336.1": {
+      "identity": 41.53,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 631,
+      "best_single_pident": 49.4
+    },
+    "NC_071029.1": {
+      "identity": 41.26,
+      "proteins_with_a_relative": 56,
+      "proteins": 68,
+      "aligned_aa": 11331,
+      "best_single_pident": 49.4
+    },
+    "NC_055575.1": {
+      "identity": 46.19,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 1525,
+      "best_single_pident": 48.3
+    },
+    "NC_076426.1": {
+      "identity": 47.7,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 633,
+      "best_single_pident": 48.9
+    },
+    "NC_030475.1": {
+      "identity": 35.79,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 481,
+      "best_single_pident": 44.4
+    },
+    "NC_079186.1": {
+      "identity": 42.43,
+      "proteins_with_a_relative": 55,
+      "proteins": 73,
+      "aligned_aa": 13673,
+      "best_single_pident": 49.7
+    },
+    "NC_043129.1": {
+      "identity": 42.42,
+      "proteins_with_a_relative": 197,
+      "proteins": 242,
+      "aligned_aa": 40980,
+      "best_single_pident": 49.8
+    },
+    "NC_073198.1": {
+      "identity": 44.48,
+      "proteins_with_a_relative": 49,
+      "proteins": 60,
+      "aligned_aa": 11585,
+      "best_single_pident": 49.8
+    },
+    "NC_027059.1": {
+      "identity": 47.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 522,
+      "best_single_pident": 47.5
+    },
+    "NC_048135.1": {
+      "identity": 47.09,
+      "proteins_with_a_relative": 44,
+      "proteins": 48,
+      "aligned_aa": 10634,
+      "best_single_pident": 49.9
+    },
+    "NC_038908.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_054893.1": {
+      "identity": 46.54,
+      "proteins_with_a_relative": 78,
+      "proteins": 85,
+      "aligned_aa": 14263,
+      "best_single_pident": 49.9
+    },
+    "NC_049974.1": {
+      "identity": 42.12,
+      "proteins_with_a_relative": 25,
+      "proteins": 34,
+      "aligned_aa": 5494,
+      "best_single_pident": 49.9
+    },
+    "NC_071002.1": {
+      "identity": 42.19,
+      "proteins_with_a_relative": 18,
+      "proteins": 25,
+      "aligned_aa": 4785,
+      "best_single_pident": 49.6
+    },
+    "NC_062772.1": {
+      "identity": 39.31,
+      "proteins_with_a_relative": 77,
+      "proteins": 99,
+      "aligned_aa": 24839,
+      "best_single_pident": 49.8
+    },
+    "NC_070988.1": {
+      "identity": 42.39,
+      "proteins_with_a_relative": 84,
+      "proteins": 118,
+      "aligned_aa": 14996,
+      "best_single_pident": 49.6
+    },
+    "NC_003327.2": {
+      "identity": 38.94,
+      "proteins_with_a_relative": 8,
+      "proteins": 14,
+      "aligned_aa": 1132,
+      "best_single_pident": 49.5
+    },
+    "NC_054972.1": {
+      "identity": 47.42,
+      "proteins_with_a_relative": 64,
+      "proteins": 81,
+      "aligned_aa": 20291,
+      "best_single_pident": 49.9
+    },
+    "NC_002628.3": {
+      "identity": 37.28,
+      "proteins_with_a_relative": 17,
+      "proteins": 37,
+      "aligned_aa": 4594,
+      "best_single_pident": 48.5
+    },
+    "NC_111528.1": {
+      "identity": 30.02,
+      "proteins_with_a_relative": 22,
+      "proteins": 42,
+      "aligned_aa": 8245,
+      "best_single_pident": 47.9
+    },
+    "NC_001978.3": {
+      "identity": 41.54,
+      "proteins_with_a_relative": 37,
+      "proteins": 53,
+      "aligned_aa": 8414,
+      "best_single_pident": 49.6
+    },
+    "NC_002643.1": {
+      "identity": 40.74,
+      "proteins_with_a_relative": 5,
+      "proteins": 11,
+      "aligned_aa": 1168,
+      "best_single_pident": 47.6
+    },
+    "NC_131267.1": {
+      "identity": 37.4,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 609,
+      "best_single_pident": 46.2
+    },
+    "NC_041930.1": {
+      "identity": 42.75,
+      "proteins_with_a_relative": 60,
+      "proteins": 74,
+      "aligned_aa": 13238,
+      "best_single_pident": 49.4
+    },
+    "NC_135462.1": {
+      "identity": 44.17,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 609,
+      "best_single_pident": 44.7
+    },
+    "NC_062763.1": {
+      "identity": 39.71,
+      "proteins_with_a_relative": 64,
+      "proteins": 118,
+      "aligned_aa": 15062,
+      "best_single_pident": 48.8
+    },
+    "NC_019408.1": {
+      "identity": 41.94,
+      "proteins_with_a_relative": 187,
+      "proteins": 350,
+      "aligned_aa": 42849,
+      "best_single_pident": 49.8
+    },
+    "NC_048829.1": {
+      "identity": 35.4,
+      "proteins_with_a_relative": 28,
+      "proteins": 53,
+      "aligned_aa": 5878,
+      "best_single_pident": 48.5
+    },
+    "NC_042028.1": {
+      "identity": 40.02,
+      "proteins_with_a_relative": 48,
+      "proteins": 85,
+      "aligned_aa": 8703,
+      "best_single_pident": 49.8
+    },
+    "NC_042121.1": {
+      "identity": 36.66,
+      "proteins_with_a_relative": 5,
+      "proteins": 20,
+      "aligned_aa": 952,
+      "best_single_pident": 42.4
+    },
+    "NC_074644.1": {
+      "identity": 28.4,
+      "proteins_with_a_relative": 4,
+      "proteins": 45,
+      "aligned_aa": 1007,
+      "best_single_pident": 42.9
+    },
+    "NC_008695.1": {
+      "identity": 39.96,
+      "proteins_with_a_relative": 34,
+      "proteins": 70,
+      "aligned_aa": 8072,
+      "best_single_pident": 49.8
+    },
+    "NC_021792.1": {
+      "identity": 35.17,
+      "proteins_with_a_relative": 42,
+      "proteins": 121,
+      "aligned_aa": 10715,
+      "best_single_pident": 49.8
+    },
+    "NC_070885.1": {
+      "identity": 41.74,
+      "proteins_with_a_relative": 185,
+      "proteins": 255,
+      "aligned_aa": 37889,
+      "best_single_pident": 49.6
+    },
+    "NC_076111.1": {
+      "identity": 31.39,
+      "proteins_with_a_relative": 4,
+      "proteins": 12,
+      "aligned_aa": 1042,
+      "best_single_pident": 41.4
+    },
+    "NC_003907.2": {
+      "identity": 30.67,
+      "proteins_with_a_relative": 28,
+      "proteins": 67,
+      "aligned_aa": 7322,
+      "best_single_pident": 49.7
+    },
+    "NC_021802.1": {
+      "identity": 35.83,
+      "proteins_with_a_relative": 43,
+      "proteins": 106,
+      "aligned_aa": 9595,
+      "best_single_pident": 49.7
+    },
+    "NC_018874.1": {
+      "identity": 28.62,
+      "proteins_with_a_relative": 56,
+      "proteins": 118,
+      "aligned_aa": 28530,
+      "best_single_pident": 43.4
+    },
+    "NC_075136.1": {
+      "identity": 32.15,
+      "proteins_with_a_relative": 181,
+      "proteins": 653,
+      "aligned_aa": 50025,
+      "best_single_pident": 49.6
+    },
+    "NC_020158.1": {
+      "identity": 35.84,
+      "proteins_with_a_relative": 76,
+      "proteins": 173,
+      "aligned_aa": 17513,
+      "best_single_pident": 49.5
+    },
+    "NC_025412.1": {
+      "identity": 37.34,
+      "proteins_with_a_relative": 316,
+      "proteins": 403,
+      "aligned_aa": 78591,
+      "best_single_pident": 49.8
+    },
+    "NC_018861.1": {
+      "identity": 34.79,
+      "proteins_with_a_relative": 88,
+      "proteins": 162,
+      "aligned_aa": 23332,
+      "best_single_pident": 49.7
+    },
+    "NC_009452.1": {
+      "identity": 35.8,
+      "proteins_with_a_relative": 29,
+      "proteins": 57,
+      "aligned_aa": 3765,
+      "best_single_pident": 49.4
+    },
+    "NC_137537.1": {
+      "identity": 38.67,
+      "proteins_with_a_relative": 3,
+      "proteins": 6,
+      "aligned_aa": 838,
+      "best_single_pident": 49.7
+    },
+    "NC_055903.1": {
+      "identity": 33.96,
+      "proteins_with_a_relative": 60,
+      "proteins": 74,
+      "aligned_aa": 24003,
+      "best_single_pident": 49.6
+    },
+    "NC_021328.1": {
+      "identity": 33.96,
+      "proteins_with_a_relative": 70,
+      "proteins": 281,
+      "aligned_aa": 15987,
+      "best_single_pident": 49.4
+    },
+    "NC_139403.1": {
+      "identity": 34.7,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 75,
+      "best_single_pident": 34.7
+    },
+    "NC_043167.1": {
+      "identity": 49.9,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 633,
+      "best_single_pident": 49.9
+    },
+    "NC_076993.1": {
+      "identity": 37.95,
+      "proteins_with_a_relative": 7,
+      "proteins": 24,
+      "aligned_aa": 1107,
+      "best_single_pident": 49.4
+    },
+    "NC_043683.1": {
+      "identity": 39.9,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 587,
+      "best_single_pident": 39.9
+    },
+    "NC_062750.1": {
+      "identity": 32.52,
+      "proteins_with_a_relative": 17,
+      "proteins": 48,
+      "aligned_aa": 4506,
+      "best_single_pident": 48.1
+    },
+    "NC_055056.1": {
+      "identity": 37.54,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1055,
+      "best_single_pident": 42.1
+    },
+    "NC_001447.1": {
+      "identity": 24.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 14,
+      "aligned_aa": 296,
+      "best_single_pident": 24.0
+    },
+    "NC_135452.1": {
+      "identity": 34.34,
+      "proteins_with_a_relative": 31,
+      "proteins": 76,
+      "aligned_aa": 7962,
+      "best_single_pident": 48.6
+    },
+    "NC_133254.1": {
+      "identity": 33.13,
+      "proteins_with_a_relative": 19,
+      "proteins": 67,
+      "aligned_aa": 3175,
+      "best_single_pident": 49.3
+    },
+    "NC_105837.1": {
+      "identity": 31.41,
+      "proteins_with_a_relative": 12,
+      "proteins": 16,
+      "aligned_aa": 3376,
+      "best_single_pident": 44.1
+    },
+    "NC_021471.1": {
+      "identity": 38.92,
+      "proteins_with_a_relative": 25,
+      "proteins": 53,
+      "aligned_aa": 5876,
+      "best_single_pident": 49.1
+    },
+    "NC_038512.1": {
+      "identity": 30.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 810,
+      "best_single_pident": 30.0
+    },
+    "NC_055523.1": {
+      "identity": 45.54,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 868,
+      "best_single_pident": 47.1
+    },
+    "NC_020869.1": {
+      "identity": 25.31,
+      "proteins_with_a_relative": 2,
+      "proteins": 24,
+      "aligned_aa": 352,
+      "best_single_pident": 26.9
+    },
+    "NC_033778.1": {
+      "identity": 27.25,
+      "proteins_with_a_relative": 23,
+      "proteins": 108,
+      "aligned_aa": 7172,
+      "best_single_pident": 47.6
+    },
+    "NC_028256.1": {
+      "identity": 24.98,
+      "proteins_with_a_relative": 2,
+      "proteins": 21,
+      "aligned_aa": 560,
+      "best_single_pident": 27.7
+    },
+    "NC_040341.1": {
+      "identity": 29.77,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 796,
+      "best_single_pident": 31.4
+    },
+    "NC_042347.1": {
+      "identity": 32.03,
+      "proteins_with_a_relative": 9,
+      "proteins": 38,
+      "aligned_aa": 2563,
+      "best_single_pident": 48.7
+    },
+    "NC_062751.1": {
+      "identity": 30.09,
+      "proteins_with_a_relative": 48,
+      "proteins": 200,
+      "aligned_aa": 13544,
+      "best_single_pident": 45.4
+    },
+    "NC_021319.1": {
+      "identity": 39.97,
+      "proteins_with_a_relative": 38,
+      "proteins": 86,
+      "aligned_aa": 8418,
+      "best_single_pident": 49.4
+    },
+    "NC_003225.3": {
+      "identity": 41.07,
+      "proteins_with_a_relative": 13,
+      "proteins": 177,
+      "aligned_aa": 2781,
+      "best_single_pident": 48.6
+    },
+    "NC_074641.1": {
+      "identity": 31.57,
+      "proteins_with_a_relative": 7,
+      "proteins": 43,
+      "aligned_aa": 1618,
+      "best_single_pident": 40.4
+    },
+    "NC_043030.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 14,
+      "why": "no surviving relative found"
+    },
+    "NC_055826.1": {
+      "identity": 35.87,
+      "proteins_with_a_relative": 39,
+      "proteins": 108,
+      "aligned_aa": 9675,
+      "best_single_pident": 49.1
+    },
+    "NC_139445.1": {
+      "identity": 37.65,
+      "proteins_with_a_relative": 14,
+      "proteins": 25,
+      "aligned_aa": 3407,
+      "best_single_pident": 49.7
+    },
+    "NC_024458.1": {
+      "identity": 48.78,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 2185,
+      "best_single_pident": 49.5
+    },
+    "NC_020470.1": {
+      "identity": 46.91,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2748,
+      "best_single_pident": 49.7
+    },
+    "NC_044046.1": {
+      "identity": 48.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1177,
+      "best_single_pident": 49.7
+    },
+    "NC_139175.1": {
+      "identity": 45.19,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1279,
+      "best_single_pident": 47.8
+    },
+    "NC_040417.1": {
+      "identity": 35.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1700,
+      "best_single_pident": 35.0
+    },
+    "NC_076747.1": {
+      "identity": 46.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 581,
+      "best_single_pident": 46.5
+    },
+    "NC_013108.1": {
+      "identity": 45.1,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 308,
+      "best_single_pident": 45.1
+    },
+    "NC_078728.1": {
+      "identity": 47.7,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 539,
+      "best_single_pident": 47.7
+    },
+    "NC_040457.1": {
+      "identity": 33.3,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 591,
+      "best_single_pident": 33.3
+    },
+    "NC_010437.1": {
+      "identity": 48.71,
+      "proteins_with_a_relative": 7,
+      "proteins": 7,
+      "aligned_aa": 10900,
+      "best_single_pident": 49.5
+    },
+    "NC_078126.1": {
+      "identity": 43.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 511,
+      "best_single_pident": 43.2
+    },
+    "NC_024115.1": {
+      "identity": 42.85,
+      "proteins_with_a_relative": 3,
+      "proteins": 5,
+      "aligned_aa": 1996,
+      "best_single_pident": 45.1
+    },
+    "NC_031326.1": {
+      "identity": 43.92,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 2149,
+      "best_single_pident": 47.1
+    },
+    "NC_078114.1": {
+      "identity": 49.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 676,
+      "best_single_pident": 49.4
+    },
+    "NC_074613.1": {
+      "identity": 46.76,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1147,
+      "best_single_pident": 49.6
+    },
+    "NC_006558.1": {
+      "identity": 45.86,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 4500,
+      "best_single_pident": 49.1
+    },
+    "NC_074172.1": {
+      "identity": 40.84,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1171,
+      "best_single_pident": 49.1
+    },
+    "NC_009251.1": {
+      "identity": 20.3,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 522,
+      "best_single_pident": 20.3
+    },
+    "NC_007647.1": {
+      "identity": 33.9,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 4689,
+      "best_single_pident": 33.9
+    },
+    "NC_078359.1": {
+      "identity": 40.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1215,
+      "best_single_pident": 40.6
+    },
+    "NC_078312.1": {
+      "identity": 43.26,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1082,
+      "best_single_pident": 49.4
+    },
+    "NC_009528.2": {
+      "identity": 48.05,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 3581,
+      "best_single_pident": 49.7
+    },
+    "NC_002469.1": {
+      "identity": 42.02,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2908,
+      "best_single_pident": 46.3
+    },
+    "NC_076820.1": {
+      "identity": 43.01,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1839,
+      "best_single_pident": 47.3
+    },
+    "NC_003629.1": {
+      "identity": 38.04,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 2363,
+      "best_single_pident": 46.2
+    },
+    "NC_033726.1": {
+      "identity": 44.3,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3387,
+      "best_single_pident": 44.3
+    },
+    "NC_001946.1": {
+      "identity": 44.39,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2484,
+      "best_single_pident": 48.4
+    },
+    "NC_012812.1": {
+      "identity": 40.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3949,
+      "best_single_pident": 40.5
+    },
+    "NC_139207.1": {
+      "identity": 39.77,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1613,
+      "best_single_pident": 44.0
+    },
+    "NC_036586.1": {
+      "identity": 47.63,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 5982,
+      "best_single_pident": 49.4
+    },
+    "NC_032902.1": {
+      "identity": 29.37,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1841,
+      "best_single_pident": 36.7
+    },
+    "NC_138414.1": {
+      "identity": 36.42,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1161,
+      "best_single_pident": 39.1
+    },
+    "NC_076862.1": {
+      "identity": 42.46,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 3315,
+      "best_single_pident": 47.1
+    },
+    "NC_032272.1": {
+      "identity": 27.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1649,
+      "best_single_pident": 27.2
+    },
+    "NC_076915.1": {
+      "identity": 38.34,
+      "proteins_with_a_relative": 2,
+      "proteins": 4,
+      "aligned_aa": 2374,
+      "best_single_pident": 39.2
+    },
+    "NC_078674.1": {
+      "identity": 36.06,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 765,
+      "best_single_pident": 49.3
+    },
+    "NC_018613.1": {
+      "identity": 39.49,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2629,
+      "best_single_pident": 39.9
+    },
+    "NC_001989.1": {
+      "identity": 45.67,
+      "proteins_with_a_relative": 9,
+      "proteins": 11,
+      "aligned_aa": 4096,
+      "best_single_pident": 49.9
+    },
+    "NC_038292.1": {
+      "identity": 44.9,
+      "proteins_with_a_relative": 10,
+      "proteins": 12,
+      "aligned_aa": 4963,
+      "best_single_pident": 49.4
+    },
+    "NC_039225.1": {
+      "identity": 38.03,
+      "proteins_with_a_relative": 6,
+      "proteins": 6,
+      "aligned_aa": 1170,
+      "best_single_pident": 46.0
+    },
+    "NC_029923.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_007027.1": {
+      "identity": 29.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 457,
+      "best_single_pident": 29.5
+    },
+    "NC_035450.1": {
+      "identity": 40.94,
+      "proteins_with_a_relative": 6,
+      "proteins": 6,
+      "aligned_aa": 3629,
+      "best_single_pident": 47.6
+    },
+    "NC_139137.1": {
+      "identity": 38.34,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2455,
+      "best_single_pident": 40.4
+    },
+    "NC_024685.1": {
+      "identity": 49.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 2835,
+      "best_single_pident": 49.5
+    },
+    "NC_003691.1": {
+      "identity": 46.8,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 803,
+      "best_single_pident": 46.8
+    },
+    "NC_076249.1": {
+      "identity": 44.37,
+      "proteins_with_a_relative": 4,
+      "proteins": 5,
+      "aligned_aa": 2849,
+      "best_single_pident": 48.0
+    },
+    "NC_076907.1": {
+      "identity": 33.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 713,
+      "best_single_pident": 33.0
+    },
+    "NC_004161.1": {
+      "identity": 41.97,
+      "proteins_with_a_relative": 9,
+      "proteins": 9,
+      "aligned_aa": 5319,
+      "best_single_pident": 46.4
+    },
+    "NC_035070.1": {
+      "identity": 38.69,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1344,
+      "best_single_pident": 41.4
+    },
+    "NC_034408.1": {
+      "identity": 48.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1738,
+      "best_single_pident": 48.0
+    },
+    "NC_078572.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_007447.1": {
+      "identity": 29.32,
+      "proteins_with_a_relative": 3,
+      "proteins": 6,
+      "aligned_aa": 3575,
+      "best_single_pident": 34.3
+    },
+    "NC_055939.1": {
+      "identity": 42.67,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 4187,
+      "best_single_pident": 46.2
+    },
+    "NC_138478.1": {
+      "identity": 34.62,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1365,
+      "best_single_pident": 40.5
+    },
+    "NC_033289.1": {
+      "identity": 29.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 2112,
+      "best_single_pident": 29.0
+    },
+    "NC_139185.1": {
+      "identity": 28.4,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2839,
+      "best_single_pident": 32.0
+    },
+    "NC_076615.1": {
+      "identity": 40.56,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2911,
+      "best_single_pident": 48.0
+    },
+    "NC_079068.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_043430.1": {
+      "identity": 32.7,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 168,
+      "best_single_pident": 32.7
+    },
+    "NC_003823.1": {
+      "identity": 26.1,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 506,
+      "best_single_pident": 26.1
+    },
+    "NC_055203.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_055538.1": {
+      "identity": 25.07,
+      "proteins_with_a_relative": 3,
+      "proteins": 4,
+      "aligned_aa": 7971,
+      "best_single_pident": 30.1
+    },
+    "NC_025345.1": {
+      "identity": 27.28,
+      "proteins_with_a_relative": 3,
+      "proteins": 6,
+      "aligned_aa": 1762,
+      "best_single_pident": 28.7
+    },
+    "NC_016759.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_077146.1": {
+      "identity": 39.9,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3965,
+      "best_single_pident": 39.9
+    },
+    "NC_003555.1": {
+      "identity": 28.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 394,
+      "best_single_pident": 28.2
+    },
+    "NC_043499.1": {
+      "identity": 26.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 987,
+      "best_single_pident": 26.2
+    },
+    "NC_138479.1": {
+      "identity": 31.93,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1315,
+      "best_single_pident": 36.6
+    },
+    "NC_001557.1": {
+      "identity": 32.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 177,
+      "best_single_pident": 32.2
+    },
+    "NC_014126.1": {
+      "identity": 32.94,
+      "proteins_with_a_relative": 2,
+      "proteins": 4,
+      "aligned_aa": 1072,
+      "best_single_pident": 37.2
+    },
+    "NC_048215.1": {
+      "identity": 25.81,
+      "proteins_with_a_relative": 3,
+      "proteins": 4,
+      "aligned_aa": 6292,
+      "best_single_pident": 30.0
+    },
+    "NC_038379.1": {
+      "identity": 42.73,
+      "proteins_with_a_relative": 6,
+      "proteins": 9,
+      "aligned_aa": 3550,
+      "best_single_pident": 48.0
+    },
+    "NC_040361.1": {
+      "identity": 27.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 452,
+      "best_single_pident": 27.0
+    },
+    "NC_046960.1": {
+      "identity": 25.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 5,
+      "aligned_aa": 1143,
+      "best_single_pident": 25.2
+    },
+    "NC_076502.1": {
+      "identity": 25.57,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 1657,
+      "best_single_pident": 25.8
+    },
+    "NC_076677.1": {
+      "identity": 47.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 738,
+      "best_single_pident": 47.4
+    },
+    "NC_046958.1": {
+      "identity": 26.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 6,
+      "aligned_aa": 2529,
+      "best_single_pident": 26.6
+    },
+    "NC_116760.1": {
+      "identity": 36.61,
+      "proteins_with_a_relative": 2,
+      "proteins": 5,
+      "aligned_aa": 1509,
+      "best_single_pident": 41.3
+    },
+    "NC_030651.1": {
+      "identity": 25.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3054,
+      "best_single_pident": 25.0
+    }
+  },
+  "id35": {
+    "NC_009514.1": {
+      "identity": 30.82,
+      "proteins_with_a_relative": 35,
+      "proteins": 60,
+      "aligned_aa": 8966,
+      "best_single_pident": 34.9
+    },
+    "NC_076477.1": {
+      "identity": 34.11,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 475,
+      "best_single_pident": 34.8
+    },
+    "NC_044960.1": {
+      "identity": 33.75,
+      "proteins_with_a_relative": 20,
+      "proteins": 29,
+      "aligned_aa": 6347,
+      "best_single_pident": 34.9
+    },
+    "NC_030884.1": {
+      "identity": 31.25,
+      "proteins_with_a_relative": 16,
+      "proteins": 45,
+      "aligned_aa": 3191,
+      "best_single_pident": 34.4
+    },
+    "NC_007818.1": {
+      "identity": 29.43,
+      "proteins_with_a_relative": 3,
+      "proteins": 10,
+      "aligned_aa": 628,
+      "best_single_pident": 34.4
+    },
+    "NC_004540.1": {
+      "identity": 32.64,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2038,
+      "best_single_pident": 33.6
+    },
+    "NC_023848.1": {
+      "identity": 30.52,
+      "proteins_with_a_relative": 83,
+      "proteins": 131,
+      "aligned_aa": 27775,
+      "best_single_pident": 34.9
+    },
+    "NC_075367.1": {
+      "identity": 30.46,
+      "proteins_with_a_relative": 625,
+      "proteins": 1062,
+      "aligned_aa": 186472,
+      "best_single_pident": 34.9
+    },
+    "NC_070950.1": {
+      "identity": 31.2,
+      "proteins_with_a_relative": 159,
+      "proteins": 300,
+      "aligned_aa": 55578,
+      "best_single_pident": 34.9
+    },
+    "NC_138336.1": {
+      "identity": 29.85,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 637,
+      "best_single_pident": 34.2
+    },
+    "NC_071029.1": {
+      "identity": 32.66,
+      "proteins_with_a_relative": 36,
+      "proteins": 68,
+      "aligned_aa": 8500,
+      "best_single_pident": 34.9
+    },
+    "NC_055575.1": {
+      "identity": 32.0,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 1430,
+      "best_single_pident": 34.7
+    },
+    "NC_076426.1": {
+      "identity": 34.2,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 605,
+      "best_single_pident": 34.5
+    },
+    "NC_030475.1": {
+      "identity": 29.23,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 483,
+      "best_single_pident": 32.9
+    },
+    "NC_079186.1": {
+      "identity": 32.27,
+      "proteins_with_a_relative": 40,
+      "proteins": 73,
+      "aligned_aa": 11384,
+      "best_single_pident": 34.8
+    },
+    "NC_043129.1": {
+      "identity": 31.23,
+      "proteins_with_a_relative": 142,
+      "proteins": 242,
+      "aligned_aa": 32467,
+      "best_single_pident": 34.9
+    },
+    "NC_073198.1": {
+      "identity": 31.32,
+      "proteins_with_a_relative": 39,
+      "proteins": 60,
+      "aligned_aa": 10167,
+      "best_single_pident": 34.8
+    },
+    "NC_027059.1": {
+      "identity": 32.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 243,
+      "best_single_pident": 32.5
+    },
+    "NC_048135.1": {
+      "identity": 33.53,
+      "proteins_with_a_relative": 26,
+      "proteins": 48,
+      "aligned_aa": 9138,
+      "best_single_pident": 34.9
+    },
+    "NC_038908.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_054893.1": {
+      "identity": 32.79,
+      "proteins_with_a_relative": 54,
+      "proteins": 85,
+      "aligned_aa": 12076,
+      "best_single_pident": 34.9
+    },
+    "NC_049974.1": {
+      "identity": 31.64,
+      "proteins_with_a_relative": 19,
+      "proteins": 34,
+      "aligned_aa": 5194,
+      "best_single_pident": 34.9
+    },
+    "NC_071002.1": {
+      "identity": 31.44,
+      "proteins_with_a_relative": 14,
+      "proteins": 25,
+      "aligned_aa": 4014,
+      "best_single_pident": 34.3
+    },
+    "NC_062772.1": {
+      "identity": 29.54,
+      "proteins_with_a_relative": 58,
+      "proteins": 99,
+      "aligned_aa": 18786,
+      "best_single_pident": 34.9
+    },
+    "NC_070988.1": {
+      "identity": 31.76,
+      "proteins_with_a_relative": 53,
+      "proteins": 118,
+      "aligned_aa": 11726,
+      "best_single_pident": 34.9
+    },
+    "NC_003327.2": {
+      "identity": 33.96,
+      "proteins_with_a_relative": 2,
+      "proteins": 14,
+      "aligned_aa": 509,
+      "best_single_pident": 34.9
+    },
+    "NC_054972.1": {
+      "identity": 32.66,
+      "proteins_with_a_relative": 50,
+      "proteins": 81,
+      "aligned_aa": 17181,
+      "best_single_pident": 34.9
+    },
+    "NC_002628.3": {
+      "identity": 31.32,
+      "proteins_with_a_relative": 11,
+      "proteins": 37,
+      "aligned_aa": 2788,
+      "best_single_pident": 34.0
+    },
+    "NC_111528.1": {
+      "identity": 28.22,
+      "proteins_with_a_relative": 17,
+      "proteins": 42,
+      "aligned_aa": 7540,
+      "best_single_pident": 33.7
+    },
+    "NC_001978.3": {
+      "identity": 31.35,
+      "proteins_with_a_relative": 25,
+      "proteins": 53,
+      "aligned_aa": 6723,
+      "best_single_pident": 34.9
+    },
+    "NC_002643.1": {
+      "identity": 32.53,
+      "proteins_with_a_relative": 5,
+      "proteins": 11,
+      "aligned_aa": 1190,
+      "best_single_pident": 33.6
+    },
+    "NC_131267.1": {
+      "identity": 30.52,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 563,
+      "best_single_pident": 32.1
+    },
+    "NC_041930.1": {
+      "identity": 31.93,
+      "proteins_with_a_relative": 44,
+      "proteins": 74,
+      "aligned_aa": 8707,
+      "best_single_pident": 34.9
+    },
+    "NC_135462.1": {
+      "identity": 33.18,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 533,
+      "best_single_pident": 34.8
+    },
+    "NC_062763.1": {
+      "identity": 30.62,
+      "proteins_with_a_relative": 43,
+      "proteins": 118,
+      "aligned_aa": 11068,
+      "best_single_pident": 34.8
+    },
+    "NC_019408.1": {
+      "identity": 31.63,
+      "proteins_with_a_relative": 105,
+      "proteins": 350,
+      "aligned_aa": 26551,
+      "best_single_pident": 34.9
+    },
+    "NC_048829.1": {
+      "identity": 29.57,
+      "proteins_with_a_relative": 22,
+      "proteins": 53,
+      "aligned_aa": 4762,
+      "best_single_pident": 34.8
+    },
+    "NC_042028.1": {
+      "identity": 32.05,
+      "proteins_with_a_relative": 33,
+      "proteins": 85,
+      "aligned_aa": 7281,
+      "best_single_pident": 34.9
+    },
+    "NC_042121.1": {
+      "identity": 31.66,
+      "proteins_with_a_relative": 4,
+      "proteins": 20,
+      "aligned_aa": 1021,
+      "best_single_pident": 34.0
+    },
+    "NC_074644.1": {
+      "identity": 26.58,
+      "proteins_with_a_relative": 3,
+      "proteins": 45,
+      "aligned_aa": 895,
+      "best_single_pident": 28.2
+    },
+    "NC_008695.1": {
+      "identity": 30.48,
+      "proteins_with_a_relative": 19,
+      "proteins": 70,
+      "aligned_aa": 5888,
+      "best_single_pident": 34.6
+    },
+    "NC_021792.1": {
+      "identity": 30.41,
+      "proteins_with_a_relative": 31,
+      "proteins": 121,
+      "aligned_aa": 9200,
+      "best_single_pident": 34.7
+    },
+    "NC_070885.1": {
+      "identity": 31.01,
+      "proteins_with_a_relative": 110,
+      "proteins": 255,
+      "aligned_aa": 27831,
+      "best_single_pident": 34.9
+    },
+    "NC_076111.1": {
+      "identity": 26.51,
+      "proteins_with_a_relative": 4,
+      "proteins": 12,
+      "aligned_aa": 838,
+      "best_single_pident": 31.1
+    },
+    "NC_003907.2": {
+      "identity": 26.84,
+      "proteins_with_a_relative": 24,
+      "proteins": 67,
+      "aligned_aa": 7153,
+      "best_single_pident": 34.5
+    },
+    "NC_021802.1": {
+      "identity": 28.98,
+      "proteins_with_a_relative": 29,
+      "proteins": 106,
+      "aligned_aa": 6769,
+      "best_single_pident": 34.9
+    },
+    "NC_018874.1": {
+      "identity": 26.54,
+      "proteins_with_a_relative": 52,
+      "proteins": 118,
+      "aligned_aa": 26146,
+      "best_single_pident": 34.9
+    },
+    "NC_075136.1": {
+      "identity": 28.95,
+      "proteins_with_a_relative": 165,
+      "proteins": 653,
+      "aligned_aa": 47908,
+      "best_single_pident": 34.8
+    },
+    "NC_020158.1": {
+      "identity": 29.43,
+      "proteins_with_a_relative": 56,
+      "proteins": 173,
+      "aligned_aa": 13974,
+      "best_single_pident": 34.7
+    },
+    "NC_025412.1": {
+      "identity": 28.91,
+      "proteins_with_a_relative": 211,
+      "proteins": 403,
+      "aligned_aa": 53092,
+      "best_single_pident": 34.9
+    },
+    "NC_018861.1": {
+      "identity": 30.07,
+      "proteins_with_a_relative": 79,
+      "proteins": 162,
+      "aligned_aa": 22488,
+      "best_single_pident": 34.9
+    },
+    "NC_009452.1": {
+      "identity": 28.87,
+      "proteins_with_a_relative": 10,
+      "proteins": 57,
+      "aligned_aa": 1793,
+      "best_single_pident": 34.5
+    },
+    "NC_137537.1": {
+      "identity": 32.31,
+      "proteins_with_a_relative": 3,
+      "proteins": 6,
+      "aligned_aa": 829,
+      "best_single_pident": 34.1
+    },
+    "NC_055903.1": {
+      "identity": 29.3,
+      "proteins_with_a_relative": 50,
+      "proteins": 74,
+      "aligned_aa": 20856,
+      "best_single_pident": 34.6
+    },
+    "NC_021328.1": {
+      "identity": 30.45,
+      "proteins_with_a_relative": 58,
+      "proteins": 281,
+      "aligned_aa": 15062,
+      "best_single_pident": 34.8
+    },
+    "NC_139403.1": {
+      "identity": 34.7,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 75,
+      "best_single_pident": 34.7
+    },
+    "NC_043167.1": {
+      "identity": 31.7,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 684,
+      "best_single_pident": 31.7
+    },
+    "NC_076993.1": {
+      "identity": 28.61,
+      "proteins_with_a_relative": 2,
+      "proteins": 24,
+      "aligned_aa": 395,
+      "best_single_pident": 29.3
+    },
+    "NC_043683.1": {
+      "identity": 31.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 616,
+      "best_single_pident": 31.2
+    },
+    "NC_062750.1": {
+      "identity": 28.67,
+      "proteins_with_a_relative": 15,
+      "proteins": 48,
+      "aligned_aa": 3990,
+      "best_single_pident": 34.2
+    },
+    "NC_055056.1": {
+      "identity": 34.8,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 807,
+      "best_single_pident": 34.8
+    },
+    "NC_001447.1": {
+      "identity": 24.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 14,
+      "aligned_aa": 296,
+      "best_single_pident": 24.0
+    },
+    "NC_135452.1": {
+      "identity": 29.68,
+      "proteins_with_a_relative": 26,
+      "proteins": 76,
+      "aligned_aa": 6602,
+      "best_single_pident": 34.5
+    },
+    "NC_133254.1": {
+      "identity": 30.04,
+      "proteins_with_a_relative": 14,
+      "proteins": 67,
+      "aligned_aa": 2380,
+      "best_single_pident": 34.5
+    },
+    "NC_105837.1": {
+      "identity": 27.18,
+      "proteins_with_a_relative": 9,
+      "proteins": 16,
+      "aligned_aa": 3021,
+      "best_single_pident": 34.2
+    },
+    "NC_021471.1": {
+      "identity": 31.1,
+      "proteins_with_a_relative": 17,
+      "proteins": 53,
+      "aligned_aa": 3945,
+      "best_single_pident": 34.6
+    },
+    "NC_038512.1": {
+      "identity": 32.9,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 453,
+      "best_single_pident": 32.9
+    },
+    "NC_055523.1": {
+      "identity": 24.65,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 693,
+      "best_single_pident": 29.4
+    },
+    "NC_020869.1": {
+      "identity": 25.31,
+      "proteins_with_a_relative": 2,
+      "proteins": 24,
+      "aligned_aa": 352,
+      "best_single_pident": 26.9
+    },
+    "NC_033778.1": {
+      "identity": 26.55,
+      "proteins_with_a_relative": 22,
+      "proteins": 108,
+      "aligned_aa": 7429,
+      "best_single_pident": 33.8
+    },
+    "NC_028256.1": {
+      "identity": 24.98,
+      "proteins_with_a_relative": 2,
+      "proteins": 21,
+      "aligned_aa": 560,
+      "best_single_pident": 27.7
+    },
+    "NC_040341.1": {
+      "identity": 29.77,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 796,
+      "best_single_pident": 31.4
+    },
+    "NC_042347.1": {
+      "identity": 27.55,
+      "proteins_with_a_relative": 5,
+      "proteins": 38,
+      "aligned_aa": 1851,
+      "best_single_pident": 33.6
+    },
+    "NC_062751.1": {
+      "identity": 28.43,
+      "proteins_with_a_relative": 43,
+      "proteins": 200,
+      "aligned_aa": 12551,
+      "best_single_pident": 34.5
+    },
+    "NC_021319.1": {
+      "identity": 31.12,
+      "proteins_with_a_relative": 20,
+      "proteins": 86,
+      "aligned_aa": 5207,
+      "best_single_pident": 34.5
+    },
+    "NC_003225.3": {
+      "identity": 31.13,
+      "proteins_with_a_relative": 9,
+      "proteins": 177,
+      "aligned_aa": 2747,
+      "best_single_pident": 33.4
+    },
+    "NC_074641.1": {
+      "identity": 30.3,
+      "proteins_with_a_relative": 5,
+      "proteins": 43,
+      "aligned_aa": 1402,
+      "best_single_pident": 32.0
+    },
+    "NC_043030.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 14,
+      "why": "no surviving relative found"
+    },
+    "NC_055826.1": {
+      "identity": 30.51,
+      "proteins_with_a_relative": 34,
+      "proteins": 108,
+      "aligned_aa": 9655,
+      "best_single_pident": 34.9
+    },
+    "NC_139445.1": {
+      "identity": 30.43,
+      "proteins_with_a_relative": 11,
+      "proteins": 25,
+      "aligned_aa": 3155,
+      "best_single_pident": 32.7
+    },
+    "NC_024458.1": {
+      "identity": 34.72,
+      "proteins_with_a_relative": 4,
+      "proteins": 5,
+      "aligned_aa": 2179,
+      "best_single_pident": 34.9
+    },
+    "NC_020470.1": {
+      "identity": 34.23,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2662,
+      "best_single_pident": 34.8
+    },
+    "NC_044046.1": {
+      "identity": 27.53,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2352,
+      "best_single_pident": 31.0
+    },
+    "NC_139175.1": {
+      "identity": 34.5,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1383,
+      "best_single_pident": 34.9
+    },
+    "NC_040417.1": {
+      "identity": 32.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1757,
+      "best_single_pident": 32.2
+    },
+    "NC_076747.1": {
+      "identity": 33.8,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 550,
+      "best_single_pident": 33.8
+    },
+    "NC_013108.1": {
+      "identity": 34.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 282,
+      "best_single_pident": 34.4
+    },
+    "NC_078728.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_040457.1": {
+      "identity": 33.3,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 591,
+      "best_single_pident": 33.3
+    },
+    "NC_010437.1": {
+      "identity": 33.13,
+      "proteins_with_a_relative": 7,
+      "proteins": 7,
+      "aligned_aa": 6935,
+      "best_single_pident": 34.9
+    },
+    "NC_078126.1": {
+      "identity": 34.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 576,
+      "best_single_pident": 34.2
+    },
+    "NC_024115.1": {
+      "identity": 26.68,
+      "proteins_with_a_relative": 3,
+      "proteins": 5,
+      "aligned_aa": 1948,
+      "best_single_pident": 29.9
+    },
+    "NC_031326.1": {
+      "identity": 32.47,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 2201,
+      "best_single_pident": 33.2
+    },
+    "NC_078114.1": {
+      "identity": 24.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 686,
+      "best_single_pident": 24.5
+    },
+    "NC_074613.1": {
+      "identity": 34.62,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1087,
+      "best_single_pident": 34.9
+    },
+    "NC_006558.1": {
+      "identity": 32.64,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2433,
+      "best_single_pident": 33.8
+    },
+    "NC_074172.1": {
+      "identity": 34.3,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1137,
+      "best_single_pident": 34.8
+    },
+    "NC_009251.1": {
+      "identity": 20.3,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 522,
+      "best_single_pident": 20.3
+    },
+    "NC_007647.1": {
+      "identity": 33.9,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 4689,
+      "best_single_pident": 33.9
+    },
+    "NC_078359.1": {
+      "identity": 22.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1141,
+      "best_single_pident": 22.5
+    },
+    "NC_078312.1": {
+      "identity": 30.7,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1104,
+      "best_single_pident": 34.8
+    },
+    "NC_009528.2": {
+      "identity": 33.4,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 3383,
+      "best_single_pident": 34.7
+    },
+    "NC_002469.1": {
+      "identity": 31.37,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1749,
+      "best_single_pident": 31.5
+    },
+    "NC_076820.1": {
+      "identity": 32.33,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1525,
+      "best_single_pident": 34.3
+    },
+    "NC_003629.1": {
+      "identity": 33.32,
+      "proteins_with_a_relative": 5,
+      "proteins": 5,
+      "aligned_aa": 1953,
+      "best_single_pident": 34.9
+    },
+    "NC_033726.1": {
+      "identity": 31.8,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 2802,
+      "best_single_pident": 31.8
+    },
+    "NC_001946.1": {
+      "identity": 34.65,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2656,
+      "best_single_pident": 34.7
+    },
+    "NC_012812.1": {
+      "identity": 33.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3943,
+      "best_single_pident": 33.4
+    },
+    "NC_139207.1": {
+      "identity": 33.64,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1629,
+      "best_single_pident": 34.1
+    },
+    "NC_036586.1": {
+      "identity": 29.26,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 5788,
+      "best_single_pident": 30.6
+    },
+    "NC_032902.1": {
+      "identity": 28.14,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1748,
+      "best_single_pident": 34.6
+    },
+    "NC_138414.1": {
+      "identity": 28.67,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1067,
+      "best_single_pident": 32.8
+    },
+    "NC_076862.1": {
+      "identity": 31.49,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 3010,
+      "best_single_pident": 34.1
+    },
+    "NC_032272.1": {
+      "identity": 27.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1649,
+      "best_single_pident": 27.2
+    },
+    "NC_076915.1": {
+      "identity": 34.21,
+      "proteins_with_a_relative": 2,
+      "proteins": 4,
+      "aligned_aa": 2393,
+      "best_single_pident": 34.4
+    },
+    "NC_078674.1": {
+      "identity": 25.67,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 655,
+      "best_single_pident": 28.1
+    },
+    "NC_018613.1": {
+      "identity": 34.26,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2470,
+      "best_single_pident": 34.6
+    },
+    "NC_001989.1": {
+      "identity": 29.33,
+      "proteins_with_a_relative": 5,
+      "proteins": 11,
+      "aligned_aa": 2179,
+      "best_single_pident": 34.8
+    },
+    "NC_038292.1": {
+      "identity": 32.64,
+      "proteins_with_a_relative": 7,
+      "proteins": 12,
+      "aligned_aa": 3389,
+      "best_single_pident": 34.9
+    },
+    "NC_039225.1": {
+      "identity": 31.42,
+      "proteins_with_a_relative": 4,
+      "proteins": 6,
+      "aligned_aa": 930,
+      "best_single_pident": 34.1
+    },
+    "NC_029923.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_007027.1": {
+      "identity": 29.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 457,
+      "best_single_pident": 29.5
+    },
+    "NC_035450.1": {
+      "identity": 30.99,
+      "proteins_with_a_relative": 2,
+      "proteins": 6,
+      "aligned_aa": 2604,
+      "best_single_pident": 31.7
+    },
+    "NC_139137.1": {
+      "identity": 33.14,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2173,
+      "best_single_pident": 34.2
+    },
+    "NC_024685.1": {
+      "identity": 23.7,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1115,
+      "best_single_pident": 23.7
+    },
+    "NC_003691.1": {
+      "identity": 33.9,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 877,
+      "best_single_pident": 33.9
+    },
+    "NC_076249.1": {
+      "identity": 32.44,
+      "proteins_with_a_relative": 3,
+      "proteins": 5,
+      "aligned_aa": 2126,
+      "best_single_pident": 34.5
+    },
+    "NC_076907.1": {
+      "identity": 33.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 713,
+      "best_single_pident": 33.0
+    },
+    "NC_004161.1": {
+      "identity": 30.94,
+      "proteins_with_a_relative": 7,
+      "proteins": 9,
+      "aligned_aa": 2777,
+      "best_single_pident": 34.9
+    },
+    "NC_035070.1": {
+      "identity": 26.83,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 801,
+      "best_single_pident": 29.1
+    },
+    "NC_034408.1": {
+      "identity": 30.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1884,
+      "best_single_pident": 30.2
+    },
+    "NC_078572.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_007447.1": {
+      "identity": 29.32,
+      "proteins_with_a_relative": 3,
+      "proteins": 6,
+      "aligned_aa": 3575,
+      "best_single_pident": 34.3
+    },
+    "NC_055939.1": {
+      "identity": 31.89,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 4179,
+      "best_single_pident": 34.0
+    },
+    "NC_138478.1": {
+      "identity": 30.77,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1251,
+      "best_single_pident": 33.3
+    },
+    "NC_033289.1": {
+      "identity": 29.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 2112,
+      "best_single_pident": 29.0
+    },
+    "NC_139185.1": {
+      "identity": 28.4,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2839,
+      "best_single_pident": 32.0
+    },
+    "NC_076615.1": {
+      "identity": 23.66,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 2387,
+      "best_single_pident": 25.6
+    },
+    "NC_079068.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_043430.1": {
+      "identity": 32.7,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 168,
+      "best_single_pident": 32.7
+    },
+    "NC_003823.1": {
+      "identity": 26.1,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 506,
+      "best_single_pident": 26.1
+    },
+    "NC_055203.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_055538.1": {
+      "identity": 25.07,
+      "proteins_with_a_relative": 3,
+      "proteins": 4,
+      "aligned_aa": 7971,
+      "best_single_pident": 30.1
+    },
+    "NC_025345.1": {
+      "identity": 27.28,
+      "proteins_with_a_relative": 3,
+      "proteins": 6,
+      "aligned_aa": 1762,
+      "best_single_pident": 28.7
+    },
+    "NC_016759.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_077146.1": {
+      "identity": 34.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3832,
+      "best_single_pident": 34.0
+    },
+    "NC_003555.1": {
+      "identity": 28.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 394,
+      "best_single_pident": 28.2
+    },
+    "NC_043499.1": {
+      "identity": 26.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 987,
+      "best_single_pident": 26.2
+    },
+    "NC_138479.1": {
+      "identity": 30.97,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1320,
+      "best_single_pident": 34.7
+    },
+    "NC_001557.1": {
+      "identity": 32.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 177,
+      "best_single_pident": 32.2
+    },
+    "NC_014126.1": {
+      "identity": 27.41,
+      "proteins_with_a_relative": 2,
+      "proteins": 4,
+      "aligned_aa": 1080,
+      "best_single_pident": 27.9
+    },
+    "NC_048215.1": {
+      "identity": 22.15,
+      "proteins_with_a_relative": 3,
+      "proteins": 4,
+      "aligned_aa": 6069,
+      "best_single_pident": 24.1
+    },
+    "NC_038379.1": {
+      "identity": 33.01,
+      "proteins_with_a_relative": 6,
+      "proteins": 9,
+      "aligned_aa": 3478,
+      "best_single_pident": 34.9
+    },
+    "NC_040361.1": {
+      "identity": 27.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 452,
+      "best_single_pident": 27.0
+    },
+    "NC_046960.1": {
+      "identity": 28.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 5,
+      "aligned_aa": 570,
+      "best_single_pident": 28.4
+    },
+    "NC_076502.1": {
+      "identity": 25.57,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 1657,
+      "best_single_pident": 25.8
+    },
+    "NC_076677.1": {
+      "identity": 28.9,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 509,
+      "best_single_pident": 28.9
+    },
+    "NC_046958.1": {
+      "identity": 24.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 6,
+      "aligned_aa": 2892,
+      "best_single_pident": 24.5
+    },
+    "NC_116760.1": {
+      "identity": 32.6,
+      "proteins_with_a_relative": 2,
+      "proteins": 5,
+      "aligned_aa": 1627,
+      "best_single_pident": 32.6
+    },
+    "NC_030651.1": {
+      "identity": 25.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3054,
+      "best_single_pident": 25.0
+    }
+  },
+  "id25": {
+    "NC_009514.1": {
+      "identity": 23.93,
+      "proteins_with_a_relative": 9,
+      "proteins": 60,
+      "aligned_aa": 3962,
+      "best_single_pident": 24.9
+    },
+    "NC_076477.1": {
+      "identity": 24.62,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 414,
+      "best_single_pident": 24.7
+    },
+    "NC_044960.1": {
+      "identity": 23.41,
+      "proteins_with_a_relative": 7,
+      "proteins": 29,
+      "aligned_aa": 2254,
+      "best_single_pident": 24.9
+    },
+    "NC_030884.1": {
+      "identity": 23.51,
+      "proteins_with_a_relative": 3,
+      "proteins": 45,
+      "aligned_aa": 851,
+      "best_single_pident": 23.8
+    },
+    "NC_007818.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 10,
+      "why": "no surviving relative found"
+    },
+    "NC_004540.1": {
+      "identity": 24.26,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 561,
+      "best_single_pident": 24.6
+    },
+    "NC_023848.1": {
+      "identity": 22.95,
+      "proteins_with_a_relative": 30,
+      "proteins": 131,
+      "aligned_aa": 12184,
+      "best_single_pident": 24.9
+    },
+    "NC_075367.1": {
+      "identity": 23.29,
+      "proteins_with_a_relative": 172,
+      "proteins": 1062,
+      "aligned_aa": 60541,
+      "best_single_pident": 24.9
+    },
+    "NC_070950.1": {
+      "identity": 23.91,
+      "proteins_with_a_relative": 96,
+      "proteins": 300,
+      "aligned_aa": 39235,
+      "best_single_pident": 24.9
+    },
+    "NC_138336.1": {
+      "identity": 23.52,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 650,
+      "best_single_pident": 23.9
+    },
+    "NC_071029.1": {
+      "identity": 24.52,
+      "proteins_with_a_relative": 11,
+      "proteins": 68,
+      "aligned_aa": 3661,
+      "best_single_pident": 24.9
+    },
+    "NC_055575.1": {
+      "identity": 23.83,
+      "proteins_with_a_relative": 2,
+      "proteins": 4,
+      "aligned_aa": 659,
+      "best_single_pident": 24.0
+    },
+    "NC_076426.1": {
+      "identity": 24.13,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 464,
+      "best_single_pident": 24.9
+    },
+    "NC_030475.1": {
+      "identity": 24.65,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 495,
+      "best_single_pident": 24.9
+    },
+    "NC_079186.1": {
+      "identity": 24.15,
+      "proteins_with_a_relative": 18,
+      "proteins": 73,
+      "aligned_aa": 5502,
+      "best_single_pident": 24.9
+    },
+    "NC_043129.1": {
+      "identity": 22.96,
+      "proteins_with_a_relative": 44,
+      "proteins": 242,
+      "aligned_aa": 11506,
+      "best_single_pident": 24.9
+    },
+    "NC_073198.1": {
+      "identity": 23.38,
+      "proteins_with_a_relative": 12,
+      "proteins": 60,
+      "aligned_aa": 5321,
+      "best_single_pident": 24.9
+    },
+    "NC_027059.1": {
+      "identity": 23.8,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 286,
+      "best_single_pident": 23.8
+    },
+    "NC_048135.1": {
+      "identity": 24.05,
+      "proteins_with_a_relative": 14,
+      "proteins": 48,
+      "aligned_aa": 6137,
+      "best_single_pident": 24.9
+    },
+    "NC_038908.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_054893.1": {
+      "identity": 23.32,
+      "proteins_with_a_relative": 10,
+      "proteins": 85,
+      "aligned_aa": 3303,
+      "best_single_pident": 24.8
+    },
+    "NC_049974.1": {
+      "identity": 23.51,
+      "proteins_with_a_relative": 10,
+      "proteins": 34,
+      "aligned_aa": 3177,
+      "best_single_pident": 24.6
+    },
+    "NC_071002.1": {
+      "identity": 23.89,
+      "proteins_with_a_relative": 3,
+      "proteins": 25,
+      "aligned_aa": 1223,
+      "best_single_pident": 24.0
+    },
+    "NC_062772.1": {
+      "identity": 23.53,
+      "proteins_with_a_relative": 19,
+      "proteins": 99,
+      "aligned_aa": 10395,
+      "best_single_pident": 24.9
+    },
+    "NC_070988.1": {
+      "identity": 23.92,
+      "proteins_with_a_relative": 14,
+      "proteins": 118,
+      "aligned_aa": 4451,
+      "best_single_pident": 24.9
+    },
+    "NC_003327.2": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 14,
+      "why": "no surviving relative found"
+    },
+    "NC_054972.1": {
+      "identity": 23.84,
+      "proteins_with_a_relative": 20,
+      "proteins": 81,
+      "aligned_aa": 10365,
+      "best_single_pident": 24.9
+    },
+    "NC_002628.3": {
+      "identity": 24.19,
+      "proteins_with_a_relative": 4,
+      "proteins": 37,
+      "aligned_aa": 1539,
+      "best_single_pident": 24.9
+    },
+    "NC_111528.1": {
+      "identity": 24.19,
+      "proteins_with_a_relative": 6,
+      "proteins": 42,
+      "aligned_aa": 3415,
+      "best_single_pident": 24.8
+    },
+    "NC_001978.3": {
+      "identity": 24.16,
+      "proteins_with_a_relative": 10,
+      "proteins": 53,
+      "aligned_aa": 3349,
+      "best_single_pident": 24.9
+    },
+    "NC_002643.1": {
+      "identity": 24.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 11,
+      "aligned_aa": 209,
+      "best_single_pident": 24.4
+    },
+    "NC_131267.1": {
+      "identity": 24.7,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 263,
+      "best_single_pident": 24.7
+    },
+    "NC_041930.1": {
+      "identity": 23.87,
+      "proteins_with_a_relative": 12,
+      "proteins": 74,
+      "aligned_aa": 3486,
+      "best_single_pident": 24.8
+    },
+    "NC_135462.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_062763.1": {
+      "identity": 23.0,
+      "proteins_with_a_relative": 13,
+      "proteins": 118,
+      "aligned_aa": 4658,
+      "best_single_pident": 24.3
+    },
+    "NC_019408.1": {
+      "identity": 23.7,
+      "proteins_with_a_relative": 28,
+      "proteins": 350,
+      "aligned_aa": 9172,
+      "best_single_pident": 24.9
+    },
+    "NC_048829.1": {
+      "identity": 23.96,
+      "proteins_with_a_relative": 5,
+      "proteins": 53,
+      "aligned_aa": 2024,
+      "best_single_pident": 24.8
+    },
+    "NC_042028.1": {
+      "identity": 23.95,
+      "proteins_with_a_relative": 15,
+      "proteins": 85,
+      "aligned_aa": 4153,
+      "best_single_pident": 24.9
+    },
+    "NC_042121.1": {
+      "identity": 24.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 20,
+      "aligned_aa": 296,
+      "best_single_pident": 24.0
+    },
+    "NC_074644.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 45,
+      "why": "no surviving relative found"
+    },
+    "NC_008695.1": {
+      "identity": 23.11,
+      "proteins_with_a_relative": 5,
+      "proteins": 70,
+      "aligned_aa": 1670,
+      "best_single_pident": 24.4
+    },
+    "NC_021792.1": {
+      "identity": 22.83,
+      "proteins_with_a_relative": 7,
+      "proteins": 121,
+      "aligned_aa": 1777,
+      "best_single_pident": 24.8
+    },
+    "NC_070885.1": {
+      "identity": 23.87,
+      "proteins_with_a_relative": 45,
+      "proteins": 255,
+      "aligned_aa": 15515,
+      "best_single_pident": 24.9
+    },
+    "NC_076111.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 12,
+      "why": "no surviving relative found"
+    },
+    "NC_003907.2": {
+      "identity": 23.17,
+      "proteins_with_a_relative": 10,
+      "proteins": 67,
+      "aligned_aa": 3227,
+      "best_single_pident": 24.9
+    },
+    "NC_021802.1": {
+      "identity": 23.64,
+      "proteins_with_a_relative": 7,
+      "proteins": 106,
+      "aligned_aa": 2567,
+      "best_single_pident": 24.9
+    },
+    "NC_018874.1": {
+      "identity": 22.74,
+      "proteins_with_a_relative": 16,
+      "proteins": 118,
+      "aligned_aa": 10050,
+      "best_single_pident": 24.6
+    },
+    "NC_075136.1": {
+      "identity": 22.87,
+      "proteins_with_a_relative": 57,
+      "proteins": 653,
+      "aligned_aa": 21118,
+      "best_single_pident": 24.9
+    },
+    "NC_020158.1": {
+      "identity": 23.63,
+      "proteins_with_a_relative": 16,
+      "proteins": 173,
+      "aligned_aa": 5049,
+      "best_single_pident": 24.9
+    },
+    "NC_025412.1": {
+      "identity": 23.2,
+      "proteins_with_a_relative": 58,
+      "proteins": 403,
+      "aligned_aa": 18709,
+      "best_single_pident": 24.9
+    },
+    "NC_018861.1": {
+      "identity": 23.89,
+      "proteins_with_a_relative": 39,
+      "proteins": 162,
+      "aligned_aa": 12181,
+      "best_single_pident": 24.9
+    },
+    "NC_009452.1": {
+      "identity": 23.78,
+      "proteins_with_a_relative": 3,
+      "proteins": 57,
+      "aligned_aa": 845,
+      "best_single_pident": 24.4
+    },
+    "NC_137537.1": {
+      "identity": 21.81,
+      "proteins_with_a_relative": 2,
+      "proteins": 6,
+      "aligned_aa": 666,
+      "best_single_pident": 22.4
+    },
+    "NC_055903.1": {
+      "identity": 23.83,
+      "proteins_with_a_relative": 12,
+      "proteins": 74,
+      "aligned_aa": 9348,
+      "best_single_pident": 24.6
+    },
+    "NC_021328.1": {
+      "identity": 23.7,
+      "proteins_with_a_relative": 13,
+      "proteins": 281,
+      "aligned_aa": 4401,
+      "best_single_pident": 24.9
+    },
+    "NC_139403.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_043167.1": {
+      "identity": 23.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 518,
+      "best_single_pident": 23.6
+    },
+    "NC_076993.1": {
+      "identity": 21.3,
+      "proteins_with_a_relative": 1,
+      "proteins": 24,
+      "aligned_aa": 244,
+      "best_single_pident": 21.3
+    },
+    "NC_043683.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_062750.1": {
+      "identity": 23.23,
+      "proteins_with_a_relative": 8,
+      "proteins": 48,
+      "aligned_aa": 2706,
+      "best_single_pident": 24.7
+    },
+    "NC_055056.1": {
+      "identity": 24.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 347,
+      "best_single_pident": 24.2
+    },
+    "NC_001447.1": {
+      "identity": 24.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 14,
+      "aligned_aa": 296,
+      "best_single_pident": 24.0
+    },
+    "NC_135452.1": {
+      "identity": 23.32,
+      "proteins_with_a_relative": 11,
+      "proteins": 76,
+      "aligned_aa": 2521,
+      "best_single_pident": 24.9
+    },
+    "NC_133254.1": {
+      "identity": 23.48,
+      "proteins_with_a_relative": 4,
+      "proteins": 67,
+      "aligned_aa": 975,
+      "best_single_pident": 24.7
+    },
+    "NC_105837.1": {
+      "identity": 22.14,
+      "proteins_with_a_relative": 2,
+      "proteins": 16,
+      "aligned_aa": 637,
+      "best_single_pident": 24.7
+    },
+    "NC_021471.1": {
+      "identity": 22.81,
+      "proteins_with_a_relative": 4,
+      "proteins": 53,
+      "aligned_aa": 1298,
+      "best_single_pident": 23.8
+    },
+    "NC_038512.1": {
+      "identity": 21.8,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 914,
+      "best_single_pident": 21.8
+    },
+    "NC_055523.1": {
+      "identity": 22.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 445,
+      "best_single_pident": 22.0
+    },
+    "NC_020869.1": {
+      "identity": 24.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 24,
+      "aligned_aa": 143,
+      "best_single_pident": 24.5
+    },
+    "NC_033778.1": {
+      "identity": 23.3,
+      "proteins_with_a_relative": 10,
+      "proteins": 108,
+      "aligned_aa": 3394,
+      "best_single_pident": 24.9
+    },
+    "NC_028256.1": {
+      "identity": 23.59,
+      "proteins_with_a_relative": 2,
+      "proteins": 21,
+      "aligned_aa": 580,
+      "best_single_pident": 23.9
+    },
+    "NC_040341.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_042347.1": {
+      "identity": 23.7,
+      "proteins_with_a_relative": 1,
+      "proteins": 38,
+      "aligned_aa": 556,
+      "best_single_pident": 23.7
+    },
+    "NC_062751.1": {
+      "identity": 23.84,
+      "proteins_with_a_relative": 18,
+      "proteins": 200,
+      "aligned_aa": 6693,
+      "best_single_pident": 24.8
+    },
+    "NC_021319.1": {
+      "identity": 22.71,
+      "proteins_with_a_relative": 5,
+      "proteins": 86,
+      "aligned_aa": 1351,
+      "best_single_pident": 24.0
+    },
+    "NC_003225.3": {
+      "identity": 24.3,
+      "proteins_with_a_relative": 3,
+      "proteins": 177,
+      "aligned_aa": 1062,
+      "best_single_pident": 24.8
+    },
+    "NC_074641.1": {
+      "identity": 23.59,
+      "proteins_with_a_relative": 3,
+      "proteins": 43,
+      "aligned_aa": 1192,
+      "best_single_pident": 24.6
+    },
+    "NC_043030.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 14,
+      "why": "no surviving relative found"
+    },
+    "NC_055826.1": {
+      "identity": 23.63,
+      "proteins_with_a_relative": 16,
+      "proteins": 108,
+      "aligned_aa": 5453,
+      "best_single_pident": 24.9
+    },
+    "NC_139445.1": {
+      "identity": 23.2,
+      "proteins_with_a_relative": 5,
+      "proteins": 25,
+      "aligned_aa": 1633,
+      "best_single_pident": 24.6
+    },
+    "NC_024458.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 5,
+      "why": "no surviving relative found"
+    },
+    "NC_020470.1": {
+      "identity": 24.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 160,
+      "best_single_pident": 24.4
+    },
+    "NC_044046.1": {
+      "identity": 23.42,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 1881,
+      "best_single_pident": 24.6
+    },
+    "NC_139175.1": {
+      "identity": 22.3,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 283,
+      "best_single_pident": 22.3
+    },
+    "NC_040417.1": {
+      "identity": 24.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 798,
+      "best_single_pident": 24.6
+    },
+    "NC_076747.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_013108.1": {
+      "identity": 23.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 244,
+      "best_single_pident": 23.0
+    },
+    "NC_078728.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_040457.1": {
+      "identity": 24.8,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 532,
+      "best_single_pident": 24.8
+    },
+    "NC_010437.1": {
+      "identity": 23.5,
+      "proteins_with_a_relative": 5,
+      "proteins": 7,
+      "aligned_aa": 1290,
+      "best_single_pident": 24.7
+    },
+    "NC_078126.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_024115.1": {
+      "identity": 24.3,
+      "proteins_with_a_relative": 3,
+      "proteins": 5,
+      "aligned_aa": 1479,
+      "best_single_pident": 24.7
+    },
+    "NC_031326.1": {
+      "identity": 23.62,
+      "proteins_with_a_relative": 2,
+      "proteins": 4,
+      "aligned_aa": 1198,
+      "best_single_pident": 24.6
+    },
+    "NC_078114.1": {
+      "identity": 24.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 686,
+      "best_single_pident": 24.5
+    },
+    "NC_074613.1": {
+      "identity": 24.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 256,
+      "best_single_pident": 24.6
+    },
+    "NC_006558.1": {
+      "identity": 23.44,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 852,
+      "best_single_pident": 24.2
+    },
+    "NC_074172.1": {
+      "identity": 24.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 415,
+      "best_single_pident": 24.6
+    },
+    "NC_009251.1": {
+      "identity": 20.3,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 522,
+      "best_single_pident": 20.3
+    },
+    "NC_007647.1": {
+      "identity": 24.9,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 497,
+      "best_single_pident": 24.9
+    },
+    "NC_078359.1": {
+      "identity": 22.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1141,
+      "best_single_pident": 22.5
+    },
+    "NC_078312.1": {
+      "identity": 23.1,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 614,
+      "best_single_pident": 23.1
+    },
+    "NC_009528.2": {
+      "identity": 23.97,
+      "proteins_with_a_relative": 3,
+      "proteins": 5,
+      "aligned_aa": 2170,
+      "best_single_pident": 24.5
+    },
+    "NC_002469.1": {
+      "identity": 24.3,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 1690,
+      "best_single_pident": 24.3
+    },
+    "NC_076820.1": {
+      "identity": 22.94,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1506,
+      "best_single_pident": 24.2
+    },
+    "NC_003629.1": {
+      "identity": 24.52,
+      "proteins_with_a_relative": 4,
+      "proteins": 5,
+      "aligned_aa": 930,
+      "best_single_pident": 24.7
+    },
+    "NC_033726.1": {
+      "identity": 24.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1994,
+      "best_single_pident": 24.2
+    },
+    "NC_001946.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_012812.1": {
+      "identity": 24.8,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 319,
+      "best_single_pident": 24.8
+    },
+    "NC_139207.1": {
+      "identity": 23.71,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 995,
+      "best_single_pident": 24.0
+    },
+    "NC_036586.1": {
+      "identity": 23.48,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 1088,
+      "best_single_pident": 24.7
+    },
+    "NC_032902.1": {
+      "identity": 23.66,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1352,
+      "best_single_pident": 23.8
+    },
+    "NC_138414.1": {
+      "identity": 24.45,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 336,
+      "best_single_pident": 24.7
+    },
+    "NC_076862.1": {
+      "identity": 23.39,
+      "proteins_with_a_relative": 3,
+      "proteins": 4,
+      "aligned_aa": 1966,
+      "best_single_pident": 23.6
+    },
+    "NC_032272.1": {
+      "identity": 24.3,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1648,
+      "best_single_pident": 24.3
+    },
+    "NC_076915.1": {
+      "identity": 24.19,
+      "proteins_with_a_relative": 2,
+      "proteins": 4,
+      "aligned_aa": 1335,
+      "best_single_pident": 24.6
+    },
+    "NC_078674.1": {
+      "identity": 23.89,
+      "proteins_with_a_relative": 3,
+      "proteins": 4,
+      "aligned_aa": 532,
+      "best_single_pident": 24.1
+    },
+    "NC_018613.1": {
+      "identity": 23.27,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2529,
+      "best_single_pident": 24.1
+    },
+    "NC_001989.1": {
+      "identity": 22.43,
+      "proteins_with_a_relative": 2,
+      "proteins": 11,
+      "aligned_aa": 1676,
+      "best_single_pident": 22.5
+    },
+    "NC_038292.1": {
+      "identity": 24.1,
+      "proteins_with_a_relative": 1,
+      "proteins": 12,
+      "aligned_aa": 266,
+      "best_single_pident": 24.1
+    },
+    "NC_039225.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 6,
+      "why": "no surviving relative found"
+    },
+    "NC_029923.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_007027.1": {
+      "identity": 24.9,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 486,
+      "best_single_pident": 24.9
+    },
+    "NC_035450.1": {
+      "identity": 24.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 6,
+      "aligned_aa": 731,
+      "best_single_pident": 24.5
+    },
+    "NC_139137.1": {
+      "identity": 24.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 767,
+      "best_single_pident": 24.0
+    },
+    "NC_024685.1": {
+      "identity": 23.1,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1145,
+      "best_single_pident": 23.1
+    },
+    "NC_003691.1": {
+      "identity": 24.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 837,
+      "best_single_pident": 24.4
+    },
+    "NC_076249.1": {
+      "identity": 24.09,
+      "proteins_with_a_relative": 3,
+      "proteins": 5,
+      "aligned_aa": 2073,
+      "best_single_pident": 24.9
+    },
+    "NC_076907.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_004161.1": {
+      "identity": 24.51,
+      "proteins_with_a_relative": 3,
+      "proteins": 9,
+      "aligned_aa": 1949,
+      "best_single_pident": 24.8
+    },
+    "NC_035070.1": {
+      "identity": 22.65,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 566,
+      "best_single_pident": 22.7
+    },
+    "NC_034408.1": {
+      "identity": 24.7,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1637,
+      "best_single_pident": 24.7
+    },
+    "NC_078572.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_007447.1": {
+      "identity": 21.46,
+      "proteins_with_a_relative": 3,
+      "proteins": 6,
+      "aligned_aa": 3348,
+      "best_single_pident": 24.3
+    },
+    "NC_055939.1": {
+      "identity": 22.19,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2823,
+      "best_single_pident": 24.9
+    },
+    "NC_138478.1": {
+      "identity": 23.49,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1165,
+      "best_single_pident": 23.8
+    },
+    "NC_033289.1": {
+      "identity": 19.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 224,
+      "best_single_pident": 19.6
+    },
+    "NC_139185.1": {
+      "identity": 21.46,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 885,
+      "best_single_pident": 22.8
+    },
+    "NC_076615.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_079068.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_043430.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_003823.1": {
+      "identity": 24.1,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 386,
+      "best_single_pident": 24.1
+    },
+    "NC_055203.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_055538.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 4,
+      "why": "no surviving relative found"
+    },
+    "NC_025345.1": {
+      "identity": 24.27,
+      "proteins_with_a_relative": 3,
+      "proteins": 6,
+      "aligned_aa": 1964,
+      "best_single_pident": 24.7
+    },
+    "NC_016759.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_077146.1": {
+      "identity": 24.8,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 311,
+      "best_single_pident": 24.8
+    },
+    "NC_003555.1": {
+      "identity": 22.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 385,
+      "best_single_pident": 22.6
+    },
+    "NC_043499.1": {
+      "identity": 24.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 981,
+      "best_single_pident": 24.4
+    },
+    "NC_138479.1": {
+      "identity": 24.54,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1260,
+      "best_single_pident": 24.7
+    },
+    "NC_001557.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_014126.1": {
+      "identity": 22.89,
+      "proteins_with_a_relative": 2,
+      "proteins": 4,
+      "aligned_aa": 1031,
+      "best_single_pident": 24.4
+    },
+    "NC_048215.1": {
+      "identity": 22.15,
+      "proteins_with_a_relative": 3,
+      "proteins": 4,
+      "aligned_aa": 6028,
+      "best_single_pident": 24.1
+    },
+    "NC_038379.1": {
+      "identity": 24.16,
+      "proteins_with_a_relative": 5,
+      "proteins": 9,
+      "aligned_aa": 2842,
+      "best_single_pident": 24.7
+    },
+    "NC_040361.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_046960.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 5,
+      "why": "no surviving relative found"
+    },
+    "NC_076502.1": {
+      "identity": 23.5,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 1590,
+      "best_single_pident": 24.1
+    },
+    "NC_076677.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_046958.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 6,
+      "why": "no surviving relative found"
+    },
+    "NC_116760.1": {
+      "identity": 22.7,
+      "proteins_with_a_relative": 2,
+      "proteins": 5,
+      "aligned_aa": 956,
+      "best_single_pident": 22.7
+    },
+    "NC_030651.1": {
+      "identity": 19.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 2101,
+      "best_single_pident": 19.6
+    }
+  },
+  "id15": {
+    "NC_009514.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 60,
+      "why": "no surviving relative found"
+    },
+    "NC_076477.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_044960.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 29,
+      "why": "no surviving relative found"
+    },
+    "NC_030884.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 45,
+      "why": "no surviving relative found"
+    },
+    "NC_007818.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 10,
+      "why": "no surviving relative found"
+    },
+    "NC_004540.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_023848.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 131,
+      "why": "no surviving relative found"
+    },
+    "NC_075367.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1062,
+      "why": "no surviving relative found"
+    },
+    "NC_070950.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 300,
+      "why": "no surviving relative found"
+    },
+    "NC_138336.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_071029.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 68,
+      "why": "no surviving relative found"
+    },
+    "NC_055575.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 4,
+      "why": "no surviving relative found"
+    },
+    "NC_076426.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_030475.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_079186.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 73,
+      "why": "no surviving relative found"
+    },
+    "NC_043129.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 242,
+      "why": "no surviving relative found"
+    },
+    "NC_073198.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 60,
+      "why": "no surviving relative found"
+    },
+    "NC_027059.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_048135.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 48,
+      "why": "no surviving relative found"
+    },
+    "NC_038908.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_054893.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 85,
+      "why": "no surviving relative found"
+    },
+    "NC_049974.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 34,
+      "why": "no surviving relative found"
+    },
+    "NC_071002.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 25,
+      "why": "no surviving relative found"
+    },
+    "NC_062772.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 99,
+      "why": "no surviving relative found"
+    },
+    "NC_070988.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 118,
+      "why": "no surviving relative found"
+    },
+    "NC_003327.2": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 14,
+      "why": "no surviving relative found"
+    },
+    "NC_054972.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 81,
+      "why": "no surviving relative found"
+    },
+    "NC_002628.3": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 37,
+      "why": "no surviving relative found"
+    },
+    "NC_111528.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 42,
+      "why": "no surviving relative found"
+    },
+    "NC_001978.3": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 53,
+      "why": "no surviving relative found"
+    },
+    "NC_002643.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 11,
+      "why": "no surviving relative found"
+    },
+    "NC_131267.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_041930.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 74,
+      "why": "no surviving relative found"
+    },
+    "NC_135462.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_062763.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 118,
+      "why": "no surviving relative found"
+    },
+    "NC_019408.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 350,
+      "why": "no surviving relative found"
+    },
+    "NC_048829.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 53,
+      "why": "no surviving relative found"
+    },
+    "NC_042028.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 85,
+      "why": "no surviving relative found"
+    },
+    "NC_042121.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 20,
+      "why": "no surviving relative found"
+    },
+    "NC_074644.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 45,
+      "why": "no surviving relative found"
+    },
+    "NC_008695.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 70,
+      "why": "no surviving relative found"
+    },
+    "NC_021792.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 121,
+      "why": "no surviving relative found"
+    },
+    "NC_070885.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 255,
+      "why": "no surviving relative found"
+    },
+    "NC_076111.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 12,
+      "why": "no surviving relative found"
+    },
+    "NC_003907.2": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 67,
+      "why": "no surviving relative found"
+    },
+    "NC_021802.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 106,
+      "why": "no surviving relative found"
+    },
+    "NC_018874.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 118,
+      "why": "no surviving relative found"
+    },
+    "NC_075136.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 653,
+      "why": "no surviving relative found"
+    },
+    "NC_020158.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 173,
+      "why": "no surviving relative found"
+    },
+    "NC_025412.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 403,
+      "why": "no surviving relative found"
+    },
+    "NC_018861.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 162,
+      "why": "no surviving relative found"
+    },
+    "NC_009452.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 57,
+      "why": "no surviving relative found"
+    },
+    "NC_137537.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 6,
+      "why": "no surviving relative found"
+    },
+    "NC_055903.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 74,
+      "why": "no surviving relative found"
+    },
+    "NC_021328.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 281,
+      "why": "no surviving relative found"
+    },
+    "NC_139403.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_043167.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_076993.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 24,
+      "why": "no surviving relative found"
+    },
+    "NC_043683.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_062750.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 48,
+      "why": "no surviving relative found"
+    },
+    "NC_055056.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_001447.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 14,
+      "why": "no surviving relative found"
+    },
+    "NC_135452.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 76,
+      "why": "no surviving relative found"
+    },
+    "NC_133254.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 67,
+      "why": "no surviving relative found"
+    },
+    "NC_105837.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 16,
+      "why": "no surviving relative found"
+    },
+    "NC_021471.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 53,
+      "why": "no surviving relative found"
+    },
+    "NC_038512.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_055523.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_020869.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 24,
+      "why": "no surviving relative found"
+    },
+    "NC_033778.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 108,
+      "why": "no surviving relative found"
+    },
+    "NC_028256.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 21,
+      "why": "no surviving relative found"
+    },
+    "NC_040341.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_042347.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 38,
+      "why": "no surviving relative found"
+    },
+    "NC_062751.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 200,
+      "why": "no surviving relative found"
+    },
+    "NC_021319.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 86,
+      "why": "no surviving relative found"
+    },
+    "NC_003225.3": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 177,
+      "why": "no surviving relative found"
+    },
+    "NC_074641.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 43,
+      "why": "no surviving relative found"
+    },
+    "NC_043030.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 14,
+      "why": "no surviving relative found"
+    },
+    "NC_055826.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 108,
+      "why": "no surviving relative found"
+    },
+    "NC_139445.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 25,
+      "why": "no surviving relative found"
+    },
+    "NC_024458.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 5,
+      "why": "no surviving relative found"
+    },
+    "NC_020470.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_044046.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_139175.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_040417.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_076747.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_013108.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_078728.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_040457.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_010437.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 7,
+      "why": "no surviving relative found"
+    },
+    "NC_078126.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_024115.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 5,
+      "why": "no surviving relative found"
+    },
+    "NC_031326.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 4,
+      "why": "no surviving relative found"
+    },
+    "NC_078114.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_074613.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_006558.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_074172.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_009251.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_007647.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_078359.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_078312.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_009528.2": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 5,
+      "why": "no surviving relative found"
+    },
+    "NC_002469.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_076820.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_003629.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 5,
+      "why": "no surviving relative found"
+    },
+    "NC_033726.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_001946.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_012812.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_139207.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_036586.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_032902.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_138414.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_076862.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 4,
+      "why": "no surviving relative found"
+    },
+    "NC_032272.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_076915.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 4,
+      "why": "no surviving relative found"
+    },
+    "NC_078674.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 4,
+      "why": "no surviving relative found"
+    },
+    "NC_018613.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_001989.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 11,
+      "why": "no surviving relative found"
+    },
+    "NC_038292.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 12,
+      "why": "no surviving relative found"
+    },
+    "NC_039225.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 6,
+      "why": "no surviving relative found"
+    },
+    "NC_029923.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_007027.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_035450.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 6,
+      "why": "no surviving relative found"
+    },
+    "NC_139137.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_024685.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_003691.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_076249.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 5,
+      "why": "no surviving relative found"
+    },
+    "NC_076907.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_004161.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 9,
+      "why": "no surviving relative found"
+    },
+    "NC_035070.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_034408.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_078572.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_007447.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 6,
+      "why": "no surviving relative found"
+    },
+    "NC_055939.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_138478.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_033289.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_139185.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_076615.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_079068.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_043430.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_003823.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_055203.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_055538.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 4,
+      "why": "no surviving relative found"
+    },
+    "NC_025345.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 6,
+      "why": "no surviving relative found"
+    },
+    "NC_016759.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_077146.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_003555.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_043499.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_138479.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_001557.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_014126.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 4,
+      "why": "no surviving relative found"
+    },
+    "NC_048215.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 4,
+      "why": "no surviving relative found"
+    },
+    "NC_038379.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 9,
+      "why": "no surviving relative found"
+    },
+    "NC_040361.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_046960.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 5,
+      "why": "no surviving relative found"
+    },
+    "NC_076502.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 3,
+      "why": "no surviving relative found"
+    },
+    "NC_076677.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_046958.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 6,
+      "why": "no surviving relative found"
+    },
+    "NC_116760.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 5,
+      "why": "no surviving relative found"
+    },
+    "NC_030651.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    }
+  },
+  "family_holdout": {
+    "NC_009514.1": {
+      "identity": 74.57,
+      "proteins_with_a_relative": 51,
+      "proteins": 60,
+      "aligned_aa": 12185,
+      "best_single_pident": 100.0
+    },
+    "NC_076477.1": {
+      "identity": 56.15,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 488,
+      "best_single_pident": 68.4
+    },
+    "NC_044960.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 29,
+      "why": "no surviving relative found"
+    },
+    "NC_030884.1": {
+      "identity": 46.54,
+      "proteins_with_a_relative": 25,
+      "proteins": 45,
+      "aligned_aa": 3810,
+      "best_single_pident": 100.0
+    },
+    "NC_007818.1": {
+      "identity": 32.47,
+      "proteins_with_a_relative": 3,
+      "proteins": 10,
+      "aligned_aa": 883,
+      "best_single_pident": 36.9
+    },
+    "NC_004540.1": {
+      "identity": 29.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 677,
+      "best_single_pident": 29.0
+    },
+    "NC_023848.1": {
+      "identity": 33.63,
+      "proteins_with_a_relative": 69,
+      "proteins": 131,
+      "aligned_aa": 19752,
+      "best_single_pident": 55.9
+    },
+    "NC_075367.1": {
+      "identity": 32.99,
+      "proteins_with_a_relative": 362,
+      "proteins": 1062,
+      "aligned_aa": 95512,
+      "best_single_pident": 89.2
+    },
+    "NC_070950.1": {
+      "identity": 31.88,
+      "proteins_with_a_relative": 98,
+      "proteins": 300,
+      "aligned_aa": 34118,
+      "best_single_pident": 75.0
+    },
+    "NC_138336.1": {
+      "identity": 37.24,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 639,
+      "best_single_pident": 56.3
+    },
+    "NC_071029.1": {
+      "identity": 41.96,
+      "proteins_with_a_relative": 41,
+      "proteins": 68,
+      "aligned_aa": 9242,
+      "best_single_pident": 63.0
+    },
+    "NC_055575.1": {
+      "identity": 61.98,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 1507,
+      "best_single_pident": 69.4
+    },
+    "NC_076426.1": {
+      "identity": 46.99,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 606,
+      "best_single_pident": 52.7
+    },
+    "NC_030475.1": {
+      "identity": 35.79,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 481,
+      "best_single_pident": 44.4
+    },
+    "NC_079186.1": {
+      "identity": 40.37,
+      "proteins_with_a_relative": 32,
+      "proteins": 73,
+      "aligned_aa": 8544,
+      "best_single_pident": 90.8
+    },
+    "NC_043129.1": {
+      "identity": 35.6,
+      "proteins_with_a_relative": 108,
+      "proteins": 242,
+      "aligned_aa": 24495,
+      "best_single_pident": 94.7
+    },
+    "NC_073198.1": {
+      "identity": 56.17,
+      "proteins_with_a_relative": 49,
+      "proteins": 60,
+      "aligned_aa": 10771,
+      "best_single_pident": 86.4
+    },
+    "NC_027059.1": {
+      "identity": 29.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 216,
+      "best_single_pident": 29.2
+    },
+    "NC_048135.1": {
+      "identity": 45.83,
+      "proteins_with_a_relative": 24,
+      "proteins": 48,
+      "aligned_aa": 6664,
+      "best_single_pident": 82.4
+    },
+    "NC_038908.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_054893.1": {
+      "identity": 45.82,
+      "proteins_with_a_relative": 52,
+      "proteins": 85,
+      "aligned_aa": 11408,
+      "best_single_pident": 64.5
+    },
+    "NC_049974.1": {
+      "identity": 35.1,
+      "proteins_with_a_relative": 14,
+      "proteins": 34,
+      "aligned_aa": 4086,
+      "best_single_pident": 51.7
+    },
+    "NC_071002.1": {
+      "identity": 37.08,
+      "proteins_with_a_relative": 13,
+      "proteins": 25,
+      "aligned_aa": 2687,
+      "best_single_pident": 65.0
+    },
+    "NC_062772.1": {
+      "identity": 37.08,
+      "proteins_with_a_relative": 52,
+      "proteins": 99,
+      "aligned_aa": 17068,
+      "best_single_pident": 68.7
+    },
+    "NC_070988.1": {
+      "identity": 46.59,
+      "proteins_with_a_relative": 64,
+      "proteins": 118,
+      "aligned_aa": 12385,
+      "best_single_pident": 80.7
+    },
+    "NC_003327.2": {
+      "identity": 27.3,
+      "proteins_with_a_relative": 1,
+      "proteins": 14,
+      "aligned_aa": 143,
+      "best_single_pident": 27.3
+    },
+    "NC_054972.1": {
+      "identity": 35.43,
+      "proteins_with_a_relative": 38,
+      "proteins": 81,
+      "aligned_aa": 10210,
+      "best_single_pident": 70.5
+    },
+    "NC_002628.3": {
+      "identity": 38.66,
+      "proteins_with_a_relative": 14,
+      "proteins": 37,
+      "aligned_aa": 3189,
+      "best_single_pident": 99.3
+    },
+    "NC_111528.1": {
+      "identity": 28.22,
+      "proteins_with_a_relative": 13,
+      "proteins": 42,
+      "aligned_aa": 6464,
+      "best_single_pident": 45.8
+    },
+    "NC_001978.3": {
+      "identity": 47.89,
+      "proteins_with_a_relative": 34,
+      "proteins": 53,
+      "aligned_aa": 7886,
+      "best_single_pident": 85.1
+    },
+    "NC_002643.1": {
+      "identity": 42.32,
+      "proteins_with_a_relative": 5,
+      "proteins": 11,
+      "aligned_aa": 1115,
+      "best_single_pident": 48.8
+    },
+    "NC_131267.1": {
+      "identity": 36.19,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 558,
+      "best_single_pident": 46.2
+    },
+    "NC_041930.1": {
+      "identity": 46.78,
+      "proteins_with_a_relative": 46,
+      "proteins": 74,
+      "aligned_aa": 10491,
+      "best_single_pident": 83.2
+    },
+    "NC_135462.1": {
+      "identity": 44.35,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 606,
+      "best_single_pident": 54.0
+    },
+    "NC_062763.1": {
+      "identity": 35.52,
+      "proteins_with_a_relative": 31,
+      "proteins": 118,
+      "aligned_aa": 7478,
+      "best_single_pident": 58.0
+    },
+    "NC_019408.1": {
+      "identity": 38.11,
+      "proteins_with_a_relative": 107,
+      "proteins": 350,
+      "aligned_aa": 23771,
+      "best_single_pident": 62.1
+    },
+    "NC_048829.1": {
+      "identity": 40.3,
+      "proteins_with_a_relative": 22,
+      "proteins": 53,
+      "aligned_aa": 4546,
+      "best_single_pident": 55.0
+    },
+    "NC_042028.1": {
+      "identity": 63.68,
+      "proteins_with_a_relative": 53,
+      "proteins": 85,
+      "aligned_aa": 9292,
+      "best_single_pident": 95.7
+    },
+    "NC_042121.1": {
+      "identity": 36.66,
+      "proteins_with_a_relative": 5,
+      "proteins": 20,
+      "aligned_aa": 952,
+      "best_single_pident": 42.4
+    },
+    "NC_074644.1": {
+      "identity": 47.05,
+      "proteins_with_a_relative": 8,
+      "proteins": 45,
+      "aligned_aa": 1700,
+      "best_single_pident": 85.9
+    },
+    "NC_008695.1": {
+      "identity": 40.93,
+      "proteins_with_a_relative": 27,
+      "proteins": 70,
+      "aligned_aa": 6425,
+      "best_single_pident": 72.9
+    },
+    "NC_021792.1": {
+      "identity": 50.1,
+      "proteins_with_a_relative": 55,
+      "proteins": 121,
+      "aligned_aa": 13003,
+      "best_single_pident": 96.4
+    },
+    "NC_070885.1": {
+      "identity": 37.2,
+      "proteins_with_a_relative": 114,
+      "proteins": 255,
+      "aligned_aa": 27054,
+      "best_single_pident": 79.2
+    },
+    "NC_076111.1": {
+      "identity": 31.22,
+      "proteins_with_a_relative": 3,
+      "proteins": 12,
+      "aligned_aa": 740,
+      "best_single_pident": 41.8
+    },
+    "NC_003907.2": {
+      "identity": 30.21,
+      "proteins_with_a_relative": 19,
+      "proteins": 67,
+      "aligned_aa": 3759,
+      "best_single_pident": 49.7
+    },
+    "NC_021802.1": {
+      "identity": 50.97,
+      "proteins_with_a_relative": 54,
+      "proteins": 106,
+      "aligned_aa": 10811,
+      "best_single_pident": 98.1
+    },
+    "NC_018874.1": {
+      "identity": 32.71,
+      "proteins_with_a_relative": 15,
+      "proteins": 118,
+      "aligned_aa": 3855,
+      "best_single_pident": 42.4
+    },
+    "NC_075136.1": {
+      "identity": 32.2,
+      "proteins_with_a_relative": 179,
+      "proteins": 653,
+      "aligned_aa": 48327,
+      "best_single_pident": 96.1
+    },
+    "NC_020158.1": {
+      "identity": 36.69,
+      "proteins_with_a_relative": 72,
+      "proteins": 173,
+      "aligned_aa": 17843,
+      "best_single_pident": 74.2
+    },
+    "NC_025412.1": {
+      "identity": 32.84,
+      "proteins_with_a_relative": 161,
+      "proteins": 403,
+      "aligned_aa": 44358,
+      "best_single_pident": 56.1
+    },
+    "NC_018861.1": {
+      "identity": 33.9,
+      "proteins_with_a_relative": 72,
+      "proteins": 162,
+      "aligned_aa": 20257,
+      "best_single_pident": 54.2
+    },
+    "NC_009452.1": {
+      "identity": 28.71,
+      "proteins_with_a_relative": 4,
+      "proteins": 57,
+      "aligned_aa": 1054,
+      "best_single_pident": 33.6
+    },
+    "NC_137537.1": {
+      "identity": 36.22,
+      "proteins_with_a_relative": 3,
+      "proteins": 6,
+      "aligned_aa": 820,
+      "best_single_pident": 43.5
+    },
+    "NC_055903.1": {
+      "identity": 37.67,
+      "proteins_with_a_relative": 41,
+      "proteins": 74,
+      "aligned_aa": 15013,
+      "best_single_pident": 67.3
+    },
+    "NC_021328.1": {
+      "identity": 37.14,
+      "proteins_with_a_relative": 73,
+      "proteins": 281,
+      "aligned_aa": 16228,
+      "best_single_pident": 65.7
+    },
+    "NC_139403.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_043167.1": {
+      "identity": 54.8,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 599,
+      "best_single_pident": 54.8
+    },
+    "NC_076993.1": {
+      "identity": 84.24,
+      "proteins_with_a_relative": 18,
+      "proteins": 24,
+      "aligned_aa": 2774,
+      "best_single_pident": 99.0
+    },
+    "NC_043683.1": {
+      "identity": 38.7,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 589,
+      "best_single_pident": 38.7
+    },
+    "NC_062750.1": {
+      "identity": 37.63,
+      "proteins_with_a_relative": 20,
+      "proteins": 48,
+      "aligned_aa": 4834,
+      "best_single_pident": 94.1
+    },
+    "NC_055056.1": {
+      "identity": 30.13,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 607,
+      "best_single_pident": 37.2
+    },
+    "NC_001447.1": {
+      "identity": 24.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 14,
+      "aligned_aa": 296,
+      "best_single_pident": 24.0
+    },
+    "NC_135452.1": {
+      "identity": 37.0,
+      "proteins_with_a_relative": 33,
+      "proteins": 76,
+      "aligned_aa": 8105,
+      "best_single_pident": 71.4
+    },
+    "NC_133254.1": {
+      "identity": 36.57,
+      "proteins_with_a_relative": 19,
+      "proteins": 67,
+      "aligned_aa": 3259,
+      "best_single_pident": 68.8
+    },
+    "NC_105837.1": {
+      "identity": 32.19,
+      "proteins_with_a_relative": 12,
+      "proteins": 16,
+      "aligned_aa": 3341,
+      "best_single_pident": 53.0
+    },
+    "NC_021471.1": {
+      "identity": 43.35,
+      "proteins_with_a_relative": 23,
+      "proteins": 53,
+      "aligned_aa": 4823,
+      "best_single_pident": 64.2
+    },
+    "NC_038512.1": {
+      "identity": 32.9,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 453,
+      "best_single_pident": 32.9
+    },
+    "NC_055523.1": {
+      "identity": 68.76,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 870,
+      "best_single_pident": 77.8
+    },
+    "NC_020869.1": {
+      "identity": 25.31,
+      "proteins_with_a_relative": 2,
+      "proteins": 24,
+      "aligned_aa": 352,
+      "best_single_pident": 26.9
+    },
+    "NC_033778.1": {
+      "identity": 27.37,
+      "proteins_with_a_relative": 23,
+      "proteins": 108,
+      "aligned_aa": 7333,
+      "best_single_pident": 47.6
+    },
+    "NC_028256.1": {
+      "identity": 41.63,
+      "proteins_with_a_relative": 4,
+      "proteins": 21,
+      "aligned_aa": 927,
+      "best_single_pident": 71.6
+    },
+    "NC_040341.1": {
+      "identity": 29.77,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 796,
+      "best_single_pident": 31.4
+    },
+    "NC_042347.1": {
+      "identity": 31.51,
+      "proteins_with_a_relative": 6,
+      "proteins": 38,
+      "aligned_aa": 1495,
+      "best_single_pident": 47.9
+    },
+    "NC_062751.1": {
+      "identity": 31.81,
+      "proteins_with_a_relative": 50,
+      "proteins": 200,
+      "aligned_aa": 13856,
+      "best_single_pident": 61.2
+    },
+    "NC_021319.1": {
+      "identity": 37.29,
+      "proteins_with_a_relative": 34,
+      "proteins": 86,
+      "aligned_aa": 8467,
+      "best_single_pident": 55.8
+    },
+    "NC_003225.3": {
+      "identity": 46.07,
+      "proteins_with_a_relative": 13,
+      "proteins": 177,
+      "aligned_aa": 2791,
+      "best_single_pident": 63.6
+    },
+    "NC_074641.1": {
+      "identity": 32.13,
+      "proteins_with_a_relative": 7,
+      "proteins": 43,
+      "aligned_aa": 1624,
+      "best_single_pident": 51.5
+    },
+    "NC_043030.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 14,
+      "why": "no surviving relative found"
+    },
+    "NC_055826.1": {
+      "identity": 37.38,
+      "proteins_with_a_relative": 40,
+      "proteins": 108,
+      "aligned_aa": 9798,
+      "best_single_pident": 75.6
+    },
+    "NC_139445.1": {
+      "identity": 40.53,
+      "proteins_with_a_relative": 15,
+      "proteins": 25,
+      "aligned_aa": 3444,
+      "best_single_pident": 80.0
+    },
+    "NC_024458.1": {
+      "identity": 32.23,
+      "proteins_with_a_relative": 4,
+      "proteins": 5,
+      "aligned_aa": 1978,
+      "best_single_pident": 49.1
+    },
+    "NC_020470.1": {
+      "identity": 40.4,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 2087,
+      "best_single_pident": 41.1
+    },
+    "NC_044046.1": {
+      "identity": 23.96,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 1748,
+      "best_single_pident": 30.4
+    },
+    "NC_139175.1": {
+      "identity": 29.31,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1050,
+      "best_single_pident": 31.9
+    },
+    "NC_040417.1": {
+      "identity": 31.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 440,
+      "best_single_pident": 31.4
+    },
+    "NC_076747.1": {
+      "identity": 36.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 506,
+      "best_single_pident": 36.4
+    },
+    "NC_013108.1": {
+      "identity": 23.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 244,
+      "best_single_pident": 23.0
+    },
+    "NC_078728.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_040457.1": {
+      "identity": 66.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 586,
+      "best_single_pident": 66.2
+    },
+    "NC_010437.1": {
+      "identity": 24.16,
+      "proteins_with_a_relative": 2,
+      "proteins": 7,
+      "aligned_aa": 2096,
+      "best_single_pident": 36.7
+    },
+    "NC_078126.1": {
+      "identity": 25.7,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 538,
+      "best_single_pident": 25.7
+    },
+    "NC_024115.1": {
+      "identity": 27.6,
+      "proteins_with_a_relative": 3,
+      "proteins": 5,
+      "aligned_aa": 1808,
+      "best_single_pident": 29.9
+    },
+    "NC_031326.1": {
+      "identity": 26.05,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 1450,
+      "best_single_pident": 37.6
+    },
+    "NC_078114.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_074613.1": {
+      "identity": 28.87,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 741,
+      "best_single_pident": 31.7
+    },
+    "NC_006558.1": {
+      "identity": 25.73,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 885,
+      "best_single_pident": 28.6
+    },
+    "NC_074172.1": {
+      "identity": 29.5,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 719,
+      "best_single_pident": 32.5
+    },
+    "NC_009251.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_007647.1": {
+      "identity": 33.9,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 4689,
+      "best_single_pident": 33.9
+    },
+    "NC_078359.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_078312.1": {
+      "identity": 27.1,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 380,
+      "best_single_pident": 27.1
+    },
+    "NC_009528.2": {
+      "identity": 33.87,
+      "proteins_with_a_relative": 3,
+      "proteins": 5,
+      "aligned_aa": 2646,
+      "best_single_pident": 36.4
+    },
+    "NC_002469.1": {
+      "identity": 42.08,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2884,
+      "best_single_pident": 44.1
+    },
+    "NC_076820.1": {
+      "identity": 24.3,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 1029,
+      "best_single_pident": 24.3
+    },
+    "NC_003629.1": {
+      "identity": 44.37,
+      "proteins_with_a_relative": 4,
+      "proteins": 5,
+      "aligned_aa": 1127,
+      "best_single_pident": 54.8
+    },
+    "NC_033726.1": {
+      "identity": 43.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3362,
+      "best_single_pident": 43.2
+    },
+    "NC_001946.1": {
+      "identity": 36.0,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 2657,
+      "best_single_pident": 39.1
+    },
+    "NC_012812.1": {
+      "identity": 30.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 371,
+      "best_single_pident": 30.2
+    },
+    "NC_139207.1": {
+      "identity": 34.32,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1506,
+      "best_single_pident": 41.0
+    },
+    "NC_036586.1": {
+      "identity": 22.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 3,
+      "aligned_aa": 2536,
+      "best_single_pident": 22.4
+    },
+    "NC_032902.1": {
+      "identity": 28.49,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1787,
+      "best_single_pident": 35.1
+    },
+    "NC_138414.1": {
+      "identity": 35.32,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 422,
+      "best_single_pident": 43.6
+    },
+    "NC_076862.1": {
+      "identity": 27.95,
+      "proteins_with_a_relative": 4,
+      "proteins": 4,
+      "aligned_aa": 2685,
+      "best_single_pident": 29.4
+    },
+    "NC_032272.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_076915.1": {
+      "identity": 28.3,
+      "proteins_with_a_relative": 1,
+      "proteins": 4,
+      "aligned_aa": 1090,
+      "best_single_pident": 28.3
+    },
+    "NC_078674.1": {
+      "identity": 28.45,
+      "proteins_with_a_relative": 2,
+      "proteins": 4,
+      "aligned_aa": 292,
+      "best_single_pident": 32.9
+    },
+    "NC_018613.1": {
+      "identity": 39.49,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2629,
+      "best_single_pident": 39.9
+    },
+    "NC_001989.1": {
+      "identity": 23.32,
+      "proteins_with_a_relative": 2,
+      "proteins": 11,
+      "aligned_aa": 1597,
+      "best_single_pident": 23.7
+    },
+    "NC_038292.1": {
+      "identity": 48.83,
+      "proteins_with_a_relative": 9,
+      "proteins": 12,
+      "aligned_aa": 4700,
+      "best_single_pident": 62.1
+    },
+    "NC_039225.1": {
+      "identity": 31.66,
+      "proteins_with_a_relative": 2,
+      "proteins": 6,
+      "aligned_aa": 464,
+      "best_single_pident": 41.5
+    },
+    "NC_029923.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_007027.1": {
+      "identity": 29.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 457,
+      "best_single_pident": 29.5
+    },
+    "NC_035450.1": {
+      "identity": 26.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 6,
+      "aligned_aa": 633,
+      "best_single_pident": 26.4
+    },
+    "NC_139137.1": {
+      "identity": 31.88,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 2290,
+      "best_single_pident": 32.2
+    },
+    "NC_024685.1": {
+      "identity": 69.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 2455,
+      "best_single_pident": 69.6
+    },
+    "NC_003691.1": {
+      "identity": 46.8,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 803,
+      "best_single_pident": 46.8
+    },
+    "NC_076249.1": {
+      "identity": 27.25,
+      "proteins_with_a_relative": 3,
+      "proteins": 5,
+      "aligned_aa": 1286,
+      "best_single_pident": 28.1
+    },
+    "NC_076907.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_004161.1": {
+      "identity": 25.12,
+      "proteins_with_a_relative": 2,
+      "proteins": 9,
+      "aligned_aa": 1774,
+      "best_single_pident": 29.1
+    },
+    "NC_035070.1": {
+      "identity": 45.78,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1342,
+      "best_single_pident": 50.5
+    },
+    "NC_034408.1": {
+      "identity": 25.1,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 1677,
+      "best_single_pident": 25.1
+    },
+    "NC_078572.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_007447.1": {
+      "identity": 24.35,
+      "proteins_with_a_relative": 3,
+      "proteins": 6,
+      "aligned_aa": 3138,
+      "best_single_pident": 34.3
+    },
+    "NC_055939.1": {
+      "identity": 29.22,
+      "proteins_with_a_relative": 3,
+      "proteins": 3,
+      "aligned_aa": 1682,
+      "best_single_pident": 35.0
+    },
+    "NC_138478.1": {
+      "identity": 25.01,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1254,
+      "best_single_pident": 27.0
+    },
+    "NC_033289.1": {
+      "identity": 19.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 224,
+      "best_single_pident": 19.6
+    },
+    "NC_139185.1": {
+      "identity": 22.83,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1552,
+      "best_single_pident": 24.0
+    },
+    "NC_076615.1": {
+      "identity": 26.27,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 1008,
+      "best_single_pident": 39.0
+    },
+    "NC_079068.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 2,
+      "why": "no surviving relative found"
+    },
+    "NC_043430.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_003823.1": {
+      "identity": 26.1,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 506,
+      "best_single_pident": 26.1
+    },
+    "NC_055203.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_055538.1": {
+      "identity": 22.33,
+      "proteins_with_a_relative": 3,
+      "proteins": 4,
+      "aligned_aa": 3270,
+      "best_single_pident": 25.7
+    },
+    "NC_025345.1": {
+      "identity": 27.28,
+      "proteins_with_a_relative": 3,
+      "proteins": 6,
+      "aligned_aa": 1762,
+      "best_single_pident": 28.7
+    },
+    "NC_016759.1": {
+      "identity": null,
+      "proteins_with_a_relative": 0,
+      "proteins": 1,
+      "why": "no surviving relative found"
+    },
+    "NC_077146.1": {
+      "identity": 85.4,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3893,
+      "best_single_pident": 85.4
+    },
+    "NC_003555.1": {
+      "identity": 28.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 2,
+      "aligned_aa": 394,
+      "best_single_pident": 28.2
+    },
+    "NC_043499.1": {
+      "identity": 26.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 987,
+      "best_single_pident": 26.2
+    },
+    "NC_138479.1": {
+      "identity": 27.99,
+      "proteins_with_a_relative": 2,
+      "proteins": 2,
+      "aligned_aa": 1089,
+      "best_single_pident": 30.7
+    },
+    "NC_001557.1": {
+      "identity": 51.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 192,
+      "best_single_pident": 51.0
+    },
+    "NC_014126.1": {
+      "identity": 32.94,
+      "proteins_with_a_relative": 2,
+      "proteins": 4,
+      "aligned_aa": 1072,
+      "best_single_pident": 37.2
+    },
+    "NC_048215.1": {
+      "identity": 22.41,
+      "proteins_with_a_relative": 2,
+      "proteins": 4,
+      "aligned_aa": 3519,
+      "best_single_pident": 24.1
+    },
+    "NC_038379.1": {
+      "identity": 96.47,
+      "proteins_with_a_relative": 6,
+      "proteins": 9,
+      "aligned_aa": 3565,
+      "best_single_pident": 99.1
+    },
+    "NC_040361.1": {
+      "identity": 27.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 452,
+      "best_single_pident": 27.0
+    },
+    "NC_046960.1": {
+      "identity": 25.2,
+      "proteins_with_a_relative": 1,
+      "proteins": 5,
+      "aligned_aa": 1143,
+      "best_single_pident": 25.2
+    },
+    "NC_076502.1": {
+      "identity": 25.57,
+      "proteins_with_a_relative": 2,
+      "proteins": 3,
+      "aligned_aa": 1657,
+      "best_single_pident": 25.8
+    },
+    "NC_076677.1": {
+      "identity": 78.0,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 617,
+      "best_single_pident": 78.0
+    },
+    "NC_046958.1": {
+      "identity": 26.6,
+      "proteins_with_a_relative": 1,
+      "proteins": 6,
+      "aligned_aa": 2529,
+      "best_single_pident": 26.6
+    },
+    "NC_116760.1": {
+      "identity": 26.9,
+      "proteins_with_a_relative": 3,
+      "proteins": 5,
+      "aligned_aa": 862,
+      "best_single_pident": 54.8
+    },
+    "NC_030651.1": {
+      "identity": 24.5,
+      "proteins_with_a_relative": 1,
+      "proteins": 1,
+      "aligned_aa": 3102,
+      "best_single_pident": 24.5
+    }
+  }
+}

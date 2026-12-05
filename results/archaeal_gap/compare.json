@@ -1,0 +1,1022 @@
+{
+  "archaeal_panel_genomes": [
+    "NC_002628.3",
+    "NC_008695.1",
+    "NC_009452.1",
+    "NC_020158.1",
+    "NC_021319.1",
+    "NC_021328.1",
+    "NC_021471.1",
+    "NC_028256.1",
+    "NC_030884.1",
+    "NC_042347.1",
+    "NC_043030.1",
+    "NC_062763.1",
+    "NC_074641.1",
+    "NC_074644.1",
+    "NC_076993.1",
+    "NC_133254.1"
+  ],
+  "archaeal_denominator": 16,
+  "per_tier": {
+    "none": {
+      "all": {
+        "n": 160,
+        "shipped_cascade_called_refseq_only": 160,
+        "shipped_cascade_called_union": 160,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 0,
+        "bare_tier_missed_union": 0,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "archaeal": {
+        "n": 16,
+        "shipped_cascade_called_refseq_only": 16,
+        "shipped_cascade_called_union": 16,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 0,
+        "bare_tier_missed_union": 0,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "non_archaeal": {
+        "n": 144,
+        "shipped_cascade_called_refseq_only": 144,
+        "shipped_cascade_called_union": 144,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 0,
+        "bare_tier_missed_union": 0,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "DNA": {
+        "n": 80,
+        "shipped_cascade_called_refseq_only": 80,
+        "shipped_cascade_called_union": 80,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 0,
+        "bare_tier_missed_union": 0,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "RNA": {
+        "n": 80,
+        "shipped_cascade_called_refseq_only": 80,
+        "shipped_cascade_called_union": 80,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 0,
+        "bare_tier_missed_union": 0,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "archaeal_DNA": {
+        "n": 16,
+        "shipped_cascade_called_refseq_only": 16,
+        "shipped_cascade_called_union": 16,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 0,
+        "bare_tier_missed_union": 0,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      }
+    },
+    "self": {
+      "all": {
+        "n": 160,
+        "shipped_cascade_called_refseq_only": 150,
+        "shipped_cascade_called_union": 151,
+        "delta_genomes": 1,
+        "recovered": [
+          "NC_074641.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 6,
+        "bare_tier_missed_union": 6,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "archaeal": {
+        "n": 16,
+        "shipped_cascade_called_refseq_only": 14,
+        "shipped_cascade_called_union": 15,
+        "delta_genomes": 1,
+        "recovered": [
+          "NC_074641.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 1,
+        "bare_tier_missed_union": 1,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "non_archaeal": {
+        "n": 144,
+        "shipped_cascade_called_refseq_only": 136,
+        "shipped_cascade_called_union": 136,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 5,
+        "bare_tier_missed_union": 5,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "DNA": {
+        "n": 80,
+        "shipped_cascade_called_refseq_only": 75,
+        "shipped_cascade_called_union": 76,
+        "delta_genomes": 1,
+        "recovered": [
+          "NC_074641.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 1,
+        "bare_tier_missed_union": 1,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "RNA": {
+        "n": 80,
+        "shipped_cascade_called_refseq_only": 75,
+        "shipped_cascade_called_union": 75,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 5,
+        "bare_tier_missed_union": 5,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "archaeal_DNA": {
+        "n": 16,
+        "shipped_cascade_called_refseq_only": 14,
+        "shipped_cascade_called_union": 15,
+        "delta_genomes": 1,
+        "recovered": [
+          "NC_074641.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 1,
+        "bare_tier_missed_union": 1,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      }
+    },
+    "id50": {
+      "all": {
+        "n": 160,
+        "shipped_cascade_called_refseq_only": 146,
+        "shipped_cascade_called_union": 147,
+        "delta_genomes": 1,
+        "recovered": [
+          "NC_074641.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 8,
+        "bare_tier_missed_union": 8,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "archaeal": {
+        "n": 16,
+        "shipped_cascade_called_refseq_only": 14,
+        "shipped_cascade_called_union": 15,
+        "delta_genomes": 1,
+        "recovered": [
+          "NC_074641.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 1,
+        "bare_tier_missed_union": 1,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "non_archaeal": {
+        "n": 144,
+        "shipped_cascade_called_refseq_only": 132,
+        "shipped_cascade_called_union": 132,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 7,
+        "bare_tier_missed_union": 7,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "DNA": {
+        "n": 80,
+        "shipped_cascade_called_refseq_only": 71,
+        "shipped_cascade_called_union": 72,
+        "delta_genomes": 1,
+        "recovered": [
+          "NC_074641.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 3,
+        "bare_tier_missed_union": 3,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "RNA": {
+        "n": 80,
+        "shipped_cascade_called_refseq_only": 75,
+        "shipped_cascade_called_union": 75,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 5,
+        "bare_tier_missed_union": 5,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "archaeal_DNA": {
+        "n": 16,
+        "shipped_cascade_called_refseq_only": 14,
+        "shipped_cascade_called_union": 15,
+        "delta_genomes": 1,
+        "recovered": [
+          "NC_074641.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 1,
+        "bare_tier_missed_union": 1,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      }
+    },
+    "id35": {
+      "all": {
+        "n": 160,
+        "shipped_cascade_called_refseq_only": 142,
+        "shipped_cascade_called_union": 143,
+        "delta_genomes": 1,
+        "recovered": [
+          "NC_074644.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 11,
+        "bare_tier_missed_union": 9,
+        "bare_tier_recovered": [
+          "NC_074644.1",
+          "NC_076993.1"
+        ],
+        "bare_tier_lost": []
+      },
+      "archaeal": {
+        "n": 16,
+        "shipped_cascade_called_refseq_only": 12,
+        "shipped_cascade_called_union": 13,
+        "delta_genomes": 1,
+        "recovered": [
+          "NC_074644.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 3,
+        "bare_tier_missed_union": 1,
+        "bare_tier_recovered": [
+          "NC_074644.1",
+          "NC_076993.1"
+        ],
+        "bare_tier_lost": []
+      },
+      "non_archaeal": {
+        "n": 144,
+        "shipped_cascade_called_refseq_only": 130,
+        "shipped_cascade_called_union": 130,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 8,
+        "bare_tier_missed_union": 8,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "DNA": {
+        "n": 80,
+        "shipped_cascade_called_refseq_only": 69,
+        "shipped_cascade_called_union": 70,
+        "delta_genomes": 1,
+        "recovered": [
+          "NC_074644.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 5,
+        "bare_tier_missed_union": 3,
+        "bare_tier_recovered": [
+          "NC_074644.1",
+          "NC_076993.1"
+        ],
+        "bare_tier_lost": []
+      },
+      "RNA": {
+        "n": 80,
+        "shipped_cascade_called_refseq_only": 73,
+        "shipped_cascade_called_union": 73,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 6,
+        "bare_tier_missed_union": 6,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "archaeal_DNA": {
+        "n": 16,
+        "shipped_cascade_called_refseq_only": 12,
+        "shipped_cascade_called_union": 13,
+        "delta_genomes": 1,
+        "recovered": [
+          "NC_074644.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 3,
+        "bare_tier_missed_union": 1,
+        "bare_tier_recovered": [
+          "NC_074644.1",
+          "NC_076993.1"
+        ],
+        "bare_tier_lost": []
+      }
+    },
+    "id25": {
+      "all": {
+        "n": 160,
+        "shipped_cascade_called_refseq_only": 111,
+        "shipped_cascade_called_union": 111,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 29,
+        "bare_tier_missed_union": 28,
+        "bare_tier_recovered": [
+          "NC_021319.1"
+        ],
+        "bare_tier_lost": []
+      },
+      "archaeal": {
+        "n": 16,
+        "shipped_cascade_called_refseq_only": 7,
+        "shipped_cascade_called_union": 7,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 6,
+        "bare_tier_missed_union": 5,
+        "bare_tier_recovered": [
+          "NC_021319.1"
+        ],
+        "bare_tier_lost": []
+      },
+      "non_archaeal": {
+        "n": 144,
+        "shipped_cascade_called_refseq_only": 104,
+        "shipped_cascade_called_union": 104,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 23,
+        "bare_tier_missed_union": 23,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "DNA": {
+        "n": 80,
+        "shipped_cascade_called_refseq_only": 57,
+        "shipped_cascade_called_union": 57,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 13,
+        "bare_tier_missed_union": 12,
+        "bare_tier_recovered": [
+          "NC_021319.1"
+        ],
+        "bare_tier_lost": []
+      },
+      "RNA": {
+        "n": 80,
+        "shipped_cascade_called_refseq_only": 54,
+        "shipped_cascade_called_union": 54,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 16,
+        "bare_tier_missed_union": 16,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "archaeal_DNA": {
+        "n": 16,
+        "shipped_cascade_called_refseq_only": 7,
+        "shipped_cascade_called_union": 7,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 6,
+        "bare_tier_missed_union": 5,
+        "bare_tier_recovered": [
+          "NC_021319.1"
+        ],
+        "bare_tier_lost": []
+      }
+    },
+    "id15": {
+      "all": {
+        "n": 160,
+        "shipped_cascade_called_refseq_only": 0,
+        "shipped_cascade_called_union": 0,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 20,
+        "bare_tier_missed_union": 20,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "archaeal": {
+        "n": 16,
+        "shipped_cascade_called_refseq_only": 0,
+        "shipped_cascade_called_union": 0,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 1,
+        "bare_tier_missed_union": 1,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "non_archaeal": {
+        "n": 144,
+        "shipped_cascade_called_refseq_only": 0,
+        "shipped_cascade_called_union": 0,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 19,
+        "bare_tier_missed_union": 19,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "DNA": {
+        "n": 80,
+        "shipped_cascade_called_refseq_only": 0,
+        "shipped_cascade_called_union": 0,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 8,
+        "bare_tier_missed_union": 8,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "RNA": {
+        "n": 80,
+        "shipped_cascade_called_refseq_only": 0,
+        "shipped_cascade_called_union": 0,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 12,
+        "bare_tier_missed_union": 12,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "archaeal_DNA": {
+        "n": 16,
+        "shipped_cascade_called_refseq_only": 0,
+        "shipped_cascade_called_union": 0,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 1,
+        "bare_tier_missed_union": 1,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      }
+    },
+    "family_holdout": {
+      "all": {
+        "n": 160,
+        "shipped_cascade_called_refseq_only": 133,
+        "shipped_cascade_called_union": 136,
+        "delta_genomes": 3,
+        "recovered": [
+          "NC_030884.1",
+          "NC_074641.1",
+          "NC_074644.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 19,
+        "bare_tier_missed_union": 18,
+        "bare_tier_recovered": [
+          "NC_074644.1"
+        ],
+        "bare_tier_lost": []
+      },
+      "archaeal": {
+        "n": 16,
+        "shipped_cascade_called_refseq_only": 12,
+        "shipped_cascade_called_union": 15,
+        "delta_genomes": 3,
+        "recovered": [
+          "NC_030884.1",
+          "NC_074641.1",
+          "NC_074644.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 2,
+        "bare_tier_missed_union": 1,
+        "bare_tier_recovered": [
+          "NC_074644.1"
+        ],
+        "bare_tier_lost": []
+      },
+      "non_archaeal": {
+        "n": 144,
+        "shipped_cascade_called_refseq_only": 121,
+        "shipped_cascade_called_union": 121,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 17,
+        "bare_tier_missed_union": 17,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "DNA": {
+        "n": 80,
+        "shipped_cascade_called_refseq_only": 67,
+        "shipped_cascade_called_union": 70,
+        "delta_genomes": 3,
+        "recovered": [
+          "NC_030884.1",
+          "NC_074641.1",
+          "NC_074644.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 6,
+        "bare_tier_missed_union": 5,
+        "bare_tier_recovered": [
+          "NC_074644.1"
+        ],
+        "bare_tier_lost": []
+      },
+      "RNA": {
+        "n": 80,
+        "shipped_cascade_called_refseq_only": 66,
+        "shipped_cascade_called_union": 66,
+        "delta_genomes": 0,
+        "recovered": [],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 13,
+        "bare_tier_missed_union": 13,
+        "bare_tier_recovered": [],
+        "bare_tier_lost": []
+      },
+      "archaeal_DNA": {
+        "n": 16,
+        "shipped_cascade_called_refseq_only": 12,
+        "shipped_cascade_called_union": 15,
+        "delta_genomes": 3,
+        "recovered": [
+          "NC_030884.1",
+          "NC_074641.1",
+          "NC_074644.1"
+        ],
+        "lost": [],
+        "bare_tier_missed_refseq_only": 2,
+        "bare_tier_missed_union": 1,
+        "bare_tier_recovered": [
+          "NC_074644.1"
+        ],
+        "bare_tier_lost": []
+      }
+    }
+  },
+  "false_calls": {
+    "none": {
+      "background_taxonomic": {
+        "refseq_only": {
+          "asked": 2000,
+          "called_after_region_contest": 29,
+          "called_after_subject_witness": 11,
+          "witness_applied": true,
+          "percent": 0.55
+        },
+        "union": {
+          "asked": 2000,
+          "called_after_region_contest": 29,
+          "called_after_subject_witness": 11,
+          "witness_applied": true,
+          "percent": 0.55
+        }
+      },
+      "background_long": {
+        "refseq_only": {
+          "asked": 269,
+          "called_after_region_contest": 8,
+          "called_after_subject_witness": 6,
+          "witness_applied": true,
+          "percent": 2.2305
+        },
+        "union": {
+          "asked": 269,
+          "called_after_region_contest": 8,
+          "called_after_subject_witness": 6,
+          "witness_applied": true,
+          "percent": 2.2305
+        }
+      },
+      "shuffled_null_calls": {
+        "refseq_only": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0
+        },
+        "union": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0
+        }
+      }
+    },
+    "self": {
+      "background_taxonomic": {
+        "refseq_only": {
+          "asked": 2000,
+          "called_after_region_contest": 29,
+          "called_after_subject_witness": 11,
+          "witness_applied": true,
+          "percent": 0.55
+        },
+        "union": {
+          "asked": 2000,
+          "called_after_region_contest": 29,
+          "called_after_subject_witness": 11,
+          "witness_applied": true,
+          "percent": 0.55
+        }
+      },
+      "background_long": {
+        "refseq_only": {
+          "asked": 269,
+          "called_after_region_contest": 8,
+          "called_after_subject_witness": 6,
+          "witness_applied": true,
+          "percent": 2.2305
+        },
+        "union": {
+          "asked": 269,
+          "called_after_region_contest": 8,
+          "called_after_subject_witness": 6,
+          "witness_applied": true,
+          "percent": 2.2305
+        }
+      },
+      "shuffled_null_calls": {
+        "refseq_only": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0
+        },
+        "union": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0
+        }
+      }
+    },
+    "id50": {
+      "background_taxonomic": {
+        "refseq_only": {
+          "asked": 2000,
+          "called_after_region_contest": 26,
+          "called_after_subject_witness": 10,
+          "witness_applied": true,
+          "percent": 0.5
+        },
+        "union": {
+          "asked": 2000,
+          "called_after_region_contest": 26,
+          "called_after_subject_witness": 10,
+          "witness_applied": true,
+          "percent": 0.5
+        }
+      },
+      "background_long": {
+        "refseq_only": {
+          "asked": 269,
+          "called_after_region_contest": 8,
+          "called_after_subject_witness": 6,
+          "witness_applied": true,
+          "percent": 2.2305
+        },
+        "union": {
+          "asked": 269,
+          "called_after_region_contest": 8,
+          "called_after_subject_witness": 6,
+          "witness_applied": true,
+          "percent": 2.2305
+        }
+      },
+      "shuffled_null_calls": {
+        "refseq_only": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0
+        },
+        "union": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0
+        }
+      }
+    },
+    "id35": {
+      "background_taxonomic": {
+        "refseq_only": {
+          "asked": 2000,
+          "called_after_region_contest": 25,
+          "called_after_subject_witness": 10,
+          "witness_applied": true,
+          "percent": 0.5
+        },
+        "union": {
+          "asked": 2000,
+          "called_after_region_contest": 25,
+          "called_after_subject_witness": 10,
+          "witness_applied": true,
+          "percent": 0.5
+        }
+      },
+      "background_long": {
+        "refseq_only": {
+          "asked": 269,
+          "called_after_region_contest": 8,
+          "called_after_subject_witness": 6,
+          "witness_applied": true,
+          "percent": 2.2305
+        },
+        "union": {
+          "asked": 269,
+          "called_after_region_contest": 8,
+          "called_after_subject_witness": 6,
+          "witness_applied": true,
+          "percent": 2.2305
+        }
+      },
+      "shuffled_null_calls": {
+        "refseq_only": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0
+        },
+        "union": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0
+        }
+      }
+    },
+    "id25": {
+      "background_taxonomic": {
+        "refseq_only": {
+          "asked": 2000,
+          "called_after_region_contest": 19,
+          "called_after_subject_witness": 8,
+          "witness_applied": true,
+          "percent": 0.4
+        },
+        "union": {
+          "asked": 2000,
+          "called_after_region_contest": 19,
+          "called_after_subject_witness": 8,
+          "witness_applied": true,
+          "percent": 0.4
+        }
+      },
+      "background_long": {
+        "refseq_only": {
+          "asked": 269,
+          "called_after_region_contest": 6,
+          "called_after_subject_witness": 5,
+          "witness_applied": true,
+          "percent": 1.8587
+        },
+        "union": {
+          "asked": 269,
+          "called_after_region_contest": 6,
+          "called_after_subject_witness": 5,
+          "witness_applied": true,
+          "percent": 1.8587
+        }
+      },
+      "shuffled_null_calls": {
+        "refseq_only": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0
+        },
+        "union": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0
+        }
+      }
+    },
+    "id15": {
+      "background_taxonomic": {
+        "refseq_only": {
+          "asked": 2000,
+          "called_after_region_contest": 17,
+          "called_after_subject_witness": 6,
+          "witness_applied": true,
+          "percent": 0.3
+        },
+        "union": {
+          "asked": 2000,
+          "called_after_region_contest": 17,
+          "called_after_subject_witness": 6,
+          "witness_applied": true,
+          "percent": 0.3
+        }
+      },
+      "background_long": {
+        "refseq_only": {
+          "asked": 269,
+          "called_after_region_contest": 6,
+          "called_after_subject_witness": 5,
+          "witness_applied": true,
+          "percent": 1.8587
+        },
+        "union": {
+          "asked": 269,
+          "called_after_region_contest": 6,
+          "called_after_subject_witness": 5,
+          "witness_applied": true,
+          "percent": 1.8587
+        }
+      },
+      "shuffled_null_calls": {
+        "refseq_only": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0
+        },
+        "union": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0
+        }
+      }
+    },
+    "family_holdout": {
+      "background_taxonomic": {
+        "refseq_only": {
+          "asked": 2000,
+          "called_after_region_contest": 29,
+          "called_after_subject_witness": 11,
+          "witness_applied": true,
+          "percent": 0.55
+        },
+        "union": {
+          "asked": 2000,
+          "called_after_region_contest": 29,
+          "called_after_subject_witness": 11,
+          "witness_applied": true,
+          "percent": 0.55
+        }
+      },
+      "background_long": {
+        "refseq_only": {
+          "asked": 269,
+          "called_after_region_contest": 8,
+          "called_after_subject_witness": 6,
+          "witness_applied": true,
+          "percent": 2.2305
+        },
+        "union": {
+          "asked": 269,
+          "called_after_region_contest": 8,
+          "called_after_subject_witness": 6,
+          "witness_applied": true,
+          "percent": 2.2305
+        }
+      },
+      "shuffled_null_calls": {
+        "refseq_only": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0
+        },
+        "union": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0
+        }
+      }
+    }
+  },
+  "predictions": {
+    "P1": {
+      "claim": "The addition recovers Lokiarchaeia virus VerdaV1 (NC_074644.1) and Lokiarchaeia virus SkuldV3 (NC_076993.1) at the id35 tier, bare protein tier. If neither is recovered the acquisition case is dead and that ships as the result.",
+      "recovered_at_id35_bare_tier": [
+        "NC_074644.1",
+        "NC_076993.1"
+      ],
+      "held": true
+    },
+    "P2": {
+      "claim": "Clavavirus yamagawaense (NC_043030.1) is recovered by nothing. It is missed at every tier including self, and by geNomad, VirSorter2 and Jaeger alike.",
+      "clavavirus_recovered_anywhere": []
+    },
+    "P3": {
+      "claim": "Methanocaldococcus fervens tailed virus 1 (NC_074641.1) is unchanged: the bare search already calls it and our own gates kill it, so no index content reaches it.",
+      "fervens_recovered_anywhere": [
+        "family_holdout",
+        "id50",
+        "self"
+      ]
+    },
+    "P5": {
+      "claim": "The gain is DNA-only. Archaeal viruses in this panel are DNA records, and the RNA margin is a narrow-evidence effect that an index does not move (results/rna_margin/). RNA retention changes by 0 genomes at every tier.",
+      "rna_delta_by_tier": {
+        "none": 0,
+        "self": 0,
+        "id50": 0,
+        "id35": 0,
+        "id25": 0,
+        "id15": 0,
+        "family_holdout": 0
+      },
+      "dna_delta_by_tier": {
+        "none": 0,
+        "self": 1,
+        "id50": 1,
+        "id35": 1,
+        "id25": 0,
+        "id15": 0,
+        "family_holdout": 3
+      }
+    },
+    "P6": {
+      "claim": "The addition buys nothing at the none and self tiers, where every genome is already called or already has its own relative: the recovery, if any, appears at id35 and id25, because what an index adds in this band is DISTANT relatives and the tier strips close ones by construction.",
+      "delta_by_tier": {
+        "none": 0,
+        "self": 1,
+        "id50": 1,
+        "id35": 1,
+        "id25": 0,
+        "id15": 0,
+        "family_holdout": 3
+      }
+    }
+  },
+  "what_this_does_not_claim": [
+    "Nothing here scores novelty with a search. A retention figure says whether the tool RECOGNISES a genome at a distance.",
+    "No statement about hosts. The archaeal column chooses material; it claims nothing about what any record infects or about human risk.",
+    "Competitors are not re-run and are unchanged by this. Enlarging hapax's index widens the asymmetry declared in experiments/public_benchmarks.json.",
+    "n=16 on every archaeal cell, with the removal instrument's +-1-genome jitter. No significance claim is made over 16 genomes."
+  ]
+}

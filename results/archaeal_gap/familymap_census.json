@@ -1,0 +1,10 @@
+{
+  "index_accessions": 1445646,
+  "addition_accessions": 9963,
+  "merged_accessions": 1455609,
+  "placed_at_family_rank": 892301,
+  "unplaced_at_family_rank": 563308,
+  "accessions_the_two_sources_label_differently": 0,
+  "examples_of_disagreement": [],
+  "why_that_matters": "family_filter holds a family out BY NAME. An accession the gpff and NCBI place in different families would be removed under one spelling and left under the other, so the count is reported rather than assumed to be zero."
+}

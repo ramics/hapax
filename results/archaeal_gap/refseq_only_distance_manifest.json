@@ -1,0 +1,234 @@
+{
+  "script": "experiments/distant_range.py distance",
+  "git_sha": "f7711a9f73475a0e3ef3fc672c87d5d24e755448",
+  "tree_dirty": false,
+  "git_sha_source": "repo",
+  "script_sha256": "bac6840b7e548e90",
+  "modules_sha256": {
+    "experiments/berlin_io.py": "2357f8fa390b9b2a",
+    "experiments/codon_assembler/experiments/common.py": "4fe666dfe8bc5766",
+    "experiments/dna_arm.py": "5264268c497e711f",
+    "experiments/false_call_cut.py": "0776f56faec90e39",
+    "experiments/library_facts.py": "057c46d53c7a3abd",
+    "experiments/loud.py": "f4092b57016034c2",
+    "experiments/matched_specificity.py": "fa76e1cdd6a0ff61",
+    "experiments/opensource_bench.py": "7d82ec47f0c5e3c4",
+    "experiments/opensource_bench_protein_tier.py": "866440ecc2a6bd73",
+    "experiments/opensource_bench_report.py": "d52e87c11cfd6e87",
+    "experiments/provenance.py": "392798d6f6b2b2f4",
+    "experiments/reference_classes.py": "703ce8eaee3ad9ad",
+    "experiments/region_contest.py": "34e7bbb1e683e68a",
+    "experiments/residue_report.py": "2000082e2ec24120",
+    "experiments/search_hits.py": "bf8df74ed64dbe91",
+    "experiments/shuffle_control.py": "1185d0c48296a803",
+    "experiments/spike_holdout.py": "edb9fe7af6a5d06c",
+    "experiments/subtract_known.py": "8fe97eb5c6c50170",
+    "experiments/viral_call_arms.py": "218fcf23e4717b64"
+  },
+  "code_sha256": "def10913288473de",
+  "seed": 1,
+  "declaration_sha256": "a4becdc4f8e6d8c61de79102d70091f3b64e0fbc25124b97920321540e74e9df",
+  "panel_sha256": "8994b07039f96782c02e4a9bee4d5d0613332efb2bf970df7f3916d176cd2a7a",
+  "tiers": {
+    "none": 0,
+    "self": 8502,
+    "id50": 55878,
+    "id35": 102892,
+    "id25": 159162,
+    "id15": 168726
+  },
+  "removal_is_a_hit_filter": "Every tier here is applied by discarding the hit rows whose SUBJECT the tier removes, not by rebuilding the index. Equivalent only because every search ran --max-target-seqs 0; `verify` rebuilds one tier for real and compares.",
+  "spread": {
+    "none": {
+      "n_with_a_relative": 160,
+      "n_without": 0,
+      "median": 100.0,
+      "min": 100.0,
+      "max": 100.0,
+      "iqr": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "bins": {
+        "[50,101)": 160
+      }
+    },
+    "self": {
+      "n_with_a_relative": 154,
+      "n_without": 6,
+      "median": 64.07,
+      "min": 20.3,
+      "max": 98.75,
+      "iqr": [
+        38.41,
+        64.07,
+        81.22
+      ],
+      "bins": {
+        "[50,101)": 95,
+        "[35,50)": 28,
+        "[30,35)": 11,
+        "[20,30)": 20,
+        "no measurable relative": 6
+      }
+    },
+    "id50": {
+      "n_with_a_relative": 153,
+      "n_without": 7,
+      "median": 38.94,
+      "min": 20.3,
+      "max": 49.9,
+      "iqr": [
+        32.17,
+        38.94,
+        43.11
+      ],
+      "bins": {
+        "[35,50)": 101,
+        "no measurable relative": 7,
+        "[30,35)": 26,
+        "[20,30)": 26
+      }
+    },
+    "id35": {
+      "n_with_a_relative": 152,
+      "n_without": 8,
+      "median": 30.84,
+      "min": 20.3,
+      "max": 34.8,
+      "iqr": [
+        28.41,
+        30.84,
+        32.64
+      ],
+      "bins": {
+        "[30,35)": 89,
+        "[20,30)": 63,
+        "no measurable relative": 8
+      }
+    },
+    "id25": {
+      "n_with_a_relative": 130,
+      "n_without": 30,
+      "median": 23.75,
+      "min": 19.6,
+      "max": 24.9,
+      "iqr": [
+        23.2,
+        23.75,
+        24.21
+      ],
+      "bins": {
+        "[20,30)": 128,
+        "no measurable relative": 30,
+        "[10,20)": 2
+      }
+    },
+    "id15": {
+      "n_with_a_relative": 0,
+      "n_without": 160,
+      "median": null,
+      "min": null,
+      "max": null,
+      "iqr": null,
+      "bins": {
+        "no measurable relative": 160
+      }
+    },
+    "family_holdout": {
+      "n_with_a_relative": 144,
+      "n_without": 16,
+      "median": 32.87,
+      "min": 19.6,
+      "max": 96.47,
+      "iqr": [
+        27.43,
+        32.87,
+        40.39
+      ],
+      "bins": {
+        "[50,101)": 15,
+        "no measurable relative": 16,
+        "[35,50)": 47,
+        "[30,35)": 28,
+        "[20,30)": 53,
+        "[10,20)": 1
+      }
+    }
+  },
+  "leak_census": {
+    "none": {
+      "operating_point": ">=95.0% identity over >=50 aligned aa",
+      "genomes_with_a_near_identical_relative": 160,
+      "of": 160,
+      "percent": 100.0,
+      "examples": [
+        "NC_001447.1",
+        "NC_001557.1",
+        "NC_001946.1",
+        "NC_001978.3",
+        "NC_001989.1",
+        "NC_002469.1",
+        "NC_002628.3",
+        "NC_002643.1",
+        "NC_003225.3",
+        "NC_003327.2"
+      ]
+    },
+    "self": {
+      "operating_point": ">=95.0% identity over >=50 aligned aa",
+      "genomes_with_a_near_identical_relative": 49,
+      "of": 160,
+      "percent": 30.62,
+      "examples": [
+        "NC_001978.3",
+        "NC_001989.1",
+        "NC_002628.3",
+        "NC_003225.3",
+        "NC_003327.2",
+        "NC_003629.1",
+        "NC_007447.1",
+        "NC_007818.1",
+        "NC_009452.1",
+        "NC_009514.1"
+      ]
+    },
+    "id50": {
+      "operating_point": ">=95.0% identity over >=50 aligned aa",
+      "genomes_with_a_near_identical_relative": 0,
+      "of": 160,
+      "percent": 0.0,
+      "examples": []
+    },
+    "id35": {
+      "operating_point": ">=95.0% identity over >=50 aligned aa",
+      "genomes_with_a_near_identical_relative": 0,
+      "of": 160,
+      "percent": 0.0,
+      "examples": []
+    },
+    "id25": {
+      "operating_point": ">=95.0% identity over >=50 aligned aa",
+      "genomes_with_a_near_identical_relative": 0,
+      "of": 160,
+      "percent": 0.0,
+      "examples": []
+    },
+    "id15": {
+      "operating_point": ">=95.0% identity over >=50 aligned aa",
+      "genomes_with_a_near_identical_relative": 0,
+      "of": 160,
+      "percent": 0.0,
+      "examples": []
+    },
+    "family_holdout": {
+      "operating_point": ">=95% identity over >=50 aligned aa",
+      "genomes_with_a_near_identical_relative": 8,
+      "of": 160,
+      "percent": 5.0,
+      "examples": []
+    }
+  },
+  "why_a_leak_census": "The same check results/public_bench/ runs on its index dates, at the same operating point so the two are comparable. It guards a different failure from the route leak: a tier removes what a search can SEE at its threshold, so a relative aligned at 30% while being near-identical over a short conserved stretch would survive a 35% tier and make it read deeper than it is."
+}

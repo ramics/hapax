@@ -1,0 +1,82 @@
+{
+  "script": "experiments/archaeal_gap.py split",
+  "git_sha": "f7711a9f73475a0e3ef3fc672c87d5d24e755448-dirty",
+  "tree_dirty": true,
+  "git_sha_source": "repo",
+  "script_sha256": "d602497b45382074",
+  "modules_sha256": {
+    "experiments/berlin_io.py": "2357f8fa390b9b2a",
+    "experiments/codon_assembler/experiments/common.py": "4fe666dfe8bc5766",
+    "experiments/distant_range.py": "bac6840b7e548e90",
+    "experiments/distant_range_panel.py": "a53b554a53157219",
+    "experiments/dna_arm.py": "5264268c497e711f",
+    "experiments/false_call_cut.py": "0776f56faec90e39",
+    "experiments/library_facts.py": "057c46d53c7a3abd",
+    "experiments/loud.py": "f4092b57016034c2",
+    "experiments/matched_specificity.py": "fa76e1cdd6a0ff61",
+    "experiments/opensource_bench.py": "7d82ec47f0c5e3c4",
+    "experiments/opensource_bench_protein_tier.py": "866440ecc2a6bd73",
+    "experiments/opensource_bench_report.py": "d52e87c11cfd6e87",
+    "experiments/provenance.py": "392798d6f6b2b2f4",
+    "experiments/reference_classes.py": "703ce8eaee3ad9ad",
+    "experiments/region_contest.py": "34e7bbb1e683e68a",
+    "experiments/residue_report.py": "2000082e2ec24120",
+    "experiments/search_hits.py": "bf8df74ed64dbe91",
+    "experiments/shuffle_control.py": "1185d0c48296a803",
+    "experiments/spike_holdout.py": "edb9fe7af6a5d06c",
+    "experiments/subtract_known.py": "8fe97eb5c6c50170",
+    "experiments/viral_call_arms.py": "218fcf23e4717b64"
+  },
+  "code_sha256": "2f43904299621906",
+  "seed": 1,
+  "declaration_sha256": "1fee015d2a2eab015ebb342d1555d85e996b2b3dafab6fe83ee249cae7d57676",
+  "added_subjects": 9883,
+  "why_a_filter_and_not_a_second_search": "The same mechanism the identity tiers use, valid for the same reason: every search ran --max-target-seqs 0, so discarding a subject's rows gives the same best-surviving-bitscore as an index without it. `distant_range verify` checks it against a real rebuild rather than asserting it.",
+  "per_table": {
+    "h_panel_blastp_union.tsv": {
+      "rows_kept": 371151,
+      "rows_dropped_as_added_subject": 3772,
+      "percent_dropped": 1.0061
+    },
+    "h_panel_blastx_union.tsv": {
+      "rows_kept": 256469,
+      "rows_dropped_as_added_subject": 3116,
+      "percent_dropped": 1.2004
+    },
+    "h_background_union.tsv": {
+      "rows_kept": 18934,
+      "rows_dropped_as_added_subject": 110,
+      "percent_dropped": 0.5776
+    },
+    "h_background_long_union.tsv": {
+      "rows_kept": 4974,
+      "rows_dropped_as_added_subject": 24,
+      "percent_dropped": 0.4802
+    },
+    "h_shuffled_s1_union.tsv": {
+      "rows_kept": 31,
+      "rows_dropped_as_added_subject": 0,
+      "percent_dropped": 0.0
+    },
+    "h_shuffled_s2_union.tsv": {
+      "rows_kept": 12,
+      "rows_dropped_as_added_subject": 1,
+      "percent_dropped": 7.6923
+    },
+    "h_shuffled_s3_union.tsv": {
+      "rows_kept": 15,
+      "rows_dropped_as_added_subject": 0,
+      "percent_dropped": 0.0
+    },
+    "h_shuffled_s4_union.tsv": {
+      "rows_kept": 34,
+      "rows_dropped_as_added_subject": 0,
+      "percent_dropped": 0.0
+    },
+    "h_shuffled_s5_union.tsv": {
+      "rows_kept": 10,
+      "rows_dropped_as_added_subject": 1,
+      "percent_dropped": 9.0909
+    }
+  }
+}

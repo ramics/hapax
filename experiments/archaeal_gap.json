@@ -1,0 +1,47 @@
+{
+  "what_this_is": "The pre-declaration for the archaeal acquisition arm. Written and committed before any search of this experiment ran; its sha256 is in every manifest the run writes, so 'pre-declared' is checkable rather than asserted.",
+  "the_question": "hapax's protein tier is RefSeq viral and nothing else. 36 of the 82 ICTV archaeal-host virus families have ZERO proteins in it, and archaeal viruses are 10% of the results/distant_range/ panel but 22% of its misses at id35. Does adding the INSDC proteins of those families to the index recover the archaeal genomes the search currently cannot reach, and what does it cost in false viral calls?",
+  "why_this_and_not_a_new_rule": "results/dna_gap/ separated the DNA deficit into two causes and named what is left: of 6 remaining DNA misses at 20-30% identity, three have no relative the search reaches at all, and that is an ACQUISITION problem, not a gate or a rule. Two of those three are archaeal (Lokiarchaeia viruses VerdaV1 and SkuldV3). This arm tests the acquisition half and nothing else. SPEC 11.27 and the dna_gap kills stand: no DNA-specific detector, no rescaled contest, no novelty scored by a search.",
+  "the_axis_is_the_existing_instrument": "results/distant_range/'s. 160 real unmutated published genomes, distance made by REMOVING RELATIVES from the index and measured per genome as realised best length-weighted aa identity to what survived. Nothing is mutated and no ladder is built. The archaeal cut is a new column over that panel, taken from ICTV VMR MSL41's 'Host source' field.",
+
+  "arms": {
+    "union_index": "viral.1.protein.faa.gz plus the archaeal addition, searched once with --max-target-seqs 0.",
+    "refseq_only": "the SAME search, with the added subjects discarded from the hit rows. This is the baseline arm and it is a hit filter, by the same mechanism and the same justification the identity tiers already use (distant_range.py's docstring). It is NOT read off results/distant_range/: that run used a different container and a possibly different release, and a provenance change forces a re-run. Both arms come out of one campaign so the delta is the index and nothing else.",
+    "verify": "verify_filter_equals_rebuild on the refseq_only arm: rebuild the RefSeq-only index for real, re-run the search, assert genome-by-genome agreement with the filtered union. If it disagrees, no number from either arm is reported."
+  },
+
+  "the_addition": {
+    "source": "NCBI protein, INSDC and RefSeq alike, for every ICTV MSL41 family whose VMR 'Host source' is archaea, plus txid 451344 (unclassified archaeal viruses) and txid 2136008 (unclassified archaeal dsDNA viruses).",
+    "licence": "public domain (NCBI). ICTV VMR MSL41 is CC BY 4.0 and is used as metadata only, to choose which families to fetch.",
+    "deduplication": "a fetched protein whose SEQUENCE is byte-identical to one already in viral.1.protein.faa.gz is dropped, and so is one whose accession is already there. Adding a sequence the index already holds changes no alignment; counting it as an addition would inflate the arm.",
+    "family_labels": "the added proteins' family comes from their own organism's NCBI lineage by the same -viridae rule distant_range_panel.family_of uses, NOT from VMR, so the added map and the gpff-derived map speak one family vocabulary. VMR chooses WHICH families to fetch; NCBI labels what arrives.",
+    "what_is_NOT_added": "no metagenomic source. IMG/VR v5 / MetaVR is 403 from this container and is metagenomic, so it overlaps both this project's wastewater queries and geNomad's own markers; the Asgard virome deposit (Microbiome 14:238) is a figshare share link with no stated data licence under a CC BY-NC-ND article. Both are deferred, by name, rather than quietly omitted.",
+    "nothing_is_added_to_the_cellular_comparator": "Swiss-Prot already holds 19,926 archaeal proteins (3.46% of 576,073 reviewed, measured 2026-12-05). SPEC 11.25 prices comparator width at ~10 points of in-index and ~21 points of held-out retention per point of false-call rate, and UniRef50 at 41M entries measured worse on both axes. Widening it with archaeal proteomes is declared dead here before it is proposed."
+  },
+
+  "predictions": {
+    "P1": "The addition recovers Lokiarchaeia virus VerdaV1 (NC_074644.1) and Lokiarchaeia virus SkuldV3 (NC_076993.1) at the id35 tier, bare protein tier. If neither is recovered the acquisition case is dead and that ships as the result.",
+    "P2": "Clavavirus yamagawaense (NC_043030.1) is recovered by nothing. It is missed at every tier including self, and by geNomad, VirSorter2 and Jaeger alike.",
+    "P3": "Methanocaldococcus fervens tailed virus 1 (NC_074641.1) is unchanged: the bare search already calls it and our own gates kill it, so no index content reaches it.",
+    "P4": "The real non-viral background false-call rate moves by less than 0.2 percentage points on the 2,000-contig arm. A wider viral index can only give background more viral subjects to hit, so the direction is up; the size is the question.",
+    "P5": "The gain is DNA-only. Archaeal viruses in this panel are DNA records, and the RNA margin is a narrow-evidence effect that an index does not move (results/rna_margin/). RNA retention changes by 0 genomes at every tier.",
+    "P6": "The addition buys nothing at the none and self tiers, where every genome is already called or already has its own relative: the recovery, if any, appears at id35 and id25, because what an index adds in this band is DISTANT relatives and the tier strips close ones by construction."
+  },
+
+  "refusal_conditions": {
+    "leak": "the >=95%-identity-over->=50-aligned-aa leak census, run on every tier of both arms. A tier whose label promises nothing above N% identity and whose census is above 0.0% is refused and no number from it is reported - distant_range.py already enforces this and the addition must not loosen it. The specific hazard measured in advance: for 14 of the 16 archaeal panel genomes, GenBank holds a near-equal count of non-RefSeq proteins, which are the INSDC originals of the same proteins, so a naive addition reinserts a 100%-identity relative of every panel genome under a different accession.",
+    "verify": "a filter/rebuild disagreement on any genome.",
+    "false_calls": "a 2,000-contig background rate above 0.75% (the shipped cascade reads 0.50%, 0.55% with the witness fallback) makes the addition a trade rather than a gain, and it is reported as a trade with the exchange rate stated, not as a win.",
+    "null": "any shuffled-null call above 0 for hapax, which reads 0 at every tier on 5 seeds today."
+  },
+
+  "reporting_rules": {
+    "dna_and_rna_separately": "every retention cell is reported per molecule type as well as pooled, per the project's standing rule, and with the caveat that the DNA/RNA split is the GenBank LOCUS molecule word and 4 of the 160 labels are wrong (results/distant_range/ amendment; [[hapax-panel-type-labels-wrong]]).",
+    "operating_point": "every fraction carries its threshold: the viral call is best-bitscore >= 50 from classify_contigs.py, both significance gates (none, and E=1e-5) are run as distant_range.py does, and the background denominators (2,000-contig taxonomic arm and the >=1,500 nt arm) are both reported because they disagree.",
+    "archaeal_denominator": "16 genomes. Every archaeal percentage carries n=16 and the removal instrument's +-1-genome jitter. A 16-genome denominator does not support a significance claim and none is made.",
+    "not_a_host_claim": "results/distant_range/ says it makes no statement about hosts. This arm adds a host-derived COLUMN over that panel to choose material, and still makes no claim about what any record infects or about human risk.",
+    "competitors_are_not_re-run": "geNomad, VirSorter2 and Jaeger are unchanged by anything done here and their columns are read from results/distant_range/. Enlarging our index widens the asymmetry already declared in experiments/public_benchmarks.json: after this arm hapax's column is a less-lower bound and theirs are unchanged upper bounds. Any cell comparing them says so."
+  },
+
+  "amendments": []
+}

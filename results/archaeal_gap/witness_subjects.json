@@ -1,0 +1,19 @@
+{
+  "found_in_the_index": 156734,
+  "hit_tables": [
+    "/home/user/wk/ag/h_panel_blastx_union.tsv",
+    "/home/user/wk/ag/h_background_union.tsv",
+    "/home/user/wk/ag/h_background_long_union.tsv",
+    "/home/user/wk/ag/h_shuffled_s1_union.tsv",
+    "/home/user/wk/ag/h_shuffled_s2_union.tsv",
+    "/home/user/wk/ag/h_shuffled_s3_union.tsv",
+    "/home/user/wk/ag/h_shuffled_s4_union.tsv",
+    "/home/user/wk/ag/h_shuffled_s5_union.tsv",
+    "/home/user/wk/ag/h_panel_blastp_union.tsv"
+  ],
+  "implicated": 156734,
+  "named_but_absent_count": 0,
+  "named_but_absent_from_the_index": [],
+  "significance": 1e-05,
+  "viral_faa": "/home/user/wk/ag/db/union.faa"
+}
