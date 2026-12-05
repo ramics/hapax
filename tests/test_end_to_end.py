@@ -227,6 +227,21 @@ def test_reads_to_report_in_one_command(tmp_path):
     assert not empty, (
         f"these stages exited cleanly and wrote nothing: {empty}. A clean exit code is "
         f"not an output, which is PLAN.md 1.5.")
+    # The subject witness ran, and said so. The rule has an escape hatch
+    # (`--no-subject-witness`) that a config missing one key is enough to take, and a run
+    # that took it looks identical here apart from this census: the same stages, the same
+    # exit status, and a false-call rate that is the PRE-witness one under the post-witness
+    # label (`results/false_call_cut/`). So the census is read rather than the exit code.
+    ident = json.loads((out / "contig_identification.json").read_text())
+    witness = ident.get("subject_witness_search") or {}
+    assert witness.get("state"), (
+        "contig_identification.json records no subject_witness_search census at all, so "
+        "nothing in this run says whether the rule ran")
+    assert "did not run" not in witness["state"], (
+        f"the subject witness did not run on the fixture: {witness['state']!r}. The "
+        f"fixture config declares `witness`, so this is the production path failing or "
+        f"the escape hatch being taken silently.")
+
     assembly = manifest.get("assembly") or {}
     assert assembly.get("assembled_at_run_time") is True, (
         "PLAN.md step 5: the contigs were supplied rather than assembled by the run, so "
@@ -358,6 +373,13 @@ protein = "{dbs}/prot_known.dmnd"
 # the divergent arm's source - a query inside the reference it is searched against reads
 # the same on both piles.
 sprot = "{dbs}/prot_broad.dmnd"
+# The subject witness's CELLULAR comparator. Declared here rather than left out, and the
+# same index as `sprot` only because the fixture has one cellular pile: leaving it out
+# would drive `--no-subject-witness` and this job would then never exercise the stage that
+# the production recipes require, which is the escape hatch standing in for the rule. The
+# assertion below reads the census and fails if the rule did not run, so the hatch cannot
+# quietly become this fixture's path again.
+witness = "{dbs}/prot_broad.dmnd"
 rrna = "{fixture}/db/silva_toy.fa"
 # A LIST of one, deliberately, where a bare string would also load: production names four
 # here, and the list is the shape that found a caller asking for a single path. The fixture

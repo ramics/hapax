@@ -417,3 +417,138 @@ def test_a_refusal_that_never_clears_says_how_long_it_was_given(tmp_path, monkey
         fetchdb._download("https://example.invalid/x.gz", tmp_path / "x.gz",
                           sleep=lambda _s: None)
     assert "4 attempts" in str(e.value) and "85s" in str(e.value)
+
+
+def _fake_diamond(tmp_path: Path) -> Path:
+    """A `diamond` that records the FASTA it was given and writes a plausible index.
+
+    The real binary is not on CI, and what these tests check is which FASTA reached it,
+    not whether it builds: the whole point of the witness set is that the index comes
+    from the FILTERED half.
+    """
+    binary = tmp_path / "bin" / "diamond"
+    binary.parent.mkdir(parents=True, exist_ok=True)
+    binary.write_text(
+        "#!/bin/sh\n"
+        'if [ "$1" = "--version" ]; then echo "diamond version 0.0-fake"; exit 0; fi\n'
+        'while [ $# -gt 0 ]; do\n'
+        '  case "$1" in\n'
+        f'    --in) shift; echo "$1" >> {tmp_path}/diamond_in.txt ;;\n'
+        '    --db) shift; printf fake > "$1" ;;\n'
+        '  esac\n'
+        '  shift\n'
+        'done\n')
+    binary.chmod(0o755)
+    return binary
+
+
+#: Three cellular entries and two Swiss-Prot calls viral, one by description and one by
+#: organism. Two words of the four, because a header carrying none of them is the case
+#: that must survive and a header carrying any must not.
+_SPROT_FIXTURE = b"".join([
+    b">sp|P1|RL40_X Ubiquitin OS=Homo sapiens\nMQIFVKTL\n",
+    b">sp|P2|CAPSD_Y Capsid protein OS=Tobacco mosaic virus\nMAYSITTP\n",
+    b">sp|P3|EF2_Z Elongation factor 2 OS=Homo sapiens\nMVNFTVDQ\n",
+    b">sp|P4|TRAN_W Transposase OS=Escherichia phage lambda\nMKVLATTL\n",
+    b">sp|P5|PDF_E Peptide deformylase OS=Escherichia coli\nMSVLQVLH\n",
+])
+
+
+def test_the_witness_is_a_separate_set_from_sprot_and_says_why():
+    """Two keys and two indexes, because one file cannot be both.
+
+    Swiss-Prot as shipped is 3.14% viral by entry, so the comparator the subject witness
+    consults has to be the filtered one; the shipped index stays as `sprot` because the
+    control arm is what measures the cost of using it (58 points of r20 RNA retention).
+    """
+    witness, sprot = fetchdb.BY_KEY["witness"], fetchdb.BY_KEY["sprot"]
+    assert witness.fills != sprot.fills
+    assert witness.sprot_nonviral and not sprot.sprot_nonviral
+    assert "3.14%" in witness.why
+    # The example config names the path this set fills, or `hapax run` is pointed at an
+    # index `hapax fetch-db` never writes.
+    from hapax.config import load as load_cfg
+    cfg = load_cfg(Path(__file__).resolve().parents[1] / "examples" / "berlin.toml")
+    assert str(cfg.database("witness")).endswith(witness.fills)
+
+
+def test_the_witness_index_is_built_from_the_filtered_half(tmp_path, monkeypatch):
+    """The filter runs BEFORE makedb, and the half it drops is written too.
+
+    A witness index built from the unfiltered file searches cleanly and answers with a
+    virus, which turns the rule into virus-against-virus on exactly the material it must
+    not reject. The dropped half is the control comparator, and a control that was never
+    written cannot fail.
+    """
+    served = tmp_path / "served" / "uniprot_sprot.fasta.gz"
+    served.parent.mkdir(parents=True, exist_ok=True)
+    served.write_bytes(gzip.compress(_SPROT_FIXTURE))
+    refset = fetchdb.RefSet(
+        key="witness", what="a local stand-in", why="tests the filter, not the network",
+        sources=(fetchdb.Source(_as_url(served), "uniprot_sprot.fasta.gz",
+                                rolling=True),),
+        fills="prot/sprot_nonviral.dmnd", sprot_nonviral=True)
+    monkeypatch.setitem(fetchdb.BY_KEY, "witness", refset)
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
+    import sprot_nonviral
+    monkeypatch.setattr(sprot_nonviral, "MIN_KEPT", 1)
+
+    repo = Path(__file__).resolve().parents[1]
+    manifest = fetchdb.fetch(["witness"], tmp_path / "db", repo,
+                             diamond=_fake_diamond(tmp_path))
+    built = manifest["sets"]["witness"]["built"]
+    assert built["filtered_with"] == "experiments/sprot_nonviral.py:filter_stream"
+    assert (built["census"]["kept"], built["census"]["dropped_by_name"],
+            built["census"]["entries"]) == (3, 2, 5)
+
+    kept = (tmp_path / "db" / "prot" / "sprot_nonviral.faa").read_text()
+    assert "RL40_X" in kept and "PDF_E" in kept
+    assert "virus" not in kept.lower() and "phage" not in kept.lower()
+    control = (tmp_path / "db" / "prot" / "sprot_viral_control.faa").read_text()
+    assert "CAPSD_Y" in control and "TRAN_W" in control
+
+    # And it is the filtered FASTA that reached makedb, not the download.
+    given = (tmp_path / "diamond_in.txt").read_text().split()
+    assert given == [str(tmp_path / "db" / "prot" / "sprot_nonviral.faa")]
+
+
+def test_a_truncated_swissprot_is_refused_rather_than_indexed(tmp_path, monkeypatch):
+    """A small index searches cleanly and removes almost nothing, which reads as a clean
+    sample rather than as an error -- the same failure mode as a half-unpacked Kraken2
+    database. The refusal names the release's own counts so a reader can tell a truncated
+    download from a changed release."""
+    served = tmp_path / "served" / "uniprot_sprot.fasta.gz"
+    served.parent.mkdir(parents=True, exist_ok=True)
+    served.write_bytes(gzip.compress(_SPROT_FIXTURE))
+    refset = fetchdb.RefSet(
+        key="witness", what="a local stand-in", why="tests the floor",
+        sources=(fetchdb.Source(_as_url(served), "uniprot_sprot.fasta.gz",
+                                rolling=True),),
+        fills="prot/sprot_nonviral.dmnd", sprot_nonviral=True)
+    monkeypatch.setitem(fetchdb.BY_KEY, "witness", refset)
+    with pytest.raises(fetchdb.FetchError) as e:
+        fetchdb.fetch(["witness"], tmp_path / "db",
+                      Path(__file__).resolve().parents[1],
+                      diamond=_fake_diamond(tmp_path))
+    assert "557,962" in str(e.value) and "truncated" in str(e.value)
+    assert not (tmp_path / "db" / "prot" / "sprot_nonviral.dmnd").exists()
+
+
+def test_the_witness_refuses_without_the_module_rather_than_filtering_here(tmp_path,
+                                                                          monkeypatch):
+    """Same rule as the SILVA conversion: the filter decides what counts as viral, so a
+    copy of it here would be a second instrument answering under one name."""
+    served = tmp_path / "served" / "uniprot_sprot.fasta.gz"
+    served.parent.mkdir(parents=True, exist_ok=True)
+    served.write_bytes(gzip.compress(_SPROT_FIXTURE))
+    refset = fetchdb.RefSet(
+        key="witness", what="a local stand-in", why="tests the missing-module refusal",
+        sources=(fetchdb.Source(_as_url(served), "uniprot_sprot.fasta.gz",
+                                rolling=True),),
+        fills="prot/sprot_nonviral.dmnd", sprot_nonviral=True)
+    monkeypatch.setitem(fetchdb.BY_KEY, "witness", refset)
+    with pytest.raises(fetchdb.FetchError) as e:
+        fetchdb.fetch(["witness"], tmp_path / "db", tmp_path / "not-a-checkout",
+                      diamond=_fake_diamond(tmp_path))
+    assert "sprot_nonviral.py" in str(e.value) and "HAPAX_REPO" in str(e.value)

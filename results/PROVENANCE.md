@@ -288,3 +288,35 @@ that ran (CLAUDE.md). The scripts were committed and the whole run was repeated 
 `2a3d4b7` with every output deleted first; every number is identical across the two, which
 is the cheap reproduction the provenance rule exists to produce. The run is 188 seconds, so
 there was no reason to argue about it.
+
+---
+
+## 10. Not a debt: `results/public_bench/` has an actual reproduction, and it was accidental
+
+Every other entry here is something the record is weak about. This one is the opposite, and
+it belongs in the index because the index is where a reader looks to find out which numbers
+have been re-run and which only could be.
+
+`results/public_bench/` was produced by running `experiments/public_bench_run.sh` end to end
+four times, as each defect it exposed was fixed. The last two runs were from a clean tree,
+at `0489ec1` and then at `c8407e5`. **Between those two, every measured number is
+byte-identical.** The only lines that differ in any of the twelve manifests are the
+provenance fields themselves and one timing — `protein_tier` on `timesplit_b500`, 0.0 s to
+0.1 s. All twelve carry `tree_dirty: false` and one git SHA, and the seven tool manifests
+share one `script_sha256` because they are one script.
+
+**It was not planned.** The second clean run was forced by this repo's own rule that a
+provenance change forces a re-run: pinning the spreadsheet engine in
+`experiments/public_bench_labels.py` changed that script's hash, so what it describes had to
+be run again. CLAUDE.md predicts exactly this — "nobody schedules a reproduction campaign, so
+the rule is the cheap version" — and it is the second time the mechanism has delivered one,
+after `results/residue_structure/` (§6c).
+
+**What it does not establish.** A re-run inside one container reproduces the code, not the
+staging: the same RefSeq downloads, the same geNomad database build, the same tool binaries.
+Determinism across containers is claimed only for the three columns `results/bench_matched/`
+reproduced on a fresh machine, not for this directory. And the arms' tool outputs are cached
+on their own output across runs — each row says `reused` where they were — so the second
+clean run re-executed the code and the report, and re-ran VirSorter2's two new arms, but did
+not re-execute the cached geNomad and Jaeger searches. Seed 1 only, so nothing here is a
+spread.

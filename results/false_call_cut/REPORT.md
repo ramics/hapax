@@ -26,7 +26,11 @@ would be blind to it. A dominance requirement is clean on everything measured an
 shipped, because no threshold for it was declared in advance.
 
 Everything below is generated into [`TABLES.md`](TABLES.md) from the JSONs beside this file.
-Nothing in this prose is a typed number that is not in one of those tables.
+Nothing in this prose is a typed number that is not in one of those tables. Every invocation
+behind those JSONs, in order, with the staged counts that confirm the right releases, is
+[`experiments/false_call_cut_run.sh`](../../experiments/false_call_cut_run.sh) — including
+the copies that put the committed files here, so no file in this directory was placed by
+hand.
 
 ## 1. The arms were declared before any of them was measured
 
@@ -252,34 +256,65 @@ hapax keeping 2x as much of the ladder at r20. Both of those remain comparisons 
 whose own flags dominate every difference between the published identifiers
 (`results/opensource_bench/`).
 
-## 9. What ships in production, and the one step the pipeline still needs
+## 9. What ships in production
 
-The rule is wired into the production call path, not only measured:
+The rule is a stage, not only a measurement.
 
+* `experiments/classify_contigs.py` records `sstart`/`send` beside `qstart`/`qend` — DIAMOND
+  already had them and the columns were being discarded — then, once the protein tier has
+  run, pulls every viral subject a call names out of the index's **own** FASTA and searches
+  those records against the cellular comparator. Only subjects an actual call names are
+  searched: a few thousand of RefSeq viral's 722,823 records for this library, minutes of
+  `blastp` rather than another pass over the assembly.
 * `experiments/viral_calls.py` applies arm B to the best surviving region of each contig —
-  the same place `results/false_call_cut/` measures it, so the rule in the code and the rate
-  in this report are the same rule. Its point is imported from the declaration rather than
-  retyped, and a test asserts that no literal copy of it exists in that file.
-* `experiments/classify_contigs.py` now records `sstart`/`send` beside `qstart`/`qend`.
-  DIAMOND already had them and the columns were being discarded; the same was true of
-  `qstart`/`qend` before PR #77.
-* The census says which of three things happened, because they are three different facts
-  and an empty count cannot tell them apart: the witness removed a call, the witness kept
-  it, or **no subject-side search was supplied and the witness did not run**.
+  the same place this report measures it, so the rule in the code and the rate above are the
+  same rule. Its point is imported from the declaration, and a test asserts no literal copy
+  of it exists in that file.
+* `experiments/prod_run.sh` and the EC2 template pass the two new inputs and build the
+  de-contaminated comparator, whose filter is now one module
+  ([`experiments/sprot_nonviral.py`](../../experiments/sprot_nonviral.py)) rather than a
+  heredoc about to be copied into a second recipe.
 
-**The step that is not done.** The witness needs one extra search the cascade does not yet
-run: the implicated viral subjects, pulled out of the index's own FASTA by
-[`experiments/witness_subjects.py`](../../experiments/witness_subjects.py) — 15,119 of them
-for this library, with 0 absent — searched against the cellular comparator. That is a few
-minutes of `blastp` against `sprot_nonviral`'s 284 MB index and is scripted in
-[`experiments/false_call_cut_run.sh`](../../experiments/false_call_cut_run.sh) §3, but it is
-not a stage of the pipeline driver, so a production run does not call it yet. Until it does,
-`subject_witness.applied` reads `false` and the rate stays at 1.56%. Every committed
-production run also predates `sstart`/`send`, so those rows stand with the reason recorded —
-exactly as they do for the contest, whose columns arrived the same way one PR earlier.
+**It cannot be skipped quietly, which was the requirement.** Four ways it could have been,
+each now loud:
 
-**On the production assembly, when it is supplied:** the library's 1,133 surviving calls
-become **742**.
+| how it could silently not run | what happens |
+|---|---|
+| a viral index on `--dmnd` with no FASTA declared for it | the preflight **refuses to start** and names the flag to pass |
+| the comparator index absent | the preflight refuses |
+| a **viral** comparator passed by mistake | the preflight refuses, quoting the 58 points of r20 RNA retention that mistake costs |
+| the wrong FASTA for an index, so the query set is empty | `WitnessSearchFailed`, because an empty query searches cleanly and reads as the rule finding nothing |
+
+**The stage was run, not only unit-tested.** Against the staged RefSeq viral index and
+`sprot_nonviral`, three real subjects: `YP_009666471.1` (viral ubiquitin, *Lonomia obliqua*
+nucleopolyhedrovirus) is refused, because Acanthamoeba ribosomal protein L40 — a ubiquitin
+fusion — scores 119 bits over the subject's span against the 100 the contig was given;
+`YP_010771404.1` (the withheld genome's own subject, at 812 bits) and `NP_049753.1` are
+kept, with no cellular hit at all. A rule that fired on all three or on none of them would
+be a rule whose output does not depend on its input, and that is what this pair rules out.
+
+**Where the comparator comes from.** `hapax fetch-db --only witness` downloads Swiss-Prot,
+runs [`experiments/sprot_nonviral.py`](../../experiments/sprot_nonviral.py)'s own
+`filter_stream` over it and builds `prot/sprot_nonviral.dmnd` from what is left, writing the
+dropped half beside it because that half is the control arm. It is a separate reference set
+from `sprot` rather than the same download used twice: the shipped index is 3.14% viral by
+entry, and `fetch-db` printing one path for both keys is exactly how a run ends up
+comparing a virus against a virus. The filter is imported rather than re-typed, for the
+reason [`experiments/SHARED.md`](../../experiments/SHARED.md) gives — it was a heredoc in
+two recipes before it was a module — and it refuses an input that yields under 100,000
+non-viral entries, because a small index searches cleanly and removes almost nothing.
+
+Turning it off takes `--no-subject-witness`, and then the manifest and the call census both
+say the rule did not run and that the rate reverts to 1.56%. A test asserts that every
+committed runner either feeds the rule or says in a comment why it does not —
+`holdout_cascade_run.sh` and `path_settings_run.sh` do the latter, because their committed
+results predate the rule and a recipe whose output is a published number does not get a new
+rule folded into it in passing.
+
+**What is still true of the committed production runs.** They predate `sstart`/`send`, so on
+those tables every row stands with the reason recorded, exactly as it does for the contest
+whose columns arrived the same way one PR earlier. The 1,133 → 742 figure above is what a
+fresh run produces.
 
 ## 10. What none of this establishes
 

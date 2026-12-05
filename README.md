@@ -37,15 +37,20 @@ python3 -m pip install -r requirements.txt && python3 -m pytest
 hapax fetch-db --all --dest data/db
 ```
 
-Downloads SILVA, the four Kraken2 databases, the two protein indexes and Pfam-A, and
-prints the `[databases]` table to paste into a run configuration. Every download is
+Downloads SILVA, the four Kraken2 databases, the three protein indexes and Pfam-A, and
+prints the `[databases]` table to paste into a run configuration. The third protein index
+is the subject witness's cellular comparator: Swiss-Prot with its viral entries filtered
+out by `experiments/sprot_nonviral.py`, which is a separate index from `sprot` because
+Swiss-Prot as shipped is 3.14% viral by entry and a comparator that can answer with a
+virus turns that rule into virus-against-virus (`results/false_call_cut/`). The half the
+filter drops is written beside it, because it is the control arm. Every download is
 recorded in `fetch_manifest.json` with its URL, byte count and digest, because which index
 a run consulted is half of what its removal fraction means. SILVA is checked against the
 byte count in [`data/MANIFEST.md`](data/MANIFEST.md) and a mismatch stops the fetch: a
 changed release is a changed operating point. The current-release pointers have their
-identity recorded instead, since no stable archive URL exists for them. Three keys cannot be
-fetched and are refused with that reason, because the run produces them from the reads it
-was given.
+identity recorded instead, since no stable archive URL exists for them. The keys no
+download can fill are refused with that reason, because the run produces them from the
+reads it was given.
 
 `hapax fetch-db --dry-run --all` prints the inventory, the URLs and which sizes are
 asserted, and downloads nothing.

@@ -81,6 +81,11 @@ def parse_genomad(outdir: Path) -> dict:
     phage in it. The region table is not a census of what geNomad was ASKED, and counting
     its rows as `scored` would inflate the denominator with regions instead of sequences,
     so it is excluded by name and the check is kept rather than loosened.
+
+    Found independently by two threads on the same day, from two directions: a
+    whole-genome time-split arm and a tailed-phage panel. Nothing previously
+    recorded changes either way, because a directory carrying both tables could
+    not be parsed at all before.
     """
     agg = [p for p in outdir.rglob("*_aggregated_classification.tsv")
            if "_provirus_" not in p.name]
