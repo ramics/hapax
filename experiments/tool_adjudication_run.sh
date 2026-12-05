@@ -26,6 +26,14 @@
 # re-running them at some other operating point would make the comparison a different
 # experiment. The one thing their committed output does NOT carry is which contigs
 # VirSorter2 scored, and SPEC 12.17 records that as open rather than inferring it.
+#
+# ONE TRAP, AND IT IS A PROVENANCE TRAP. Once these result files are tracked, running this
+# script with OUT inside the repo dirties the tree WHILE the run is in flight, so every
+# manifest it writes records `tree_dirty: true` - the thing CLAUDE.md calls unresolved
+# provenance. Point OUT at a work directory and copy the files in afterwards. The
+# committed run was made from a clean tree for that reason, and re-running this script
+# end to end afterwards reproduced every number in it with only the manifests' own fields
+# differing.
 set -euo pipefail
 S=${STAGE:-/home/user/stage}
 W=${WORK:-/home/user/wk}
