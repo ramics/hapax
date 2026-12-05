@@ -1,9 +1,9 @@
 {
   "script": "experiments/rna_margin.py labels",
-  "git_sha": "22622d8c32e83ea9f59ea3813721ac7dc121d4b3",
-  "tree_dirty": false,
+  "git_sha": "d5b68c5e74239b8d36fb2fdebba443e8a4ac3783-dirty",
+  "tree_dirty": true,
   "git_sha_source": "repo",
-  "script_sha256": "e6e5b6b271ffd76c",
+  "script_sha256": "b7da78eb807c6b20",
   "modules_sha256": {
     "experiments/berlin_io.py": "2357f8fa390b9b2a",
     "experiments/codon_assembler/experiments/common.py": "4fe666dfe8bc5766",
@@ -26,7 +26,7 @@
     "experiments/subtract_known.py": "8fe97eb5c6c50170",
     "experiments/viral_call_arms.py": "218fcf23e4717b64"
   },
-  "code_sha256": "04df84143e4d92c6",
+  "code_sha256": "7326037a52611abf",
   "seed": 1,
   "declaration_sha256": "df517467287abaf93d0844862098468d5aad3d0a868aa9191c29f78e78b9835d",
   "panel_sha256": "8994b07039f96782c02e4a9bee4d5d0613332efb2bf970df7f3916d176cd2a7a",
