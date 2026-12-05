@@ -1,6 +1,6 @@
 {
   "script": "experiments/rna_margin.py labels",
-  "git_sha": "9e49d5f835362914e27823fb531235a5a89e4bac-dirty",
+  "git_sha": "9e2722a9946d0c89717f47da0e93e02ce41ddb0c-dirty",
   "tree_dirty": true,
   "git_sha_source": "repo",
   "script_sha256": "32391266eea0080e",
@@ -15,7 +15,7 @@
     "experiments/matched_specificity.py": "fa76e1cdd6a0ff61",
     "experiments/opensource_bench.py": "7d82ec47f0c5e3c4",
     "experiments/opensource_bench_protein_tier.py": "866440ecc2a6bd73",
-    "experiments/opensource_bench_report.py": "bb2d65edd8d2e894",
+    "experiments/opensource_bench_report.py": "d52e87c11cfd6e87",
     "experiments/provenance.py": "392798d6f6b2b2f4",
     "experiments/reference_classes.py": "703ce8eaee3ad9ad",
     "experiments/region_contest.py": "34e7bbb1e683e68a",
@@ -26,7 +26,7 @@
     "experiments/subtract_known.py": "8fe97eb5c6c50170",
     "experiments/viral_call_arms.py": "218fcf23e4717b64"
   },
-  "code_sha256": "cf9d1e838c6ec8af",
+  "code_sha256": "2ba5048c380046a7",
   "seed": 1,
   "declaration_sha256": "df517467287abaf93d0844862098468d5aad3d0a868aa9191c29f78e78b9835d",
   "panel_sha256": "8994b07039f96782c02e4a9bee4d5d0613332efb2bf970df7f3916d176cd2a7a",

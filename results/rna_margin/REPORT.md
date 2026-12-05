@@ -267,13 +267,16 @@ on long, gene-rich genomes, where every tool here reads 96–100%.
 - `rule.json` — the decision-rule ablation, the P4 control and the matched-specificity grid.
 - `labels.json` — the panel's type labels against ICTV placement.
 - `TABLES.md` — generated; do not edit.
-- Every manifest here carries `git_sha 9e49d5f`, the commit that holds the scripts, and the
-  same `script_sha256` as that commit's `rna_margin.py` — the arms were re-run from the committed tree so the
-  hash pins the code that ran rather than a draft of it. Two of the three record
-  `tree_dirty: true`, which is unavoidable: the second and third arms write into a directory
-  the first has already committed, so the tree is dirty by the time they stamp their
-  manifests. The content hash is what resolves that, which is why CLAUDE.md requires it
-  beside the SHA.
+- Every manifest here carries one `script_sha256` and one `code_sha256`, and names the commit
+  it ran under. The arms were re-run from the committed tree, so the hash pins the code that
+  ran rather than a draft of it. Two of the three record `tree_dirty: true`, which is
+  unavoidable: the later arms write into a directory the first has already committed. The
+  content hash is what resolves that, which is why CLAUDE.md requires it beside the SHA.
+- **Re-run twice and reproduced byte for byte both times.** Once after the region rule was
+  changed to the shared one, and once after `main` was merged in — which changed an imported
+  module (`opensource_bench_report.py`, a docstring) and so forced a re-run under this repo's
+  provenance rule. `strata.json`, `rule.json`, `labels.json` and `TABLES.md` came back
+  identical; only the manifests moved.
 - Index: RefSeq viral `viral.1.protein.faa.gz`, 722,823 proteins, sha256 `a26b0e92…`.
   Release `viral.1.genomic.gbff.gz` and `viral.1.1.genomic.fna.gz` hash to the values
   `results/distant_range/panel_manifest.json` records, so the panel is the same panel.
