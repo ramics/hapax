@@ -1489,13 +1489,11 @@ give. Two candidates, in order of what they would settle:
    databases hapax indexes. A positive set selected for recognisability is a leak that no
    index date can remove.
 
-3. **Below 20% identity the question changes, and the protein route is not the instrument.**
-   The same thread's `id15` tier is where a profile or structural route would be tested, not
-   a pairwise search: `results/structure_sort/` reads a calibrated 3Di profile at 4.6x an
-   amino-acid profile below 10% identity, and `cognate`'s SCOP benchmark puts it at 5.6x
-   there with Foldseek itself at 12.1x and no crossover. So a sub-20% arm measures the
-   structural stage's retention, and measures the protein tier's **refusal**. Reporting one
-   as the other is how a tool that correctly declines gets written up as a tool that failed.
+3. **Below 20% identity the protein route is not the instrument** — the floor, the `id15`
+   tier and what would have to be run there are §12.12's (added by hapax PR 82; if that has
+   not merged yet, this is the forward reference and not a missing section), not this
+   section's. The one claim that belongs here: a sub-20% arm measures the protein tier's
+   **refusal**, so a retention number read off it is a category error.
 
 Until one of those runs, **no claim about this tool below 35% identity is supported by a
 positive set**, and the directory says so in its own words rather than leaving the reader to
