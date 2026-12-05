@@ -73,6 +73,21 @@ K2_DBS="${K2_DBS:?set K2_DBS to the Kraken2 databases}"
 K2_DB_CONTIGS="${K2_DB_CONTIGS:?set K2_DB_CONTIGS to the one database the contig split uses}"
 SILVA="${SILVA:?set SILVA to the SILVA SSU and LSU fasta files}"
 DMND="${DMND:?set DMND to the DIAMOND protein databases}"
+# ARM B's two inputs, required because the rule is on by default and classify_contigs.py
+# REFUSES TO START without them rather than reporting the pre-witness rate under the
+# post-witness label. VIRAL_FAA is INDEX=PATH per viral index on DMND - the FASTA that
+# index was built from, because the record the witness reasons about has to be the record
+# DIAMOND scored. WITNESS_DB is the de-contaminated cellular comparator: a viral one is
+# refused, since the test would be virus-against-virus on the material it must not reject.
+# results/false_call_cut/ measures the rule at 1.56% -> 0.45% false viral calls on real
+# protein-coding background with every divergence-ladder rung unchanged.
+# Set NO_SUBJECT_WITNESS=1 to run without the rule; the two below are then not needed, and
+# both the manifest and the call census record that it did not run.
+NO_SUBJECT_WITNESS="${NO_SUBJECT_WITNESS:-}"
+if [ -z "$NO_SUBJECT_WITNESS" ]; then
+  VIRAL_FAA="${VIRAL_FAA:?set VIRAL_FAA to INDEX=PATH for each viral index on DMND, or set NO_SUBJECT_WITNESS=1}"
+  WITNESS_DB="${WITNESS_DB:?set WITNESS_DB to the de-contaminated cellular comparator, or set NO_SUBJECT_WITNESS=1}"
+fi
 # Per-read fields whose reference this run does not stage. They are dropped BY NAME, which
 # is recorded as "not searched", and never as 0.0 (results/fail_loudly_audit/). `chimaera`
 # is deliberately NOT in this list: it reads against this sample's own assembly, which this
@@ -212,6 +227,10 @@ if [ ! -s "$OUT/contig_identification.json" ]; then
     --k2-db "$K2_DB_CONTIGS" --classify-bin "$K2BIN" \
     --dmnd $DMND --diamond-bin "$DIAMOND" \
     --silva-mmi "$S/wk/silva.mmi" \
+    ${NO_SUBJECT_WITNESS:+--no-subject-witness} \
+    ${NO_SUBJECT_WITNESS:---witness-db "$WITNESS_DB"} \
+    $(if [ -z "$NO_SUBJECT_WITNESS" ]; then for f in $VIRAL_FAA; do \
+        printf '%s %s ' --viral-index-fasta "$f"; done; fi) \
     --threads "$THREADS" --work "$S/wk/contigs" --out "$OUT"
 fi
 ID_RRNA="$S/wk/asm_baseline/sample_contigs_rrna.fa"

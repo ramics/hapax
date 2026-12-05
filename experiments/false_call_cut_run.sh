@@ -31,21 +31,14 @@ OF=$(python3 -c "import sys;sys.path.insert(0,'experiments');import search_hits;
 
 # ---- 0. the indexes. sprot_nonviral is rebuilt rather than reused so its two counts are
 #         re-derived on this machine; uniref50_nonviral is new and is the whole of arm A.
-python3 -I - <<'PYEOF'
-import gzip
-names = ("virus", "phage", "viridae", "viroid")
-keep = drop = 0
-with gzip.open("/home/user/stage/uniprot_sprot.fasta.gz", "rt") as f, \
-     open("/home/user/stage/sprot_nonviral.fasta", "w") as o:
-    w = False
-    for line in f:
-        if line.startswith(">"):
-            w = not any(n in line.lower() for n in names)
-            keep += w; drop += not w
-        if w:
-            o.write(line)
-print(f"sprot_nonviral: kept {keep} dropped {drop}")
-PYEOF
+# The filter was an inline heredoc here. It is `experiments/sprot_nonviral.py` now - one
+# implementation, because the same filter was about to be copied into
+# `experiments/prod_userdata.sh` and a second copy is the shape of the two bugs
+# `experiments/SHARED.md` records. Same four words and the same counts: the committed
+# results behind this directory were produced by the inline version, and the module raises
+# below MIN_KEPT where the heredoc would have written a small index quietly.
+python3 -I experiments/sprot_nonviral.py --sprot "$S/uniprot_sprot.fasta.gz" \
+  --out "$S/sprot_nonviral.fasta" --census "$S/sprot_nonviral_census.json"
 for spec in "viral:$S/viral.1.protein.faa.gz" "sprot:$S/uniprot_sprot.fasta.gz" \
             "sprot_nonviral:$S/sprot_nonviral.fasta"; do
   "$S/diamond" makedb --in "${spec#*:}" -d "$S/${spec%%:*}" --quiet --threads 4
