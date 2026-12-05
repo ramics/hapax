@@ -1,0 +1,5606 @@
+{
+"NC_054889": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 76.0
+},
+"NC_075191": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Papillomaviridae",
+"pident": 75.7
+},
+"NC_075233": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Papillomaviridae",
+"pident": 79.6
+},
+"NC_075235": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Papillomaviridae",
+"pident": 89.4
+},
+"NC_075251": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Papillomaviridae",
+"pident": 81.8
+},
+"NC_075267": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Papillomaviridae",
+"pident": 73.2
+},
+"NC_075269": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Papillomaviridae",
+"pident": 83.5
+},
+"NC_075270": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Papillomaviridae",
+"pident": 78.2
+},
+"NC_083851": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 53.1
+},
+"NC_086346": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Phenuiviridae",
+"pident": 92.6
+},
+"NC_086347": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Phenuiviridae",
+"pident": 68.6
+},
+"NC_086348": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Phenuiviridae",
+"pident": 77.2
+},
+"NC_091964": {
+"bin": "35-47.8%",
+"class": "unlabelled",
+"family": null,
+"pident": 41.0
+},
+"NC_091965": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Intestiviridae",
+"pident": 45.4
+},
+"NC_092455": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Autotranscriptaviridae",
+"pident": 97.8
+},
+"NC_092456": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Autotranscriptaviridae",
+"pident": 98.6
+},
+"NC_092457": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Autotranscriptaviridae",
+"pident": 98.6
+},
+"NC_092586": {
+"bin": "35-47.8%",
+"class": "unlabelled",
+"family": null,
+"pident": 39.5
+},
+"NC_092681": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 100.0
+},
+"NC_092682": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 98.8
+},
+"NC_092683": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 100.0
+},
+"NC_092684": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.9
+},
+"NC_092900": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.9
+},
+"NC_093432": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 48.7
+},
+"NC_093711": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Sarkviridae",
+"pident": 98.5
+},
+"NC_093712": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Sarkviridae",
+"pident": 99.1
+},
+"NC_093713": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Sarkviridae",
+"pident": 98.2
+},
+"NC_094196": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 51.1
+},
+"NC_094493": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 94.5
+},
+"NC_095599": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 89.7
+},
+"NC_095800": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 52.6
+},
+"NC_095802": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 98.4
+},
+"NC_096034": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 60.9
+},
+"NC_096645": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 75.8
+},
+"NC_096653": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 58.3
+},
+"NC_096708": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 49.6
+},
+"NC_096726": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 51.4
+},
+"NC_096798": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 49.0
+},
+"NC_096890": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 56.5
+},
+"NC_096909": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 65.8
+},
+"NC_096934": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Nenyaviridae",
+"pident": 55.0
+},
+"NC_096936": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Pecoviridae",
+"pident": 84.3
+},
+"NC_096938": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Adamaviridae",
+"pident": 37.1
+},
+"NC_096940": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Adamaviridae",
+"pident": 39.8
+},
+"NC_096949": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Pecoviridae",
+"pident": 90.6
+},
+"NC_097170": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 52.7
+},
+"NC_097182": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 75.0
+},
+"NC_097183": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 67.5
+},
+"NC_097184": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 61.3
+},
+"NC_097188": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kirkoviridae",
+"pident": 50.8
+},
+"NC_097195": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Anicreviridae",
+"pident": 43.9
+},
+"NC_097196": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Adamaviridae",
+"pident": 43.3
+},
+"NC_097199": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Adamaviridae",
+"pident": 40.1
+},
+"NC_097205": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Geplanaviridae",
+"pident": 37.0
+},
+"NC_098658": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 49.1
+},
+"NC_098669": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 49.0
+},
+"NC_098679": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 44.5
+},
+"NC_098687": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 62.2
+},
+"NC_098694": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 51.7
+},
+"NC_099061": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 52.5
+},
+"NC_099376": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 46.9
+},
+"NC_099378": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 43.4
+},
+"NC_099379": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 69.2
+},
+"NC_099383": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 71.1
+},
+"NC_099384": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 48.3
+},
+"NC_100129": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 91.6
+},
+"NC_100200": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Endolinaviridae",
+"pident": 40.8
+},
+"NC_100201": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Smacoviridae",
+"pident": 72.3
+},
+"NC_100327": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 98.2
+},
+"NC_100331": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 98.0
+},
+"NC_100371": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 95.5
+},
+"NC_100372": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 96.4
+},
+"NC_100383": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 98.6
+},
+"NC_100567": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 100.0
+},
+"NC_100732": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 96.2
+},
+"NC_100739": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 92.3
+},
+"NC_100756": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.2
+},
+"NC_100761": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.9
+},
+"NC_101270": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.7
+},
+"NC_101653": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 65.3
+},
+"NC_101774": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 99.6
+},
+"NC_101820": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.8
+},
+"NC_101835": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 96.9
+},
+"NC_101837": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 98.3
+},
+"NC_101838": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 95.1
+},
+"NC_101840": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.8
+},
+"NC_101842": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 99.7
+},
+"NC_102106": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.6
+},
+"NC_102108": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 97.2
+},
+"NC_102109": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 100.0
+},
+"NC_102110": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.0
+},
+"NC_102113": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 98.7
+},
+"NC_102114": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 95.6
+},
+"NC_102116": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.9
+},
+"NC_102127": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 86.0
+},
+"NC_102382": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Ehrlichviridae",
+"pident": 99.1
+},
+"NC_102531": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 97.9
+},
+"NC_102605": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.8
+},
+"NC_102606": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Ehrlichviridae",
+"pident": 99.2
+},
+"NC_102779": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 80.8
+},
+"NC_102781": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 98.6
+},
+"NC_103008": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Saffermanviridae",
+"pident": 47.4
+},
+"NC_103089": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 96.9
+},
+"NC_103120": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.1
+},
+"NC_103145": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.1
+},
+"NC_103192": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 95.5
+},
+"NC_103212": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.8
+},
+"NC_103213": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 91.6
+},
+"NC_103215": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.8
+},
+"NC_103216": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 100.0
+},
+"NC_103219": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 95.4
+},
+"NC_103220": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.3
+},
+"NC_103327": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Inoviridae",
+"pident": 52.4
+},
+"NC_103329": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.8
+},
+"NC_103481": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 100.0
+},
+"NC_103484": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.8
+},
+"NC_103563": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 98.2
+},
+"NC_103567": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.5
+},
+"NC_103643": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.9
+},
+"NC_103756": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Guelinviridae",
+"pident": 98.2
+},
+"NC_103776": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 93.3
+},
+"NC_103785": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Inoviridae",
+"pident": 99.8
+},
+"NC_103859": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 91.6
+},
+"NC_104190": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.3
+},
+"NC_104194": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.8
+},
+"NC_104259": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 97.5
+},
+"NC_104261": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 64.2
+},
+"NC_104262": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 64.5
+},
+"NC_104263": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 64.5
+},
+"NC_104264": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 64.0
+},
+"NC_104265": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 65.0
+},
+"NC_104266": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 63.7
+},
+"NC_104395": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 91.1
+},
+"NC_104495": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 99.0
+},
+"NC_104613": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 94.2
+},
+"NC_104627": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.0
+},
+"NC_104628": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.8
+},
+"NC_104629": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.0
+},
+"NC_104630": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.1
+},
+"NC_104631": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.6
+},
+"NC_104632": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.9
+},
+"NC_104633": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 92.2
+},
+"NC_104637": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 59.2
+},
+"NC_104726": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 96.1
+},
+"NC_104808": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.1
+},
+"NC_104811": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 99.8
+},
+"NC_104812": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.8
+},
+"NC_104876": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Sarkviridae",
+"pident": 98.2
+},
+"NC_104949": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Inoviridae",
+"pident": 99.3
+},
+"NC_104950": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Inoviridae",
+"pident": 100.0
+},
+"NC_104951": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Inoviridae",
+"pident": 98.7
+},
+"NC_104952": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Inoviridae",
+"pident": 99.8
+},
+"NC_104953": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Inoviridae",
+"pident": 99.8
+},
+"NC_105100": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.2
+},
+"NC_105101": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.6
+},
+"NC_105102": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.0
+},
+"NC_105104": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 93.2
+},
+"NC_105105": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.9
+},
+"NC_105106": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.6
+},
+"NC_105113": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.4
+},
+"NC_105114": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 93.5
+},
+"NC_105115": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.1
+},
+"NC_105116": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 95.8
+},
+"NC_105117": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 97.8
+},
+"NC_105118": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 98.0
+},
+"NC_105119": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 92.6
+},
+"NC_105135": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 96.5
+},
+"NC_105136": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 96.1
+},
+"NC_105137": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 95.1
+},
+"NC_105138": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 95.8
+},
+"NC_105140": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 94.2
+},
+"NC_105143": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 95.6
+},
+"NC_105154": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 96.5
+},
+"NC_105155": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 96.9
+},
+"NC_105334": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Inoviridae",
+"pident": 91.4
+},
+"NC_105416": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 95.1
+},
+"NC_105433": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.4
+},
+"NC_105436": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.1
+},
+"NC_105446": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.3
+},
+"NC_105482": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.4
+},
+"NC_105492": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.5
+},
+"NC_105494": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.5
+},
+"NC_105496": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.6
+},
+"NC_105503": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.3
+},
+"NC_105505": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.0
+},
+"NC_105507": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 100.0
+},
+"NC_105512": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.4
+},
+"NC_105513": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.9
+},
+"NC_105514": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 98.4
+},
+"NC_105524": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 62.4
+},
+"NC_105587": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 98.3
+},
+"NC_105611": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 95.8
+},
+"NC_105617": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 96.9
+},
+"NC_105618": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 96.7
+},
+"NC_105619": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.4
+},
+"NC_105638": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.0
+},
+"NC_105640": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.7
+},
+"NC_105644": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.7
+},
+"NC_105696": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 90.5
+},
+"NC_105721": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.0
+},
+"NC_105724": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.0
+},
+"NC_105760": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 66.7
+},
+"NC_105787": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Adenoviridae",
+"pident": 64.0
+},
+"NC_105788": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.9
+},
+"NC_105792": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 96.5
+},
+"NC_105825": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 98.5
+},
+"NC_105837": {
+"bin": "25-35%",
+"class": "DNA",
+"family": "Dishuiviroviridae",
+"pident": 31.5
+},
+"NC_105858": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 95.1
+},
+"NC_105863": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Sarkviridae",
+"pident": 98.7
+},
+"NC_106229": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.3
+},
+"NC_106230": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Peduoviridae",
+"pident": 97.0
+},
+"NC_106231": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Peduoviridae",
+"pident": 96.0
+},
+"NC_106232": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Peduoviridae",
+"pident": 96.8
+},
+"NC_106233": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Peduoviridae",
+"pident": 96.0
+},
+"NC_106272": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 44.0
+},
+"NC_106275": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 62.8
+},
+"NC_106276": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 49.3
+},
+"NC_106277": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 49.5
+},
+"NC_106287": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 55.2
+},
+"NC_106494": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 92.9
+},
+"NC_106513": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 97.6
+},
+"NC_106514": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 96.3
+},
+"NC_106517": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 95.1
+},
+"NC_106518": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 94.7
+},
+"NC_106554": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 99.3
+},
+"NC_106555": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 97.9
+},
+"NC_106557": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 91.5
+},
+"NC_106597": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 97.5
+},
+"NC_106721": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.3
+},
+"NC_106733": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.9
+},
+"NC_106835": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 97.3
+},
+"NC_106924": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 96.9
+},
+"NC_107013": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Sarkviridae",
+"pident": 99.5
+},
+"NC_107026": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Peduoviridae",
+"pident": 95.8
+},
+"NC_107033": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 100.0
+},
+"NC_107196": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Saffermanviridae",
+"pident": 85.6
+},
+"NC_107481": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 53.8
+},
+"NC_107482": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 87.4
+},
+"NC_107625": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Guelinviridae",
+"pident": 98.4
+},
+"NC_107631": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.0
+},
+"NC_107938": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.6
+},
+"NC_107939": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 95.7
+},
+"NC_107940": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.3
+},
+"NC_107952": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.7
+},
+"NC_107953": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 95.5
+},
+"NC_107959": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Saffermanviridae",
+"pident": 85.5
+},
+"NC_108329": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.3
+},
+"NC_108342": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Salasmaviridae",
+"pident": 90.6
+},
+"NC_108347": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Guelinviridae",
+"pident": 87.5
+},
+"NC_108349": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 95.4
+},
+"NC_108593": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Salasmaviridae",
+"pident": 93.0
+},
+"NC_109279": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 94.3
+},
+"NC_109280": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 99.8
+},
+"NC_109292": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 98.7
+},
+"NC_109358": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.3
+},
+"NC_109362": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Peduoviridae",
+"pident": 83.4
+},
+"NC_109368": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 100.0
+},
+"NC_109586": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Saffermanviridae",
+"pident": 98.2
+},
+"NC_109729": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 90.9
+},
+"NC_109808": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Grimontviridae",
+"pident": 80.6
+},
+"NC_109830": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Inoviridae",
+"pident": 94.1
+},
+"NC_109869": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Peduoviridae",
+"pident": 98.7
+},
+"NC_110339": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Guelinviridae",
+"pident": 88.0
+},
+"NC_110358": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.2
+},
+"NC_110359": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 93.9
+},
+"NC_110374": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Guelinviridae",
+"pident": 99.4
+},
+"NC_110375": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Guelinviridae",
+"pident": 100.0
+},
+"NC_110914": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Peduoviridae",
+"pident": 90.7
+},
+"NC_110934": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 97.1
+},
+"NC_111353": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.9
+},
+"NC_111368": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Salasmaviridae",
+"pident": 80.5
+},
+"NC_111369": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 71.7
+},
+"NC_111375": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Salasmaviridae",
+"pident": 95.6
+},
+"NC_111398": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 98.5
+},
+"NC_111478": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 99.9
+},
+"NC_111480": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.1
+},
+"NC_111484": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.8
+},
+"NC_111487": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.7
+},
+"NC_111488": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.9
+},
+"NC_111505": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 96.0
+},
+"NC_111513": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.3
+},
+"NC_111528": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Saffermanviridae",
+"pident": 85.9
+},
+"NC_111529": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Saffermanviridae",
+"pident": 95.9
+},
+"NC_111671": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Autotranscriptaviridae",
+"pident": 98.3
+},
+"NC_111672": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Autotranscriptaviridae",
+"pident": 98.3
+},
+"NC_111749": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Peduoviridae",
+"pident": 98.8
+},
+"NC_111751": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 97.6
+},
+"NC_111760": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Straboviridae",
+"pident": 99.2
+},
+"NC_112015": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Guelinviridae",
+"pident": 98.3
+},
+"NC_112025": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.8
+},
+"NC_112203": {
+"bin": "35-47.8%",
+"class": "unlabelled",
+"family": null,
+"pident": 38.8
+},
+"NC_112204": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 87.5
+},
+"NC_112206": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 93.6
+},
+"NC_112270": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 51.7
+},
+"NC_115144": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 50.4
+},
+"NC_115156": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 99.3
+},
+"NC_115371": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 74.9
+},
+"NC_115422": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 62.5
+},
+"NC_115477": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 79.7
+},
+"NC_115480": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Smacoviridae",
+"pident": 84.8
+},
+"NC_115481": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Lebotiviridae",
+"pident": 41.9
+},
+"NC_115506": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Ootiviridae",
+"pident": 31.7
+},
+"NC_115511": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 83.5
+},
+"NC_115547": {
+"bin": "95-100%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 97.4
+},
+"NC_115607": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 59.7
+},
+"NC_115608": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Geplanaviridae",
+"pident": 49.3
+},
+"NC_115621": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 50.9
+},
+"NC_115630": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 63.7
+},
+"NC_115643": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 68.0
+},
+"NC_115646": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 58.8
+},
+"NC_115647": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Geplanaviridae",
+"pident": 35.5
+},
+"NC_115650": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 60.4
+},
+"NC_115651": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 75.2
+},
+"NC_115652": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 64.7
+},
+"NC_115653": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 46.5
+},
+"NC_115668": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 60.7
+},
+"NC_115690": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 70.6
+},
+"NC_115699": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Fusagraviridae",
+"pident": 37.9
+},
+"NC_115720": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 34.6
+},
+"NC_115726": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 46.6
+},
+"NC_115729": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Pospiviroidae",
+"pident": null
+},
+"NC_115733": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 66.6
+},
+"NC_115754": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 61.1
+},
+"NC_115778": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 78.5
+},
+"NC_115780": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Orthototiviridae",
+"pident": 44.0
+},
+"NC_115781": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Orthototiviridae",
+"pident": 43.4
+},
+"NC_115782": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Orthototiviridae",
+"pident": 40.3
+},
+"NC_115783": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Orthototiviridae",
+"pident": 35.5
+},
+"NC_115838": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 55.2
+},
+"NC_115871": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Spiciviridae",
+"pident": 37.7
+},
+"NC_115876": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Pithoviridae",
+"pident": 79.4
+},
+"NC_115886": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Smacoviridae",
+"pident": 61.5
+},
+"NC_115887": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Naryaviridae",
+"pident": 51.0
+},
+"NC_115889": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Smacoviridae",
+"pident": 78.5
+},
+"NC_115912": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 42.2
+},
+"NC_115918": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Orthototiviridae",
+"pident": 51.8
+},
+"NC_115926": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 89.2
+},
+"NC_115946": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Ootiviridae",
+"pident": 29.8
+},
+"NC_116026": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 51.1
+},
+"NC_116084": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 49.8
+},
+"NC_116093": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Pseudototiviridae",
+"pident": 73.2
+},
+"NC_116094": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Pseudototiviridae",
+"pident": 68.2
+},
+"NC_116288": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Pseudototiviridae",
+"pident": 67.2
+},
+"NC_116297": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Secoviridae",
+"pident": 48.2
+},
+"NC_116313": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 66.4
+},
+"NC_116322": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Unambiviridae",
+"pident": null
+},
+"NC_116337": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Inseviridae",
+"pident": 38.1
+},
+"NC_116338": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Inseviridae",
+"pident": 40.1
+},
+"NC_116395": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 56.1
+},
+"NC_116419": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 47.1
+},
+"NC_116474": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 45.5
+},
+"NC_116488": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 56.6
+},
+"NC_116497": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Orthototiviridae",
+"pident": 52.4
+},
+"NC_116500": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Kolmioviridae",
+"pident": 65.6
+},
+"NC_116528": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 78.4
+},
+"NC_116530": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Megatotiviridae",
+"pident": 27.3
+},
+"NC_116531": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Fusagraviridae",
+"pident": 34.9
+},
+"NC_116558": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Orthototiviridae",
+"pident": 57.9
+},
+"NC_116560": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 67.9
+},
+"NC_116567": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Betaflexiviridae",
+"pident": 59.3
+},
+"NC_116571": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Betaflexiviridae",
+"pident": 55.1
+},
+"NC_116580": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 51.5
+},
+"NC_116587": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 89.6
+},
+"NC_116595": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 74.1
+},
+"NC_116599": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 69.3
+},
+"NC_116608": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Orthototiviridae",
+"pident": 63.6
+},
+"NC_116609": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 63.3
+},
+"NC_116632": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Anicreviridae",
+"pident": 42.2
+},
+"NC_116642": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Ootiviridae",
+"pident": 35.8
+},
+"NC_116651": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Ootiviridae",
+"pident": 32.9
+},
+"NC_116668": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Smacoviridae",
+"pident": 71.1
+},
+"NC_116669": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Smacoviridae",
+"pident": 72.7
+},
+"NC_116670": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Smacoviridae",
+"pident": 77.3
+},
+"NC_116671": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Smacoviridae",
+"pident": 61.8
+},
+"NC_116676": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Kirkoviridae",
+"pident": 46.9
+},
+"NC_116679": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Orthototiviridae",
+"pident": 63.3
+},
+"NC_116680": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Orthototiviridae",
+"pident": 43.2
+},
+"NC_116689": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Fusagraviridae",
+"pident": 33.1
+},
+"NC_116725": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Spiciviridae",
+"pident": 33.5
+},
+"NC_116726": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Spiciviridae",
+"pident": 36.7
+},
+"NC_116732": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Parvoviridae",
+"pident": 74.3
+},
+"NC_116736": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 76.0
+},
+"NC_116742": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 75.3
+},
+"NC_116743": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Adenoviridae",
+"pident": 67.5
+},
+"NC_116749": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Pecoviridae",
+"pident": 88.1
+},
+"NC_116760": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Pistolviridae",
+"pident": 41.3
+},
+"NC_116799": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 68.5
+},
+"NC_116839": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Kirkoviridae",
+"pident": 85.6
+},
+"NC_116849": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 78.9
+},
+"NC_116850": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 79.5
+},
+"NC_116851": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 62.8
+},
+"NC_116853": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 88.8
+},
+"NC_116854": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 79.8
+},
+"NC_116856": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 83.1
+},
+"NC_116857": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 56.2
+},
+"NC_116858": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 57.1
+},
+"NC_116861": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 81.8
+},
+"NC_116862": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 69.7
+},
+"NC_116874": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Fusagraviridae",
+"pident": 41.7
+},
+"NC_116875": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Pseudototiviridae",
+"pident": 62.9
+},
+"NC_116885": {
+"bin": "70-95%",
+"class": "RT",
+"family": "Hepadnaviridae",
+"pident": 73.4
+},
+"NC_116888": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 72.9
+},
+"NC_116889": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 64.6
+},
+"NC_116890": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 79.6
+},
+"NC_116891": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 60.4
+},
+"NC_116894": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Fusagraviridae",
+"pident": 40.4
+},
+"NC_116928": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Polyomaviridae",
+"pident": 49.4
+},
+"NC_116970": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 77.2
+},
+"NC_116971": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 80.5
+},
+"NC_116972": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Potyviridae",
+"pident": 52.2
+},
+"NC_116974": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 59.1
+},
+"NC_116975": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 34.9
+},
+"NC_117001": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 65.5
+},
+"NC_117020": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Parvoviridae",
+"pident": 45.1
+},
+"NC_117028": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 82.3
+},
+"NC_117050": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 67.3
+},
+"NC_117053": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 72.2
+},
+"NC_117060": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Circoviridae",
+"pident": 61.0
+},
+"NC_117061": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Circoviridae",
+"pident": 50.9
+},
+"NC_117067": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Anelloviridae",
+"pident": 51.6
+},
+"NC_117090": {
+"bin": "47.8-70%",
+"class": "RT",
+"family": "Hepadnaviridae",
+"pident": 68.4
+},
+"NC_117091": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 61.3
+},
+"NC_117093": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 65.5
+},
+"NC_117099": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 72.3
+},
+"NC_117100": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 72.8
+},
+"NC_117101": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 67.6
+},
+"NC_117102": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 67.4
+},
+"NC_117103": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 77.8
+},
+"NC_117104": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 64.9
+},
+"NC_117105": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 63.1
+},
+"NC_117106": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 77.1
+},
+"NC_117164": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 56.6
+},
+"NC_117165": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 85.8
+},
+"NC_117166": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 72.4
+},
+"NC_117167": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 78.5
+},
+"NC_117168": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 76.9
+},
+"NC_117169": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 78.1
+},
+"NC_117170": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 74.8
+},
+"NC_117171": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 71.4
+},
+"NC_117172": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 75.2
+},
+"NC_117173": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 64.0
+},
+"NC_117182": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 69.5
+},
+"NC_117229": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 90.6
+},
+"NC_117233": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Potyviridae",
+"pident": 78.7
+},
+"NC_117242": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Parvoviridae",
+"pident": 90.2
+},
+"NC_117243": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 82.4
+},
+"NC_117245": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 85.9
+},
+"NC_117252": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 56.2
+},
+"NC_117253": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 60.9
+},
+"NC_117258": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Betaflexiviridae",
+"pident": 76.6
+},
+"NC_117268": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 90.1
+},
+"NC_117269": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 57.6
+},
+"NC_117303": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Parvoviridae",
+"pident": 39.7
+},
+"NC_117310": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 59.8
+},
+"NC_117321": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 73.9
+},
+"NC_117364": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Betaflexiviridae",
+"pident": 55.2
+},
+"NC_117365": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Betaflexiviridae",
+"pident": 45.2
+},
+"NC_117366": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Betaflexiviridae",
+"pident": 55.4
+},
+"NC_117368": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 52.8
+},
+"NC_117394": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 58.7
+},
+"NC_117410": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 57.7
+},
+"NC_117424": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 59.1
+},
+"NC_117428": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 70.7
+},
+"NC_117431": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 79.5
+},
+"NC_117432": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Potyviridae",
+"pident": 58.3
+},
+"NC_118823": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Hantaviridae",
+"pident": 90.2
+},
+"NC_118824": {
+"bin": "95-100%",
+"class": "RNA",
+"family": "Hantaviridae",
+"pident": 96.3
+},
+"NC_119202": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Nanoviridae",
+"pident": 79.9
+},
+"NC_119203": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Nanoviridae",
+"pident": 95.5
+},
+"NC_119204": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Nanoviridae",
+"pident": 90.2
+},
+"NC_119205": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Nanoviridae",
+"pident": 62.3
+},
+"NC_119206": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Nanoviridae",
+"pident": 57.5
+},
+"NC_119207": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Nanoviridae",
+"pident": 63.3
+},
+"NC_119208": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Nanoviridae",
+"pident": 71.8
+},
+"NC_119209": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Nanoviridae",
+"pident": 71.6
+},
+"NC_121511": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Peduoviridae",
+"pident": 99.8
+},
+"NC_128954": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 59.2
+},
+"NC_129154": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 45.6
+},
+"NC_129179": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Smacoviridae",
+"pident": 72.1
+},
+"NC_129209": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Endolinaviridae",
+"pident": 74.4
+},
+"NC_129370": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 59.7
+},
+"NC_129410": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 93.6
+},
+"NC_129432": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 45.2
+},
+"NC_129433": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 70.4
+},
+"NC_129518": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Smacoviridae",
+"pident": 66.2
+},
+"NC_129615": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 98.6
+},
+"NC_129764": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 96.8
+},
+"NC_129838": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 99.6
+},
+"NC_129888": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.7
+},
+"NC_129898": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 94.6
+},
+"NC_129902": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 70.2
+},
+"NC_129956": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 96.4
+},
+"NC_129957": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 96.7
+},
+"NC_129999": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 99.2
+},
+"NC_130051": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 94.7
+},
+"NC_130053": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 94.3
+},
+"NC_130088": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.3
+},
+"NC_130177": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 40.8
+},
+"NC_130243": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 99.5
+},
+"NC_130273": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.7
+},
+"NC_130602": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Peduoviridae",
+"pident": 89.5
+},
+"NC_130755": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Peduoviridae",
+"pident": 95.9
+},
+"NC_130765": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 95.1
+},
+"NC_130781": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.8
+},
+"NC_130827": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Vandenendeviridae",
+"pident": 99.9
+},
+"NC_130866": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 75.1
+},
+"NC_131212": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Smacoviridae",
+"pident": 89.2
+},
+"NC_131242": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 62.0
+},
+"NC_131255": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Endolinaviridae",
+"pident": 58.5
+},
+"NC_131267": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Pecoviridae",
+"pident": 46.2
+},
+"NC_131270": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Spiciviridae",
+"pident": 37.0
+},
+"NC_131310": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Dumbiviridae",
+"pident": 31.2
+},
+"NC_131356": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Pecoviridae",
+"pident": 76.5
+},
+"NC_131357": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Pistolviridae",
+"pident": 51.2
+},
+"NC_131367": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 71.2
+},
+"NC_131370": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 90.6
+},
+"NC_131399": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 73.7
+},
+"NC_131414": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 50.9
+},
+"NC_131521": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Hantaviridae",
+"pident": 87.3
+},
+"NC_133119": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.7
+},
+"NC_133254": {
+"bin": "25-35%",
+"class": "DNA",
+"family": "Armatusviridae",
+"pident": 32.9
+},
+"NC_133255": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 94.3
+},
+"NC_133303": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 97.8
+},
+"NC_133304": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Kairosviridae",
+"pident": 36.5
+},
+"NC_133305": {
+"bin": "35-47.8%",
+"class": "unlabelled",
+"family": null,
+"pident": 37.8
+},
+"NC_134205": {
+"bin": "35-47.8%",
+"class": "unlabelled",
+"family": null,
+"pident": 41.7
+},
+"NC_134262": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 96.2
+},
+"NC_134263": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 99.3
+},
+"NC_134264": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Demerecviridae",
+"pident": 98.6
+},
+"NC_134744": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 50.7
+},
+"NC_134821": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 50.7
+},
+"NC_134822": {
+"bin": "35-47.8%",
+"class": "unlabelled",
+"family": null,
+"pident": 45.7
+},
+"NC_134823": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 49.9
+},
+"NC_134824": {
+"bin": "47.8-70%",
+"class": "unlabelled",
+"family": null,
+"pident": 50.7
+},
+"NC_135148": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 99.8
+},
+"NC_135189": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 99.8
+},
+"NC_135190": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 99.8
+},
+"NC_135191": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 94.5
+},
+"NC_135192": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Herelleviridae",
+"pident": 99.3
+},
+"NC_135368": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 77.2
+},
+"NC_135452": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Konodaiviridae",
+"pident": 48.2
+},
+"NC_135453": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 65.1
+},
+"NC_135454": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Circoviridae",
+"pident": 63.5
+},
+"NC_135455": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Parvoviridae",
+"pident": 99.7
+},
+"NC_135456": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Parvoviridae",
+"pident": 78.9
+},
+"NC_135457": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Circoviridae",
+"pident": 75.6
+},
+"NC_135458": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 98.5
+},
+"NC_135459": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 98.5
+},
+"NC_135460": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Circoviridae",
+"pident": 78.7
+},
+"NC_135461": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Circoviridae",
+"pident": 76.1
+},
+"NC_135462": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Endolinaviridae",
+"pident": 84.8
+},
+"NC_135463": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Parvoviridae",
+"pident": 59.8
+},
+"NC_135464": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 69.9
+},
+"NC_135465": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 61.6
+},
+"NC_135466": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 58.5
+},
+"NC_135467": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 65.7
+},
+"NC_135468": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 45.3
+},
+"NC_135469": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 31.0
+},
+"NC_135470": {
+"bin": "20-25%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 24.7
+},
+"NC_135471": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 50.6
+},
+"NC_135472": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 47.3
+},
+"NC_135473": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 48.2
+},
+"NC_135474": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 39.1
+},
+"NC_135475": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": null
+},
+"NC_135476": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 28.6
+},
+"NC_135495": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 87.0
+},
+"NC_135496": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 87.0
+},
+"NC_135600": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 62.5
+},
+"NC_135601": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 61.5
+},
+"NC_135602": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 35.5
+},
+"NC_135603": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 47.9
+},
+"NC_135604": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 32.6
+},
+"NC_135605": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 44.2
+},
+"NC_135606": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 28.2
+},
+"NC_135607": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 52.4
+},
+"NC_135608": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 42.0
+},
+"NC_135609": {
+"bin": "20-25%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 22.9
+},
+"NC_135610": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Sedoreoviridae",
+"pident": 34.4
+},
+"NC_135651": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 67.3
+},
+"NC_135652": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 56.5
+},
+"NC_135653": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 56.6
+},
+"NC_135654": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 57.0
+},
+"NC_135675": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Vilyaviridae",
+"pident": 48.3
+},
+"NC_135676": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Vilyaviridae",
+"pident": 46.3
+},
+"NC_135677": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Vilyaviridae",
+"pident": 47.7
+},
+"NC_135678": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Vilyaviridae",
+"pident": 76.4
+},
+"NC_135679": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 56.5
+},
+"NC_135680": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Vilyaviridae",
+"pident": 66.2
+},
+"NC_135681": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Vilyaviridae",
+"pident": 88.9
+},
+"NC_135682": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Vilyaviridae",
+"pident": 74.5
+},
+"NC_135683": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Vilyaviridae",
+"pident": 67.9
+},
+"NC_135684": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 52.3
+},
+"NC_135685": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 52.3
+},
+"NC_135686": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 52.6
+},
+"NC_135687": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 49.5
+},
+"NC_135728": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 96.8
+},
+"NC_135729": {
+"bin": "70-95%",
+"class": "unlabelled",
+"family": null,
+"pident": 94.8
+},
+"NC_135730": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 96.9
+},
+"NC_135731": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 96.1
+},
+"NC_135732": {
+"bin": "95-100%",
+"class": "unlabelled",
+"family": null,
+"pident": 99.6
+},
+"NC_135733": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 93.2
+},
+"NC_136092": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Vilyaviridae",
+"pident": 56.9
+},
+"NC_136435": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Pecoviridae",
+"pident": 39.1
+},
+"NC_136436": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Naryaviridae",
+"pident": 44.9
+},
+"NC_136437": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Naryaviridae",
+"pident": 46.8
+},
+"NC_136438": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Naryaviridae",
+"pident": 44.5
+},
+"NC_136439": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Naryaviridae",
+"pident": 47.9
+},
+"NC_136440": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Kirkoviridae",
+"pident": 39.6
+},
+"NC_136441": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.0
+},
+"NC_136442": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.6
+},
+"NC_136443": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Betaflexiviridae",
+"pident": 80.3
+},
+"NC_137319": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 46.2
+},
+"NC_137320": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 60.2
+},
+"NC_137321": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 61.5
+},
+"NC_137322": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 73.2
+},
+"NC_137323": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 62.7
+},
+"NC_137410": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 55.4
+},
+"NC_137411": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 56.8
+},
+"NC_137412": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 51.3
+},
+"NC_137413": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 54.2
+},
+"NC_137414": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 61.5
+},
+"NC_137415": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 58.0
+},
+"NC_137416": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 62.4
+},
+"NC_137417": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 60.7
+},
+"NC_137418": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 54.3
+},
+"NC_137419": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 62.4
+},
+"NC_137420": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 65.3
+},
+"NC_137421": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 68.1
+},
+"NC_137444": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 54.7
+},
+"NC_137445": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 58.5
+},
+"NC_137446": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 62.5
+},
+"NC_137447": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 53.2
+},
+"NC_137448": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 55.9
+},
+"NC_137449": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 53.8
+},
+"NC_137450": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 60.8
+},
+"NC_137451": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 72.2
+},
+"NC_137452": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 52.3
+},
+"NC_137453": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 57.5
+},
+"NC_137523": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 48.7
+},
+"NC_137524": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 41.5
+},
+"NC_137525": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 72.8
+},
+"NC_137526": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Mahapunaviridae",
+"pident": 87.7
+},
+"NC_137529": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 45.0
+},
+"NC_137530": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 51.9
+},
+"NC_137531": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 55.4
+},
+"NC_137532": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 65.5
+},
+"NC_137533": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 73.7
+},
+"NC_137534": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 55.7
+},
+"NC_137535": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 46.3
+},
+"NC_137536": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 44.4
+},
+"NC_137537": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Gandrviridae",
+"pident": 52.0
+},
+"NC_137538": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Gandrviridae",
+"pident": 47.9
+},
+"NC_137539": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Gandrviridae",
+"pident": 48.2
+},
+"NC_137861": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Smacoviridae",
+"pident": 62.4
+},
+"NC_137886": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Smacoviridae",
+"pident": 68.7
+},
+"NC_137887": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Gandrviridae",
+"pident": 40.9
+},
+"NC_137951": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 46.4
+},
+"NC_138098": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 47.0
+},
+"NC_138099": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 49.3
+},
+"NC_138100": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 46.6
+},
+"NC_138286": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 44.7
+},
+"NC_138287": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 51.1
+},
+"NC_138288": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 66.7
+},
+"NC_138289": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 72.5
+},
+"NC_138290": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 72.0
+},
+"NC_138320": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 47.7
+},
+"NC_138321": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 56.2
+},
+"NC_138322": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 49.7
+},
+"NC_138323": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 49.3
+},
+"NC_138324": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 60.5
+},
+"NC_138325": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 51.7
+},
+"NC_138326": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 76.5
+},
+"NC_138327": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 49.7
+},
+"NC_138328": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 50.3
+},
+"NC_138329": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 45.0
+},
+"NC_138330": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 45.2
+},
+"NC_138331": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 42.6
+},
+"NC_138332": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 93.4
+},
+"NC_138333": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 50.7
+},
+"NC_138334": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 55.8
+},
+"NC_138335": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 99.2
+},
+"NC_138336": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 99.8
+},
+"NC_138337": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 99.8
+},
+"NC_138338": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Kanorauviridae",
+"pident": 100.0
+},
+"NC_138359": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 52.8
+},
+"NC_138360": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 52.6
+},
+"NC_138361": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 51.7
+},
+"NC_138362": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 50.8
+},
+"NC_138363": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 51.5
+},
+"NC_138364": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 77.6
+},
+"NC_138365": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 52.3
+},
+"NC_138366": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 66.8
+},
+"NC_138367": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 70.5
+},
+"NC_138368": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 53.0
+},
+"NC_138386": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 47.9
+},
+"NC_138387": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 49.8
+},
+"NC_138388": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Ouroboviridae",
+"pident": 50.0
+},
+"NC_138389": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 94.5
+},
+"NC_138390": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 100.0
+},
+"NC_138391": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 45.1
+},
+"NC_138392": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 49.0
+},
+"NC_138393": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 44.7
+},
+"NC_138394": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 47.9
+},
+"NC_138395": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 45.1
+},
+"NC_138396": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 52.1
+},
+"NC_138397": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 45.8
+},
+"NC_138398": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 47.9
+},
+"NC_138399": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 54.5
+},
+"NC_138400": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 99.6
+},
+"NC_138401": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 87.0
+},
+"NC_138402": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 66.9
+},
+"NC_138403": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 46.1
+},
+"NC_138404": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 50.0
+},
+"NC_138405": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 38.8
+},
+"NC_138406": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 44.8
+},
+"NC_138407": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 51.1
+},
+"NC_138408": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 51.7
+},
+"NC_138409": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Draupnirviridae",
+"pident": 100.0
+},
+"NC_138410": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Anicreviridae",
+"pident": 35.9
+},
+"NC_138411": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Duinviridae",
+"pident": 62.3
+},
+"NC_138412": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Duinviridae",
+"pident": 39.6
+},
+"NC_138413": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Duinviridae",
+"pident": 35.2
+},
+"NC_138414": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Duinviridae",
+"pident": 32.8
+},
+"NC_138415": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Duinviridae",
+"pident": 40.6
+},
+"NC_138416": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Duinviridae",
+"pident": 43.3
+},
+"NC_138419": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Geplanaviridae",
+"pident": 96.0
+},
+"NC_138420": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Geplanaviridae",
+"pident": 99.4
+},
+"NC_138421": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Geplanaviridae",
+"pident": 49.7
+},
+"NC_138438": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Geplanaviridae",
+"pident": 50.7
+},
+"NC_138439": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Geplanaviridae",
+"pident": 99.5
+},
+"NC_138440": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Geplanaviridae",
+"pident": 43.0
+},
+"NC_138441": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Geplanaviridae",
+"pident": 67.0
+},
+"NC_138460": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Geplanaviridae",
+"pident": 41.4
+},
+"NC_138461": {
+"bin": "25-35%",
+"class": "DNA",
+"family": "Geplanaviridae",
+"pident": 34.6
+},
+"NC_138462": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Geplanaviridae",
+"pident": 37.1
+},
+"NC_138463": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Geplanaviridae",
+"pident": 48.5
+},
+"NC_138464": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Dumbiviridae",
+"pident": null
+},
+"NC_138465": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Dumbiviridae",
+"pident": null
+},
+"NC_138466": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Dumbiviridae",
+"pident": null
+},
+"NC_138467": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Dumbiviridae",
+"pident": null
+},
+"NC_138468": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Dumbiviridae",
+"pident": 28.5
+},
+"NC_138469": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Dumbiviridae",
+"pident": null
+},
+"NC_138470": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Quambiviridae",
+"pident": 28.1
+},
+"NC_138471": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Quambiviridae",
+"pident": null
+},
+"NC_138472": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Quambiviridae",
+"pident": null
+},
+"NC_138473": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Quambiviridae",
+"pident": null
+},
+"NC_138474": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Trimbiviridae",
+"pident": 27.8
+},
+"NC_138475": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Trimbiviridae",
+"pident": null
+},
+"NC_138476": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Trimbiviridae",
+"pident": null
+},
+"NC_138477": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Trimbiviridae",
+"pident": null
+},
+"NC_138478": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Trimbiviridae",
+"pident": null
+},
+"NC_138479": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Unambiviridae",
+"pident": null
+},
+"NC_138480": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Unambiviridae",
+"pident": null
+},
+"NC_138481": {
+"bin": "no hit",
+"class": "RNA",
+"family": "Unambiviridae",
+"pident": null
+},
+"NC_138482": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.1
+},
+"NC_138483": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 96.8
+},
+"NC_138484": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 96.8
+},
+"NC_138485": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.2
+},
+"NC_138486": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 91.9
+},
+"NC_138487": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 95.5
+},
+"NC_138488": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 95.0
+},
+"NC_138489": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.4
+},
+"NC_138490": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 95.4
+},
+"NC_138491": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.5
+},
+"NC_138492": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.5
+},
+"NC_138493": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.2
+},
+"NC_138494": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.0
+},
+"NC_138495": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 99.2
+},
+"NC_138496": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 96.2
+},
+"NC_139123": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 97.5
+},
+"NC_139124": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Drexlerviridae",
+"pident": 98.5
+},
+"NC_139125": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 53.3
+},
+"NC_139126": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 62.9
+},
+"NC_139127": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 55.3
+},
+"NC_139128": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Fiersviridae",
+"pident": 61.3
+},
+"NC_139129": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 52.2
+},
+"NC_139130": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 67.8
+},
+"NC_139131": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 63.3
+},
+"NC_139132": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 52.5
+},
+"NC_139133": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 47.4
+},
+"NC_139134": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Fusagraviridae",
+"pident": 39.3
+},
+"NC_139135": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Fusagraviridae",
+"pident": 36.5
+},
+"NC_139136": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 69.1
+},
+"NC_139137": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Fusagraviridae",
+"pident": 40.3
+},
+"NC_139138": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Fusagraviridae",
+"pident": 34.0
+},
+"NC_139139": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Fusagraviridae",
+"pident": 74.5
+},
+"NC_139140": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Fusagraviridae",
+"pident": 41.3
+},
+"NC_139141": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Orthototiviridae",
+"pident": 56.6
+},
+"NC_139174": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Orthototiviridae",
+"pident": 56.6
+},
+"NC_139175": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Orthototiviridae",
+"pident": 56.2
+},
+"NC_139176": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 53.0
+},
+"NC_139177": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 51.8
+},
+"NC_139178": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 53.2
+},
+"NC_139179": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 75.5
+},
+"NC_139180": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 62.7
+},
+"NC_139181": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 50.9
+},
+"NC_139182": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 67.8
+},
+"NC_139183": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Orthototiviridae",
+"pident": 57.2
+},
+"NC_139184": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Phlegiviridae",
+"pident": 28.9
+},
+"NC_139185": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Phlegiviridae",
+"pident": 32.0
+},
+"NC_139186": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Pseudototiviridae",
+"pident": 46.3
+},
+"NC_139187": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 46.7
+},
+"NC_139188": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 50.2
+},
+"NC_139189": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 69.0
+},
+"NC_139190": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 69.5
+},
+"NC_139191": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 48.8
+},
+"NC_139192": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 53.9
+},
+"NC_139193": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 50.2
+},
+"NC_139194": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 67.0
+},
+"NC_139195": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 70.1
+},
+"NC_139196": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 52.4
+},
+"NC_139197": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 50.7
+},
+"NC_139198": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 74.3
+},
+"NC_139199": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Steitzviridae",
+"pident": 49.5
+},
+"NC_139200": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Pseudototiviridae",
+"pident": 46.0
+},
+"NC_139201": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Pseudototiviridae",
+"pident": 66.5
+},
+"NC_139202": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Pseudototiviridae",
+"pident": 65.5
+},
+"NC_139203": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Pseudototiviridae",
+"pident": 43.0
+},
+"NC_139204": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Pseudototiviridae",
+"pident": 83.9
+},
+"NC_139205": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Spiciviridae",
+"pident": 40.7
+},
+"NC_139206": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Spiciviridae",
+"pident": 42.4
+},
+"NC_139207": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Spiciviridae",
+"pident": 50.7
+},
+"NC_139208": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Spiciviridae",
+"pident": 46.6
+},
+"NC_139209": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Artiviridae",
+"pident": 37.3
+},
+"NC_139210": {
+"bin": "95-100%",
+"class": "RNA",
+"family": "Artiviridae",
+"pident": 98.4
+},
+"NC_139211": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Inseviridae",
+"pident": 34.0
+},
+"NC_139212": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Inseviridae",
+"pident": 54.9
+},
+"NC_139213": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Inseviridae",
+"pident": 31.8
+},
+"NC_139214": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 54.2
+},
+"NC_139215": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 47.5
+},
+"NC_139216": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 45.6
+},
+"NC_139259": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Lebotiviridae",
+"pident": 47.5
+},
+"NC_139260": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Megatotiviridae",
+"pident": 26.6
+},
+"NC_139261": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 86.2
+},
+"NC_139262": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 85.4
+},
+"NC_139263": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 72.7
+},
+"NC_139264": {
+"bin": "95-100%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 95.2
+},
+"NC_139265": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 39.9
+},
+"NC_139266": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 40.8
+},
+"NC_139267": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 40.8
+},
+"NC_139268": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 81.2
+},
+"NC_139269": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 47.7
+},
+"NC_139270": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Secoviridae",
+"pident": 33.0
+},
+"NC_139271": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 69.9
+},
+"NC_139272": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 59.0
+},
+"NC_139273": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 63.2
+},
+"NC_139274": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 68.7
+},
+"NC_139275": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 71.0
+},
+"NC_139276": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 91.9
+},
+"NC_139277": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 69.1
+},
+"NC_139278": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 87.2
+},
+"NC_139279": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 59.7
+},
+"NC_139280": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Ootiviridae",
+"pident": 29.3
+},
+"NC_139281": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Ootiviridae",
+"pident": 33.0
+},
+"NC_139282": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 66.2
+},
+"NC_139283": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 66.9
+},
+"NC_139284": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 68.2
+},
+"NC_139355": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 81.8
+},
+"NC_139356": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 94.7
+},
+"NC_139357": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 66.8
+},
+"NC_139358": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Solemoviridae",
+"pident": 66.1
+},
+"NC_139359": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 75.6
+},
+"NC_139360": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 72.5
+},
+"NC_139361": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 48.6
+},
+"NC_139362": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 52.5
+},
+"NC_139363": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 46.2
+},
+"NC_139364": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 49.2
+},
+"NC_139365": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 49.5
+},
+"NC_139366": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 65.3
+},
+"NC_139367": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 46.7
+},
+"NC_139368": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 87.7
+},
+"NC_139369": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 45.3
+},
+"NC_139370": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 33.5
+},
+"NC_139371": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 49.6
+},
+"NC_139372": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 50.6
+},
+"NC_139373": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 43.8
+},
+"NC_139374": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 47.9
+},
+"NC_139375": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 68.9
+},
+"NC_139376": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 55.6
+},
+"NC_139377": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 54.1
+},
+"NC_139378": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 36.5
+},
+"NC_139379": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 36.3
+},
+"NC_139403": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Kolmioviridae",
+"pident": 50.0
+},
+"NC_139440": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Kolmioviridae",
+"pident": 66.3
+},
+"NC_139441": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Mimiviridae",
+"pident": 45.2
+},
+"NC_139442": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Mimiviridae",
+"pident": 42.6
+},
+"NC_139443": {
+"bin": "70-95%",
+"class": "DNA",
+"family": "Pithoviridae",
+"pident": 83.4
+},
+"NC_139444": {
+"bin": "95-100%",
+"class": "DNA",
+"family": "Pithoviridae",
+"pident": 95.1
+},
+"NC_139445": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Omnilimnoviroviridae",
+"pident": 65.8
+},
+"NC_139446": {
+"bin": "47.8-70%",
+"class": "DNA",
+"family": "Adenoviridae",
+"pident": 68.2
+},
+"NC_139456": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Potyviridae",
+"pident": 69.3
+},
+"NC_139457": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Potyviridae",
+"pident": 56.4
+},
+"NC_139477": {
+"bin": "70-95%",
+"class": "RT",
+"family": "Hepadnaviridae",
+"pident": 73.2
+},
+"NC_139478": {
+"bin": "70-95%",
+"class": "RT",
+"family": "Hepadnaviridae",
+"pident": 80.7
+},
+"NC_139531": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Kolmioviridae",
+"pident": 51.3
+},
+"NC_139532": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Kolmioviridae",
+"pident": 55.9
+},
+"NC_139533": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Kolmioviridae",
+"pident": 52.1
+},
+"NC_140548": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 85.7
+},
+"NC_140549": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 41.2
+},
+"NC_140550": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 49.7
+},
+"NC_140551": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 52.0
+},
+"NC_140552": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 79.2
+},
+"NC_140553": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 77.3
+},
+"NC_140554": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 91.0
+},
+"NC_140555": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 56.7
+},
+"NC_140556": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 75.1
+},
+"NC_140757": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 78.6
+},
+"NC_140758": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 75.3
+},
+"NC_140759": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 79.9
+},
+"NC_140760": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 70.2
+},
+"NC_140761": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 63.5
+},
+"NC_140762": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 58.4
+},
+"NC_140763": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 58.8
+},
+"NC_140764": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 59.1
+},
+"NC_140765": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 56.5
+},
+"NC_140766": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 69.7
+},
+"NC_140767": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Paramyxoviridae",
+"pident": 68.6
+},
+"NC_141871": {
+"bin": "35-47.8%",
+"class": "DNA",
+"family": "Speroviridae",
+"pident": 42.5
+},
+"NC_141872": {
+"bin": "25-35%",
+"class": "DNA",
+"family": "Toyamaviridae",
+"pident": 33.2
+},
+"NC_143370": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 37.8
+},
+"NC_143371": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 50.9
+},
+"NC_143372": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 58.8
+},
+"NC_143373": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 38.7
+},
+"NC_143374": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 39.8
+},
+"NC_143375": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 62.9
+},
+"NC_143376": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 42.5
+},
+"NC_143377": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 41.9
+},
+"NC_143378": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 69.2
+},
+"NC_143379": {
+"bin": "47.8-70%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 68.9
+},
+"NC_143380": {
+"bin": "95-100%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 99.0
+},
+"NC_143381": {
+"bin": "35-47.8%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 42.8
+},
+"NC_143382": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 27.9
+},
+"NC_143383": {
+"bin": "25-35%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 29.3
+},
+"NC_143477": {
+"bin": "70-95%",
+"class": "RNA",
+"family": "Rhabdoviridae",
+"pident": 91.3
+}
+}

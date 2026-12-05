@@ -1,0 +1,1093 @@
+{
+  "arms": {
+    "neg_plasmid_b1500": {
+      "asked": 995,
+      "bp": 1492500,
+      "fasta": "/home/user/stage/sets/arms/neg_plasmid_b1500.fna"
+    },
+    "neg_plasmid_b1500_shuffled": {
+      "asked": 995,
+      "bp": 1492500,
+      "fasta": "/home/user/stage/sets/arms/neg_plasmid_b1500_shuffled.fna"
+    },
+    "neg_plasmid_b500": {
+      "asked": 1000,
+      "bp": 500000,
+      "fasta": "/home/user/stage/sets/arms/neg_plasmid_b500.fna"
+    },
+    "neg_plasmid_b5000": {
+      "asked": 899,
+      "bp": 4495000,
+      "fasta": "/home/user/stage/sets/arms/neg_plasmid_b5000.fna"
+    },
+    "neg_plasmid_b5000_shuffled": {
+      "asked": 899,
+      "bp": 4495000,
+      "fasta": "/home/user/stage/sets/arms/neg_plasmid_b5000_shuffled.fna"
+    },
+    "neg_plasmid_b500_shuffled": {
+      "asked": 1000,
+      "bp": 500000,
+      "fasta": "/home/user/stage/sets/arms/neg_plasmid_b500_shuffled.fna"
+    },
+    "nonrefseq_RNA": {
+      "asked": 365,
+      "bp": 1412531,
+      "fasta": "/home/user/stage/sets/arms/nonrefseq_RNA.fna"
+    },
+    "nonrefseq_RNA_b1500": {
+      "asked": 365,
+      "bp": 547500,
+      "fasta": "/home/user/stage/sets/arms/nonrefseq_RNA_b1500.fna"
+    },
+    "nonrefseq_RNA_b1500_shuffled": {
+      "asked": 365,
+      "bp": 547500,
+      "fasta": "/home/user/stage/sets/arms/nonrefseq_RNA_b1500_shuffled.fna"
+    },
+    "nonrefseq_RNA_b3000": {
+      "asked": 363,
+      "bp": 1089000,
+      "fasta": "/home/user/stage/sets/arms/nonrefseq_RNA_b3000.fna"
+    },
+    "nonrefseq_RNA_b3000_shuffled": {
+      "asked": 363,
+      "bp": 1089000,
+      "fasta": "/home/user/stage/sets/arms/nonrefseq_RNA_b3000_shuffled.fna"
+    },
+    "nonrefseq_RNA_shuffled": {
+      "asked": 365,
+      "bp": 1412531,
+      "fasta": "/home/user/stage/sets/arms/nonrefseq_RNA_shuffled.fna"
+    },
+    "timesplit_b1500": {
+      "asked": 934,
+      "bp": 1388715,
+      "fasta": "/home/user/stage/sets/arms/timesplit_b1500.fna"
+    },
+    "timesplit_b1500_shuffled": {
+      "asked": 934,
+      "bp": 1388715,
+      "fasta": "/home/user/stage/sets/arms/timesplit_b1500_shuffled.fna"
+    },
+    "timesplit_b3000": {
+      "asked": 934,
+      "bp": 2599457,
+      "fasta": "/home/user/stage/sets/arms/timesplit_b3000.fna"
+    },
+    "timesplit_b3000_shuffled": {
+      "asked": 934,
+      "bp": 2599457,
+      "fasta": "/home/user/stage/sets/arms/timesplit_b3000_shuffled.fna"
+    },
+    "timesplit_b500": {
+      "asked": 934,
+      "bp": 466867,
+      "fasta": "/home/user/stage/sets/arms/timesplit_b500.fna"
+    },
+    "timesplit_b5000": {
+      "asked": 934,
+      "bp": 3881184,
+      "fasta": "/home/user/stage/sets/arms/timesplit_b5000.fna"
+    },
+    "timesplit_b5000_shuffled": {
+      "asked": 934,
+      "bp": 3881184,
+      "fasta": "/home/user/stage/sets/arms/timesplit_b5000_shuffled.fna"
+    },
+    "timesplit_b500_shuffled": {
+      "asked": 934,
+      "bp": 466867,
+      "fasta": "/home/user/stage/sets/arms/timesplit_b500_shuffled.fna"
+    },
+    "timesplit_whole": {
+      "asked": 934,
+      "bp": 31406660,
+      "fasta": "/home/user/stage/sets/arms/timesplit_whole.fna"
+    },
+    "timesplit_whole_shuffled": {
+      "asked": 934,
+      "bp": 31406660,
+      "fasta": "/home/user/stage/sets/arms/timesplit_whole_shuffled.fna"
+    }
+  },
+  "index_for_published_tools": "r222",
+  "indexes": {
+    "r222": {
+      "makedb_seconds": 0.0,
+      "proteins": 683081,
+      "source": "/home/user/stage/sets/index_r222.faa"
+    }
+  },
+  "jaeger_settings": {
+    "jaeger_default": [],
+    "jaeger_relaxed": [
+      "--fsize",
+      "500",
+      "--stride",
+      "400",
+      "--min-len",
+      "500"
+    ]
+  },
+  "operating_bitscore": 50.0,
+  "provenance": {
+    "code_sha256": "1637382f2a09a711",
+    "git_sha": "c8407e52b3e881ad35d2a92d972e881ba919a15f",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/berlin_io.py": "2357f8fa390b9b2a",
+      "experiments/codon_assembler/experiments/common.py": "4fe666dfe8bc5766",
+      "experiments/library_facts.py": "057c46d53c7a3abd",
+      "experiments/loud.py": "f4092b57016034c2",
+      "experiments/opensource_bench.py": "7d82ec47f0c5e3c4",
+      "experiments/opensource_bench_report.py": "75e8b08072765c34",
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/residue_report.py": "2000082e2ec24120",
+      "experiments/search_hits.py": "bf8df74ed64dbe91",
+      "experiments/shuffle_control.py": "1185d0c48296a803",
+      "experiments/spike_holdout.py": "edb9fe7af6a5d06c",
+      "experiments/subtract_known.py": "8fe97eb5c6c50170"
+    },
+    "script_sha256": "9b2958828504cbde",
+    "tree_dirty": false
+  },
+  "results": {
+    "genomad/neg_plasmid_b1500": {
+      "answered": 995,
+      "arm": "neg_plasmid_b1500",
+      "asked": 995,
+      "called": 6,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/neg_plasmid_b1500_shuffled": {
+      "answered": 995,
+      "arm": "neg_plasmid_b1500_shuffled",
+      "asked": 995,
+      "called": 0,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/neg_plasmid_b500": {
+      "answered": 1000,
+      "arm": "neg_plasmid_b500",
+      "asked": 1000,
+      "called": 4,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/neg_plasmid_b5000": {
+      "answered": 899,
+      "arm": "neg_plasmid_b5000",
+      "asked": 899,
+      "called": 39,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/neg_plasmid_b5000_shuffled": {
+      "answered": 899,
+      "arm": "neg_plasmid_b5000_shuffled",
+      "asked": 899,
+      "called": 1,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/neg_plasmid_b500_shuffled": {
+      "answered": 1000,
+      "arm": "neg_plasmid_b500_shuffled",
+      "asked": 1000,
+      "called": 0,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/nonrefseq_RNA": {
+      "answered": 365,
+      "arm": "nonrefseq_RNA",
+      "asked": 365,
+      "called": 365,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/nonrefseq_RNA_b1500": {
+      "answered": 365,
+      "arm": "nonrefseq_RNA_b1500",
+      "asked": 365,
+      "called": 333,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/nonrefseq_RNA_b1500_shuffled": {
+      "answered": 365,
+      "arm": "nonrefseq_RNA_b1500_shuffled",
+      "asked": 365,
+      "called": 0,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/nonrefseq_RNA_b3000": {
+      "answered": 363,
+      "arm": "nonrefseq_RNA_b3000",
+      "asked": 363,
+      "called": 362,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/nonrefseq_RNA_b3000_shuffled": {
+      "answered": 363,
+      "arm": "nonrefseq_RNA_b3000_shuffled",
+      "asked": 363,
+      "called": 56,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/nonrefseq_RNA_shuffled": {
+      "answered": 365,
+      "arm": "nonrefseq_RNA_shuffled",
+      "asked": 365,
+      "called": 28,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/timesplit_b1500": {
+      "answered": 934,
+      "arm": "timesplit_b1500",
+      "asked": 934,
+      "called": 304,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/timesplit_b1500_shuffled": {
+      "answered": 934,
+      "arm": "timesplit_b1500_shuffled",
+      "asked": 934,
+      "called": 0,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/timesplit_b3000": {
+      "answered": 934,
+      "arm": "timesplit_b3000",
+      "asked": 934,
+      "called": 717,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/timesplit_b3000_shuffled": {
+      "answered": 934,
+      "arm": "timesplit_b3000_shuffled",
+      "asked": 934,
+      "called": 62,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/timesplit_b500": {
+      "answered": 934,
+      "arm": "timesplit_b500",
+      "asked": 934,
+      "called": 153,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/timesplit_b5000": {
+      "answered": 934,
+      "arm": "timesplit_b5000",
+      "asked": 934,
+      "called": 751,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/timesplit_b5000_shuffled": {
+      "answered": 934,
+      "arm": "timesplit_b5000_shuffled",
+      "asked": 934,
+      "called": 29,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/timesplit_b500_shuffled": {
+      "answered": 934,
+      "arm": "timesplit_b500_shuffled",
+      "asked": 934,
+      "called": 0,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/timesplit_whole": {
+      "answered": 934,
+      "arm": "timesplit_whole",
+      "asked": 934,
+      "called": 807,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "genomad/timesplit_whole_shuffled": {
+      "answered": 934,
+      "arm": "timesplit_whole_shuffled",
+      "asked": 934,
+      "called": 30,
+      "marker_set": "reduced_42098",
+      "reused": true,
+      "seconds": 0.0,
+      "tool": "genomad"
+    },
+    "jaeger_default/neg_plasmid_b1500": {
+      "answered": 0,
+      "answered_note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+      "arm": "neg_plasmid_b1500",
+      "asked": 995,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/neg_plasmid_b1500_shuffled": {
+      "answered": 0,
+      "answered_note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+      "arm": "neg_plasmid_b1500_shuffled",
+      "asked": 995,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/neg_plasmid_b500": {
+      "answered": 0,
+      "answered_note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+      "arm": "neg_plasmid_b500",
+      "asked": 1000,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/neg_plasmid_b5000": {
+      "answered": 899,
+      "arm": "neg_plasmid_b5000",
+      "asked": 899,
+      "called": 264,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/neg_plasmid_b5000_shuffled": {
+      "answered": 899,
+      "arm": "neg_plasmid_b5000_shuffled",
+      "asked": 899,
+      "called": 2,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/neg_plasmid_b500_shuffled": {
+      "answered": 0,
+      "answered_note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+      "arm": "neg_plasmid_b500_shuffled",
+      "asked": 1000,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/nonrefseq_RNA": {
+      "answered": 365,
+      "arm": "nonrefseq_RNA",
+      "asked": 365,
+      "called": 316,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/nonrefseq_RNA_b1500": {
+      "answered": 0,
+      "answered_note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+      "arm": "nonrefseq_RNA_b1500",
+      "asked": 365,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/nonrefseq_RNA_b1500_shuffled": {
+      "answered": 0,
+      "answered_note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+      "arm": "nonrefseq_RNA_b1500_shuffled",
+      "asked": 365,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/nonrefseq_RNA_b3000": {
+      "answered": 363,
+      "arm": "nonrefseq_RNA_b3000",
+      "asked": 363,
+      "called": 303,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/nonrefseq_RNA_b3000_shuffled": {
+      "answered": 363,
+      "arm": "nonrefseq_RNA_b3000_shuffled",
+      "asked": 363,
+      "called": 2,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/nonrefseq_RNA_shuffled": {
+      "answered": 365,
+      "arm": "nonrefseq_RNA_shuffled",
+      "asked": 365,
+      "called": 2,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/timesplit_b1500": {
+      "answered": 0,
+      "answered_note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+      "arm": "timesplit_b1500",
+      "asked": 934,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/timesplit_b1500_shuffled": {
+      "answered": 0,
+      "answered_note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+      "arm": "timesplit_b1500_shuffled",
+      "asked": 934,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/timesplit_b3000": {
+      "answered": 848,
+      "arm": "timesplit_b3000",
+      "asked": 934,
+      "called": 541,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/timesplit_b3000_shuffled": {
+      "answered": 848,
+      "arm": "timesplit_b3000_shuffled",
+      "asked": 934,
+      "called": 11,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/timesplit_b500": {
+      "answered": 0,
+      "answered_note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+      "arm": "timesplit_b500",
+      "asked": 934,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/timesplit_b5000": {
+      "answered": 848,
+      "arm": "timesplit_b5000",
+      "asked": 934,
+      "called": 557,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/timesplit_b5000_shuffled": {
+      "answered": 848,
+      "arm": "timesplit_b5000_shuffled",
+      "asked": 934,
+      "called": 9,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/timesplit_b500_shuffled": {
+      "answered": 0,
+      "answered_note": "Jaeger declined the entire arm: every record is below its window. An explicit refusal census, not a zero.",
+      "arm": "timesplit_b500_shuffled",
+      "asked": 934,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/timesplit_whole": {
+      "answered": 848,
+      "arm": "timesplit_whole",
+      "asked": 934,
+      "called": 542,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_default/timesplit_whole_shuffled": {
+      "answered": 848,
+      "arm": "timesplit_whole_shuffled",
+      "asked": 934,
+      "called": 5,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_default",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/neg_plasmid_b1500": {
+      "answered": 995,
+      "arm": "neg_plasmid_b1500",
+      "asked": 995,
+      "called": 211,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/neg_plasmid_b1500_shuffled": {
+      "answered": 995,
+      "arm": "neg_plasmid_b1500_shuffled",
+      "asked": 995,
+      "called": 1,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/neg_plasmid_b500": {
+      "answered": 1000,
+      "arm": "neg_plasmid_b500",
+      "asked": 1000,
+      "called": 250,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/neg_plasmid_b5000": {
+      "answered": 899,
+      "arm": "neg_plasmid_b5000",
+      "asked": 899,
+      "called": 181,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/neg_plasmid_b5000_shuffled": {
+      "answered": 899,
+      "arm": "neg_plasmid_b5000_shuffled",
+      "asked": 899,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/neg_plasmid_b500_shuffled": {
+      "answered": 1000,
+      "arm": "neg_plasmid_b500_shuffled",
+      "asked": 1000,
+      "called": 14,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/nonrefseq_RNA": {
+      "answered": 365,
+      "arm": "nonrefseq_RNA",
+      "asked": 365,
+      "called": 213,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/nonrefseq_RNA_b1500": {
+      "answered": 365,
+      "arm": "nonrefseq_RNA_b1500",
+      "asked": 365,
+      "called": 187,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/nonrefseq_RNA_b1500_shuffled": {
+      "answered": 365,
+      "arm": "nonrefseq_RNA_b1500_shuffled",
+      "asked": 365,
+      "called": 1,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/nonrefseq_RNA_b3000": {
+      "answered": 363,
+      "arm": "nonrefseq_RNA_b3000",
+      "asked": 363,
+      "called": 204,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/nonrefseq_RNA_b3000_shuffled": {
+      "answered": 363,
+      "arm": "nonrefseq_RNA_b3000_shuffled",
+      "asked": 363,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/nonrefseq_RNA_shuffled": {
+      "answered": 365,
+      "arm": "nonrefseq_RNA_shuffled",
+      "asked": 365,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/timesplit_b1500": {
+      "answered": 933,
+      "arm": "timesplit_b1500",
+      "asked": 934,
+      "called": 453,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/timesplit_b1500_shuffled": {
+      "answered": 933,
+      "arm": "timesplit_b1500_shuffled",
+      "asked": 934,
+      "called": 4,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/timesplit_b3000": {
+      "answered": 933,
+      "arm": "timesplit_b3000",
+      "asked": 934,
+      "called": 450,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/timesplit_b3000_shuffled": {
+      "answered": 933,
+      "arm": "timesplit_b3000_shuffled",
+      "asked": 934,
+      "called": 1,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/timesplit_b500": {
+      "answered": 933,
+      "arm": "timesplit_b500",
+      "asked": 934,
+      "called": 438,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/timesplit_b5000": {
+      "answered": 933,
+      "arm": "timesplit_b5000",
+      "asked": 934,
+      "called": 459,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/timesplit_b5000_shuffled": {
+      "answered": 933,
+      "arm": "timesplit_b5000_shuffled",
+      "asked": 934,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/timesplit_b500_shuffled": {
+      "answered": 933,
+      "arm": "timesplit_b500_shuffled",
+      "asked": 934,
+      "called": 28,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/timesplit_whole": {
+      "answered": 933,
+      "arm": "timesplit_whole",
+      "asked": 934,
+      "called": 455,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "jaeger_relaxed/timesplit_whole_shuffled": {
+      "answered": 933,
+      "arm": "timesplit_whole_shuffled",
+      "asked": 934,
+      "called": 0,
+      "reused": true,
+      "seconds": 0.0,
+      "setting": "jaeger_relaxed",
+      "tool": "jaeger"
+    },
+    "protein_tier@r222/neg_plasmid_b1500": {
+      "answered": 995,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "neg_plasmid_b1500",
+      "asked": 995,
+      "called": 379,
+      "hit_rows": 6268,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/neg_plasmid_b1500_shuffled": {
+      "answered": 995,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "neg_plasmid_b1500_shuffled",
+      "asked": 995,
+      "called": 0,
+      "hit_rows": 194,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/neg_plasmid_b500": {
+      "answered": 1000,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "neg_plasmid_b500",
+      "asked": 1000,
+      "called": 188,
+      "hit_rows": 3046,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/neg_plasmid_b5000": {
+      "answered": 899,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "neg_plasmid_b5000",
+      "asked": 899,
+      "called": 647,
+      "hit_rows": 12445,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/neg_plasmid_b5000_shuffled": {
+      "answered": 899,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "neg_plasmid_b5000_shuffled",
+      "asked": 899,
+      "called": 0,
+      "hit_rows": 166,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/neg_plasmid_b500_shuffled": {
+      "answered": 1000,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "neg_plasmid_b500_shuffled",
+      "asked": 1000,
+      "called": 0,
+      "hit_rows": 186,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/nonrefseq_RNA": {
+      "answered": 365,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "nonrefseq_RNA",
+      "asked": 365,
+      "called": 365,
+      "hit_rows": 9125,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.1,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/nonrefseq_RNA_b1500": {
+      "answered": 365,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "nonrefseq_RNA_b1500",
+      "asked": 365,
+      "called": 365,
+      "hit_rows": 9090,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/nonrefseq_RNA_b1500_shuffled": {
+      "answered": 365,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "nonrefseq_RNA_b1500_shuffled",
+      "asked": 365,
+      "called": 0,
+      "hit_rows": 56,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/nonrefseq_RNA_b3000": {
+      "answered": 363,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "nonrefseq_RNA_b3000",
+      "asked": 363,
+      "called": 363,
+      "hit_rows": 9075,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/nonrefseq_RNA_b3000_shuffled": {
+      "answered": 363,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "nonrefseq_RNA_b3000_shuffled",
+      "asked": 363,
+      "called": 0,
+      "hit_rows": 62,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/nonrefseq_RNA_shuffled": {
+      "answered": 365,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "nonrefseq_RNA_shuffled",
+      "asked": 365,
+      "called": 0,
+      "hit_rows": 81,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/timesplit_b1500": {
+      "answered": 934,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "timesplit_b1500",
+      "asked": 934,
+      "called": 875,
+      "hit_rows": 19775,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.1,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/timesplit_b1500_shuffled": {
+      "answered": 934,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "timesplit_b1500_shuffled",
+      "asked": 934,
+      "called": 0,
+      "hit_rows": 153,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/timesplit_b3000": {
+      "answered": 934,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "timesplit_b3000",
+      "asked": 934,
+      "called": 896,
+      "hit_rows": 21058,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.1,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/timesplit_b3000_shuffled": {
+      "answered": 934,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "timesplit_b3000_shuffled",
+      "asked": 934,
+      "called": 0,
+      "hit_rows": 114,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/timesplit_b500": {
+      "answered": 934,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "timesplit_b500",
+      "asked": 934,
+      "called": 787,
+      "hit_rows": 16120,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.1,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/timesplit_b5000": {
+      "answered": 934,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "timesplit_b5000",
+      "asked": 934,
+      "called": 904,
+      "hit_rows": 21831,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.1,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/timesplit_b5000_shuffled": {
+      "answered": 934,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "timesplit_b5000_shuffled",
+      "asked": 934,
+      "called": 0,
+      "hit_rows": 89,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/timesplit_b500_shuffled": {
+      "answered": 934,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "timesplit_b500_shuffled",
+      "asked": 934,
+      "called": 0,
+      "hit_rows": 118,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/timesplit_whole": {
+      "answered": 934,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "timesplit_whole",
+      "asked": 934,
+      "called": 911,
+      "hit_rows": 22266,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.1,
+      "tool": "protein_tier"
+    },
+    "protein_tier@r222/timesplit_whole_shuffled": {
+      "answered": 934,
+      "answered_note": "DIAMOND imposes no length floor, so `answered` equals `asked`. That is a different statement from a tool whose output does not say, which is recorded as null.",
+      "arm": "timesplit_whole_shuffled",
+      "asked": 934,
+      "called": 0,
+      "hit_rows": 118,
+      "hits_reused": true,
+      "index": "r222",
+      "seconds": 0.0,
+      "tool": "protein_tier"
+    }
+  },
+  "seed": 1,
+  "vs2_groups": "dsDNAphage,ssDNA,RNA,NCLDV,lavidaviridae"
+}

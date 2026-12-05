@@ -1,0 +1,13 @@
+{
+  "found_in_the_index": 134266,
+  "hit_tables": [
+    "/home/user/wk/dr/genomes_vs_full.tsv",
+    "/home/user/wk/dr/hapax_background_vs_full.tsv",
+    "/home/user/wk/dr/hapax_background_long_vs_full.tsv"
+  ],
+  "implicated": 134266,
+  "named_but_absent_count": 0,
+  "named_but_absent_from_the_index": [],
+  "significance": 1e-05,
+  "viral_faa": "/home/user/wk/dr/index_full.faa"
+}

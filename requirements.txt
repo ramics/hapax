@@ -53,5 +53,13 @@ boto3>=1.44.9
 # the contract is the point of the exercise, not the validating.
 jsonschema>=4.26.0
 
+# public_bench_labels.py: the ICTV VMR arrives as a single .xlsx, so the family and
+# genome-composition labels - which this repo deliberately does not assign itself - come
+# through a spreadsheet reader. openpyxl is pandas's engine for .xlsx and is named here
+# rather than left to pandas's optional-dependency error, which reports a missing engine
+# and not a missing package.
+pandas>=3.0.5
+openpyxl>=3.1.5
+
 # --- tests ------------------------------------------------------------------------------
 pytest>=9.1.1

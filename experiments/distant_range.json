@@ -1,0 +1,132 @@
+{
+  "status": "PRE-DECLARATION. Written and committed before any arm of this experiment was run. Nothing below was chosen after seeing a number. Amendments are appended with the date and what had already been read, as results/dna_arm/ does.",
+  "question": "Every comparison this repo has published reaches hapax's real operating point - a median 47.8% amino-acid identity to anything published, and 96.2% of the wastewater ORFs with no measured relative above 20% (results/hapax_coverage/, [[cognate-hapax-coverage-measured]]) - by one of two routes, and both are compromised. Route one is a SUBSTITUTION LADDER: uniform mutation of a published genome, no indels and no selection, which results/bench_matched/ measured as topping out at 50% substitution (23 of 60 sequences still align to their own proteins) and reading NOTHING at 60% and 70%. Route two is the post-deposit public benchmark: 934 genomes deposited after every tool's database, of which only 37 sit below 35% identity to the 2024 index, so the distant cell is 4% of the panel. The question this experiment asks: at a REAL 10-35% amino-acid identity to the reference, on unmutated published sequence, does hapax's margin over geNomad, VirSorter2 and Jaeger survive, and where does it lose?",
+  "the_instrument_and_why_it_is_new": {
+    "principle": "Populate the distance band by REMOVING RELATIVES FROM THE REFERENCE, not by mutating the query. Every query is a real, unmutated, published genome. The distance is created by holding records out of the index and is MEASURED per genome as the realised best length-weighted amino-acid identity to whatever survived.",
+    "why_this_beats_the_ladder": "A mutated genome is not a divergent genome: uniform substitution carries no indels, no codon bias, no selection and no recombination, and results/divergence_calibration/ already recorded the survivorship bias that makes rung 50 read HIGHER identity than rung 40. Removing relatives leaves the query's own biology intact and moves only what the tool is allowed to have seen. There is no simulation ceiling, so the 10-20% band is reachable with real sequence for the first in this repo.",
+    "why_this_is_not_free": "The removal is defined on hapax's index, so the band label is a statement about hapax's distance and not about the competitors'. That asymmetry is the central weakness of this design and is handled explicitly below rather than hidden in a caption.",
+    "binning": "Every number is binned on REALISED identity, never on the tier name. Bins: [0,10), [10,20), [20,30), [30,35), [35,50), [50,100]. A genome with no surviving hit at all is its own cell, 'no measurable relative', and is counted, never dropped - an empty table and a search that never ran look identical (CLAUDE.md).",
+    "small_cell_rule": "Declared now, before any n is known: a bin holding fewer than 10 genomes is reported as a COUNT (k of n) and never as a percentage alone. A bin holding fewer than 5 is reported as the list of genome accessions."
+  },
+  "distance_is_measured_two_independent_ways": {
+    "why_two": "An identity tier is fitted to the query - it removes exactly what the query matches - so a band it produces could be an artefact of the fitting. An ICTV family holdout is not fitted to the query: it removes a taxonomic group chosen without looking at any alignment, and the identity it leaves behind is then a measurement. If the two instruments disagree about which band a genome is in, that disagreement is chased before any retention number is read, as CLAUDE.md requires of two instruments disagreeing about a control.",
+    "A_identity_tiers": {
+      "tiers": [
+        "none",
+        "self",
+        "id50",
+        "id35",
+        "id25",
+        "id15"
+      ],
+      "how": "DIAMOND blastp of each panel genome's own CDS translations against RefSeq viral viral.1.protein.faa.gz, --very-sensitive, --max-target-seqs 0; a tier removes every index protein aligning to any panel protein at >= that identity, plus (at every tier including self) the panel genomes' own CDS accessions and byte-identical duplicates. Reuses experiments/dna_arm.py tier_removed, imported, not retyped.",
+      "known_bias": "The removal uses DIAMOND to find what to remove, so a relative DIAMOND cannot find is not removed and stays in the index. Every held-out retention figure is therefore an UPPER bound on hapax. results/dna_arm/ records the same bias."
+    },
+    "B_ictv_family_holdout": {
+      "how": "Remove from the index every protein whose source record's ORGANISM lineage names the query genome's family, parsed from viral.1.protein.gpff.gz. The query's nearest surviving relative then sits at inter-family distance by construction.",
+      "why_the_gpff": "data/MANIFEST.md records the gpff as the taxonomy source for exactly this purpose; it is per-protein, so no genome-to-protein join has to be guessed.",
+      "what_it_cannot_do": "A family is not a fixed distance. Some viral families are internally more divergent than others are from their neighbours, so family holdout produces a SPREAD of realised identities, not a band. That is why it is a second instrument and not the axis.",
+      "census_is_mandatory": "The number of panel genomes whose family cannot be resolved from the gpff, and the number whose family holdout removes zero proteins, are both reported as an explicit census. A family holdout that removed nothing is not a holdout."
+    }
+  },
+  "the_asymmetry_and_the_three_arms": {
+    "the_problem": "geNomad's 227,897 marker profiles, VirSorter2's classifiers and Jaeger's network weights were all built on public viral sequence that includes this panel. They cannot be stripped by anything this repo does to its own index. A table in which hapax's reference is cut and theirs is not is not a comparison of tools.",
+    "arm_1_asymmetric": "hapax stripped at every tier, competitors intact. hapax's number is a LOWER bound and every competitor's is an UPPER bound. Every cell carries both words. results/dna_arm/ already found the id30 cell where VirSorter2 beats hapax, 89% against 81%, and this arm is the honest version of that: where hapax loses, it loses.",
+    "arm_2_symmetric_and_small": "Genomes deposited after every tool's database cutoff, with NOTHING stripped anywhere. Leak-free for every tool by construction and the only arm that is a tool comparison. Its distant cells are small and the small_cell_rule governs them. The cutoff dates are read from each tool's own released database and recorded; a tool whose cutoff cannot be established is excluded from this arm with that reason, not approximated.",
+    "arm_3_strip_genomad_too": {
+      "what": "Attempt to make the comparison symmetric for ONE competitor: search the panel's own CDS translations against geNomad's marker profile database, remove every profile the panel matches above a declared threshold, rebuild the profile index, re-run. geNomad is the only one of the three whose reference is a file of profiles rather than fitted weights.",
+      "declared_fallback": "If the profile database cannot be rebuilt after a removal, or the removal cannot be verified to have changed the search, that is reported as 'the comparison could not be made symmetric for geNomad, and here is what was tried', in the report. It is NOT dropped and it is NOT replaced by a looser arm.",
+      "why_it_is_arm_3": "It is the only arm that could overturn arm 1's reading, and also the one most likely to fail to build. It runs last so its failure cannot cost the rest."
+    }
+  },
+  "panel": {
+    "target": "160 published viral genomes, 80 DNA and 80 RNA, spread over as many ICTV families as the RefSeq viral release supports, with length strata recorded so the DNA/RNA split can be length-matched.",
+    "selection_rule_declared_before_selecting": "From the RefSeq viral release: one genome per family where possible, chosen as the family's MEDIAN-length complete genome rather than its longest or its type species, so the panel is not selected for the easy end. Where 80 of a type cannot be filled one per family, the families with the most records contribute a second genome, deterministically by accession order under the declared seed.",
+    "why_160_and_not_40": "results/dna_arm/ ran 40 and its length-matched DNA cell is 7 genomes, where one genome moves the figure 14 points. The bins this experiment reports are narrower than that arm's, so the panel has to be wider or every distant cell falls under the small_cell_rule.",
+    "the_length_confound_is_already_measured": "results/dna_arm/ found DNA median 41,724 nt against RNA's 7,478 nt and that geNomad's DNA retention falls 74% to 40% once matched at <=10 kb, with hapax's id30 split REVERSING. Only the length-matched column is quotable about nucleic-acid type, and that rule carries here unchanged.",
+    "no_mutation": "The panel is never mutated. There is no ladder in this experiment. That is the point of it."
+  },
+  "negatives_and_nulls": {
+    "shuffled_null": "The unmutated panel genomes through experiments/shuffle_control.py dinucleotide shuffle, imported, never reimplemented, 5 seeds. It says what each tool reads on sequence carrying no information.",
+    "real_non_viral": "A seeded sample of 2,000 contigs >= 1,500 nt from the production assembly's Kraken2-named non-viral set (background_taxonomic), the same arm results/dna_arm/ used, plus the ribosomal arm. This is the BIAS statement the shuffled null is not: a null says what a field reads on meaningless input, a bias statement says what it reads on real input for the wrong reason, and only the second can be removed by a control (CLAUDE.md).",
+    "what_the_real_negative_cannot_say": "A contig Kraken2 placed outside Viruses is not established as non-viral, and a bacterial contig carrying a prophage is genuinely both. The rate is an upper bound in both directions, as results/viral_calls/ records.",
+    "both_denominators": "Every false-call rate is reported twice: over contigs ASKED (everything submitted) and over contigs SCORED (what the tool could score at its settings). Jaeger's --min-len override and VirSorter2's scored set not containing its own calls - a rate over 100% in results/dna_arm/ - are why this is declared and not left to the writer."
+  },
+  "tool_settings": {
+    "principle": "Every competitor runs at its most sensitive documented setting that results/dna_arm/ found FREE, and at its published default. A setting that lifts retention and its null together is reported as buying nothing, which is what results/dna_arm/ measured for the filter presets.",
+    "hapax": "DIAMOND blastx against the tier's index, --sensitive, operating bitscore 50, then the region contest and the subject witness as main now ships them. The witness needs its blastp of implicated viral subjects (experiments/witness_subjects.py), which the pipeline driver does not call: it is called explicitly here, and whether subject_witness.applied reads true is recorded per run.",
+    "genomad": "FULL 227,897-profile marker set via `genomad annotate --splits 48`, `-s 7.5`, and the six modules by hand; guarded by `test -f <stem>_annotate/<stem>_genes.tsv` before the later modules, because -s degrades SILENTLY when mmseqs is OOM-killed and still prints a complete gene-free result. Also at its published default (--use-minimal-db, -s 4.2, default summary). NOT --relaxed as a sensitivity claim: 60.5% shuffled null (SPEC 11.22).",
+    "virsorter2": "All five groups its database carries - dsDNAphage,ssDNA,RNA,NCLDV,lavidaviridae - at --min-score 0.5, and separately the default two groups to show what the default costs. NOT --min-score 0 --min-length 0 --viral-gene-enrich-off as a sensitivity claim: 91.0% shuffled null (SPEC 11.22).",
+    "jaeger": "defaults, and --fsize 500 --stride 400 --min-len 500 so short sequence is scored. --rc/--pc are not sensitivity knobs (SPEC 11.24) and are not varied.",
+    "every_number_ships_with_its_operating_point": "CLAUDE.md. A reported fraction without its threshold is unreadable."
+  },
+  "predictions": {
+    "note": "Written before the run so the result can refuse them. A prediction that cannot be wrong is not one. results/dna_arm/ refuted two of its five and half of a third, all in the direction that flattered hapax; that is the expected rate here too.",
+    "P1_the_band_exists": "The tiers populate the 10-35% realised-identity band with at least 40 (genome, tier) cells, of which at least 15 are RNA. If they do not - if the tiers jump from >35% to no measurable relative with nothing in between - the instrument has failed and the experiment reports that, because an index removal is a coarse knob and nothing guarantees it lands in a band.",
+    "P2_hapax_falls_below_the_competitors_somewhere_in_the_band": "hapax's retention crosses VirSorter2's on DNA inside the 10-35% band, as the id30 cell in results/dna_arm/ already hints, and the crossing happens at a HIGHER identity on DNA than on RNA.",
+    "P3_the_rna_margin_survives_to_about_30_percent_and_not_below": "hapax keeps >= 70% of RNA genomes down to 30% realised identity and < 40% below 20%. The mechanism, if it holds, is that below 20% a translated search has no significant HSP to contest, which is a property of the search and not of the threshold.",
+    "P4_genomad_is_flat_across_the_band": "geNomad's retention is roughly FLAT across the realised-identity bins, because its markers are profiles and a profile does not degrade with pairwise identity the way a pairwise search does ([[cognate-profile-hmm-reach]] measured a profile beating pairwise below 25% identity, 2.0x at 0-10%). If geNomad is flat and hapax falls, the published tools win the distant range outright and that is the headline.",
+    "P5_the_symmetric_arm_is_too_small_to_decide": "Arm 2's 10-35% cells hold fewer than 10 genomes each and are reported as counts. The symmetric arm will not settle the question, and saying so in advance is why it is declared rather than presented as the answer.",
+    "P6_the_family_holdout_is_wider_than_the_tier": "ICTV family holdout produces a realised-identity spread at least twice as wide as the matching identity tier's, so it cannot replace the tier as the axis. If it is NARROWER, the tier is the compromised instrument and the report says so."
+  },
+  "kill_and_withdrawal_conditions": {
+    "the_margin_does_not_survive": "If hapax is below every competitor in the 10-35% band on both DNA and RNA, the claim that this cascade reaches the distant range is withdrawn, in the reply and in SPEC, and the band becomes an acquisition problem rather than a method one - the same diagnosis results/far_end/ reached on the ligand axis ([[cognate-far-end-is-acquisition]]).",
+    "the_instrument_fails": "If P1 fails and the tiers cannot populate the band, no retention number from this experiment is reported as a distant-range number. A failed instrument is published as a failed instrument.",
+    "a_tool_that_misses_the_none_tier": "A tool that fails to call an unmutated published genome with nothing removed anywhere is misconfigured or out of scope, and its whole column is suspect, not just that cell. Checked first, before any band is read.",
+    "the_nulls_must_be_able_to_fire": "If the shuffled null reads 0.00% for every tool at every setting, that is checked as a defect before it is believed: a bad shuffle published an existence ratio and two kills from this repo once already, and 0.00% against 2.68% on the same nominal null is what exposed it. The shuffle comes from experiments/shuffle_control.py, imported.",
+    "a_rate_over_100_percent": "If any tool's call count exceeds its scored set, the scored set is wrong and the rate is withheld until it is fixed - results/dna_arm/ shipped that defect once (VirSorter2's scored set does not contain its calls)."
+  },
+  "what_this_experiment_will_not_claim": {
+    "not_a_novelty_score": "Nothing here scores novelty with a search. Searching only removes background (CLAUDE.md). A retention figure says whether a tool RECOGNISES a genome at a distance; it says nothing about whether an unrecognised contig is new.",
+    "not_a_statement_about_hosts": "What a record IS stays a different axis from what it INFECTS (SPEC 5.2). No cell of this table is a claim about human risk.",
+    "not_a_claim_about_giant_viruses": "The panel's length strata are recorded and the longest families are under-sampled by the median-length selection rule.",
+    "not_a_reproduction": "This is a first pass. Where a number from results/dna_arm/ or results/bench_matched/ reappears on this panel it is reported as a reproduction attempt with its own operating point, and a disagreement is chased rather than averaged."
+  },
+  "open_question_carried_in_from_spec_12_11": "classify_contigs.py applies no significance gate while region_contest.read_hsps uses E=1e-5. Every arm of this experiment that reads HSPs records WHICH gate it used, and the two are run both ways on at least the `none` and `id25` tiers so the mismatch is measured here rather than inherited. A number produced under an unrecorded gate is withheld.",
+  "cost": {
+    "declared": "$0. Every arm runs on one 4-vCPU 15 GB container. geNomad's full marker set fits via `annotate --splits 48` (results/dna_arm/ amendment 2), which costs wall clock and not money, and there is no substitution ladder here, so the competitors run ONCE on the real panel instead of once per rung.",
+    "what_would_cost": "If --splits 48 does not complete, the full marker set needs r6i.2xlarge at ~$1.52 against a dead-man timer, as experiments/ec2_opensource_bench.py already does. That is quoted to Imo before launching, never spent inside a run.",
+    "authorised": "Imo authorised up to $20 total, about $1.50 spent to date."
+  },
+  "seeds": 5,
+  "declared_on": "2026-12-04",
+  "declared_by": "the thread Imo asked for the distant-range test in, before any arm ran",
+  "amendments": [
+    {
+      "when": "2026-12-04, before any genome was selected and before any arm ran",
+      "what": "The rule for choosing WHICH families contribute, which the declaration left open: 204 DNA and 146 RNA families both exceed the 80 the panel wants. Families are sorted by how many records they hold, split into three terciles, and drawn equally from each under the seed.",
+      "why": "Taking the largest families selects for many relatives (easy) and the smallest for few (hard), so either would be a difficulty choice disguised as a sampling rule. Equal draws from three terciles span both ends in a recorded proportion and the per-tercile retention is reported, so if difficulty tracks family size that is visible rather than baked in.",
+      "cost": "None. The clause the declaration did carry - the largest families contribute a second genome - is not needed, because one genome per family already fills 80 of each type."
+    },
+    {
+      "when": "2026-12-04, while staging, before any retention number was read",
+      "what": "VirSorter2 is run on ONE shuffled-null seed, not five. Every other tool and arm keeps five.",
+      "why": "Its cost scales with sequence at ~273 s/Mbp (results/opensource_bench/). The panel is 7.1 Mbp, so five null seeds is ~2.7 h of VirSorter2 on top of its panel and background passes.",
+      "cost": "VirSorter2's null has no spread. Stated wherever its null appears, as results/dna_arm/ amendment 1 states the same kind of cut."
+    },
+    {
+      "when": "2026-12-04, while staging, before any retention number was read",
+      "what": "The real non-viral negative is run as TWO arms, not one: the full seeded 2,000-contig sample of background_taxonomic (median 440 nt), and the >=1,500 nt stratum of it that the declaration named.",
+      "why": "The declaration named >=1,500 nt because that is the length regime VirSorter2's own paper works at. But results/dna_arm/ sampled the arm unfiltered, and filtering changes the denominator, so a filtered-only arm could not be read against that report. Running both keeps the comparison and keeps the declared regime.",
+      "cost": "One more pass of each tool over ~0.5 Mbp. Both rates are reported with their own denominators, asked and scored."
+    },
+    {
+      "when": "2026-12-04, before any tool was run",
+      "what": "Every identity tier and every family holdout is applied by DISCARDING the hit rows whose subject the removal takes out, rather than by rebuilding a DIAMOND database and searching again.",
+      "why": "hapax's decision is the best bitscore over a genome's HSPs, so the two are equivalent provided the search reported every hit - which is why every search here runs --max-target-seqs 0. Filtering costs one search instead of one per tier, and it is what makes a per-family holdout affordable at all: 158 families would otherwise be 158 rebuilt databases over 722,823 proteins.",
+      "cost": "The equivalence has to be proved, not assumed. `verify_filter_equals_rebuild` rebuilds one tier's index for real, re-runs the search against it and compares the calls genome by genome. If it disagrees, no tier number is reported."
+    },
+    {
+      "when": "2026-12-04, after reading the distance axis and BEFORE running any tool, which is when the honest version of this can be recorded",
+      "what": "The declared id15 tier reads NOTHING: with every index protein above 15% identity removed, 160 of 160 genomes have no findable relative, and the lowest realised identity any tier produces is 19.6%. The [10,20) bin therefore holds 2 cells in the whole experiment.",
+      "why": "This is not the removal failing. A translated pairwise search has no significant HSP left below about 20% identity, so there is nothing there for the tier either to remove or to find. The floor is DIAMOND's, not the panel's.",
+      "cost": "Prediction P1 is met for 20-35% (369 genome/tier cells against the 40 predicted) and REFUSED for 10-20%. The band 10-20%, where results/hapax_coverage/ puts most wastewater ORFs, is not reachable by this route at all, and no number in this experiment may be quoted as a 10-20% number. Whether a profile method reaches into it is now the sharpest question the experiment can ask, and P4 is the prediction that bears on it."
+    },
+    {
+      "when": "2026-12-05, after both VirSorter2 passes completed and BEFORE its columns were read into the report",
+      "what": "VirSorter2's default-two-group pass REUSES the five-group pass's hmmsearch table (all.pdg.Viruses.hmmtbl) instead of recomputing it. Everything downstream of that search - featurisation, both group classifiers, the calls - ran for real in each workdir. Its null stands at one seed as amendment 2 declared, and the report now states that only seed 1 was scored, 136 of 160, wherever its null appears.",
+      "why": "The search is one hmmsearch -T 30 of the run's 13,997 called proteins against the shipped 84,390-model combined.hmm, about four core-hours on this box, and the two passes' all.pdg.faa are byte-identical (md5 c26799d79b06c63b) with the same database and the same shipped settings, so recomputing it would produce the same table. The alternative that was NOT taken was deriving the default-two result arithmetically from the five-group run's per-group score columns, as max(dsDNAphage, ssDNA) >= 0.5: that agrees on 106 of 107 calls and disagrees in both directions on one genome each, so the columns are not independent of which groups were loaded and a derived operating point would have been wrong in a way no manifest would show.",
+      "cost": "One shared search table across two operating points of the same tool, recorded in results/distant_range/REPORT.md section 7 with the md5 that makes the claim checkable. The first launch of this pass was reaped when the session's turn ended rather than crashing - no OOM line, and NCLDV's search had completed minutes before - so the resume is snakemake's own and the work it kept is the same work."
+    }
+  ]
+}

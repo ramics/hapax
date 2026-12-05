@@ -1,0 +1,97 @@
+{
+  "arms": {
+    "neg_plasmid_b1500": {
+      "asked": 995,
+      "called_after": 188,
+      "called_before": 377,
+      "hsp_strata": {
+        "cellular_hit_explains_the_region_better": 2328,
+        "no_cellular_hit_over_the_region": 932,
+        "viral_hit_wins_its_region": 474
+      },
+      "rate_after": 0.188945,
+      "rate_before": 0.378894,
+      "removed": 189,
+      "seconds": 0.1
+    },
+    "nonrefseq_RNA": {
+      "asked": 365,
+      "called_after": 365,
+      "called_before": 365,
+      "hsp_strata": {
+        "no_cellular_hit_over_the_region": 9125
+      },
+      "rate_after": 1.0,
+      "rate_before": 1.0,
+      "removed": 0,
+      "seconds": 0.0
+    },
+    "timesplit_b1500": {
+      "asked": 934,
+      "called_after": 874,
+      "called_before": 874,
+      "hsp_strata": {
+        "cellular_hit_explains_the_region_better": 231,
+        "no_cellular_hit_over_the_region": 16280,
+        "viral_hit_wins_its_region": 2326
+      },
+      "rate_after": 0.93576,
+      "rate_before": 0.93576,
+      "removed": 0,
+      "seconds": 0.1
+    },
+    "timesplit_b3000": {
+      "asked": 934,
+      "called_after": 894,
+      "called_before": 896,
+      "hsp_strata": {
+        "cellular_hit_explains_the_region_better": 196,
+        "no_cellular_hit_over_the_region": 17357,
+        "viral_hit_wins_its_region": 3095
+      },
+      "rate_after": 0.957173,
+      "rate_before": 0.959315,
+      "removed": 2,
+      "seconds": 0.1
+    },
+    "timesplit_whole": {
+      "asked": 934,
+      "called_after": 911,
+      "called_before": 911,
+      "hsp_strata": {
+        "cellular_hit_explains_the_region_better": 172,
+        "no_cellular_hit_over_the_region": 19449,
+        "viral_hit_wins_its_region": 2429
+      },
+      "rate_after": 0.975375,
+      "rate_before": 0.975375,
+      "removed": 0,
+      "seconds": 0.2
+    }
+  },
+  "comparator": {
+    "reused": "/home/user/stage/work_contest/sprot_nonviral.fasta"
+  },
+  "index": "r222",
+  "operating_bitscore": 50.0,
+  "production_point": {
+    "margin_bits": 0.0,
+    "overlap": 0.5
+  },
+  "provenance": {
+    "code_sha256": "3ee1d6ff079ea562",
+    "git_sha": "c8407e52b3e881ad35d2a92d972e881ba919a15f",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/loud.py": "f4092b57016034c2",
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/reference_classes.py": "703ce8eaee3ad9ad",
+      "experiments/region_contest.py": "c754c5a9e51122ac",
+      "experiments/search_hits.py": "bf8df74ed64dbe91"
+    },
+    "script_sha256": "cb3e6a76c49a208d",
+    "tree_dirty": false
+  },
+  "rule": "A viral call is reported for a contig region only where the best viral HSP over that region has a strictly higher bitscore than the best CELLULAR HSP overlapping at least `overlap` of it, by at least `margin` bits. Where no cellular HSP overlaps, the viral hit stands. The per-contig call is then the best surviving viral HSP, as before.",
+  "seed": 1
+}
