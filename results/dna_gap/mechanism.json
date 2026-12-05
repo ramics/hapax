@@ -1,0 +1,71 @@
+{
+  "tier": "id35",
+  "what_this_answers": "arm A walks the contest's surviving HSPs, and a survivor list is per HSP and not per non-overlapping region, so the fallback can move the call to another region OR to another index protein over the same region. This says which fired.",
+  "recovered": [
+    {
+      "genome": "NC_025412.1",
+      "organism": "Marseillevirus sp. 'Melbournevirus'",
+      "family": "Marseilleviridae",
+      "declared_kind": "DNA",
+      "surviving_hsps": 991,
+      "non_overlapping_regions": 109,
+      "survivors_tried": 3,
+      "refused_subjects": [
+        "YP_009052186.1",
+        "YP_001498028.1"
+      ],
+      "refused_top_subject": "YP_009052186.1",
+      "refused_top_bits": 526.0,
+      "accepted_subject": "YP_009483849.1",
+      "accepted_bits": 473.0,
+      "overlap_with_the_refused_top_hsp_nt": 0,
+      "mechanism": "another REGION of the genome"
+    },
+    {
+      "genome": "NC_033726.1",
+      "organism": "Saumarez Reef virus",
+      "family": "Flaviviridae",
+      "declared_kind": "RNA",
+      "surviving_hsps": 35,
+      "non_overlapping_regions": 3,
+      "survivors_tried": 12,
+      "refused_subjects": [
+        "YP_009164029.1",
+        "YP_009389296.1",
+        "YP_009259489.1",
+        "YP_009352228.1",
+        "YP_009388577.1",
+        "YP_009041466.1",
+        "NP_891560.1",
+        "YP_009259488.1",
+        "YP_009305197.1",
+        "YP_009350102.1",
+        "YP_899469.2"
+      ],
+      "refused_top_subject": "YP_009164029.1",
+      "refused_top_bits": 1056.0,
+      "accepted_subject": "YP_009268582.1",
+      "accepted_bits": 788.0,
+      "overlap_with_the_refused_top_hsp_nt": 2043,
+      "mechanism": "another index protein over the SAME region"
+    }
+  ],
+  "still_refused": [
+    {
+      "genome": "NC_076111.1",
+      "organism": "Terrapene box turtle adintovirus",
+      "family": "Eupolintoviridae",
+      "declared_kind": "DNA",
+      "surviving_hsps": 2,
+      "non_overlapping_regions": 1,
+      "survivors_tried": 2,
+      "refused_subjects": [
+        "YP_002302517.1",
+        "YP_010771375.1"
+      ],
+      "refused_top_subject": "YP_002302517.1",
+      "refused_top_bits": 87.4,
+      "mechanism": "none - every surviving HSP refused"
+    }
+  ]
+}
