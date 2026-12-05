@@ -1,0 +1,100 @@
+{
+  "status": "a PRE-DECLARED adjudication rule, confirmation criteria, controls and predictions, written before any call set had been compared and before any confirmation channel had been run",
+  "declared": "2026-12-05",
+  "declared_after": "results/opensource_bench/ (whose REPORT.md names this as the next measurement: 'nothing adjudicates between the tools' residue calls ... the overlap is the next measurement'), results/region_contest/ (PR #77), results/false_call_cut/ (PR #79), results/rna_margin/ (PR #83) and results/dna_gap/ (PR #84)",
+  "declared_before": "the hapax call set had been re-derived at all - the two indexes were downloaded and verified record-for-record against TOOLS.md's pins (722,823 RefSeq viral proteins, 576,073 Swiss-Prot entries, 557,962 kept in sprot_nonviral) and the contig search was in flight when this file was written; nothing had been intersected with any comparator's call list",
+
+  "the_question": {
+    "asked_by": "Imo, 2026-12-05, relayed: how many of the unidentified wastewater contigs does hapax call viral that geNomad, VirSorter2 and Jaeger miss, and can any such call be confirmed by an independent route?",
+    "the_premise_has_to_be_corrected_first_and_it_is_not_a_quibble": "On the population the question names - the unidentified pile - the answer is ZERO BY CONSTRUCTION and already committed. results/opensource_bench/ reports hapax's protein tier making 0 calls on the 11,491 redefined unidentified contigs, because that pile is DEFINED as the contigs that failed a search against the same 722,823 proteins the viral route calls from. A tool cannot call what it has already failed to name. So 'unidentified contigs hapax calls viral' is an empty set for an arithmetic reason, and reporting a count there would be reporting a definition.",
+    "the_answerable_question_this_experiment_asks_instead": "Over the whole committed 45,180-contig assembly: which contigs does hapax's SHIPPED viral route call that each comparator, ON THE CONTIGS IT ACTUALLY SCORED, does not - and does any independent channel corroborate one? The reverse direction is asked in the same pass, because it is the one that bears on the unidentified pile: Jaeger calls 682 and geNomad 66 of the 11,491 contigs where hapax calls 0, and those are candidate viruses hapax's own route cannot reach."
+  },
+
+  "what_this_can_and_cannot_establish": {
+    "not_a_novelty_score": "SPEC 11.1 and 11.19. A viral call is an identification statement ('like X'), never a novelty score, and the complement of a call is 'nothing named this as viral', never 'this is not viral'. No contig here is ranked by identity to its subject (SPEC 11.12), and 'confirmed novel' is not a verdict this experiment can reach.",
+    "not_an_accuracy": "There is no independent label for these contigs. Every number below is a count at a stated operating point. Agreement between two instruments is agreement, not correctness, and disagreement is not an error rate in either direction.",
+    "corroboration_is_not_a_gate": "SPEC 11.26 killed 'require a second viral gene' as a specificity rule: it deletes 5 of 9 Kraken2-confirmed viral contigs and 30-56 points of RNA ladder retention. The channels below are therefore DESCRIPTIVE - they annotate a call that already stands, and none of them may be turned into a filter on the shipped output on the strength of this run.",
+    "a_scored_census_is_not_a_negative": "VirSorter2 scored 695 of the 1,416 contigs it was given and never reached the other 721; Jaeger at its relaxed window scored 17,884 of 45,180 and nothing below 500 nt. A contig a tool did not score is a REFUSAL and is reported in its own column, never counted as that tool missing a virus."
+  },
+
+  "the_populations": {
+    "library": "the committed 45,180-contig assembly of prod_SRR34217566 (results/prod_SRR34217566/sample_contigs.fa.gz), 25,843,777 nt",
+    "pile_redefined": "the 11,491 contigs results/redefine_pile/ leaves unidentified once the skipped Swiss-Prot index is opened",
+    "background_taxonomic": "the 7,046 contigs Kraken2 named outside Viruses - the real non-viral negative arm, membership decided by the NUCLEOTIDE route alone so the protein route under test can fire on it",
+    "background_rrna": "the 10,906 SILVA-matched contigs, the second real negative arm",
+    "shuffled": "45,180 dinucleotide-preserving shuffles of the same contigs, from experiments/shuffle_control.py, imported, which raises rather than returning its input"
+  },
+
+  "the_hapax_call_set_is_re_derived_from_clean_and_that_is_part_of_the_point": {
+    "why": "The shipped call set is not committed as a contig list anywhere. results/opensource_bench/calls/protein_tier.txt is the BARE tier (5,806 contigs, 12.85% of the library), which predates both false-call gates and is 92.5% explained-better-by-a-cellular-protein on real background. Adjudicating that list would be adjudicating a set the tool does not ship.",
+    "how": "DIAMOND 2.1.10 blastx of the committed assembly against the two pinned indexes, --max-target-seqs 25 --evalue 10 --sensitive, the shared outfmt from experiments/search_hits.py; then the bare tier at bitscore >= 50, then region_contest.contest at the declared production point (overlap 0.5, margin 0), then false_call_cut.witness_refuses at its shipped point (overlap 0.5, margin 0) over the subjects' own spans. Every rule is IMPORTED from the module that declares it; none is re-typed.",
+    "the_reproduction_this_buys": "CLAUDE.md: a provenance change forces a re-run, and the reproduction falls out free. The committed figures this run must reproduce or explain are 5,795 / 5,806 bare-tier contigs, 1,133 after the region contest, 742 after the witness, and the holdout contig kept at YP_010771404.1 / 66.5% / 620 aa / 812 bits. A mismatch is reported as a mismatch, not reconciled.",
+    "the_known_index_risk": "Both indexes are re-fetched today. Their record counts match the pins exactly (722,823 / 576,073 / 557,962 kept), so the operating point is the same one; if any count had differed the run would have been reported against a different index rather than as a reproduction."
+  },
+
+  "the_adjudication_rule": {
+    "comparators_and_their_operating_points": {
+      "genomad_full": "geNomad 1.9, full 227,897-profile marker set, 367 calls, scored 45,180 of 45,180 - the only comparator that scored everything",
+      "genomad_reduced": "the 42,098-profile set, 314 calls, reported beside it because SPEC 11.22 prices the marker set at 40 points of r20 RNA retention and a reduced-set number is not the tool's own",
+      "jaeger_f500": "Jaeger 1.26.5 at the relaxed window (--fsize 500 --stride 400 --min-len 500), 2,369 calls, scored 17,884, nothing below 500 nt",
+      "jaeger_default": "Jaeger at defaults, 117 calls, scored 658 - carried as a column because TOOLS.md records that the window is the whole difference between two published ladders",
+      "virsorter2": "VirSorter2 2.2.2, five groups, --min-score 0.5, 110 calls, scored 695 of the 1,416 contigs >= 1,500 nt it was given, plus a separate 1,500-contig short arm that scored 45 and called 14",
+      "provenance": "every call list and every per-band scored census is read from results/opensource_bench/calls/ and calls_s1.json as committed; no comparator is re-run, and the files' sha256 goes in the manifest"
+    },
+    "hapax_only_strict": "called by the shipped hapax route AND scored by all three comparators AND called by none of them. This is the only set the question's words are true of.",
+    "hapax_only_weak": "called by the shipped hapax route AND called by no comparator, whatever each comparator scored. Reported beside the strict set with the refusal columns, because the gap between the two IS the length-floor effect and must not be hidden inside one number.",
+    "the_reverse_sets": "called by a comparator and not by hapax, on the library and on pile_redefined separately, with hapax's own scored census (45,180 of 45,180) so that none of it can be a refusal."
+  },
+
+  "the_confirmation_channels": {
+    "_what_makes_a_channel_independent": "It must not consult the index that made the call. The call comes from pairwise translated alignment against 722,823 RefSeq viral proteins. A channel that re-searches those proteins is the model agreeing with itself (results/known_positive/'s reading, and cognate's trap 4).",
+    "C1_taxonomy": {
+      "channel": "Kraken2 PlusPF-16's own assignment for the same contig, from the production run's committed removal_evidence.tsv, with the taxid's lineage walked to Viruses (10239) in NCBI nodes.dmp",
+      "independent_how": "a different index, a different algorithm (nucleotide k-mer LCA against a 16 GB database, not protein alignment), and it ran before the protein tier in the same production pass",
+      "fires_when": "the contig carries a kraken2 row whose taxid lies under 10239",
+      "its_coverage_bound_stated_in_advance": "only 1,234 of the 5,804 protein-route contigs carry a kraken2 row at all, so this channel is UNAVAILABLE for about four fifths of the calls. An absence here is an absence of the instrument, not a negative, and the report says so per contig.",
+      "its_null": "none is available - Kraken2 was not run on shuffled contigs in the production pass and re-running it needs a 16 GB database this container cannot hold. Declared absent rather than reported as clean. results/public_health_view/ measured the relevant bias instead: at confidence 0 Kraken2 lights up 24 of 44 panel taxa on shuffled input and 0 of 44 at 0.1, and the production rows are at 0.1."
+    },
+    "C2_family": {
+      "channel": "pyhmmer 0.12.3 over the full Pfam-A atlas at Pfam's own gathering cutoff, on pyrodigal-called ORFs of the called contigs, with the family mapped to a gene role by divergent_contig_workup.gene_role and the viral claim restricted to family_sort.VIRAL_ROLES (coat, capsid, maturation, lysis, movement) - imported, never a regex over descriptions, which family_sort measured wrong (Choline_bind_1, Myosin_tail_1, Por_Secre_tail)",
+      "independent_how": "a different kind of model (profile HMM over a curated cellular+viral family atlas) against a different resource, and results/family_sort/ measured it rescuing 81.49% of what pairwise misses",
+      "fires_when": "at least one ORF on the contig places in a family at the gathering cutoff whose role is in VIRAL_ROLES",
+      "its_null": "the same ORF-calling and the same profile pass over dinucleotide-shuffled copies of the same contigs. The operating point is the gathering cutoff BECAUSE results/family_sort/ measured three independent shuffled censuses reading 0.00% there and 3.32% / 6.39% / 14.39% at E < 1e-3. If this run's null is not clean at the gathering cutoff on this population, the channel is reported as unreadable and no contig is confirmed by it.",
+      "its_negative_arm": "the same pass over the background_taxonomic and background_rrna contigs that hapax does NOT call, which is where the channel must read low for a fire to mean anything"
+    },
+    "C3_structure": {
+      "channel": "ProstT5 3Di tokens plus the 1,245-superfamily SCOPe ASTRAL-40 profile set, at the imported matched-false-positive threshold of results/structure_sort/ (94.85 bits)",
+      "run_only_if": "C1 and C2 leave a non-mobile candidate that neither channel reaches, and the ORF is over 150 aa, where results/structure_sort/ measured 0 of 14 placements below that length. Declared conditional in advance so that running it is not a decision taken after seeing a disappointing result.",
+      "what_it_cannot_do": "results/reach/ measured 3Di identity reading 32.6% on divergent contigs against 31.2% on near-reference ones: it reads FOLD, not distance. A placement is 'this is the shape of X', never 'this is a new X'."
+    }
+  },
+
+  "the_mobile_element_exclusion": {
+    "why_it_is_declared_in_advance": "The sibling thread measures an 18.9% false-call rate on plasmid fragments, and results/false_call_cut/'s own survivor census already shows transposase_mobile as the second largest subject group among contest survivors (24 of 110). A mobile element carried in a phage record is the exact shape that would make a hapax-only call look novel.",
+    "the_rule": "a call is flagged mobile_element_shaped where its viral subject's description, or any Pfam family placed on the contig, names a transposase, integrase, recombinase, resolvase, relaxase, conjugation or plasmid function; the word list and the grouping come from false_call_cut's subject_description_groups, imported",
+    "what_the_flag_does": "it removes the contig from the candidate count and reports it in its own row. It is NOT applied to hapax's shipped output, because nothing here measures what it would cost (SPEC 11.25-11.26 is the record of what cheap-looking specificity rules cost)."
+  },
+
+  "the_controls_that_can_fail": {
+    "N1_shuffled_library": "the whole 45,180-contig library shuffled (shuffle_control, imported) through the IDENTICAL path - both searches, both gates, the adjudication and the C2 channel. Prediction: 0 hapax calls and 0 C2 fires. A non-zero here invalidates the run rather than being corrected.",
+    "N2_real_non_viral_negatives": "background_taxonomic (7,046) and background_rrna (10,906) through the same path. Prediction: NOT zero - 0.454% and 0.037% are the committed shipped rates, and a control that cannot fire cannot fail. If these read ~0 the arms have been mis-assembled.",
+    "N3_known_positive": "the holdout_cascade contig must still be called, at YP_010771404.1 / 66.5% / 620 aa / 812 bits. If the re-derived path loses it, the path is wrong and no number from it is reported.",
+    "N4_the_comparators_own_positive": "the three comparators' committed calls on the library are the cross-check on the adjudication code: the pairwise overlaps it computes must reproduce the ten already committed in calls_s1.json['agreement'] to the integer. A mismatch means the intersection code is wrong, which is checked before any new number is read."
+  },
+
+  "the_predictions_written_before_the_run": {
+    "P1": "The hapax-only WEAK set will be far larger than the STRICT set, and most of the difference will be contigs under 500 nt that only geNomad scored.",
+    "P2": "Most hapax-only calls will sit in the 'below any band a name survives' identity band and on contigs under 1,500 nt.",
+    "P3": "Mobile-element shapes will be over-represented among hapax-only calls relative to calls that at least one comparator shares.",
+    "P4": "At most 5 hapax-only calls will be corroborated by any independent channel, and 0 will be corroborable as a novel FAMILY, because C1 only reaches near-reference material and C2's viral roles are a narrow five-word set that results/known_positive/ measured firing on 3 of 2,722 pile genes against 98 of 2,568 named ones.",
+    "P5": "The reverse direction will be the larger number: more contigs will be called by geNomad or Jaeger and not by hapax than the other way round, on pile_redefined, where hapax calls 0 by construction.",
+    "how_a_failed_prediction_is_handled": "recorded as failed, in the report, beside what actually happened - results/false_call_cut/ arm C is the precedent and SPEC 11.26 is where its failed prediction ended up."
+  },
+
+  "spend": {
+    "declared": "$0 - one 4-vCPU container, no EC2, no GPU. The comparators are not re-run; their call lists are committed. The two DIAMOND searches over the library take ~100 s each and the Pfam pass is the long arm.",
+    "if_that_changes": "a cost report goes to Imo before anything is launched (the standing rule in project memory)."
+  },
+
+  "seed": 1
+}
