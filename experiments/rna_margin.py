@@ -47,6 +47,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import false_call_cut
 import provenance
 import search_hits
 from distant_range import BINS, OPERATING_BITSCORE, bin_of as band_of, hapax_calls, tier_filters
@@ -346,21 +347,27 @@ def surviving_rows(genome_hits: Path, removed: set[str], bitscore: float,
 def distinct_regions(rows: list[dict]) -> int:
     """How many non-overlapping query regions carry a surviving hit.
 
-    Greedy by interval end over the query coordinates, which is the standard maximum
-    non-overlapping set. Coordinates are taken as min/max of qstart/qend because a blastx HSP
-    on the reverse strand reports them descending, and a rule that counts a reverse-strand
-    hit as a region of negative length would read every such genome as having fewer regions
-    than it has. This is the nearest a gene-free caller gets to geNomad's "another gene with
-    a marker"; it is NOT a gene count, and no number here is labelled one.
+    `false_call_cut._non_overlapping`, IMPORTED, not a local rule. The first version of this
+    function was a greedy maximum-independent-set over interval ends, which is a different
+    rule and a looser one: on three HSPs at [1,100], [50,150] and [120,200] it returns 2
+    where the shared rule returns 1, because the shared rule is greedy BEST-FIRST by bitscore
+    and the highest-scoring HSP in the middle blocks both flanks. Maximising the count of
+    non-overlapping intervals makes a two-region requirement as easy to satisfy as possible,
+    so the retention cost it measures is a FLOOR on what this repo's own region rule costs.
+    `results/false_call_cut/` and `experiments/survivor_census.py` both count a contig's
+    regions with the shared rule, and a second spelling of "a second region" in a report
+    about what a second region is worth is exactly the duplication CLAUDE.md's shared-module
+    convention exists to prevent. Caught by the thread that measured `results/dna_gap/`.
+
+    Coordinates are normalised to min/max here because a blastx HSP on the reverse strand
+    reports qstart > qend, and `region_contest._overlap` assumes qs <= qe - the same
+    normalisation `region_contest.read_hsps` does at line 97. Without it a reverse-strand
+    span reads as negative length and overlaps nothing, so every minus-strand hit would
+    count as its own region: the direction that would INFLATE this experiment's ablation.
     """
-    spans = sorted(((min(r["qstart"], r["qend"]), max(r["qstart"], r["qend"]))
-                    for r in rows), key=lambda s: s[1])
-    n, last = 0, -1
-    for lo, hi in spans:
-        if lo > last:
-            n += 1
-            last = hi
-    return n
+    hsps = [{"qs": min(r["qstart"], r["qend"]), "qe": max(r["qstart"], r["qend"]),
+             "bits": r["bitscore"]} for r in rows]
+    return len(false_call_cut._non_overlapping(hsps))
 
 
 def rule_calls(keep: dict[str, list[dict]]) -> dict[str, dict]:

@@ -181,9 +181,14 @@ def main() -> None:
           f"{e['genomes_with_one_subject']} | {e['median_distinct_regions']:.1f} | "
           f"{e['genomes_with_one_region']} |")
     w("")
-    w("The two right-hand columns are the mechanism in one line: 20 of 74 RNA records offer "
-      "one alignable region against 4 of 78 DNA records, so a rule needing two observations "
-      "has none to take.")
+    ev = rule["evidence_breadth_hapax_own_route"]
+    w(f"The two right-hand columns are the mechanism in one line: "
+      f"{ev['RNA']['genomes_with_one_region']} of {ev['RNA']['n']} RNA records offer one "
+      f"alignable region against {ev['DNA']['genomes_with_one_region']} of {ev['DNA']['n']} "
+      f"DNA records, so a rule needing two observations has none to take. Regions are counted "
+      f"with `false_call_cut._non_overlapping`, imported — greedy best-first by bitscore, not "
+      f"a local maximum-independent-set, which counted more regions and made every ablation "
+      f"below a floor.")
     w("")
     labels_path = OUT / "labels.json"
     if labels_path.exists():

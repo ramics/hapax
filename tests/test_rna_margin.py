@@ -29,8 +29,8 @@ def test_fisher_is_symmetric_under_swapping_the_rows():
         rna_margin.fisher_two_sided(20, 1, 4, 3))
 
 
-def hsp(qstart: int, qend: int) -> dict:
-    return {"qstart": qstart, "qend": qend}
+def hsp(qstart: int, qend: int, bitscore: float = 10.0) -> dict:
+    return {"qstart": qstart, "qend": qend, "bitscore": bitscore}
 
 
 def test_distinct_regions_counts_non_overlapping_spans():
@@ -53,6 +53,21 @@ def test_distinct_regions_reads_a_reverse_strand_hsp_the_same_as_a_forward_one()
 
 def test_distinct_regions_is_one_for_a_single_hsp():
     assert rna_margin.distinct_regions([hsp(500, 1)]) == 1
+
+
+def test_distinct_regions_uses_the_shared_best_first_rule_not_a_local_one():
+    # The two plausible rules disagree here and the answer is the shared module's. Greedy
+    # maximum-independent-set over interval ends takes the two flanks and returns 2;
+    # false_call_cut._non_overlapping is greedy BEST-FIRST by bitscore, so the high-scoring
+    # middle HSP is taken and blocks both flanks, giving 1. This experiment reports what a
+    # second region is worth, so it has to count regions the way the repo already does.
+    spans = [hsp(1, 100, 10.0), hsp(50, 150, 100.0), hsp(120, 200, 10.0)]
+    assert rna_margin.distinct_regions(spans) == 1
+
+
+def test_distinct_regions_is_the_shared_module_and_not_a_copy_of_it():
+    import false_call_cut
+    assert rna_margin.false_call_cut._non_overlapping is false_call_cut._non_overlapping
 
 
 def test_breadth_bins_none_with_one_not_with_zero_of_its_own():

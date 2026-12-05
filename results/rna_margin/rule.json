@@ -10,7 +10,7 @@
   },
   "matched_specificity": {
     "what_it_answers": "whether TWO_REGIONS' lost retention is just what any stricter setting costs. BEST is walked up a bitscore grid and read where its real-background rate matches TWO_REGIONS'; the comparison is then at one operating point on the negative arm rather than at one threshold.",
-    "two_regions_background_percent": 1.1,
+    "two_regions_background_percent": 0.85,
     "best_grid": [
       {
         "rule": "BEST",
@@ -254,9 +254,9 @@
         "retention_percent": 91.2
       },
       "TWO_REGIONS": {
-        "called": 125,
+        "called": 117,
         "n": 160,
-        "retention_percent": 78.1
+        "retention_percent": 73.1
       }
     },
     "all": {
@@ -271,9 +271,9 @@
         "retention_percent": 96.1
       },
       "TWO_REGIONS": {
-        "called": 125,
+        "called": 117,
         "n": 152,
-        "retention_percent": 82.2
+        "retention_percent": 77.0
       }
     },
     "DNA": {
@@ -288,9 +288,9 @@
         "retention_percent": 96.2
       },
       "TWO_REGIONS": {
-        "called": 71,
+        "called": 70,
         "n": 78,
-        "retention_percent": 91.0
+        "retention_percent": 89.7
       }
     },
     "RNA": {
@@ -305,9 +305,9 @@
         "retention_percent": 95.9
       },
       "TWO_REGIONS": {
-        "called": 54,
+        "called": 47,
         "n": 74,
-        "retention_percent": 73.0
+        "retention_percent": 63.5
       }
     },
     "by_gene_count": {
@@ -323,9 +323,9 @@
           "retention_percent": 85.7
         },
         "TWO_REGIONS": {
-          "called": 9,
+          "called": 2,
           "n": 28,
-          "retention_percent": 32.1
+          "retention_percent": 7.1
         }
       },
       "2-4": {
@@ -340,9 +340,9 @@
           "retention_percent": 100.0
         },
         "TWO_REGIONS": {
-          "called": 42,
+          "called": 41,
           "n": 45,
-          "retention_percent": 93.3
+          "retention_percent": 91.1
         }
       },
       "5-19": {
@@ -393,9 +393,9 @@
           "retention_percent": 83.3
         },
         "TWO_REGIONS": {
-          "called": 10,
+          "called": 3,
           "n": 36,
-          "retention_percent": 27.8
+          "retention_percent": 8.3
         }
       },
       "2-4": {
@@ -410,9 +410,9 @@
           "retention_percent": 100.0
         },
         "TWO_REGIONS": {
-          "called": 58,
+          "called": 57,
           "n": 59,
-          "retention_percent": 98.3
+          "retention_percent": 96.6
         }
       },
       ">=5": {
@@ -439,15 +439,15 @@
       "n": 78,
       "median_distinct_subjects": 225.0,
       "genomes_with_one_subject": 0,
-      "median_distinct_regions": 11.5,
-      "genomes_with_one_region": 4
+      "median_distinct_regions": 11.0,
+      "genomes_with_one_region": 5
     },
     "RNA": {
       "n": 74,
       "median_distinct_subjects": 66.5,
       "genomes_with_one_subject": 3,
-      "median_distinct_regions": 3.0,
-      "genomes_with_one_region": 20
+      "median_distinct_regions": 2.0,
+      "genomes_with_one_region": 27
     }
   },
   "genomes_TWO_SUBJECTS_loses": [
@@ -494,8 +494,8 @@
         "rate_percent": 12.35
       },
       "TWO_REGIONS": {
-        "called": 22,
-        "rate_percent": 1.1
+        "called": 17,
+        "rate_percent": 0.85
       }
     },
     "background_taxonomic_at_least_1500nt": {
@@ -509,8 +509,8 @@
         "rate_percent": 31.97
       },
       "TWO_REGIONS": {
-        "called": 31,
-        "rate_percent": 11.524
+        "called": 28,
+        "rate_percent": 10.409
       }
     }
   },

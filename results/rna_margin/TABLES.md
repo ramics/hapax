@@ -75,22 +75,22 @@ Tier `id35`, 102,923 index proteins removed, bitscore ≥ 50, no significance ga
 
 | arm | BEST (single best alignment) | TWO_SUBJECTS (≥2 index proteins) | TWO_REGIONS (≥2 query regions) |
 |---|---:|---:|---:|
-| panel, all 152 | 98.0% | 96.1% | 82.2% |
-| panel, DNA | 96.2% | 96.2% | 91.0% |
-| panel, RNA | 100.0% | 95.9% | 73.0% |
-| panel, 1 gene(s) (n=28) | 96.4% | 85.7% | 32.1% |
-| panel, 2-4 gene(s) (n=45) | 100.0% | 100.0% | 93.3% |
+| panel, all 152 | 98.0% | 96.1% | 77.0% |
+| panel, DNA | 96.2% | 96.2% | 89.7% |
+| panel, RNA | 100.0% | 95.9% | 63.5% |
+| panel, 1 gene(s) (n=28) | 96.4% | 85.7% | 7.1% |
+| panel, 2-4 gene(s) (n=45) | 100.0% | 100.0% | 91.1% |
 | panel, 5-19 gene(s) (n=24) | 100.0% | 100.0% | 91.7% |
 | panel, 20+ gene(s) (n=55) | 96.4% | 96.4% | 94.5% |
-| **background_taxonomic** (n=2000) | **16.95%** | **12.35%** | **1.1%** |
-| **background_taxonomic_at_least_1500nt** (n=269) | **37.546%** | **31.97%** | **11.524%** |
+| **background_taxonomic** (n=2000) | **16.95%** | **12.35%** | **0.85%** |
+| **background_taxonomic_at_least_1500nt** (n=269) | **37.546%** | **31.97%** | **10.409%** |
 | shuffled null, 5 seeds | 0.0–0.0% | 0.0–0.0% | 0.0–0.0% |
 
 The last two rows are false-call rates, not retention. A rule that lifts retention and its false-call rate together buys nothing.
 
 ## 7. Matched specificity: is the region rule just a stricter threshold?
 
-TWO_REGIONS reads 1.1% of the real background arm. BEST walked up a bitscore grid, for comparison at one operating point on the negative arm:
+TWO_REGIONS reads 0.85% of the real background arm. BEST walked up a bitscore grid, for comparison at one operating point on the negative arm:
 
 | rule | bitscore | real background | panel all | DNA | RNA |
 |---|---:|---:|---:|---:|---:|
@@ -105,16 +105,16 @@ TWO_REGIONS reads 1.1% of the real background arm. BEST walked up a bitscore gri
 | BEST | 200 | 1.75% | 73.7% | 69.2% | 78.4% |
 | BEST | 300 | 0.45% | 48.0% | 38.5% | 58.1% |
 | BEST | 500 | 0.1% | 32.2% | 23.1% | 41.9% |
-| TWO_REGIONS | 50 | 1.1% | 82.2% | 91.0% | 73.0% |
+| TWO_REGIONS | 50 | 0.85% | 77.0% | 89.7% | 63.5% |
 
 ## 8. What hapax's own search sees, per type
 
 | | n | median distinct index proteins | genomes with exactly one | median distinct query regions | genomes with exactly one |
 |---|---:|---:|---:|---:|---:|
-| DNA | 78 | 225 | 0 | 11.5 | 4 |
-| RNA | 74 | 66 | 3 | 3.0 | 20 |
+| DNA | 78 | 225 | 0 | 11.0 | 5 |
+| RNA | 74 | 66 | 3 | 2.0 | 27 |
 
-The two right-hand columns are the mechanism in one line: 20 of 74 RNA records offer one alignable region against 4 of 78 DNA records, so a rule needing two observations has none to take.
+The two right-hand columns are the mechanism in one line: 27 of 74 RNA records offer one alignable region against 5 of 78 DNA records, so a rule needing two observations has none to take. Regions are counted with `false_call_cut._non_overlapping`, imported — greedy best-first by bitscore, not a local maximum-independent-set, which counted more regions and made every ablation below a floor.
 
 ## 9. The panel's DNA/RNA label is a submission convention
 

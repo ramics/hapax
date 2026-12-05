@@ -22,8 +22,8 @@ term beside it. A statistic over genes has one observation on a genome that is o
 polyprotein, and no threshold setting fixes a statistic with one observation.
 
 So the split is not about RNA. It is about how much independent evidence the query carries,
-and the two types differ enormously in that: in the 20–35% band, **20 of 74 RNA records offer
-exactly one alignable region against 4 of 78 DNA records** (TABLES §8), and RNA records carry
+and the two types differ enormously in that: in the 20–35% band, **27 of 74 RNA records offer
+exactly one alignable region against 5 of 78 DNA records** (TABLES §8), and RNA records carry
 a median of 2 annotated genes against DNA's 50 (§1).
 
 ## 1. The margin lives in one stratum and is gone in another
@@ -53,7 +53,12 @@ And the breadth effect is the one the data supports, not the type effect (TABLES
 **hapax has a residual type effect of its own, in the other direction.** Inside the narrow
 stratum it misses 3 of 7 DNA genomes and 0 of 29 RNA ones (p = 0.005 on 7 genomes). That is
 the loss half of `results/distant_range/`'s split verdict showing up in the same table, and
-it is not explained by anything in this report.
+it is not explained by anything in this report — and it has since been explained elsewhere:
+`results/dna_gap/` (pending) measures that hapax's two false-call gates cost **12.5 points of
+DNA retention in this band and 0.0 of RNA**, because both ask whether a cellular protein
+explains the sequence better and DNA viruses carry the cellular-homologous machinery. So the
+two columns differ for two independent reasons: homology width, measured here, and the price
+of the false-call rule, measured there.
 
 Standardising each type's retention to the other's gene-count mix closes part of the gap
 (geNomad's RNA 87.8% → 91.6% at the DNA mix) but cannot close all of it, because no RNA
@@ -67,15 +72,25 @@ hapax's own calls recomputed from **one** `blastx --max-target-seqs 0` table aga
 
 | arm | BEST, single best alignment | TWO_SUBJECTS, ≥2 index proteins | TWO_REGIONS, ≥2 query regions |
 |---|---:|---:|---:|
-| panel RNA | 100.0% | 95.9% | **73.0%** |
-| panel DNA | 96.2% | 96.2% | **91.0%** |
-| panel, 1 gene (n=28) | 96.4% | 85.7% | **32.1%** |
-| real background (n=2,000) | 16.95% | 12.35% | 1.10% |
+| panel RNA | 100.0% | 95.9% | **63.5%** |
+| panel DNA | 96.2% | 96.2% | **89.7%** |
+| panel, 1 gene (n=28) | 96.4% | 85.7% | **7.1%** |
+| real background (n=2,000) | 16.95% | 12.35% | 0.85% |
 | shuffled null, 5 seeds | 0.0% | 0.0% | 0.0% |
 
-**Giving hapax a two-observation requirement costs it 27 points of RNA retention and 5 of
-DNA, and 64 points on single-gene genomes.** That is the mechanism, measured on hapax's own
-decision with everything else held still.
+**Giving hapax a two-observation requirement costs it 36.5 points of RNA retention and 6.5
+of DNA, and 89 points on single-gene genomes** — 2 of 28 single-gene genomes survive it. That
+is the mechanism, measured on hapax's own decision with everything else held still.
+
+The region count is `false_call_cut._non_overlapping`, **imported**. The first version of this
+arm used a local greedy maximum-independent-set over interval ends, which is a looser rule —
+it maximises the number of non-overlapping intervals, so it makes a two-region requirement as
+easy to satisfy as possible. It read RNA 73.0%, DNA 91.0% and single-gene 32.1%, so every
+number above was a floor. The thread that measured `results/dna_gap/` caught it; the shared
+rule is greedy **best-first by bitscore**, which `results/false_call_cut/` and
+`experiments/survivor_census.py` both already count regions with, and a second spelling of
+"a second region" inside a report about what a second region is worth is the duplication the
+shared-module convention exists to prevent.
 
 **The control passed exactly.** BEST, computed from a search re-run from the RefSeq release
 in this container, reproduces `results/distant_range/`'s committed `id35` call set **149
@@ -124,15 +139,15 @@ price of a rule that fires on one alignment, and it is why the cascade has two m
 
 A reader is entitled to ask whether the region rule's lost sensitivity is just what any
 stricter setting costs, so BEST was walked up a bitscore grid and read where its background
-rate matches the region rule's (TABLES §7). At ~1.1% of background, interpolating between
-bitscore 200 (1.75%, 73.7% retention) and 300 (0.45%, 48.0%), **BEST retains roughly
-two-thirds of the panel where TWO_REGIONS retains 82.2%**. So the agreement cue is a better
-specificity knob than the threshold.
+rate matches the region rule's (TABLES §7). At ~0.85% of background, interpolating between
+bitscore 200 (1.75%, 73.7% retention) and 300 (0.45%, 48.0%), **BEST retains roughly 60% of
+the panel where TWO_REGIONS retains 77.0%**. So the agreement cue is a better specificity knob
+than the threshold.
 
 **But the shipped cascade beats both on both axes.** Read at the denominator
 `results/distant_range/cascade.json` uses, all 160 genomes: the region contest plus subject
 witness call **142 of 160 (88.8%) at 0.50% of the background arm**, against the region rule's
-**125 of 160 (78.1%) at 1.10%** and the bare rule's 149 of 160 (93.1%) at 16.95%. SPEC §11.23
+**117 of 160 (73.1%) at 0.85%** and the bare rule's 149 of 160 (93.1%) at 16.95%. SPEC §11.23
 already declared the genome-level agreement cue dead on aggregate; what this run adds is the
 margin and the direction: **asking which index explains a region better beats counting how
 many regions agree**, strictly, on both axes.
@@ -169,7 +184,8 @@ within-stratum nulls at 2–4 and 5–19 genes, and the fragment ladder in §4.
 
 1. The margin over geNomad and VirSorter2 is confined to the narrow-evidence stratum and is
    zero at ≥5 independent homologies (§1).
-2. Giving hapax a two-region requirement costs 27 points of RNA and 5 of DNA (§2).
+2. Giving hapax a two-region requirement costs 36.5 points of RNA and 6.5 of DNA, and 89 on
+   single-gene genomes (§2).
 3. Widening geNomad's marker set 5.4× recovers 2 of 36 in that stratum (§3).
 4. BEST reproduces the shipped `id35` call set exactly, from a panel and index rebuilt from
    the release (§2).
