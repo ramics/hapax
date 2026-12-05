@@ -173,7 +173,12 @@ looked and found nothing and a tool that refused to look are different facts.
    The published 35.6%-vs-100% comparison is withdrawn.
 2. **Not anything about the far regime.** Two genomes sit below 25% identity and 35 in
    25–35%. hapax reads 88.6% in the 25–35% bin and geNomad 77.1%, on 35 genomes. That is a
-   direction, not a result.
+   direction, not a result. And the band cannot be populated by selecting a positive set for
+   having no close relative: the distant-range thread measures that **below about 20%
+   identity a pairwise search finds nothing at all** — stripping every relative above 15%
+   leaves 160 of 160 genomes with no findable relative, and the lowest realised identity any
+   removal produces is 19.6%. Such a set would measure whether hapax correctly refuses, not
+   whether it detects. `SPEC.md` §12.11 carries the route that does populate it.
 3. **Not that any single index date is a fair comparison.** The asymmetry is irreducible.
 4. **Not that a time split tests divergence.** A quarter of the query set has a ≥95% identity
    hit in the leak-free index.

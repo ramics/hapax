@@ -1470,12 +1470,23 @@ give. Two candidates, in order of what they would settle:
    which converts the one lower bound into 35 attributable numbers and costs 35 DIAMOND
    databases — the trade `experiments/public_bench_family.py` records taking the other way,
    and cheap enough to reverse now that the arms exist.
-2. **A positive set from IMG/VR or the Serratus RdRp catalogue restricted to members with no
-   RefSeq relative above 30% identity**, which is the only route to a *populated* far bin.
-   Neither source is in `experiments/public_benchmarks.json` yet, and both need the same
-   thing declaring first: whether their own membership was decided by a search against the
-   databases hapax indexes, because a positive set selected for recognisability is a leak
-   that no index date can remove.
+2. ~~**A positive set from IMG/VR or the Serratus RdRp catalogue restricted to members with
+   no RefSeq relative above 30% identity**~~ — **corrected 2026-12-05 before it ran**, by the
+   distant-range thread's own measurement: **below about 20% identity a pairwise search finds
+   nothing at all.** Stripping every relative above 15% identity leaves 160 of 160 genomes
+   with no findable relative, and the lowest realised identity any removal produces is 19.6%.
+   So a set selected for having no relative above 30% spans a band that is mostly unfindable,
+   and it would test whether hapax correctly **fails to fire** — a refusal census, which is
+   worth having and is not sensitivity. The populated far bin comes instead from **removing
+   relatives from the index at graded identity tiers**, which that thread has run and which
+   yields **369 real, unmutated genome/tier cells in 20–35%**. It does not duplicate
+   candidate 1, which asks a different question (one family absent against one identity band
+   thinned), so both still stand.
+
+   Whichever route populates that band, one thing has to be declared before any external
+   catalogue is used: whether its own membership was decided by a search against the
+   databases hapax indexes. A positive set selected for recognisability is a leak that no
+   index date can remove.
 
 Until one of those runs, **no claim about this tool below 35% identity is supported by a
 positive set**, and the directory says so in its own words rather than leaving the reader to
