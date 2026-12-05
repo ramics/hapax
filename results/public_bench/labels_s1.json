@@ -1,0 +1,40 @@
+{
+  "class_census": {
+    "DNA": 492,
+    "RNA": 369,
+    "RT": 4,
+    "unlabelled": 69
+  },
+  "families_represented": 76,
+  "how_the_label_was_made": "taxid -> NCBI taxonomy family -> ICTV VMR genome composition. Neither step is this repo's judgement, and an unresolved query is counted as `unlabelled` in every table rather than dropped, because dropping it reshapes the panel's composition and composition is what the RNA claim rests on.",
+  "provenance": {
+    "code_sha256": "9e2fbe838dd2606e",
+    "git_sha": "c8407e52b3e881ad35d2a92d972e881ba919a15f",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/public_benchmarks.py": "5b9b7068a15916f5"
+    },
+    "script_sha256": "eae8773f8b1d2dfc",
+    "tree_dirty": false
+  },
+  "queries": 934,
+  "seed": 1,
+  "unlabelled_reasons": {
+    "no_family": 69
+  },
+  "vmr": {
+    "composition_values_not_in_map": {},
+    "families_disagreeing": {
+      "Caulimoviridae": {
+        "DNA": 4,
+        "RT": 105
+      }
+    },
+    "families_with_one_composition": 426,
+    "licence": "CC BY 4.0, as the VMR page declares it",
+    "vmr_rows": 19285,
+    "vmr_sheet": "VMR MSL41",
+    "why_family_level": "A per-accession RNA/DNA call for a RefSeq record, because the VMR carries GenBank accessions for a curated isolate per species, not every RefSeq record. It is used at FAMILY level: family -> composition, with the per-family homogeneity of that mapping measured and recorded rather than assumed."
+  }
+}
