@@ -268,14 +268,40 @@ def main(argv: list[str] | None = None) -> int:
     rows_for_table = []
 
     for arm in args.arms.split(","):
-        table = args.work / f"scores_{arm}.tsv.gz"
-        if not table.exists():
+        tables = sorted(args.work.glob(f"scores_{arm}*.tsv.gz"))
+        manifests = sorted(args.work.glob(f"score_{arm}_s{args.seed}*.json"))
+        if not tables or not manifests:
             out["arms"][arm] = {"ran": False,
-                                "why": f"{table} does not exist; an arm that did not run "
-                                       f"is recorded as absent, not as a zero"}
+                                "why": f"no scores_{arm}*.tsv.gz with a manifest beside "
+                                       f"it in {args.work}; an arm that did not run is "
+                                       f"recorded as absent, not as a zero"}
             continue
-        scores = SR.read_scores(table)
-        census = json.loads((args.work / f"score_{arm}_s{args.seed}.json").read_text())
+        scores: dict[str, dict[str, float]] = {}
+        for part in tables:
+            for query, row in SR.read_scores(part).items():
+                scores.setdefault(query, {}).update(row)
+        parts = [json.loads(m.read_text()) for m in manifests]
+        census = dict(parts[0])
+        census["search"] = dict(parts[0]["search"])
+        census["search"]["rows"] = sum(p["search"]["rows"] for p in parts)
+        census["search"]["queries"] = sum(p["search"]["queries"] for p in parts)
+        census["search"]["seconds"] = round(
+            sum(p["search"]["seconds"] for p in parts), 1)
+        census["parts"] = [{"tag": p.get("tag", ""), "sets": p["sets"],
+                            "queries": p["search"]["queries"],
+                            "code_sha256": p["code_sha256"],
+                            "library_rng": p["library"].get("library_rng")}
+                           for p in parts]
+        sizes = {p["library"]["superfamilies"] for p in parts}
+        codes = {p["code_sha256"] for p in parts}
+        if len(sizes) != 1:
+            raise SystemExit(
+                f"{arm}: its passes used libraries of {sorted(sizes)} superfamilies, so "
+                f"their scores are not comparable and a merged table would be a mixture")
+        if len(codes) != 1:
+            raise SystemExit(
+                f"{arm}: its passes ran different code ({sorted(codes)}). A mixture is "
+                f"not a result (CLAUDE.md); re-run the parts on one version.")
         n_families = census["library"]["superfamilies"]
         nulls = {k: sets[k] for k in NULL_SETS if k in sets}
         thresholds = matched_thresholds(scores, nulls, n_families, args.fpr)
@@ -290,6 +316,7 @@ def main(argv: list[str] | None = None) -> int:
             "search": {k: census["search"][k] for k in
                        ("rows", "queries", "superfamilies", "superfamilies_failed",
                         "seconds")},
+            "passes": census["parts"],
             "thresholds": {
                 "imported": imported,
                 "imported_from": SR.IMPORTED_FROM,

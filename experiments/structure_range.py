@@ -410,6 +410,13 @@ def main(argv: list[str] | None = None) -> int:
                          "the shuffle arm over its 253 contigs first -- which is what "
                          "reproduces its committed table gene for gene and what "
                          "demonstrates the coupling.")
+    ap.add_argument("--tag", default="",
+                    help="a suffix for this pass's score table and nothing else. One arm "
+                         "can be scored in several passes - the query sets become ready at "
+                         "different times, and a pass is hours - and the reader reads every "
+                         "part. Each pass keeps its own manifest, so a mixture of code "
+                         "versions across parts is visible rather than averaged "
+                         "(CLAUDE.md: a mixture is not a five-seed result).")
     ap.add_argument("--max-families", type=int, default=0,
                     help="cut the library for a smoke run, as structure_sort's own flag "
                          "does. 0 is every family; any other value is recorded and makes "
@@ -508,12 +515,13 @@ def main(argv: list[str] | None = None) -> int:
                 key = hashlib.sha256(seq.encode()).hexdigest()[:24]
                 if key in token_cache:
                     query_tokens[name] = token_cache[key]
-        table = args.work / f"scores_{args.arm}.tsv.gz"
+        table = args.work / f"scores_{args.arm}{args.tag}.tsv.gz"
         census = score_arm(args.arm, library, library_tokens, seqs, queries,
                            query_tokens, threads=args.threads, out=table)
         summary = {
             "stage": "score", "sets": args.sets, "library": library_census,
-            "search": census, "imported_threshold": IMPORTED[args.arm],
+            "search": census, "tag": args.tag,
+            "imported_threshold": IMPORTED[args.arm],
             "imported_threshold_from": IMPORTED_FROM,
             "declaration_sha256": declaration, "seed": args.seed,
             **provenance.provenance(__file__),
