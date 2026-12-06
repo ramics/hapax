@@ -29,6 +29,10 @@ numpy==2.5.3
 # 10 manifests under results/rrna_content/ record 3.7.1; also divergent_contig_workup,
 # absence_residual, mate_separation and prodigal_on_rrna.
 pyrodigal==3.7.1
+# plasmid_prodigal.py. The viral-genetic-code wrapper around the above, and geNomad's own
+# gene caller, so the hallmark instrument's positive control and the plasmid records it is
+# calibrated against are called by one caller rather than two (results/plasmid_ambiguity/).
+pyrodigal-gv==0.3.2
 
 # --- floored: imported, version not recorded --------------------------------------------
 # residue_report.py, divergent_contig_workup.py, profile_reach.py, novelty_blocks.py,
