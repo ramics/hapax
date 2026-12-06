@@ -20,7 +20,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 #: Import name -> distribution name, where they differ.
-DIST = {"RNA": "ViennaRNA", "sklearn": "scikit-learn"}
+DIST = {"RNA": "ViennaRNA", "sklearn": "scikit-learn",
+        # `pip install pyrodigal-gv` provides `import pyrodigal_gv`; without the mapping
+        # the pin reads as both undeclared and unused, in the two tests below at once.
+        "pyrodigal_gv": "pyrodigal-gv"}
 
 #: Top-level names that are this repo's own code, not packages. `python` is the archived
 #: codon assembler's package (experiments/codon_assembler/python/).
