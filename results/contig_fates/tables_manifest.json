@@ -1,7 +1,7 @@
 {
   "script": "experiments/contig_fates_tables.py",
-  "git_sha": "5c99f39c01b6c910f11a253e7a71d3b4a01a9431",
-  "tree_dirty": false,
+  "git_sha": "93651ec5ba292c92ea6fb6268b2e2ef053ed803a-dirty",
+  "tree_dirty": true,
   "git_sha_source": "repo",
   "script_sha256": "a4f7ef3a22b0c1f9",
   "modules_sha256": {

@@ -127,4 +127,4 @@ Bound: read off a Pfam family description with a non-exhaustive word list, so a 
 - the structural stage asked 322 genes of a long-contig residue, so its 58 contigs are a floor and the residue it did not reach is not a negative
 - this is one library on one date; the identifiable fraction of the same plant eight months apart moves 22.7% to 40.7% (results/dna_rna_pair/)
 
-Script `19a1d15c1b9b8a56`, code `399eb6debb49b941`, git `5c99f39c01b6c910f11a253e7a71d3b4a01a9431`, dirty: False, seed 1.
+Script `19a1d15c1b9b8a56`, code `399eb6debb49b941`, git `93651ec5ba292c92ea6fb6268b2e2ef053ed803a`, dirty: False, seed 1.

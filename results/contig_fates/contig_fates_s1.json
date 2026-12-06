@@ -331,7 +331,7 @@
     "this is one library on one date; the identifiable fraction of the same plant eight months apart moves 22.7% to 40.7% (results/dna_rna_pair/)"
   ],
   "script": "experiments/contig_fates.py",
-  "git_sha": "5c99f39c01b6c910f11a253e7a71d3b4a01a9431",
+  "git_sha": "93651ec5ba292c92ea6fb6268b2e2ef053ed803a",
   "tree_dirty": false,
   "git_sha_source": "repo",
   "script_sha256": "19a1d15c1b9b8a56",
