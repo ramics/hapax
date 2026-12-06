@@ -410,6 +410,10 @@ def main(argv: list[str] | None = None) -> int:
                          "the shuffle arm over its 253 contigs first -- which is what "
                          "reproduces its committed table gene for gene and what "
                          "demonstrates the coupling.")
+    ap.add_argument("--max-families", type=int, default=0,
+                    help="cut the library for a smoke run, as structure_sort's own flag "
+                         "does. 0 is every family; any other value is recorded and makes "
+                         "every count a lower bound rather than a result.")
     ap.add_argument("--min-members", type=int, default=2)
     ap.add_argument("--member-cap", type=int, default=40)
     ap.add_argument("--threads", type=int, default=os.cpu_count() or 4)
@@ -482,6 +486,11 @@ def main(argv: list[str] | None = None) -> int:
         library, library_tokens, seqs, library_census = build_library(
             args.scop_tokens, args.astral, min_members=args.min_members,
             cap=args.member_cap, rng=rng, permute=args.arm == "tdi_permuted")
+        if args.max_families:
+            library = dict(sorted(library.items())[: args.max_families])
+            library_census["superfamilies"] = len(library)
+            library_census["max_families"] = args.max_families
+            library_census["this_is_a_smoke_run"] = True
         library_census["library_rng"] = args.library_rng
         library_census["rng_replay_census"] = replay
         queries: dict[str, str] = {}
@@ -489,13 +498,16 @@ def main(argv: list[str] | None = None) -> int:
             if not name:
                 continue
             queries.update(SS.read_fasta(args.work / f"{name}.faa"))
-        token_cache = json.loads((args.work / "tokens.json").read_text())
-        import hashlib
+        # The amino-acid arm reads no tokens, and loading the cache for it would make a
+        # missing cache look like a missing arm.
         query_tokens = {}
-        for name, seq in queries.items():
-            key = hashlib.sha256(seq.encode()).hexdigest()[:24]
-            if key in token_cache:
-                query_tokens[name] = token_cache[key]
+        if args.arm != "aa":
+            import hashlib
+            token_cache = json.loads((args.work / "tokens.json").read_text())
+            for name, seq in queries.items():
+                key = hashlib.sha256(seq.encode()).hexdigest()[:24]
+                if key in token_cache:
+                    query_tokens[name] = token_cache[key]
         table = args.work / f"scores_{args.arm}.tsv.gz"
         census = score_arm(args.arm, library, library_tokens, seqs, queries,
                            query_tokens, threads=args.threads, out=table)
