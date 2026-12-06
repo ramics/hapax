@@ -1306,7 +1306,7 @@ of the atlas reaches taken away, which is the tier `found_e3`, where the pairwis
    identical removal, length-matched, the >400 aa band reads **panel 27.7% against
    background 23.7%** - indistinguishable - and the two middle bands favour the background.
    Any rule of the form "an unplaceable contig that places structurally is viral evidence"
-   is dead (§11.23).
+   is dead (§11.30).
 
 The reach is also an **RNA** reach: 57 of 80 RNA genomes against 41 of 80 DNA at
 `found_e3`, and 45.9% against 19.2% of long genes, where the amino-acid arm is flat in the
