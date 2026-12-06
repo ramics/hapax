@@ -803,6 +803,9 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | The region contest reproduces on a negative set `results/region_contest/` never used: **189 of 377** plasmid false calls removed at **0 of 911** whole-genome sensitivity cost, 38.1% → **18.9%**. geNomad's **0.6%** on the same arm still beats it ~30x | `results/public_bench/` |
 | That 18.9% is the contest alone. **The shipped route — contest plus subject witness — reads 13.77%** on the same 995 fragments, so the gap to geNomad is **23x**, and the witness's first measured sensitivity cost is 7 of 245 external dsDNA phage fragments | `results/plasmid_calls/`, completing claim 7 of `results/public_bench/` |
 | The surviving plasmid calls are the mobile gene pool: 45 of 188 name a transposase, 8 a ParA-like partition protein, 6 an integrase, 6 an invertase; **77 of 188 have no cellular hit at all**, and 15 name virion genes and are phage-plasmid content | `results/plasmid_calls/` |
+| **A quarter of that negative set is not a plasmid-only label**: 264 of 995 fragments come from records carrying viral evidence AWAY from the scored fragment, 61 of them from records a published catalogue calls phage-plasmids, and geNomad's own classifier calls 53 of the 1,000 whole records viral while calling 0.6% of their fragments viral | `results/plasmid_ambiguity/` |
+| **The shipped route reads 10.94% (80 of 731) on the adjudicable stratum against 13.77% on the population as labelled** — so label ambiguity is **21% of the 13.2-point gap** to geNomad and no more; the residue there is still the mobile gene pool (33 of 80 named mobile-element genes, 2 virion genes) and no arm's exchange rate against real phage detections improves on it | `results/plasmid_ambiguity/` |
+| The tiering instrument is calibrated both ways: **94.25%** of 400 real phage records carry a virion hallmark, **0** of a dinucleotide-shuffled twin, and the catalogue's own `P-P` and `Plasmid` classes separate **96.72% against 18.01%** | `results/plasmid_ambiguity/` |
 | The two withdrawals agree on the conclusion and disagree about the cause, which bounds both. `results/dna_arm/` attributes 40 of the missing points to geNomad's reduced marker set (44% → 84% on the full one at r20). `results/public_bench/` ran the **reduced** set and still read **88.1%** on real post-snapshot RNA deposits — so on real divergence the marker set cannot be most of it, and the substitution ladder was the larger artefact of the two | `results/public_bench/`, `results/dna_arm/` |
 | **hapax loses on specificity, worst to geNomad: 17.53% against 0.16%** on the 7,046 Kraken2-named contigs, and no point on a declared 6x10 grid reaches any competitor's rate on that arm, so six of eight matched comparisons are refused | `results/bench_matched/` |
 | Jaeger at its defaults scores **126 of 7,046** contigs on that arm, shortest 2,000 nt, so it answers for 0 of the 6,777 under 1,500 nt and its published 3.48% describes 1.8% of the arm; relaxed it reaches 2,797 and still declines everything under 500 nt. geNomad scores all 7,046 down to 200 nt | `results/bench_matched/` |
@@ -1331,20 +1334,36 @@ is a removal keyed on the SOURCE library rather than on identity — drop every 
 run sharing a sample with the query — and whether that is even expressible against IMG/VR's
 metadata is the first thing to check, before any download is requested.
 
-### 12.16 The plasmid gap needs an adjudicable negative set, not another index
+### 12.16 The plasmid gap: the negative set is now adjudicable, and four fifths of the gap survives it
 
-`results/plasmid_calls/` closes the question of whether an index closes it: no. Every arm
+`results/plasmid_calls/` closed the question of whether an index closes it: no. Every arm
 answers *is there a better explanation* by searching, and none can tell a plasmid's
-transposase from a phage's, because it is the same gene. Two of the 188 survivors name
-proteins of SSU5 and 15 name virion genes, which is phage-plasmid and prophage content a
-rate cannot be charged for. **What is missing is a negative set whose phage-plasmid and
-prophage regions are annotated**, so that a removed call can be adjudicated rather than
-counted - then the residue splits into error and correct-call-on-a-mobile-element, and the
-exchange rate in §11.30 becomes a rate against *error*, which is the number the comparison
-with geNomad's 0.6% actually needs. The alternative is a plasmid-versus-phage marker set of
-the kind geNomad trains, which is a classifier over genes, which is the mechanism §11.22
-records as the reason geNomad is weak on RNA. The first is a data problem and cheap; the
-second buys the competitor's weakness along with it.
+transposase from a phage's, because it is the same gene. What it asked for instead was **a
+negative set whose phage-plasmid and prophage regions are annotated**, so that a removed
+call could be adjudicated rather than counted.
+
+**That set now exists and the answer is a fifth.** `results/plasmid_ambiguity/` tiers all
+995 fragments on five channels of outside evidence - a published phage-plasmid catalogue
+(Pfeifer & Rocha 2024, 1,416 P-Ps), Pfam virion-hallmark profiles at the curators' cutoffs,
+geNomad's markers and prophage boundaries over the WHOLE records, the records' own NCBI
+annotation, and cross-listing in RefSeq viral - using only evidence lying OUTSIDE the scored
+1,500 nt, because an instrument that reads the fragment itself is detecting viral protein
+homology by a second route and would be close to the complement of what hapax called.
+**264 of 995 fragments are not clean, 61 come from published phage-plasmids, and 35 of the
+shipped route's 137 calls are on those.** On the 731 clean fragments the shipped route reads
+**10.94%** against 13.77% on the population as labelled: **2.8 points of the 13.2-point gap
+to geNomad's 0.6%, 21%.** The other 10.3 points are not a labelling artefact, and the
+residue is the same mobile gene pool the earlier run diagnosed - 33 of the 80 clean-tier
+survivors name a mobile-element gene and 2 name a virion gene.
+
+**What is still open is narrower and now isolated: those 80 fragments.** Telling a plasmid's
+transposase from a phage's needs a plasmid-versus-phage marker set of the kind geNomad
+trains, which is a classifier over genes - the mechanism §11.22 records as the reason geNomad
+is weak on RNA - and the 80 are a committed list (`results/plasmid_ambiguity/tiers.tsv`) if
+anyone wants to adjudicate them directly instead. The cheap half is a reporting change and
+costs nothing: this arm's honest headline is two numbers with their denominators, 10.94% on
+the adjudicable stratum and 13.77% as labelled, in the same way `results/false_call_cut/`
+reports its >=97%-identity stratum apart.
 
 Also open from the same run, and smaller: the shipped subject witness costs **7 of 245**
 dsDNA phage fragments at 1,500 nt - the first measured sensitivity cost for that rule, on a

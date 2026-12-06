@@ -1,0 +1,2429 @@
+{
+ "accessions": [
+  "PF00073.28",
+  "PF00426.27",
+  "PF00897.26",
+  "PF00898.24",
+  "PF00901.26",
+  "PF00979.24",
+  "PF00980.23",
+  "PF01003.26",
+  "PF01021.27",
+  "PF01543.24",
+  "PF01802.25",
+  "PF02304.23",
+  "PF02305.24",
+  "PF02336.23",
+  "PF02413.23",
+  "PF02443.24",
+  "PF02444.22",
+  "PF02484.22",
+  "PF02993.21",
+  "PF03035.21",
+  "PF03115.22",
+  "PF03122.22",
+  "PF03237.23",
+  "PF03335.20",
+  "PF03354.22",
+  "PF03406.20",
+  "PF03420.20",
+  "PF03592.23",
+  "PF03864.24",
+  "PF03903.20",
+  "PF03906.22",
+  "PF04020.20",
+  "PF04162.19",
+  "PF04451.19",
+  "PF04466.21",
+  "PF04501.19",
+  "PF04531.20",
+  "PF04541.21",
+  "PF04550.19",
+  "PF04582.19",
+  "PF04586.24",
+  "PF04630.20",
+  "PF04688.20",
+  "PF04717.20",
+  "PF04860.19",
+  "PF04865.21",
+  "PF04876.19",
+  "PF04965.21",
+  "PF04971.19",
+  "PF04984.21",
+  "PF04985.22",
+  "PF05069.20",
+  "PF05073.19",
+  "PF05100.19",
+  "PF05102.18",
+  "PF05105.19",
+  "PF05106.19",
+  "PF05119.19",
+  "PF05125.20",
+  "PF05133.21",
+  "PF05135.21",
+  "PF05136.20",
+  "PF05268.20",
+  "PF05354.19",
+  "PF05449.18",
+  "PF05489.19",
+  "PF05554.18",
+  "PF05709.18",
+  "PF05750.19",
+  "PF05767.19",
+  "PF05801.18",
+  "PF05851.18",
+  "PF05868.16",
+  "PF05876.20",
+  "PF05880.19",
+  "PF05939.20",
+  "PF05943.19",
+  "PF05944.19",
+  "PF05954.19",
+  "PF05993.19",
+  "PF06056.19",
+  "PF06074.20",
+  "PF06112.18",
+  "PF06141.20",
+  "PF06152.18",
+  "PF06199.19",
+  "PF06222.19",
+  "PF06223.20",
+  "PF06381.18",
+  "PF06488.19",
+  "PF06673.19",
+  "PF06763.19",
+  "PF06820.18",
+  "PF06891.19",
+  "PF06896.19",
+  "PF06946.18",
+  "PF07068.19",
+  "PF07124.17",
+  "PF07141.18",
+  "PF07230.18",
+  "PF07267.19",
+  "PF07332.18",
+  "PF07471.20",
+  "PF07484.19",
+  "PF08400.18",
+  "PF08475.17",
+  "PF08677.18",
+  "PF08712.18",
+  "PF08748.19",
+  "PF08762.18",
+  "PF08813.19",
+  "PF09018.18",
+  "PF09089.18",
+  "PF09096.19",
+  "PF09097.19",
+  "PF09327.18",
+  "PF09393.18",
+  "PF09550.18",
+  "PF09682.17",
+  "PF09684.17",
+  "PF09718.17",
+  "PF09931.17",
+  "PF09950.17",
+  "PF10109.17",
+  "PF10145.16",
+  "PF10618.16",
+  "PF10665.16",
+  "PF10666.17",
+  "PF10668.16",
+  "PF10746.15",
+  "PF10876.16",
+  "PF10960.15",
+  "PF10963.16",
+  "PF11031.15",
+  "PF11041.15",
+  "PF11053.14",
+  "PF11090.16",
+  "PF11110.13",
+  "PF11114.15",
+  "PF11123.16",
+  "PF11351.15",
+  "PF11475.14",
+  "PF11610.15",
+  "PF11649.14",
+  "PF11653.15",
+  "PF11729.16",
+  "PF11733.14",
+  "PF11836.16",
+  "PF11863.16",
+  "PF11889.15",
+  "PF12149.15",
+  "PF12226.16",
+  "PF12236.16",
+  "PF12264.16",
+  "PF12322.16",
+  "PF12363.16",
+  "PF12571.15",
+  "PF12604.16",
+  "PF12691.15",
+  "PF12789.13",
+  "PF13252.14",
+  "PF13272.14",
+  "PF13550.15",
+  "PF13554.14",
+  "PF14000.14",
+  "PF14928.13",
+  "PF16079.13",
+  "PF16080.12",
+  "PF16081.13",
+  "PF16082.12",
+  "PF16083.12",
+  "PF16084.12",
+  "PF16085.11",
+  "PF16459.14",
+  "PF16460.13",
+  "PF16461.13",
+  "PF16462.13",
+  "PF16463.13",
+  "PF16504.13",
+  "PF16506.12",
+  "PF16510.14",
+  "PF16532.14",
+  "PF16677.13",
+  "PF16724.13",
+  "PF16778.12",
+  "PF16792.13",
+  "PF16807.13",
+  "PF16838.14",
+  "PF16855.12",
+  "PF16903.14",
+  "PF16931.12",
+  "PF16935.12",
+  "PF16936.11",
+  "PF16938.12",
+  "PF16945.12",
+  "PF17071.12",
+  "PF17086.12",
+  "PF17236.10",
+  "PF17288.10",
+  "PF17289.10",
+  "PF17481.9",
+  "PF17482.9",
+  "PF17531.9",
+  "PF17537.9",
+  "PF17594.9",
+  "PF17750.8",
+  "PF18013.8",
+  "PF18338.9",
+  "PF18341.9",
+  "PF18667.9",
+  "PF18906.7",
+  "PF18945.7",
+  "PF18965.7",
+  "PF19065.9",
+  "PF19066.8",
+  "PF19251.6",
+  "PF19821.7",
+  "PF19978.6",
+  "PF20036.7",
+  "PF20195.7",
+  "PF20441.4",
+  "PF20454.6",
+  "PF20608.6",
+  "PF20744.5",
+  "PF20753.4",
+  "PF20765.5",
+  "PF20816.4",
+  "PF20837.3",
+  "PF20895.4",
+  "PF20901.5",
+  "PF20911.5",
+  "PF20953.4",
+  "PF20954.4",
+  "PF20955.5",
+  "PF21379.4",
+  "PF21387.5",
+  "PF21427.5",
+  "PF21428.5",
+  "PF21434.5",
+  "PF21446.5",
+  "PF21456.5",
+  "PF21472.4",
+  "PF21507.4",
+  "PF21515.5",
+  "PF21560.4",
+  "PF21562.4",
+  "PF21624.4",
+  "PF21683.5",
+  "PF21685.5",
+  "PF21703.5",
+  "PF21721.5",
+  "PF21769.6",
+  "PF21821.5",
+  "PF21822.5",
+  "PF21867.5",
+  "PF21871.4",
+  "PF21882.4",
+  "PF21915.5",
+  "PF21919.4",
+  "PF21929.4",
+  "PF21939.3",
+  "PF22024.5",
+  "PF22031.4",
+  "PF22033.3",
+  "PF22144.3",
+  "PF22255.4",
+  "PF22337.3",
+  "PF22405.4",
+  "PF22408.3",
+  "PF22412.3",
+  "PF22479.4",
+  "PF22530.4",
+  "PF22639.4",
+  "PF22670.3",
+  "PF22671.3",
+  "PF22759.3",
+  "PF22760.3",
+  "PF22764.3",
+  "PF23369.2",
+  "PF23370.2",
+  "PF23371.2",
+  "PF23778.3",
+  "PF23779.3",
+  "PF23781.3",
+  "PF23784.3",
+  "PF23786.3",
+  "PF23803.4",
+  "PF23806.3",
+  "PF23809.3",
+  "PF23812.3",
+  "PF23818.3",
+  "PF23840.3",
+  "PF23841.4",
+  "PF23842.3",
+  "PF23844.3",
+  "PF23845.3",
+  "PF23849.4",
+  "PF23857.3",
+  "PF23898.4",
+  "PF23899.3",
+  "PF23931.4",
+  "PF23961.3",
+  "PF23971.4",
+  "PF23980.3",
+  "PF23982.4",
+  "PF23983.4",
+  "PF23987.4",
+  "PF24072.3",
+  "PF24214.4",
+  "PF24228.3",
+  "PF24243.3",
+  "PF24492.3",
+  "PF25138.4",
+  "PF25209.4",
+  "PF25309.3",
+  "PF25514.2",
+  "PF25595.3",
+  "PF25620.4",
+  "PF25622.3",
+  "PF25626.3",
+  "PF25627.3",
+  "PF25628.3",
+  "PF25630.3",
+  "PF25631.3",
+  "PF25632.3",
+  "PF25634.3",
+  "PF25635.2",
+  "PF25640.3",
+  "PF25643.3",
+  "PF25645.3",
+  "PF25646.2",
+  "PF25649.2",
+  "PF25650.3",
+  "PF25651.3",
+  "PF25652.1",
+  "PF25654.3",
+  "PF25655.2",
+  "PF25657.3",
+  "PF25660.3",
+  "PF25661.2",
+  "PF25663.2",
+  "PF25665.3",
+  "PF25666.3",
+  "PF25667.3",
+  "PF25668.2",
+  "PF25670.3",
+  "PF25671.4",
+  "PF25673.3",
+  "PF25681.3",
+  "PF25685.3",
+  "PF25691.3",
+  "PF25702.4",
+  "PF25710.3",
+  "PF25759.3",
+  "PF26078.2",
+  "PF26079.2",
+  "PF26097.3",
+  "PF26098.3",
+  "PF26208.2",
+  "PF26209.3",
+  "PF26212.2",
+  "PF26379.2",
+  "PF26696.2",
+  "PF26776.2",
+  "PF26809.2",
+  "PF26823.2",
+  "PF26830.2",
+  "PF26831.2",
+  "PF26841.2",
+  "PF26844.2",
+  "PF26881.2",
+  "PF27028.2",
+  "PF27114.2",
+  "PF27364.2",
+  "PF28596.2",
+  "PF28602.2",
+  "PF29373.2",
+  "PF29420.2",
+  "PF29422.2",
+  "PF29433.2",
+  "PF29434.2",
+  "PF29441.2",
+  "PF29514.2",
+  "PF29548.2",
+  "PF30177.2",
+  "PF30656.2",
+  "PF30658.2",
+  "PF30765.2",
+  "PF30794.2",
+  "PF30928.2",
+  "PF31067.2",
+  "PF31090.2",
+  "PF31186.2",
+  "PF31222.2",
+  "PF31235.2",
+  "PF31249.2",
+  "PF31674.1",
+  "PF32599.1",
+  "PF32936.1",
+  "PF33353.1",
+  "PF33586.1",
+  "PF36206.1",
+  "PF36209.1",
+  "PF36210.1",
+  "PF36275.1",
+  "PF36354.1",
+  "PF37872.1",
+  "PF38123.1",
+  "PF38212.1",
+  "PF38213.1",
+  "PF38215.1",
+  "PF38217.1",
+  "PF38232.1",
+  "PF38234.1",
+  "PF38239.1",
+  "PF38240.1",
+  "PF38267.1",
+  "PF38275.1",
+  "PF38278.1",
+  "PF38279.1",
+  "PF38281.1",
+  "PF38282.1",
+  "PF38285.1",
+  "PF38309.1",
+  "PF38312.1",
+  "PF38470.1",
+  "PF38485.1",
+  "PF38927.1",
+  "PF38928.1",
+  "PF38988.1",
+  "PF39141.1",
+  "PF39142.1",
+  "PF40149.1",
+  "PF41022.1",
+  "PF42320.1",
+  "PF42509.1",
+  "PF43788.1",
+  "PF43789.1",
+  "PF45288.1",
+  "PF45321.1",
+  "PF46242.1",
+  "PF46414.1",
+  "PF46430.1",
+  "PF46482.1",
+  "PF46486.1",
+  "PF46506.1",
+  "PF46527.1",
+  "PF46535.1",
+  "PF47749.1",
+  "PF50523.1",
+  "PF50526.1",
+  "PF50530.1",
+  "PF50840.1",
+  "PF50853.1",
+  "PF51097.1",
+  "PF51100.1",
+  "PF51102.1",
+  "PF51142.1",
+  "PF51146.1",
+  "PF51150.1",
+  "PF51157.1",
+  "PF51187.1",
+  "PF51202.1",
+  "PF53388.1",
+  "PF54495.1"
+ ],
+ "families": [
+  "PF00073.28\tRhv\tpicornavirus capsid protein",
+  "PF00426.27\tVP4_haemagglut\tOuter Capsid protein VP4 (Hemagglutinin) Concanavalin-like domain",
+  "PF00897.26\tOrbi_VP7\tOrbivirus inner capsid protein VP7",
+  "PF00898.24\tOrbi_VP2\tOrbivirus outer capsid protein VP2",
+  "PF00901.26\tOrbi_VP5\tOrbivirus outer capsid protein VP5",
+  "PF00979.24\tReovirus_cap\tReovirus outer capsid protein, Sigma 3",
+  "PF00980.23\tRota_Capsid_VP6\tRotavirus major capsid protein VP6",
+  "PF01003.26\tFlavi_capsid\tFlavivirus capsid protein C",
+  "PF01021.27\tTYA\tTy transposon capsid protein",
+  "PF01543.24\tHCV_capsid\tHepatitis C virus capsid protein",
+  "PF01802.25\tHerpes_V23\tHerpesvirus VP23 like capsid protein",
+  "PF02304.23\tPhage_B\tScaffold protein B",
+  "PF02305.24\tPhage_F\tCapsid protein (F protein)",
+  "PF02336.23\tDenso_VP4\tCapsid protein VP4",
+  "PF02413.23\tCaudo_TAP\tCaudovirales tail fibre assembly protein, lambda gpK",
+  "PF02443.24\tCirco_capsid\tCircovirus capsid protein",
+  "PF02444.22\tHEV_ORF1\tHepatitis E virus ORF-2 (Putative capsid protein)",
+  "PF02484.22\tRhabdo_NV\tRhabdovirus Non-virion protein",
+  "PF02993.21\tMCPVI\tMinor capsid protein VI",
+  "PF03035.21\tRNA_capsid\tCalicivirus putative RNA polymerase/capsid protein",
+  "PF03115.22\tAstro_capsid_N\tAstrovirus capsid protein nucleoplasmin-like domain",
+  "PF03122.22\tHerpes_MCP\tHerpes virus major capsid protein",
+  "PF03237.23\tTerminase_6N\tTerminase large subunit, T4likevirus-type, N-terminal",
+  "PF03335.20\tPhage_fiber\tPhage tail fibre repeat",
+  "PF03354.22\tTerL_ATPase\tTerminase large subunit, ATPase domain",
+  "PF03406.20\tPhage_fiber_2\tPhage tail fibre repeat",
+  "PF03420.20\tPeptidase_S77\tProhead core protein serine protease",
+  "PF03592.23\tTerminase_2\tTerminase small subunit",
+  "PF03864.24\tPhage_cap_E\tPhage major capsid protein E",
+  "PF03903.20\tPhage_T4_gp36\tPhage T4 tail fibre",
+  "PF03906.22\tPhage_T7_tail\tPhage T7 tail fibre protein, N-terminal domain",
+  "PF04020.20\tPhage_holin_4_2\tMycobacterial 4 TMS phage holin, superfamily IV",
+  "PF04162.19\tGyro_capsid\tGyrovirus capsid protein (VP1)",
+  "PF04451.19\tCapsid_NCLDV\tLarge eukaryotic DNA virus major capsid protein",
+  "PF04466.21\tTerminase_3\tPhage terminase large subunit",
+  "PF04501.19\tBaculo_VP39\tBaculovirus major capsid protein VP39",
+  "PF04531.20\tPhage_holin_1\tBacteriophage holin",
+  "PF04541.21\tHerpes_U34\tHerpesvirus virion protein U34",
+  "PF04550.19\tPhage_holin_3_2\tPhage holin family 2",
+  "PF04582.19\tReo_sigmaC\tReovirus sigma C capsid protein C-terminal domain",
+  "PF04586.24\tPeptidase_S78\tCaudovirus prohead serine protease",
+  "PF04630.20\tPhage_TTP_1\tPhage tail tube protein",
+  "PF04688.20\tHolin_SPP1\tSPP1 phage holin",
+  "PF04717.20\tPhage_base_V\tType VI secretion system/phage-baseplate injector OB domain",
+  "PF04860.19\tPhage_portal\tPhage portal protein",
+  "PF04865.21\tBaseplate_J\tBaseplate J-like protein barrel domain",
+  "PF04876.19\tTenui_NCP\tTenuivirus major non-capsid protein",
+  "PF04965.21\tGPW_gp25\tBaseplate wedge protein gp25",
+  "PF04971.19\tPhage_holin_2_1\tBacteriophage P21 holin S",
+  "PF04984.21\tPhage_sheath_1\tPhage tail sheath protein central domain",
+  "PF04985.22\tPhage_tube\tPhage tail tube protein FII",
+  "PF05069.20\tPhage_tail_S\tPhage virion morphogenesis family",
+  "PF05073.19\tBaculo_p24\tBaculovirus P24 capsid protein",
+  "PF05100.19\tPhage_tail_L\tPhage minor tail protein L",
+  "PF05102.18\tHolin_BlyA\tholin, BlyA family",
+  "PF05105.19\tPhage_holin_4_1\tBacteriophage holin family",
+  "PF05106.19\tPhage_holin_3_1\tPhage holin family (Lysis protein S)",
+  "PF05119.19\tTerminase_4\tPhage terminase, small subunit",
+  "PF05125.20\tPhage_cap_P2\tPhage major capsid protein, P2 family",
+  "PF05133.21\tSPP1_portal\tPhage portal protein, SPP1 Gp6-like",
+  "PF05135.21\tPhage_connect_1\tPhage gp6-like head-tail connector protein",
+  "PF05136.20\tPhage_portal_2\tPhage portal protein, lambda family",
+  "PF05268.20\tGP38\tPhage tail fibre adhesin Gp38",
+  "PF05354.19\tPhage_attach\tPhage Head-Tail Attachment protein",
+  "PF05449.18\tPhage_holin_3_7\tPutative 3TM holin, Phage_holin_3",
+  "PF05489.19\tPhage_tail_X\tPhage Tail Protein X",
+  "PF05554.18\tNovirhabdo_Nv\tViral hemorrhagic septicemia virus non-virion protein",
+  "PF05709.18\tSipho_tail\tPhage tail protein RIFT-related domain",
+  "PF05750.19\tRubella_Capsid\tRubella capsid protein",
+  "PF05767.19\tPox_A14\tPoxvirus virion envelope protein A14",
+  "PF05801.18\tVP2_lagovir\tLagovirus minor capsid protein VP2",
+  "PF05851.18\tLentivirus_VIF\tLentivirus virion infectivity factor (VIF)",
+  "PF05868.16\tRotavirus_VP7\tRotavirus major outer capsid protein VP7",
+  "PF05876.20\tGpA_ATPase\tPhage terminase large subunit gpA, ATPase domain",
+  "PF05880.19\tFiji_64_capsid\tFijivirus 64 kDa capsid protein",
+  "PF05939.20\tPhage_min_tail\tPhage minor tail protein",
+  "PF05943.19\tVipB\tEvpB/VC_A0108, tail sheath N-terminal domain",
+  "PF05944.19\tPhage_term_smal\tPhage small terminase subunit",
+  "PF05954.19\tPhage_GPD\tPhage tail baseplate hub (GPD), N-terminal domain",
+  "PF05993.19\tReovirus_M2\tReovirus major virion structural protein Mu-1/Mu-1C (M2)",
+  "PF06056.19\tTerminase_5\tPutative ATPase subunit of terminase (gpP-like)",
+  "PF06074.20\tPortal_Mu\tPortal protein of Mu bacteriophage",
+  "PF06112.18\tHerpes_capsid\tGammaherpesvirus capsid protein",
+  "PF06141.20\tPhage_tail_U\tPhage minor tail protein U",
+  "PF06152.18\tPhage_min_cap2\tPhage minor capsid protein 2",
+  "PF06199.19\tPhage_tail_2\tPhage tail tube protein",
+  "PF06222.19\tPhage_TAC_1\tPhage tail assembly chaperone",
+  "PF06223.20\tPhage_tail_T\tMinor tail protein T",
+  "PF06381.18\tPhage_portal_3\tPhage portal protein",
+  "PF06488.19\tL_lac_phage_MSP\tPhage tail tube protein",
+  "PF06673.19\tL_lactis_ph-MCP\tLactococcus lactis bacteriophage major capsid protein",
+  "PF06763.19\tMinor_tail_Z\tProphage minor tail protein Z (GPZ)",
+  "PF06820.18\tPhage_fiber_C\tPutative prophage tail fibre C-terminus",
+  "PF06891.19\tP2_Phage_GpR\tP2 phage tail completion protein R (GpR)",
+  "PF06896.19\tPhage_TAC_3\tPhage tail assembly chaperone proteins, TAC",
+  "PF06946.18\tPhage_holin_5_1\tBacteriophage A118-like holin, Hol118",
+  "PF07068.19\tGp23\tMajor capsid protein Gp23",
+  "PF07124.17\tPhytoreo_P8\tPhytoreovirus outer capsid protein P8",
+  "PF07141.18\tPhage_term_sma\tPutative bacteriophage terminase small subunit",
+  "PF07230.18\tPortal_T4\tBacteriophage T4-like portal protein (Gp20)",
+  "PF07267.19\tNucleo_P87\tNucleopolyhedrovirus capsid protein P87",
+  "PF07332.18\tPhage_holin_3_6\tPutative Actinobacterial Holin-X, holin superfamily III",
+  "PF07471.20\tPhage_Nu1\tPhage DNA packaging protein Nu1",
+  "PF07484.19\tCollar\tPhage Tail Collar Domain",
+  "PF08400.18\tphage_tail_N\tProphage tail fibre N-terminal",
+  "PF08475.17\tBaculo_VP91_N\tViral capsid protein 91 N-terminal",
+  "PF08677.18\tGP11\tGP11 baseplate wedge protein",
+  "PF08712.18\tNfu_N\tScaffold protein Nfu/NifU N terminal",
+  "PF08748.19\tPhage_TAC_4\tPhage tail assembly chaperone",
+  "PF08762.18\tCRPV_capsid\tCRPV capsid protein like",
+  "PF08813.19\tPhage_tail_3\tPhage tail tube protein, TTP",
+  "PF09018.18\tPhage_Capsid_P3_N\tP3 major capsid protein N-terminal",
+  "PF09089.18\tgp12-short_mid\tPhage short tail fibre protein gp12, middle domain",
+  "PF09096.19\tPhage-tail_2\tBaseplate structural protein, domain 2",
+  "PF09097.19\tPhage-tail_1\tBaseplate structural protein, domain 1",
+  "PF09327.18\tPhage_Tail_Tip\tBacteriophage tail tip fiber protein",
+  "PF09393.18\tDUF2001\tPhage tail tube protein",
+  "PF09550.18\tPhage_TAC_6\tPhage tail assembly chaperone protein, TAC",
+  "PF09682.17\tPhage_holin_6_1\tBacteriophage holin of superfamily 6 (Holin_LLH)",
+  "PF09684.17\tTail_P2_I\tPhage tail protein (Tail_P2_I)",
+  "PF09718.17\tTape_meas_lam_C\tLambda phage tail tape-measure protein (Tape_meas_lam_C)",
+  "PF09931.17\tPhage_phiJL001_Gp84_N\tBaseplate hub protein, N-terminal attachment domain",
+  "PF09950.17\tMajor_capside\tMajor capsid protein",
+  "PF10109.17\tPhage_TAC_7\tPhage tail assembly chaperone proteins, E, or 41 or 14",
+  "PF10145.16\tPhageMin_Tail\tPhage-related minor tail protein",
+  "PF10618.16\tTail_tube\tPhage tail tube protein",
+  "PF10665.16\tMinor_capsid_1\tMinor capsid protein",
+  "PF10666.17\tPhage_TAC_8\tPhage tail assembly chaperone protein Gp14 ()A118",
+  "PF10668.16\tPhage_terminase\tPhage terminase small subunit",
+  "PF10746.15\tPhage_holin_2_2\tPhage holin T7 family, holin superfamily II",
+  "PF10876.16\tPhage_TAC_9\tPhage tail assembly chaperone protein, TAC",
+  "PF10960.15\tHolin_BhlA\tBhlA holin family",
+  "PF10963.16\tPhage_TAC_10\tPhage tail assembly chaperone",
+  "PF11031.15\tPhage_holin_T\tBacteriophage T holin",
+  "PF11041.15\tPhage_Wedge1\tBacteriophage baseplate wedge 1 protein",
+  "PF11053.14\tDNA_Packaging\tTerminase DNA packaging enzyme",
+  "PF11090.16\tPhage_T7_Gp13\tBacteriophage T7, probable scaffold protein Gp13",
+  "PF11110.13\tPhage_hub_GP28\tBaseplate hub distal subunit",
+  "PF11114.15\tMinor_capsid_2\tMinor capsid protein",
+  "PF11123.16\tDNA_Packaging_2\tDNA packaging protein",
+  "PF11351.15\tGTA_holin_3TM\tHolin of 3TMs, for gene-transfer release",
+  "PF11475.14\tVP_N-CPKC\tVirion protein N terminal domain",
+  "PF11610.15\tSte5\tScaffold protein Ste5, Fus3-binding domain",
+  "PF11649.14\tT4_neck-protein\tVirus neck protein",
+  "PF11653.15\tVirionAssem_T7\tBacteriophage T7 virion assembly protein",
+  "PF11729.16\tCapsid-VNN\tnodavirus capsid protein",
+  "PF11733.14\tNP1-WLL\tNon-capsid protein NP1",
+  "PF11836.16\tPhage_TAC_11\tPhage tail tube protein, GTA-gp10",
+  "PF11863.16\tE217_gp31_N\tE217 tail sheath protein gp31-like, N-terminal domain",
+  "PF11889.15\tCapsid_pestivir\tCapsid protein C, pestivirus",
+  "PF12149.15\tHSV_VP16_C\tHerpes simplex virus virion protein 16 C-terminal motif",
+  "PF12226.16\tAstro_capsid_p\tTurkey astrovirus capsid protein",
+  "PF12236.16\tHead-tail_con\tBacteriophage head to tail connecting protein",
+  "PF12264.16\tWaikav_capsid_1\tWaikavirus capsid protein 1",
+  "PF12322.16\tT4_baseplate\tT4 bacteriophage base plate protein",
+  "PF12363.16\tPhage_TAC_12\tPhage tail assembly chaperone protein, TAC",
+  "PF12571.15\tPhage_tail_fib\tPhage tail-collar fibre protein, N-terminal",
+  "PF12604.16\tgp37_C\tTail fibre protein gp37 C terminal domain",
+  "PF12691.15\tPhage_tail_terminator_6\tBacteriophage tail terminator protein",
+  "PF12789.13\tPTR\tPhage tail repeat like",
+  "PF13252.14\tPhage_capsid_3\tPhage capsid protein",
+  "PF13272.14\tHolin_2-3\tPutative 2/3 transmembrane domain holin",
+  "PF13550.15\tPhage-tail_3\tPutative phage tail protein",
+  "PF13554.14\tPhage_tail_terminator_5\tPhage tail terminator protein",
+  "PF14000.14\tPackaging_FI\tDNA packaging protein FI",
+  "PF14928.13\tS_tail_recep_bd\tShort tail fibre protein receptor-binding domain",
+  "PF16079.13\tPhage_holin_5_2\tPhage holin family Hol44, in holin superfamily V",
+  "PF16080.12\tPhage_holin_2_3\tBacteriophage holin family HP1",
+  "PF16081.13\tPhage_holin_7_1\tMycobacterial 2 TMS Phage Holin (M2 Hol) Family",
+  "PF16082.12\tPhage_holin_2_4\tBacteriophage holin family, superfamily II-like",
+  "PF16083.12\tPhage_holin_3_3\tLydA holin phage, holin superfamily III",
+  "PF16084.12\tLydB\tLydA-holin antagonist",
+  "PF16085.11\tPhage_holin_3_5\tBacteriophage holin Hol, superfamily III",
+  "PF16459.14\tPhage_TAC_13\tPhage tail assembly chaperone, TAC",
+  "PF16460.13\tPhage_TTP_11\tPhage tail tube, TTP, lambda-like",
+  "PF16461.13\tPhage_TTP_12\tLambda phage tail tube protein, TTP",
+  "PF16462.13\tPhage_TAC_14\tPhage tail assembly chaperone protein, TAC",
+  "PF16463.13\tPhage_TTP_13\tPhage tail tube protein family",
+  "PF16504.13\tSP24\tPutative virion membrane protein of plant and insect virus",
+  "PF16506.12\tDiSB-ORF2_chro\tPutative virion glycoprotein of insect viruses",
+  "PF16510.14\tP22_portal\tPhage P22-like portal protein",
+  "PF16532.14\tPhage_tail_NK\tSf6-type phage tail needle knob or tip of some Caudovirales",
+  "PF16677.13\tGP3_package\tDNA-packaging protein gp3",
+  "PF16724.13\tT4-gp15_tss\tT4-like virus Myoviridae tail sheath stabiliser",
+  "PF16778.12\tPhage_tail_APC\tPhage tail assembly chaperone protein",
+  "PF16792.13\tCaud_bapl16_1st\tPhage tail base-plate attachment protein N-terminal barrel domain",
+  "PF16807.13\tPhage_tail_terminator_4\tPutative tail termination protein",
+  "PF16838.14\tCaud_tail_N\tCaudoviral major tail protein N-terminus",
+  "PF16855.12\tSoc\tSmall outer capsid protein",
+  "PF16903.14\tCapsid_N\tMajor capsid protein N-terminus",
+  "PF16931.12\tPhage_holin_8\tPutative phage holin",
+  "PF16935.12\tHol_Tox\tPutative Holin-like Toxin (Hol-Tox)",
+  "PF16936.11\tHolin_9\tPutative holin",
+  "PF16938.12\tPhage_holin_Dp1\tPutative phage holin Dp-1",
+  "PF16945.12\tPhage_r1t_holin\tPutative lactococcus lactis phage r1t holin",
+  "PF17071.12\tCapsid_VP7\tOuter capsid protein VP7",
+  "PF17086.12\tHV_small_capsid\tSmall capsid protein of Herpesviridae",
+  "PF17236.10\tSU10_MCP\tSU10 major capsid protein",
+  "PF17288.10\tTerminase_3C\tTerminase RNAseH like domain",
+  "PF17289.10\tTerminase_6C\tTerminase RNaseH-like domain",
+  "PF17481.9\tPhage_sheath_domII\tPhage tail sheath protein beta-sandwich domain",
+  "PF17482.9\tPhage_sheath_1C\tPhage tail sheath C-terminal domain",
+  "PF17531.9\tO_Spanin_T7\tSpanin, outer lipoprotein subunit T7-like virus",
+  "PF17537.9\tG6P\tHead virion protein G6P",
+  "PF17594.9\tGP57\tPhage Tail fiber assembly helper gene product 57",
+  "PF17750.8\tReo_sigmaC_M\tReovirus sigma C capsid protein triple beta spiral",
+  "PF18013.8\tPhage_lysozyme2\tPhage tail lysozyme",
+  "PF18338.9\tBppL_N\tLower baseplate protein N-terminal domain",
+  "PF18341.9\tPSA_CBD\tPSA endolysin C-terminal cell wall binding domain",
+  "PF18667.9\tBppU_IgG\tBaseplate upper protein immunoglobulin like domain",
+  "PF18906.7\tPhage_tube_2\tPhage tail tube protein",
+  "PF18945.7\tVipB_2\tEvpB/VC_A0108, tail sheath gpW/gp25-like domain",
+  "PF18965.7\tVP3-like\tOuter capsid protein VP3-like",
+  "PF19065.9\tP8_CR\tMinor capsid protein P8 central region",
+  "PF19066.8\tP9_TM\tMinor capsid protein P9 transmembrane helices",
+  "PF19251.6\tDUF5899\tMinor capsid protein P2, DUF5899",
+  "PF19821.7\tPhage_capsid_2\tPhage capsid protein",
+  "PF19978.6\tInovirus_G7P_2\tTail virion protein G7P",
+  "PF20036.7\tGp13-like\tMajor capsid protein 13-like",
+  "PF20195.7\tDUF6558\tPhage tail protein N-terminal domain",
+  "PF20441.4\tTerL_nuclease\tTerminase large subunit, endonuclease domain",
+  "PF20454.6\tGpA_nuclease\tTerminase large subunit gpA, endonuclease domain",
+  "PF20608.6\tPhage_tube_C\tPhage tail tube protein C-terminal domain",
+  "PF20744.5\tgp37_trimer\tTail fibre protein gp37 trimerization region",
+  "PF20753.4\tDUF6558_C\tPhage tail C-terminal domain",
+  "PF20765.5\tPhage_tail_terminator_8\tPhage tail terminator protein",
+  "PF20816.4\tPBV_CP\tPicobirnavirus, Capsid protein",
+  "PF20837.3\tP1\tMajor inner capsid protein P1",
+  "PF20895.4\tPsV_CP\tPsV, capsid protein",
+  "PF20901.5\tSf6_terminase\tBacteriophage Sf6, terminase small subunit-like",
+  "PF20911.5\tGP7\tMajor capsid protein GP7",
+  "PF20953.4\tCaud_bapl16_3rd\tPhage tail base-plate attachment protein C-terminal insertion domain",
+  "PF20954.4\tCaud_bapl16_2nd\tPhage tail base-plate attachment protein N0 domain",
+  "PF20955.5\tCaud_bapl16_4th\tPhage tail base-plate attachment protein C-terminal barrel domain",
+  "PF21379.4\tGp6-like_1st\tBaseplate wedge protein gp6-like, helical domain",
+  "PF21387.5\tGp6_C-I\tBaseplate structural protein gp6, C-terminal domain I",
+  "PF21427.5\tGp7_5th\tBaseplate wedge protein gp7, domain V",
+  "PF21428.5\tGp7_helical\tBaseplate wedge protein gp7, helical domain",
+  "PF21434.5\tTerS_N\tPhage G20C small terminase, N-terminal domain",
+  "PF21446.5\tGp34_trimer\tLong-tail fiber proximal subunit, C-terminal, trimerization domain",
+  "PF21456.5\tGp7_6th\tBaseplate wedge protein gp7, domain VI",
+  "PF21472.4\tgp6_C-domII\tBaseplate structural protein gp6, C-terminal domain II",
+  "PF21507.4\tV18-19\tSputnik minor capsid protein V18/19",
+  "PF21515.5\tGp6_2nd\tBaseplate wedge protein gp6, domain II",
+  "PF21560.4\tGp34_2nd\tLong-tail fiber proximal subunit, C-terminal, second",
+  "PF21562.4\tGp63_3rd_G7C\tG7C, Tail fiber protein, domain 3",
+  "PF21624.4\tvRNAP_plug\tVirion DNA-directed RNA polymerase, plug insertion",
+  "PF21683.5\tGpP-like_1st\tMu phage baseplate assembly protein GpP-like, N-terminal",
+  "PF21685.5\tFungal_virus_P2_N\tFungal virus Capsid protein, N-terminal domain",
+  "PF21703.5\tGp10A-like\tMajor capsid protein",
+  "PF21721.5\tGp38_N\tPhage tail fibre adhesin Gp38 N-terminal domain",
+  "PF21769.6\tvRNAP_dom\tVirion DNA-directed RNA polymerase domain",
+  "PF21821.5\tDit_like\tDit-like phage tail protein",
+  "PF21822.5\tPhage_TAC_15\tPhage tail assembly chaperone protein, TAC",
+  "PF21867.5\tvRNAP_dom_2\tVirion DNA-directed RNA polymerase domain",
+  "PF21871.4\tGp6_C-III\tBaseplate structural protein gp6, C-terminal domain III",
+  "PF21882.4\tGp53-like_C\tPutative tail fiber protein gp53-like, C-terminal",
+  "PF21915.5\tSputnik_MCP_1st\tSputnik virophage major capsid protein 1st domain",
+  "PF21919.4\tP23-45_portal_barrel\tPhage P23-45 portal protein",
+  "PF21929.4\tGpP_4th\tMu phage baseplate assembly protein GpP, fourth domain",
+  "PF21939.3\tGp10_C\tBaseplate structural protein Gp10, C-terminal domain",
+  "PF22024.5\tVP16-like\tMajor capsid protein VP16-like",
+  "PF22031.4\tMCP_V20_C\tMajor capsid protein V20 C-terminal domain",
+  "PF22033.3\tLamba1_VP3\tInner capsid protein lambda-1/VP3",
+  "PF22144.3\tFungal_virus_P2_C\tFungal virus Capsid protein, C-terminal domain",
+  "PF22255.4\tGp44-like_2nd\tBaseplate hub protein gp44-like, second domain",
+  "PF22337.3\tPhage_fiber_rpt\tPhage tail fiber repeats",
+  "PF22405.4\tSTIV-like_capsid\tSulfolobus turreted icosahedral virus 1-like, major capsid protein",
+  "PF22408.3\tPsV_CP_C\tPsV, capsid protein, C-terminal domain",
+  "PF22412.3\tTerS_C\tPhage G20C small terminase C-terminal domain",
+  "PF22479.4\tPam3_gp18\tCyanophage baseplate Pam3 plug gp18",
+  "PF22530.4\tTerminase-T7_RNaseH-like\tTerminase Bacteriophage T7, Ribonuclease H-like domain",
+  "PF22639.4\tGp18_dom_I\tTail sheath protein Gp18-like domain I",
+  "PF22670.3\tGp10_D3\tBaseplate wedge protein gp10 domain 3",
+  "PF22671.3\tGp18_domIII_N\tTail sheath protein Gp18 domain III N-terminal region",
+  "PF22759.3\tE217_GP41\tBaseplate hub gp41",
+  "PF22760.3\tGp38_E217\tBaseplate component gp38",
+  "PF22764.3\tE217_Gp32\tTail fiber protein gp32",
+  "PF23369.2\tVp25_capsid\tCapsid protein Vp25",
+  "PF23370.2\tVp20_capsid\tCapsid protein Vp20",
+  "PF23371.2\tVp24_capsid\tCapsid protein Vp24",
+  "PF23778.3\tPhage_holin_2\tPutative phage holin family 2",
+  "PF23779.3\tBaseplate_Tube_p140\tBacteriophage Baseplate Tube Protein Family",
+  "PF23781.3\tPhage_TAC_16\tPhage tail assembly chaperone protein",
+  "PF23784.3\tSmaco_capsid\tSmacovirus capsid protein",
+  "PF23786.3\tBaseplate_wedge\tPhage baseplate wedge subunit",
+  "PF23803.4\tPhage_TAC_17\tPhage tail assembly chaperone",
+  "PF23806.3\tPhage_TTP_14\tPhage tail tube protein",
+  "PF23809.3\tPhage_holin_9\tBacteriophage holin",
+  "PF23812.3\tPhage_TAC_18\tPhage tail assembly chaperone",
+  "PF23818.3\tPhage_tail_terminator_7\tBacteriophage Tail Tube Terminator Protein",
+  "PF23840.3\tPhage_tail_terminator\tPhage tail terminator protein",
+  "PF23841.4\tPhage_tail_terminator_2\tPhage tail termination protein",
+  "PF23842.3\tPhage_tail_terminator_3\tPhage tail termination protein",
+  "PF23844.3\tNCTSP_N\tNon-contractile tail sheath N-terminal domain",
+  "PF23845.3\tTIM-barrel_NCTSP\tNon-contractile tail sheath protein TIM barrel",
+  "PF23849.4\tPhage_TTP_2\tPhage tail tube protein",
+  "PF23857.3\tPhage_TAC_19\tPhage tail chaperone protein",
+  "PF23898.4\tCrass_capsid\tCrassvirus major capsid protein",
+  "PF23899.3\tSU10_portal\tPhage SU10 portal protein",
+  "PF23931.4\tTerminase_6\tTerminase small subunit",
+  "PF23961.3\tPhage_tail_terminator_9\tPhage neck terminator protein",
+  "PF23971.4\tPhage_TTP_15\tPutative phage tail tube protein",
+  "PF23980.3\tPhage_tail_tube_init\tPutative phage tail tube initiator protein",
+  "PF23982.4\tXM1_gp53_minor_capsid\tXM1 gp53 minor capsid protein",
+  "PF23983.4\tP11_C\tMinor capsid protein P11, C-terminal conserved region",
+  "PF23987.4\tPhage_holin_10\tBacteriophage holin Pam3 gp28 family",
+  "PF24072.3\tT7_gp14\tT7 virus internal virion protein gp14 family",
+  "PF24214.4\tPhage_H_T_join_2\tPutative phage head-tail joining protein",
+  "PF24228.3\tCrAss_Ring_1\tPhage tail ring protein 1",
+  "PF24243.3\tPhage_tail_C\tPhage tail tip domain",
+  "PF24492.3\tHEAT_ECM29\tProteasome adapter and scaffold protein ECM29, HEAT-repeat domain",
+  "PF25138.4\tPhage_H_T_join_3\tPhage head-tail joining protein",
+  "PF25209.4\tPhage_capsid_4\tPhage capsid protein",
+  "PF25309.3\tELLD\tEndolysin-like domain",
+  "PF25514.2\tP3_C\tP3 major capsid protein C-terminal",
+  "PF25595.3\tPhage_TTP_16\tPhage tail tube protein",
+  "PF25620.4\tPhiKZ_MCP\tBacteriophage PhiKZ major capsid protein gp120",
+  "PF25622.3\tPhi29_MCP\tPhi29-like phage major capsid protein",
+  "PF25626.3\tPlectro_ORF9\tPlectrovirus ORF9 capsid protein family",
+  "PF25627.3\tPolyoma_VP2\tPolyomaviruses capsid protein VP2 family",
+  "PF25628.3\tShotoku_capsid\tShotokuvirus capsid protein",
+  "PF25630.3\tPhycodna_minor_capsid\tPhycodnaviridae minor capsid protein",
+  "PF25631.3\tInovirus_capsid\tInovirus capsid protein family",
+  "PF25632.3\tFusello_VP2_Capsid\tFusellovirus capsid protein VP2 family",
+  "PF25634.3\tPFV_capsid\tPyrobaculum filamentous virus capsid protein",
+  "PF25635.2\tSPV1_VP10\tSulfolobus polyhedral virus 1 capsid protein VP10",
+  "PF25640.3\tCrypto_dsRNA_S\tCryptosporidium parvum virus small dsRNA capsid protein",
+  "PF25643.3\tSeadorna_VP2\tSeadornavirus inner capsid protein VP2",
+  "PF25645.3\tSeadorna_VP8\tSeadornavirus outer capsid protein VP8",
+  "PF25646.2\tSPV1_VP4\tSulfolobus polyhedral virus 1 major capsid protein VP4",
+  "PF25649.2\tRotavirus_VP2\tRotavirus inner capsid protein VP2",
+  "PF25650.3\tcrAss_AuxCP\tBacteriophage crAss001 auxiliary capsid protein",
+  "PF25651.3\tBaculo_P15\tBaculovirus putative 15 kDa capsid protein",
+  "PF25652.1\tOurmia_CP\tOurmia virus capsid protein",
+  "PF25654.3\tMCP1_SIFV\tMajor capsid protein 1, Sulfolobus islandicus filamentous virus",
+  "PF25655.2\tPhi6_P8\tPhi6 bacteriophage P8 capsid protein",
+  "PF25657.3\tRota_VP6\tRotavirus intermediate capsid protein VP6",
+  "PF25660.3\tCcFV1_CP\tFilamentous dsRNA virus capsid protein",
+  "PF25661.2\tPBCV_P4\tPhycodnaviridae minor capsid protein P4",
+  "PF25663.2\tNCLDV_minor_capsid_P6\tNucleocytoplasmic large DNA virus minor capsid protein P6",
+  "PF25665.3\tHis1_capsid\tHis1 virus capsid protein",
+  "PF25666.3\tPartiti_capsid\tPartitivirus capsid protein",
+  "PF25667.3\tASFV_P17\tAfrican swine fever virus minor capsid protein p17",
+  "PF25668.2\tASFV_p49\tAfrican swine fever virus minor capsid protein p49",
+  "PF25670.3\tPhage_tail_C_2\tPhage tail protein C-terminal domain",
+  "PF25671.4\tT4_Tape_measure\tPhage T4-tail tape measure protein",
+  "PF25673.3\tTerminase_7\tPhage terminase small subunit",
+  "PF25681.3\tPhage_TTP_17\tPhage tail tube protein",
+  "PF25685.3\tSkunalike_TailTerm\tSkunalikevirus tail terminator protein family",
+  "PF25691.3\tBW3TFN\tBaseplate wedge 3 tail fiber network component",
+  "PF25702.4\tCrAss_Ring_2\tPhage tail ring protein 2",
+  "PF25710.3\tCrAss_Ring_3_4\tPhage tail ring protein 3/4",
+  "PF25759.3\tHP1_ORF34\tBacteriophage HP1 ORF34 baseplate complex protein",
+  "PF26078.2\tBaseplate_J_M\tBaseplate J-like central domain",
+  "PF26079.2\tBaseplate_J_C\tBaseplate J-like protein C-terminal domain",
+  "PF26097.3\tPhage_Inh_N\tPhage inhibitor of prohead protease N-terminal domain",
+  "PF26098.3\tPhage_Inh_C\tPhage inhibitor of prohead protease C-terminal domain",
+  "PF26208.2\tPhage_phiTE_241_N\tPutative phage tail fibre N-terminal domain",
+  "PF26209.3\tPhage_phiTE_241_C\tPutative phage tail fibre C-terminal domain",
+  "PF26212.2\tPhage_T7_Gp15\tPhage T7 Internal virion protein gp15",
+  "PF26379.2\tFimL_2nd\tFimL scaffold protein second domain",
+  "PF26696.2\tPTL_trimer\tPhage tail like trimerisation region",
+  "PF26776.2\tBaseplate_J_N\tBaseplate J-like N-terminal domain",
+  "PF26809.2\tPhage_T4_gp13\tBacteriophage T4 neck protein gp13",
+  "PF26823.2\tT5_Terminase_small\tPutative phage T5 terminase, small subunit",
+  "PF26830.2\tPhage_T4_gp68\tProhead assembly protein gp68 family",
+  "PF26831.2\tPhage_T4_Spanin\tPhage spanin outer lipoprotein subunit",
+  "PF26841.2\tHendrixvirinae_terminase_S\tHendrixvirinae small terminase family",
+  "PF26844.2\tPhage_phiKMV_holin\tPhage phiKMV holin family",
+  "PF26881.2\tPhage_P1_tail_fiber_R\tBacteriophage P1 tail fiber protein R",
+  "PF27028.2\tPhage_T1_holin\tBacteriophage T1 holin",
+  "PF27114.2\tPhage_tail_beta\tPhage tail protein small four-stranded beta-sheet domain",
+  "PF27364.2\tYonB\tSPbeta prophage-derived putative capsid protein YonB",
+  "PF28596.2\tCaudo_TAP_N\tTail fiber assembly protein, N-terminal domain",
+  "PF28602.2\tGp51_C\tBaseplate hub assembly protein Gp51 C-terminal domain",
+  "PF29373.2\tPVC12_3rd\tBaseplate wedge Pvc12-like domain 3",
+  "PF29420.2\tnvRNAP_subunit\tNon-virion RNA polymerase subunit",
+  "PF29422.2\tPhage_G278\tBacteriophage G278-like virion protein",
+  "PF29433.2\tPVC12_2nd\tBaseplate wedge Pvc12-like domain 2",
+  "PF29434.2\tPVC11-like\tBaseplate protein PVC11-like",
+  "PF29441.2\tRON4\tRhoptry neck protein 4",
+  "PF29514.2\tE217_gp31_C\tE217 tail sheath protein gp31-like, C-terminal domain",
+  "PF29548.2\tE217_gp31_insert\tE217 tail sheath protein gp31, insert domain",
+  "PF30177.2\tYonE_C\tYonE portal protein C-terminal region",
+  "PF30656.2\tBaseplate_N\tBacteriophage baseplate protein, N-terminal domain",
+  "PF30658.2\tBaseplate_J_M_2\tBaseplate J-like central domain",
+  "PF30765.2\tPhage_base_V_C\tPhage baseplate V C-terminal trimerisation domain",
+  "PF30794.2\tPhage_base_N\tPhage baseplate assembly protein, N-terminal domain",
+  "PF30928.2\tPa193_gp26\tPa193 gp26 major capsid protein",
+  "PF31067.2\tEndolysin_A\tEndolysin A",
+  "PF31090.2\tStfR_3rd\tProphage side tail fiber protein StfR third domain",
+  "PF31186.2\tEndolysin\tEndolysin",
+  "PF31222.2\tGp6_3rd\tBacteriophage baseplate wedge protein gp6, third domain",
+  "PF31235.2\tGp7_FN3\tBaseplate wedge protein gp7, FN3-like domain",
+  "PF31249.2\tGp34_C\tLong-tail fiber proximal subunit gp34, C-terminal region",
+  "PF31674.1\tPhage_tail_N_2\tPutative phage tail protein N-terminal domain",
+  "PF32599.1\tXkdT_N\tXkdT baseplate J-like N-terminal domain",
+  "PF32936.1\tPortal_Mu_C\tMu-like phage portal protein C-terminal domain",
+  "PF33353.1\tCaudo_bapla_N_2\tPutative baseplate N-terminal domain",
+  "PF33586.1\tGTA_capsid\tGene transfer agent capsid protein",
+  "PF36206.1\tBaseplate_J_C_2\tBaseplate protein J C-terminal domain 2",
+  "PF36209.1\tBaseplate_assoc\tBaseplate-associated domain",
+  "PF36210.1\tBaseplate_beta_helix\tPhage baseplate beta-helix domain",
+  "PF36275.1\tPhage_portal_4\tPhage portal protein",
+  "PF36354.1\tPhage_tail_terminator_10\tPutative bacteriophage tail terminator protein",
+  "PF37872.1\tHolin_Actino\tActinomycetota putative holin",
+  "PF38123.1\tPhage_TTP_18\tPhage tail tube protein",
+  "PF38212.1\tBaseplate_J_3rd\tPhage baseplate J-like protein third domain",
+  "PF38213.1\tPhage_wedge_2\tPhage baseplate wedge 2 protein",
+  "PF38215.1\tPhage_tail_CBM\tPhage tail carbohydrate-binding domain",
+  "PF38217.1\tPhage_spike_CBM\tPhage tail spike carbohydrate-binding domain",
+  "PF38232.1\tPhage_tail_sandwich\tPhage tail protein C-terminal beta sandwich domain",
+  "PF38234.1\tPhage_TAC_20\tPutative phage tail assembly chaperone",
+  "PF38239.1\tPhage_tail_sandwich_2\tMycobacteriophage tail protein C-terminal domain",
+  "PF38240.1\tPhage_tail_N_3\tPhage tail fiber N-terminal domain",
+  "PF38267.1\tPhage_tail_N_4\tPhage tail tip N-terminal domain",
+  "PF38275.1\tPhage_tail_N_5\tPhage baseplate hub N-terminal domain",
+  "PF38278.1\tPhage_TTP_19\tPutative phage tail tube protein",
+  "PF38279.1\tPhage_tail_bb\tPhage tail fibre beta barrel domain",
+  "PF38281.1\tPhage_tail_N_6\tPhage tail protein N-terminal domain",
+  "PF38282.1\tPhage_tail_C_3\tPhage tail protein C-terminal domain",
+  "PF38285.1\tPhage_tail_N_7\tPhage tail protein N-terminal domain",
+  "PF38309.1\tPhage_tail_Ig\tPhage tail Ig-like domain",
+  "PF38312.1\tTail_fiber_C\tPhage tail fiber C-terminal domain",
+  "PF38470.1\tStrepto_tail_C\tStreptomyces phage tail C-terminal domain",
+  "PF38485.1\tPhage_TMP_beta\tPhage tail tape measure protein small beta domain",
+  "PF38927.1\tPhage_tail_1\tPhage tail protein",
+  "PF38928.1\tPhage_H_T_join_4\tPhage head-tail joining domain",
+  "PF38988.1\tPhage_tail_Osc\tPhage tail tube-like domain",
+  "PF39141.1\tPhage_TAP\tPhage tail tip assembly protein",
+  "PF39142.1\tPhage_BH2P_C\tPhage baseplate hub 2 protein C-terminal domain",
+  "PF40149.1\tCIS_wedge\tContractile injection system baseplate wedge domain",
+  "PF41022.1\tPhage_tail_C_4\tPhage tail protein C-terminal domain",
+  "PF42320.1\tPhage_GPD_N0\tPhage tail baseplate hub (GPD), N0-like domain",
+  "PF42509.1\tTail_fiber_C_2\tPhage tail fiber C-terminal domain",
+  "PF43788.1\tBaseplate_J_N_2\tBaseplate protein J-like N-terminal domain",
+  "PF43789.1\tBaseplate_J_C_3\tBaseplate protein J-like C-terminal domain",
+  "PF45288.1\tPhage_cap\tBacteroidota phage major capsid protein",
+  "PF45321.1\tStfQ_N\tStfQ phage side tail fiber N-terminal domain",
+  "PF46242.1\tGp124_tail_fiber_C\tGp124-like phage tail fiber C-terminal beta-sandwich domain",
+  "PF46414.1\tBZARG_797\tTail fiber protein BZARG_797 N-terminal domain",
+  "PF46430.1\tPhi-EF24C_VP4\tBacteriophage phi-EF24C virion protein 4",
+  "PF46482.1\tHP1_tail_fiber_b-sand\tPhage HP1-like tail fiber beta_sandwich domain",
+  "PF46486.1\tT4_Gp35_M\tT4 long-tail fiber protein gp35 middle domain",
+  "PF46506.1\tChi_tail_term\tBacteriophage Chi-like tail terminator protein",
+  "PF46527.1\tnvRNAP_74_M\tNon-virion RNA polymerase subunit 74 middle domain",
+  "PF46535.1\tKP1_log_tail_fiber\tKP1-like long-tail fiber proximal subunit domain",
+  "PF47749.1\tPhage_MCP_M\tPhage major capsid protein domain",
+  "PF50523.1\tDpo42_C\tPhage tail spike depolymerase K47-specific C-terminal domain",
+  "PF50526.1\tHoc_C\tHighly immunogenic outer capsid protein (Hoc) C-terminal domain",
+  "PF50530.1\tnvRNAP_M\tNon-virion RNA polymerase middle domain",
+  "PF50840.1\tPhage_neck_2\tBacteriophage neck protein 2",
+  "PF50853.1\tReo_capsid_M\tReovirus inner capsid protein middle helical domain",
+  "PF51097.1\tTail_fibre_foot\tTail fibre protein foot domain",
+  "PF51100.1\tPhage_tail_M\tPhage tail protein, middle domain",
+  "PF51102.1\tPhage_tail_term\tPhage tail terminator protein",
+  "PF51142.1\tGP4_Podophage_fiber_N\tPodophage GP4 tail fiber N-terminal domain",
+  "PF51146.1\tvRNAP_C\tVirion DNA-directed RNA polymerase C-terminal domain",
+  "PF51150.1\tvRNAP_helical\tVirion DNA-directed RNA polymerase alpha-helical domain",
+  "PF51157.1\tvRNAP_helical_CTD1\tVirion DNA-directed RNA polymerase first CTD helical domain",
+  "PF51187.1\tGp7_M\tBaseplate wedge protein gp7 middle domain",
+  "PF51202.1\tNGO1622\tNGO1622-like phage-associated putative holin",
+  "PF53388.1\tphiRSA1_Tail_fiber_M\tPhage phiRSA1 tail fiber middle domain",
+  "PF54495.1\tvRNAP_1\tVirion RNA polymerase domain 1"
+ ],
+ "matched_words_by_family": {
+  "ASFV_P17": [
+   "capsid protein"
+  ],
+  "ASFV_p49": [
+   "capsid protein"
+  ],
+  "Astro_capsid_N": [
+   "capsid protein"
+  ],
+  "Astro_capsid_p": [
+   "capsid protein"
+  ],
+  "BW3TFN": [
+   "tail fiber",
+   "baseplate"
+  ],
+  "BZARG_797": [
+   "tail fiber"
+  ],
+  "Baculo_P15": [
+   "capsid protein"
+  ],
+  "Baculo_VP39": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Baculo_VP91_N": [
+   "capsid protein"
+  ],
+  "Baculo_p24": [
+   "capsid protein"
+  ],
+  "Baseplate_J": [
+   "baseplate"
+  ],
+  "Baseplate_J_3rd": [
+   "baseplate"
+  ],
+  "Baseplate_J_C": [
+   "baseplate"
+  ],
+  "Baseplate_J_C_2": [
+   "baseplate"
+  ],
+  "Baseplate_J_C_3": [
+   "baseplate"
+  ],
+  "Baseplate_J_M": [
+   "baseplate"
+  ],
+  "Baseplate_J_M_2": [
+   "baseplate"
+  ],
+  "Baseplate_J_N": [
+   "baseplate"
+  ],
+  "Baseplate_J_N_2": [
+   "baseplate"
+  ],
+  "Baseplate_N": [
+   "baseplate"
+  ],
+  "Baseplate_Tube_p140": [
+   "baseplate"
+  ],
+  "Baseplate_assoc": [
+   "baseplate"
+  ],
+  "Baseplate_beta_helix": [
+   "baseplate"
+  ],
+  "Baseplate_wedge": [
+   "baseplate"
+  ],
+  "BppL_N": [
+   "baseplate"
+  ],
+  "BppU_IgG": [
+   "baseplate"
+  ],
+  "CIS_wedge": [
+   "baseplate"
+  ],
+  "CRPV_capsid": [
+   "capsid protein"
+  ],
+  "Capsid-VNN": [
+   "capsid protein"
+  ],
+  "Capsid_N": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Capsid_NCLDV": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Capsid_VP7": [
+   "capsid protein"
+  ],
+  "Capsid_pestivir": [
+   "capsid protein"
+  ],
+  "Caud_bapl16_1st": [
+   "phage tail"
+  ],
+  "Caud_bapl16_2nd": [
+   "phage tail"
+  ],
+  "Caud_bapl16_3rd": [
+   "phage tail"
+  ],
+  "Caud_bapl16_4th": [
+   "phage tail"
+  ],
+  "Caud_tail_N": [
+   "major tail"
+  ],
+  "Caudo_TAP": [
+   "tail fibre"
+  ],
+  "Caudo_TAP_N": [
+   "tail fiber"
+  ],
+  "Caudo_bapla_N_2": [
+   "baseplate"
+  ],
+  "CcFV1_CP": [
+   "capsid protein"
+  ],
+  "Chi_tail_term": [
+   "tail terminator"
+  ],
+  "Circo_capsid": [
+   "capsid protein"
+  ],
+  "Collar": [
+   "phage tail"
+  ],
+  "CrAss_Ring_1": [
+   "phage tail"
+  ],
+  "CrAss_Ring_2": [
+   "phage tail"
+  ],
+  "CrAss_Ring_3_4": [
+   "phage tail"
+  ],
+  "Crass_capsid": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Crypto_dsRNA_S": [
+   "capsid protein"
+  ],
+  "DNA_Packaging": [
+   "terminase",
+   "packaging"
+  ],
+  "DNA_Packaging_2": [
+   "packaging"
+  ],
+  "DUF2001": [
+   "phage tail"
+  ],
+  "DUF5899": [
+   "capsid protein"
+  ],
+  "DUF6558": [
+   "phage tail"
+  ],
+  "DUF6558_C": [
+   "phage tail"
+  ],
+  "Denso_VP4": [
+   "capsid protein"
+  ],
+  "DiSB-ORF2_chro": [
+   "virion"
+  ],
+  "Dit_like": [
+   "phage tail"
+  ],
+  "Dpo42_C": [
+   "phage tail"
+  ],
+  "E217_GP41": [
+   "baseplate"
+  ],
+  "E217_Gp32": [
+   "tail fiber"
+  ],
+  "E217_gp31_C": [
+   "tail sheath"
+  ],
+  "E217_gp31_N": [
+   "tail sheath"
+  ],
+  "E217_gp31_insert": [
+   "tail sheath"
+  ],
+  "ELLD": [
+   "endolysin"
+  ],
+  "Endolysin": [
+   "endolysin"
+  ],
+  "Endolysin_A": [
+   "endolysin"
+  ],
+  "Fiji_64_capsid": [
+   "capsid protein"
+  ],
+  "FimL_2nd": [
+   "scaffold protein"
+  ],
+  "Flavi_capsid": [
+   "capsid protein"
+  ],
+  "Fungal_virus_P2_C": [
+   "capsid protein"
+  ],
+  "Fungal_virus_P2_N": [
+   "capsid protein"
+  ],
+  "Fusello_VP2_Capsid": [
+   "capsid protein"
+  ],
+  "G6P": [
+   "virion"
+  ],
+  "GP11": [
+   "baseplate"
+  ],
+  "GP38": [
+   "tail fibre",
+   "phage tail"
+  ],
+  "GP3_package": [
+   "packaging"
+  ],
+  "GP4_Podophage_fiber_N": [
+   "tail fiber"
+  ],
+  "GP57": [
+   "tail fiber",
+   "phage tail"
+  ],
+  "GP7": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "GPW_gp25": [
+   "baseplate"
+  ],
+  "GTA_capsid": [
+   "capsid protein"
+  ],
+  "GTA_holin_3TM": [
+   "holin"
+  ],
+  "Gp10A-like": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Gp10_C": [
+   "baseplate"
+  ],
+  "Gp10_D3": [
+   "baseplate"
+  ],
+  "Gp124_tail_fiber_C": [
+   "tail fiber",
+   "phage tail"
+  ],
+  "Gp13-like": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Gp18_domIII_N": [
+   "tail sheath"
+  ],
+  "Gp18_dom_I": [
+   "tail sheath"
+  ],
+  "Gp23": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Gp34_2nd": [
+   "tail fiber"
+  ],
+  "Gp34_C": [
+   "tail fiber"
+  ],
+  "Gp34_trimer": [
+   "tail fiber"
+  ],
+  "Gp38_E217": [
+   "baseplate"
+  ],
+  "Gp38_N": [
+   "tail fibre",
+   "phage tail"
+  ],
+  "Gp44-like_2nd": [
+   "baseplate"
+  ],
+  "Gp51_C": [
+   "baseplate"
+  ],
+  "Gp53-like_C": [
+   "tail fiber"
+  ],
+  "Gp6-like_1st": [
+   "baseplate"
+  ],
+  "Gp63_3rd_G7C": [
+   "tail fiber"
+  ],
+  "Gp6_2nd": [
+   "baseplate"
+  ],
+  "Gp6_3rd": [
+   "baseplate"
+  ],
+  "Gp6_C-I": [
+   "baseplate"
+  ],
+  "Gp6_C-III": [
+   "baseplate"
+  ],
+  "Gp7_5th": [
+   "baseplate"
+  ],
+  "Gp7_6th": [
+   "baseplate"
+  ],
+  "Gp7_FN3": [
+   "baseplate"
+  ],
+  "Gp7_M": [
+   "baseplate"
+  ],
+  "Gp7_helical": [
+   "baseplate"
+  ],
+  "GpA_ATPase": [
+   "terminase"
+  ],
+  "GpA_nuclease": [
+   "terminase"
+  ],
+  "GpP-like_1st": [
+   "baseplate"
+  ],
+  "GpP_4th": [
+   "baseplate"
+  ],
+  "Gyro_capsid": [
+   "capsid protein"
+  ],
+  "HCV_capsid": [
+   "capsid protein"
+  ],
+  "HEAT_ECM29": [
+   "scaffold protein"
+  ],
+  "HEV_ORF1": [
+   "capsid protein"
+  ],
+  "HP1_ORF34": [
+   "baseplate"
+  ],
+  "HP1_tail_fiber_b-sand": [
+   "tail fiber"
+  ],
+  "HSV_VP16_C": [
+   "virion"
+  ],
+  "HV_small_capsid": [
+   "capsid protein"
+  ],
+  "Head-tail_con": [
+   "head-tail"
+  ],
+  "Hendrixvirinae_terminase_S": [
+   "terminase"
+  ],
+  "Herpes_MCP": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Herpes_U34": [
+   "virion"
+  ],
+  "Herpes_V23": [
+   "capsid protein"
+  ],
+  "Herpes_capsid": [
+   "capsid protein"
+  ],
+  "His1_capsid": [
+   "capsid protein"
+  ],
+  "Hoc_C": [
+   "capsid protein"
+  ],
+  "Hol_Tox": [
+   "holin"
+  ],
+  "Holin_2-3": [
+   "holin"
+  ],
+  "Holin_9": [
+   "holin"
+  ],
+  "Holin_Actino": [
+   "holin"
+  ],
+  "Holin_BhlA": [
+   "holin"
+  ],
+  "Holin_BlyA": [
+   "holin"
+  ],
+  "Holin_SPP1": [
+   "holin"
+  ],
+  "Inovirus_G7P_2": [
+   "virion"
+  ],
+  "Inovirus_capsid": [
+   "capsid protein"
+  ],
+  "KP1_log_tail_fiber": [
+   "tail fiber"
+  ],
+  "L_lac_phage_MSP": [
+   "phage tail"
+  ],
+  "L_lactis_ph-MCP": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Lamba1_VP3": [
+   "capsid protein"
+  ],
+  "Lentivirus_VIF": [
+   "virion"
+  ],
+  "LydB": [
+   "holin"
+  ],
+  "MCP1_SIFV": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "MCPVI": [
+   "capsid protein"
+  ],
+  "MCP_V20_C": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Major_capside": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Minor_capsid_1": [
+   "capsid protein"
+  ],
+  "Minor_capsid_2": [
+   "capsid protein"
+  ],
+  "Minor_tail_Z": [
+   "minor tail"
+  ],
+  "NCLDV_minor_capsid_P6": [
+   "capsid protein"
+  ],
+  "NCTSP_N": [
+   "tail sheath"
+  ],
+  "NGO1622": [
+   "holin"
+  ],
+  "NP1-WLL": [
+   "capsid protein"
+  ],
+  "Nfu_N": [
+   "scaffold protein"
+  ],
+  "Novirhabdo_Nv": [
+   "virion"
+  ],
+  "Nucleo_P87": [
+   "capsid protein"
+  ],
+  "O_Spanin_T7": [
+   "spanin"
+  ],
+  "Orbi_VP2": [
+   "capsid protein"
+  ],
+  "Orbi_VP5": [
+   "capsid protein"
+  ],
+  "Orbi_VP7": [
+   "capsid protein"
+  ],
+  "Ourmia_CP": [
+   "capsid protein"
+  ],
+  "P1": [
+   "capsid protein"
+  ],
+  "P11_C": [
+   "capsid protein"
+  ],
+  "P22_portal": [
+   "portal protein"
+  ],
+  "P23-45_portal_barrel": [
+   "portal protein"
+  ],
+  "P2_Phage_GpR": [
+   "phage tail"
+  ],
+  "P3_C": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "P8_CR": [
+   "capsid protein"
+  ],
+  "P9_TM": [
+   "capsid protein"
+  ],
+  "PBCV_P4": [
+   "capsid protein"
+  ],
+  "PBV_CP": [
+   "capsid protein"
+  ],
+  "PFV_capsid": [
+   "capsid protein"
+  ],
+  "PSA_CBD": [
+   "endolysin"
+  ],
+  "PTL_trimer": [
+   "phage tail"
+  ],
+  "PTR": [
+   "phage tail"
+  ],
+  "PVC11-like": [
+   "baseplate"
+  ],
+  "PVC12_2nd": [
+   "baseplate"
+  ],
+  "PVC12_3rd": [
+   "baseplate"
+  ],
+  "Pa193_gp26": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Packaging_FI": [
+   "packaging"
+  ],
+  "Pam3_gp18": [
+   "baseplate"
+  ],
+  "Partiti_capsid": [
+   "capsid protein"
+  ],
+  "Peptidase_S77": [
+   "prohead"
+  ],
+  "Peptidase_S78": [
+   "prohead"
+  ],
+  "Phage-tail_1": [
+   "baseplate"
+  ],
+  "Phage-tail_2": [
+   "baseplate"
+  ],
+  "Phage-tail_3": [
+   "phage tail"
+  ],
+  "PhageMin_Tail": [
+   "minor tail"
+  ],
+  "Phage_B": [
+   "scaffold protein"
+  ],
+  "Phage_BH2P_C": [
+   "baseplate"
+  ],
+  "Phage_Capsid_P3_N": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Phage_F": [
+   "capsid protein"
+  ],
+  "Phage_G278": [
+   "virion"
+  ],
+  "Phage_GPD": [
+   "baseplate",
+   "phage tail"
+  ],
+  "Phage_GPD_N0": [
+   "baseplate",
+   "phage tail"
+  ],
+  "Phage_H_T_join_2": [
+   "head-tail"
+  ],
+  "Phage_H_T_join_3": [
+   "head-tail"
+  ],
+  "Phage_H_T_join_4": [
+   "head-tail"
+  ],
+  "Phage_Inh_C": [
+   "prohead"
+  ],
+  "Phage_Inh_N": [
+   "prohead"
+  ],
+  "Phage_MCP_M": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Phage_Nu1": [
+   "packaging"
+  ],
+  "Phage_P1_tail_fiber_R": [
+   "tail fiber"
+  ],
+  "Phage_T1_holin": [
+   "holin"
+  ],
+  "Phage_T4_Spanin": [
+   "spanin"
+  ],
+  "Phage_T4_gp13": [
+   "neck protein"
+  ],
+  "Phage_T4_gp36": [
+   "tail fibre"
+  ],
+  "Phage_T4_gp68": [
+   "prohead"
+  ],
+  "Phage_T7_Gp13": [
+   "scaffold protein"
+  ],
+  "Phage_T7_Gp15": [
+   "virion"
+  ],
+  "Phage_T7_tail": [
+   "tail fibre"
+  ],
+  "Phage_TAC_1": [
+   "phage tail"
+  ],
+  "Phage_TAC_10": [
+   "phage tail"
+  ],
+  "Phage_TAC_11": [
+   "phage tail"
+  ],
+  "Phage_TAC_12": [
+   "phage tail"
+  ],
+  "Phage_TAC_13": [
+   "phage tail"
+  ],
+  "Phage_TAC_14": [
+   "phage tail"
+  ],
+  "Phage_TAC_15": [
+   "phage tail"
+  ],
+  "Phage_TAC_16": [
+   "phage tail"
+  ],
+  "Phage_TAC_17": [
+   "phage tail"
+  ],
+  "Phage_TAC_18": [
+   "phage tail"
+  ],
+  "Phage_TAC_19": [
+   "phage tail"
+  ],
+  "Phage_TAC_20": [
+   "phage tail"
+  ],
+  "Phage_TAC_3": [
+   "phage tail"
+  ],
+  "Phage_TAC_4": [
+   "phage tail"
+  ],
+  "Phage_TAC_6": [
+   "phage tail"
+  ],
+  "Phage_TAC_7": [
+   "phage tail"
+  ],
+  "Phage_TAC_8": [
+   "phage tail"
+  ],
+  "Phage_TAC_9": [
+   "phage tail"
+  ],
+  "Phage_TAP": [
+   "phage tail"
+  ],
+  "Phage_TMP_beta": [
+   "tail tape measure",
+   "phage tail"
+  ],
+  "Phage_TTP_1": [
+   "phage tail"
+  ],
+  "Phage_TTP_11": [
+   "phage tail"
+  ],
+  "Phage_TTP_12": [
+   "phage tail"
+  ],
+  "Phage_TTP_13": [
+   "phage tail"
+  ],
+  "Phage_TTP_14": [
+   "phage tail"
+  ],
+  "Phage_TTP_15": [
+   "phage tail"
+  ],
+  "Phage_TTP_16": [
+   "phage tail"
+  ],
+  "Phage_TTP_17": [
+   "phage tail"
+  ],
+  "Phage_TTP_18": [
+   "phage tail"
+  ],
+  "Phage_TTP_19": [
+   "phage tail"
+  ],
+  "Phage_TTP_2": [
+   "phage tail"
+  ],
+  "Phage_Tail_Tip": [
+   "phage tail"
+  ],
+  "Phage_Wedge1": [
+   "baseplate"
+  ],
+  "Phage_attach": [
+   "head-tail"
+  ],
+  "Phage_base_N": [
+   "baseplate"
+  ],
+  "Phage_base_V": [
+   "baseplate"
+  ],
+  "Phage_base_V_C": [
+   "baseplate"
+  ],
+  "Phage_cap": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Phage_cap_E": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Phage_cap_P2": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Phage_capsid_2": [
+   "capsid protein"
+  ],
+  "Phage_capsid_3": [
+   "capsid protein"
+  ],
+  "Phage_capsid_4": [
+   "capsid protein"
+  ],
+  "Phage_connect_1": [
+   "head-tail"
+  ],
+  "Phage_fiber": [
+   "tail fibre",
+   "phage tail"
+  ],
+  "Phage_fiber_2": [
+   "tail fibre",
+   "phage tail"
+  ],
+  "Phage_fiber_C": [
+   "tail fibre"
+  ],
+  "Phage_fiber_rpt": [
+   "tail fiber",
+   "phage tail"
+  ],
+  "Phage_holin_1": [
+   "holin"
+  ],
+  "Phage_holin_10": [
+   "holin"
+  ],
+  "Phage_holin_2": [
+   "holin"
+  ],
+  "Phage_holin_2_1": [
+   "holin"
+  ],
+  "Phage_holin_2_2": [
+   "holin"
+  ],
+  "Phage_holin_2_3": [
+   "holin"
+  ],
+  "Phage_holin_2_4": [
+   "holin"
+  ],
+  "Phage_holin_3_1": [
+   "holin"
+  ],
+  "Phage_holin_3_2": [
+   "holin"
+  ],
+  "Phage_holin_3_3": [
+   "holin"
+  ],
+  "Phage_holin_3_5": [
+   "holin"
+  ],
+  "Phage_holin_3_6": [
+   "holin"
+  ],
+  "Phage_holin_3_7": [
+   "holin"
+  ],
+  "Phage_holin_4_1": [
+   "holin"
+  ],
+  "Phage_holin_4_2": [
+   "holin"
+  ],
+  "Phage_holin_5_1": [
+   "holin"
+  ],
+  "Phage_holin_5_2": [
+   "holin"
+  ],
+  "Phage_holin_6_1": [
+   "holin"
+  ],
+  "Phage_holin_7_1": [
+   "holin"
+  ],
+  "Phage_holin_8": [
+   "holin"
+  ],
+  "Phage_holin_9": [
+   "holin"
+  ],
+  "Phage_holin_Dp1": [
+   "holin"
+  ],
+  "Phage_holin_T": [
+   "holin"
+  ],
+  "Phage_hub_GP28": [
+   "baseplate"
+  ],
+  "Phage_lysozyme2": [
+   "phage tail"
+  ],
+  "Phage_min_cap2": [
+   "capsid protein"
+  ],
+  "Phage_min_tail": [
+   "minor tail"
+  ],
+  "Phage_neck_2": [
+   "neck protein"
+  ],
+  "Phage_phiJL001_Gp84_N": [
+   "baseplate"
+  ],
+  "Phage_phiKMV_holin": [
+   "holin"
+  ],
+  "Phage_phiTE_241_C": [
+   "tail fibre",
+   "phage tail"
+  ],
+  "Phage_phiTE_241_N": [
+   "tail fibre",
+   "phage tail"
+  ],
+  "Phage_portal": [
+   "portal protein"
+  ],
+  "Phage_portal_2": [
+   "portal protein"
+  ],
+  "Phage_portal_3": [
+   "portal protein"
+  ],
+  "Phage_portal_4": [
+   "portal protein"
+  ],
+  "Phage_r1t_holin": [
+   "holin"
+  ],
+  "Phage_sheath_1": [
+   "tail sheath",
+   "phage tail"
+  ],
+  "Phage_sheath_1C": [
+   "tail sheath",
+   "phage tail"
+  ],
+  "Phage_sheath_domII": [
+   "tail sheath",
+   "phage tail"
+  ],
+  "Phage_spike_CBM": [
+   "phage tail"
+  ],
+  "Phage_tail_1": [
+   "phage tail"
+  ],
+  "Phage_tail_2": [
+   "phage tail"
+  ],
+  "Phage_tail_3": [
+   "phage tail"
+  ],
+  "Phage_tail_APC": [
+   "phage tail"
+  ],
+  "Phage_tail_C": [
+   "phage tail"
+  ],
+  "Phage_tail_CBM": [
+   "phage tail"
+  ],
+  "Phage_tail_C_2": [
+   "phage tail"
+  ],
+  "Phage_tail_C_3": [
+   "phage tail"
+  ],
+  "Phage_tail_C_4": [
+   "phage tail"
+  ],
+  "Phage_tail_Ig": [
+   "phage tail"
+  ],
+  "Phage_tail_L": [
+   "phage tail",
+   "minor tail"
+  ],
+  "Phage_tail_M": [
+   "phage tail"
+  ],
+  "Phage_tail_NK": [
+   "phage tail"
+  ],
+  "Phage_tail_N_2": [
+   "phage tail"
+  ],
+  "Phage_tail_N_3": [
+   "tail fiber",
+   "phage tail"
+  ],
+  "Phage_tail_N_4": [
+   "phage tail"
+  ],
+  "Phage_tail_N_5": [
+   "baseplate",
+   "phage tail"
+  ],
+  "Phage_tail_N_6": [
+   "phage tail"
+  ],
+  "Phage_tail_N_7": [
+   "phage tail"
+  ],
+  "Phage_tail_Osc": [
+   "phage tail"
+  ],
+  "Phage_tail_S": [
+   "phage tail",
+   "virion"
+  ],
+  "Phage_tail_T": [
+   "phage tail",
+   "minor tail"
+  ],
+  "Phage_tail_U": [
+   "phage tail",
+   "minor tail"
+  ],
+  "Phage_tail_X": [
+   "phage tail"
+  ],
+  "Phage_tail_bb": [
+   "tail fibre",
+   "phage tail"
+  ],
+  "Phage_tail_beta": [
+   "phage tail"
+  ],
+  "Phage_tail_fib": [
+   "phage tail"
+  ],
+  "Phage_tail_sandwich": [
+   "phage tail"
+  ],
+  "Phage_tail_sandwich_2": [
+   "phage tail"
+  ],
+  "Phage_tail_term": [
+   "phage tail",
+   "tail terminator"
+  ],
+  "Phage_tail_terminator": [
+   "phage tail",
+   "tail terminator"
+  ],
+  "Phage_tail_terminator_10": [
+   "phage tail",
+   "tail terminator"
+  ],
+  "Phage_tail_terminator_2": [
+   "phage tail",
+   "tail terminator"
+  ],
+  "Phage_tail_terminator_3": [
+   "phage tail",
+   "tail terminator"
+  ],
+  "Phage_tail_terminator_4": [
+   "phage tail",
+   "tail terminator"
+  ],
+  "Phage_tail_terminator_5": [
+   "phage tail",
+   "tail terminator"
+  ],
+  "Phage_tail_terminator_6": [
+   "phage tail",
+   "tail terminator"
+  ],
+  "Phage_tail_terminator_7": [
+   "phage tail",
+   "tail terminator"
+  ],
+  "Phage_tail_terminator_8": [
+   "phage tail",
+   "tail terminator"
+  ],
+  "Phage_tail_terminator_9": [
+   "phage tail",
+   "tail terminator"
+  ],
+  "Phage_tail_tube_init": [
+   "phage tail"
+  ],
+  "Phage_term_sma": [
+   "terminase"
+  ],
+  "Phage_term_smal": [
+   "terminase"
+  ],
+  "Phage_terminase": [
+   "terminase"
+  ],
+  "Phage_tube": [
+   "phage tail"
+  ],
+  "Phage_tube_2": [
+   "phage tail"
+  ],
+  "Phage_tube_C": [
+   "phage tail"
+  ],
+  "Phage_wedge_2": [
+   "baseplate"
+  ],
+  "Phi-EF24C_VP4": [
+   "virion"
+  ],
+  "Phi29_MCP": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Phi6_P8": [
+   "capsid protein"
+  ],
+  "PhiKZ_MCP": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Phycodna_minor_capsid": [
+   "capsid protein"
+  ],
+  "Phytoreo_P8": [
+   "capsid protein"
+  ],
+  "Plectro_ORF9": [
+   "capsid protein"
+  ],
+  "Polyoma_VP2": [
+   "capsid protein"
+  ],
+  "Portal_Mu": [
+   "portal protein"
+  ],
+  "Portal_Mu_C": [
+   "portal protein"
+  ],
+  "Portal_T4": [
+   "portal protein"
+  ],
+  "Pox_A14": [
+   "virion"
+  ],
+  "PsV_CP": [
+   "capsid protein"
+  ],
+  "PsV_CP_C": [
+   "capsid protein"
+  ],
+  "RNA_capsid": [
+   "capsid protein"
+  ],
+  "RON4": [
+   "neck protein"
+  ],
+  "Reo_capsid_M": [
+   "capsid protein"
+  ],
+  "Reo_sigmaC": [
+   "capsid protein"
+  ],
+  "Reo_sigmaC_M": [
+   "capsid protein"
+  ],
+  "Reovirus_M2": [
+   "virion"
+  ],
+  "Reovirus_cap": [
+   "capsid protein"
+  ],
+  "Rhabdo_NV": [
+   "virion"
+  ],
+  "Rhv": [
+   "capsid protein"
+  ],
+  "Rota_Capsid_VP6": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Rota_VP6": [
+   "capsid protein"
+  ],
+  "Rotavirus_VP2": [
+   "capsid protein"
+  ],
+  "Rotavirus_VP7": [
+   "capsid protein"
+  ],
+  "Rubella_Capsid": [
+   "capsid protein"
+  ],
+  "SP24": [
+   "virion"
+  ],
+  "SPP1_portal": [
+   "portal protein"
+  ],
+  "SPV1_VP10": [
+   "capsid protein"
+  ],
+  "SPV1_VP4": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "STIV-like_capsid": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "SU10_MCP": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "SU10_portal": [
+   "portal protein"
+  ],
+  "S_tail_recep_bd": [
+   "tail fibre"
+  ],
+  "Seadorna_VP2": [
+   "capsid protein"
+  ],
+  "Seadorna_VP8": [
+   "capsid protein"
+  ],
+  "Sf6_terminase": [
+   "terminase"
+  ],
+  "Shotoku_capsid": [
+   "capsid protein"
+  ],
+  "Sipho_tail": [
+   "phage tail"
+  ],
+  "Skunalike_TailTerm": [
+   "tail terminator"
+  ],
+  "Smaco_capsid": [
+   "capsid protein"
+  ],
+  "Soc": [
+   "capsid protein"
+  ],
+  "Sputnik_MCP_1st": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "Ste5": [
+   "scaffold protein"
+  ],
+  "StfQ_N": [
+   "tail fiber"
+  ],
+  "StfR_3rd": [
+   "tail fiber"
+  ],
+  "Strepto_tail_C": [
+   "phage tail"
+  ],
+  "T4-gp15_tss": [
+   "tail sheath"
+  ],
+  "T4_Gp35_M": [
+   "tail fiber"
+  ],
+  "T4_Tape_measure": [
+   "tail tape measure"
+  ],
+  "T4_baseplate": [
+   "baseplate"
+  ],
+  "T4_neck-protein": [
+   "neck protein"
+  ],
+  "T5_Terminase_small": [
+   "terminase"
+  ],
+  "T7_gp14": [
+   "virion"
+  ],
+  "TIM-barrel_NCTSP": [
+   "tail sheath"
+  ],
+  "TYA": [
+   "capsid protein"
+  ],
+  "Tail_P2_I": [
+   "phage tail"
+  ],
+  "Tail_fiber_C": [
+   "tail fiber",
+   "phage tail"
+  ],
+  "Tail_fiber_C_2": [
+   "tail fiber",
+   "phage tail"
+  ],
+  "Tail_fibre_foot": [
+   "tail fibre"
+  ],
+  "Tail_tube": [
+   "phage tail"
+  ],
+  "Tape_meas_lam_C": [
+   "phage tail"
+  ],
+  "Tenui_NCP": [
+   "capsid protein"
+  ],
+  "TerL_ATPase": [
+   "terminase"
+  ],
+  "TerL_nuclease": [
+   "terminase"
+  ],
+  "TerS_C": [
+   "terminase"
+  ],
+  "TerS_N": [
+   "terminase"
+  ],
+  "Terminase-T7_RNaseH-like": [
+   "terminase"
+  ],
+  "Terminase_2": [
+   "terminase"
+  ],
+  "Terminase_3": [
+   "terminase"
+  ],
+  "Terminase_3C": [
+   "terminase"
+  ],
+  "Terminase_4": [
+   "terminase"
+  ],
+  "Terminase_5": [
+   "terminase"
+  ],
+  "Terminase_6": [
+   "terminase"
+  ],
+  "Terminase_6C": [
+   "terminase"
+  ],
+  "Terminase_6N": [
+   "terminase"
+  ],
+  "Terminase_7": [
+   "terminase"
+  ],
+  "V18-19": [
+   "capsid protein"
+  ],
+  "VP16-like": [
+   "major capsid",
+   "capsid protein"
+  ],
+  "VP2_lagovir": [
+   "capsid protein"
+  ],
+  "VP3-like": [
+   "capsid protein"
+  ],
+  "VP4_haemagglut": [
+   "capsid protein"
+  ],
+  "VP_N-CPKC": [
+   "virion"
+  ],
+  "VipB": [
+   "tail sheath"
+  ],
+  "VipB_2": [
+   "tail sheath"
+  ],
+  "VirionAssem_T7": [
+   "virion"
+  ],
+  "Vp20_capsid": [
+   "capsid protein"
+  ],
+  "Vp24_capsid": [
+   "capsid protein"
+  ],
+  "Vp25_capsid": [
+   "capsid protein"
+  ],
+  "Waikav_capsid_1": [
+   "capsid protein"
+  ],
+  "XM1_gp53_minor_capsid": [
+   "capsid protein"
+  ],
+  "XkdT_N": [
+   "baseplate"
+  ],
+  "YonB": [
+   "capsid protein"
+  ],
+  "YonE_C": [
+   "portal protein"
+  ],
+  "crAss_AuxCP": [
+   "capsid protein"
+  ],
+  "gp12-short_mid": [
+   "tail fibre"
+  ],
+  "gp37_C": [
+   "tail fibre"
+  ],
+  "gp37_trimer": [
+   "tail fibre"
+  ],
+  "gp6_C-domII": [
+   "baseplate"
+  ],
+  "nvRNAP_74_M": [
+   "virion"
+  ],
+  "nvRNAP_M": [
+   "virion"
+  ],
+  "nvRNAP_subunit": [
+   "virion"
+  ],
+  "phage_tail_N": [
+   "tail fibre",
+   "phage tail"
+  ],
+  "phiRSA1_Tail_fiber_M": [
+   "tail fiber"
+  ],
+  "vRNAP_1": [
+   "virion"
+  ],
+  "vRNAP_C": [
+   "virion"
+  ],
+  "vRNAP_dom": [
+   "virion"
+  ],
+  "vRNAP_dom_2": [
+   "virion"
+  ],
+  "vRNAP_helical": [
+   "virion"
+  ],
+  "vRNAP_helical_CTD1": [
+   "virion"
+  ],
+  "vRNAP_plug": [
+   "virion"
+  ]
+ },
+ "models_in_release": 53275,
+ "out": "/home/user/stage/evid/hallmark.hmm",
+ "selected": 465,
+ "source": "/home/user/stage/work/Pfam-A.hmm.gz",
+ "source_sha256": "277356d1ceeba7ed3fc554bfe0ad58fdd87e52c26c1cf490cc90610dbc098f0e",
+ "words": [
+  "terminase",
+  "portal protein",
+  "major capsid",
+  "capsid protein",
+  "head-tail",
+  "head morphogenesis",
+  "tail fibre",
+  "tail fiber",
+  "tail sheath",
+  "tail tape measure",
+  "baseplate",
+  "phage tail",
+  "major tail",
+  "minor tail",
+  "scaffold protein",
+  "prohead",
+  "neck protein",
+  "tail terminator",
+  "holin",
+  "endolysin",
+  "spanin",
+  "virion",
+  "packaging"
+ ]
+}
