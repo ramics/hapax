@@ -307,16 +307,41 @@ def carries(scan: dict, sets: dict, key: str) -> dict[str, list[str]]:
     return out
 
 
-def random_gate(kept: set[str], n: int, rng: random.Random, draws: int) -> list[int]:
-    """C6: what a gate that removes `n` calls costs, drawn at random. Returns the draws."""
-    pool = sorted(kept)
-    return [len(set(rng.sample(pool, min(n, len(pool))))) for _ in range(draws)]
+def random_gate(negative: int, positive: int, removed_neg: int, removed_pos: int,
+                rng: random.Random, draws: int) -> dict:
+    """C6: the size-matched random gate, ACROSS the two arms rather than inside one.
+
+    THE FIRST VERSION OF THIS CONTROL COULD NOT FAIL. It drew `n` calls at random from one
+    arm's own call set and counted how many it had drawn, which is `n` by construction: it
+    read 49 of 49 on five draws and said nothing. The content claim is not about one arm -
+    it is that the gate removes a DIFFERENT FRACTION of a plasmid negative set than of a
+    real viral positive set. So the null is: pool both arms' calls, remove the same TOTAL
+    number at random, and ask how many land on the positive arm. A gate with no content
+    splits them in proportion to the arms' sizes.
+    """
+    pool = ["n"] * negative + ["p"] * positive
+    total = removed_neg + removed_pos
+    draws_out = [sum(1 for x in rng.sample(pool, min(total, len(pool))) if x == "p")
+                 for _ in range(draws)]
+    expected = total * positive / max(1, negative + positive)
+    worse = sum(1 for d in draws_out if d <= removed_pos)
+    return {"calls_negative": negative, "calls_positive": positive,
+            "removed_negative": removed_neg, "removed_positive": removed_pos,
+            "total_removed": total, "expected_on_the_positive_arm": round(expected, 2),
+            "random_draws_on_the_positive_arm": draws_out,
+            "draws_at_or_below_the_measured_cost": worse, "draws": draws,
+            "what_a_pass_means": "the measured cost on the positive arm is far below what "
+                                 "removing this many calls at random from the two arms "
+                                 "pooled would cost; a measured cost inside the draws "
+                                 "means the gate is a random cut of its own size"}
 
 
 def arm_pass(arm: str, names: list[str], viral: dict, rivals: dict, subject_cellular: dict,
-             *, mobile_scan: dict, virion_scan: dict, sets: dict, orf_fams: dict | None,
+             *, mobile_scan: dict, virion_scan: dict, sets: dict,
+             orf_mobile_scan: dict | None, orf_virion_scan: dict | None,
              orf_pos: dict | None, operating_bitscore: float, overlap: float,
-             margin: float, seed: int) -> dict:
+             margin: float, seed: int, deflines: dict | None = None,
+             strata: dict | None = None) -> dict:
     """The baseline, then every arm of the declared grid, over one population.
 
     THE BASELINE IS THE SHIPPED ROUTE AND IS RECOMPUTED HERE, not read from a committed
@@ -333,7 +358,14 @@ def arm_pass(arm: str, names: list[str], viral: dict, rivals: dict, subject_cell
     kept, wcensus = pc.witness_kept(surv, subject_cellular, fallback=True,
                                     overlap=overlap, margin=margin)
     virion_by_protein = carries(virion_scan, sets, "virion")
-    virion_orf = (carries(orf_fams, sets, "virion") if orf_fams else {})
+    # THE VIRION SIDE OF THE CONDITION COMES FROM THE VIRION SCAN. The first version of
+    # this function filtered the ORFs' MOBILE-library hits by virion family names, which is
+    # empty by construction: Hcontig could never spare a call, and it read exactly equal to
+    # Hnone on every arm - a control that cannot fail, which is the defect
+    # [[cognate-control-must-be-able-to-fail]] is about. The two scans are separate
+    # arguments now and the Hcontig/Hnone difference is a measured quantity.
+    virion_orf = (carries(orf_virion_scan, sets, "virion") if orf_virion_scan else {})
+    orf_fams = orf_mobile_scan
     out = {"asked": len(names), "protein_tier": len(protein_called),
            "contest_survivors": len(surv), "shipped_route": len(kept),
            "witness_census": wcensus, "arms": {},
@@ -351,27 +383,86 @@ def arm_pass(arm: str, names: list[str], viral: dict, rivals: dict, subject_cell
         1 for n in kept if virion_by_protein.get(winners[n]))
     for b in BREADTHS:
         m = carries(mobile_scan, sets, b)
-        m_orf = carries(orf_fams, sets, b) if orf_fams else {}
+        m_orf = carries(orf_mobile_scan, sets, b) if orf_mobile_scan else {}
         for side in SIDES:
-            if side != "S" and orf_fams is None:
+            if side != "S" and orf_mobile_scan is None:
                 continue
             for cond in CONDITIONS:
-                if cond == "Hcontig" and orf_fams is None:
+                if cond == "Hcontig" and orf_virion_scan is None:
                     continue
                 key = f"{side}_{b}_{cond}"
                 out["arms"][key] = gate(surv, kept, mobile=m, virion=virion_by_protein,
                                         orf_fams={**m_orf, **{}} if m_orf else None,
                                         orf_pos=orf_pos, side=side, condition=cond,
                                         virion_orf=virion_orf)
+    # ARM D, ON THE SAME 137. `results/plasmid_calls/` measured the name test on the
+    # CONTEST survivors (70 of 188) and the shipped route then removes 51 of those 188, so
+    # the published number cannot be compared with a gate applied after the witness. The
+    # name test is therefore recomputed here, on the identical call set, with
+    # `plasmid_calls.mobile_words()` imported rather than retyped. The cross-tab beside it
+    # is the measurement prediction P2 is about: does a profile reach subjects a
+    # description does not?
+    if deflines is not None:
+        words = pc.mobile_words()
+        m = carries(mobile_scan, sets, "mobile_strict")
+        named, both, name_only, fam_only, neither = set(), 0, 0, 0, 0
+        for n in kept:
+            d = deflines.get(winners[n], "")
+            product = d.split(" ", 1)[1].split(" [")[0] if " " in d else d
+            has_name = any(w in product.lower() for w in words)
+            has_fam = bool(m.get(winners[n]))
+            if has_name:
+                named.add(n)
+            both += has_name and has_fam
+            name_only += has_name and not has_fam
+            fam_only += has_fam and not has_name
+            neither += not has_name and not has_fam
+        out["arms"]["D_name_test_on_the_same_calls"] = {
+            "removed": sorted(named), "n_removed": len(named),
+            "kept": len(kept) - len(named),
+            "census": {"removed: the subject's description names a mobile element":
+                       len(named)}}
+        out["P2_name_against_family"] = {
+            "both": both, "name_only": name_only, "family_only": fam_only,
+            "neither": neither, "words": list(words),
+            "what_it_answers": "P2 predicted the profile would reach calls the name test "
+                               "misses, because 17 of the 80 clean-tier survivors are "
+                               "annotated `hypothetical`. `family_only` is that number "
+                               "and `name_only` is the price."}
+    # THE STRATA. The clean tier of results/plasmid_ambiguity/ is the population this
+    # experiment is for; the rate as labelled is reported beside it, never instead of it.
+    if strata:
+        out["by_tier"] = {}
+        for tier, members in strata.items():
+            ms = set(members)
+            in_tier = {n for n in kept if n in ms}
+            out["by_tier"][tier] = {
+                "calls_of_the_shipped_route": len(in_tier),
+                "removed": {k: len(set(v["removed"]) & in_tier)
+                            for k, v in out["arms"].items()}}
+    # F3, THE DIVERGENCE AXIS, as cheaply as it can honestly be read here. The ladder of
+    # results/distant_range/ cannot be re-staged in this container (its background arms are
+    # Berlin assembly contigs and data/ is gitignored), so distance is read two other ways:
+    # a second index date, run as its own arm, and here - the gate's removal rate against
+    # the IDENTITY of the winning HSP. If a gate charges divergence, its removal rate rises
+    # as identity falls, and that is visible inside one arm.
+    bins = ((0, 30), (30, 50), (50, 70), (70, 90), (90, 101))
+    pid = {}
+    for name in kept:
+        row = max(surv[name], key=lambda r: r["bits"])
+        pid[name] = row.get("pident", 0.0)
+    out["F3_removal_by_identity_of_the_winning_hsp"] = {}
+    for lo, hi in bins:
+        members = {n for n in kept if lo <= pid[n] < hi}
+        out["F3_removal_by_identity_of_the_winning_hsp"][f"{lo}-{hi}"] = {
+            "calls": len(members),
+            "removed": {k: len(set(v["removed"]) & members)
+                        for k, v in out["arms"].items()}}
     # C7: the mirror. Refuse on a VIRION family, spare on a mobile one.
     m = carries(mobile_scan, sets, "mobile_strict")
     out["C7_the_mirror"] = gate(surv, kept, mobile=virion_by_protein, virion=m,
                                 orf_fams=None, orf_pos=None, side="S",
                                 condition="Hnone", virion_orf={})
-    # C6: a size-matched random gate, at the production arm's size.
-    n = out["arms"][f"S_mobile_strict_Hsubject"]["n_removed"]
-    out["C6_random_gate_of_the_same_size"] = {
-        "n": n, "draws": random_gate(kept, n, random.Random(seed), 5)}
     return out
 
 
@@ -392,6 +483,13 @@ def main() -> None:
     ap.add_argument("--subject-cellular", type=Path)
     ap.add_argument("--index", default="r222")
     ap.add_argument("--gate-arm", action="append", default=[])
+    ap.add_argument("--tiers", type=Path, default=None,
+                    help="results/plasmid_ambiguity/tiers.tsv, for the clean-tier split")
+    ap.add_argument("--viral-faa", type=Path, default=None,
+                    help="the index's own FASTA, for the arm D comparison's descriptions")
+    ap.add_argument("--negative-arm", default=None,
+                    help="the arm C6 treats as the negative set when pooling for the "
+                         "size-matched random gate")
     ap.add_argument("--expect", action="append", default=[],
                     metavar="ARM:ASKED/PROTEIN/CONTEST[/SHIPPED]")
     ap.add_argument("--operating-bitscore", type=float, default=50.0)
@@ -439,6 +537,14 @@ def main() -> None:
     scans = json.loads(args.scans.read_text())["scans"]
     overlap, margin = rc.production_point()
     subject_cellular = rc.read_hsps(args.subject_cellular, program="diamond_blastp")
+    strata = {}
+    if args.tiers:
+        import csv as _csv
+        with args.tiers.open() as fh:
+            for row in _csv.DictReader(fh, delimiter="\t"):
+                strata.setdefault(row["tier"], []).append(row["fragment"])
+        clean = [f for t, fs in strata.items() if t.startswith("clean") for f in fs]
+        strata["clean_either"] = clean
     expect = {}
     for spec in args.expect:
         arm, nums = spec.split(":", 1)
@@ -466,17 +572,23 @@ def main() -> None:
             raise SystemExit(f"{rivals_tsv} is missing: without the cellular comparator "
                              f"the contest cannot run and every call would survive it")
         rivals = rc.read_hsps(rivals_tsv)
-        orf_pos = orf_fams = None
+        orf_pos = orf_mobile = orf_virion = None
         key = f"contigs:{arm}"
         if key in scans:
             orf_pos = json.loads((args.scans.parent / f"orfs_{arm}.json").read_text())
-            orf_fams = scans[key]["mobile_all"]
+            orf_mobile = scans[key]["mobile_all"]
+            orf_virion = scans[key]["virion"]
         res = arm_pass(arm, names, viral, rivals, subject_cellular,
                        mobile_scan=scans[f"subjects:{arm}"]["mobile_all"],
                        virion_scan=scans[f"subjects:{arm}"]["virion"],
-                       sets=sets, orf_fams=orf_fams, orf_pos=orf_pos,
+                       sets=sets, orf_mobile_scan=orf_mobile,
+                       orf_virion_scan=orf_virion, orf_pos=orf_pos,
                        operating_bitscore=args.operating_bitscore, overlap=overlap,
-                       margin=margin, seed=args.seed)
+                       margin=margin, seed=args.seed, strata=strata or None,
+                       deflines=(pc.deflines(args.viral_faa,
+                                             {r["subject"] for rows in viral.values()
+                                              for r in rows})
+                                 if args.viral_faa else None))
         if arm in expect:
             got = (res["asked"], res["protein_tier"], res["contest_survivors"],
                    res["shipped_route"])[:len(expect[arm])]
@@ -492,6 +604,19 @@ def main() -> None:
                   "S_mobile_strict_Hcontig"):
             if k in res["arms"]:
                 print("   ", k, res["arms"][k]["n_removed"])
+    # C6, across arms: the negative arm against each positive arm, at every grid point.
+    neg = args.negative_arm
+    if neg and neg in man["arms"]:
+        man["C6_random_gate_across_the_arms"] = {}
+        for arm, res in man["arms"].items():
+            if arm == neg:
+                continue
+            rng = random.Random(args.seed)
+            man["C6_random_gate_across_the_arms"][arm] = {
+                key: random_gate(man["arms"][neg]["shipped_route"], res["shipped_route"],
+                                 man["arms"][neg]["arms"][key]["n_removed"],
+                                 res["arms"][key]["n_removed"], rng, 200)
+                for key in sorted(set(man["arms"][neg]["arms"]) & set(res["arms"]))}
     (args.out / f"mobile_gene_gate_s{args.seed}.json").write_text(
         json.dumps(man, indent=1) + "\n")
 
