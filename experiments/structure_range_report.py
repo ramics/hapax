@@ -314,8 +314,20 @@ def main(argv: list[str] | None = None) -> int:
     rows_for_table = []
 
     for arm in args.arms.split(","):
-        tables = sorted(args.work.glob(f"scores_{arm}*.tsv.gz"))
-        manifests = sorted(args.work.glob(f"score_{arm}_s{args.seed}*.json"))
+        # EACH TABLE COMES FROM ITS OWN MANIFEST, never from a glob over the work
+        # directory. `scores_tdi*.tsv.gz` also matches `scores_tdi_permuted_*`, and it
+        # did: the 3Di arm's threshold was briefly fitted on the PERMUTED arm's null
+        # scores, which are higher, and the whole tier table then read zero. The
+        # manifest records the table its own pass wrote, so reading the pair together
+        # is the only form in which a table cannot be attributed to the wrong arm.
+        manifests = sorted(
+            m for m in args.work.glob(f"score_{arm}_s{args.seed}*.json")
+            if json.loads(m.read_text())["search"]["arm"] == arm)
+        tables = [Path(json.loads(m.read_text())["search"]["table"]) for m in manifests]
+        if any(not t.exists() for t in tables):
+            raise SystemExit(
+                f"{arm}: a manifest names a score table that is not there "
+                f"({[str(t) for t in tables if not t.exists()]})")
         if not tables or not manifests:
             out["arms"][arm] = {"ran": False,
                                 "why": f"no scores_{arm}*.tsv.gz with a manifest beside "
@@ -336,6 +348,14 @@ def main(argv: list[str] | None = None) -> int:
         census["parts"] = [{"tag": p.get("tag", ""), "sets": p["sets"],
                             "queries": p["search"]["queries"],
                             "code_sha256": p["code_sha256"],
+                            # The declaration's hash per pass, because an arm scored in
+                            # several passes can straddle an amendment, and that is
+                            # provenance whether or not it changed the scoring. Here it
+                            # did not: amendment 4 changed the UNIT the scores are read
+                            # at, which is why the full (query, family) rows are kept and
+                            # the thresholds refitted rather than rescored.
+                            "declaration_sha256": p.get("declaration_sha256"),
+                            "threads": p["search"].get("threads"),
                             "library_rng": p["library"].get("library_rng")}
                            for p in parts]
         sizes = {p["library"]["superfamilies"] for p in parts}
@@ -361,7 +381,13 @@ def main(argv: list[str] | None = None) -> int:
                           for q in sorted(proteins))
         matched, matched_resolvable = PA.threshold_at_fpr(
             np.array(pooled, dtype=float), args.fpr)
-        matched = None if math.isinf(matched) else round(matched, 3)
+        # ROUNDING IS FOR THE PAGE, NOT FOR THE COMPARISON. Rounding the threshold up
+        # by half a thousandth of a bit and then counting `>= threshold` drops the null
+        # that defined it, so an arm whose matched rate is 1 of 1,019 reports 0 of 1,019
+        # and the operating point stops being the thing it says it is. The exact value
+        # does every comparison; the rounded one is reported.
+        matched_exact = None if math.isinf(matched) else float(matched)
+        matched = None if matched_exact is None else round(matched_exact, 3)
         imported = SR.IMPORTED[arm]
 
         entry: dict = {
@@ -377,23 +403,36 @@ def main(argv: list[str] | None = None) -> int:
                 "matched_per_null": thresholds,
                 "matched_used": matched,
                 "matched_pooled_queries": len(pooled),
-                "matched_fires": sum(1 for b in pooled if matched is not None
-                                     and b >= matched),
+                "matched_fires": sum(1 for b in pooled if matched_exact is not None
+                                     and b >= matched_exact),
                 "matched_resolvable": bool(matched_resolvable),
                 "matched_rule": "fitted at a matched per-QUERY false-positive rate over "
                                 "both nulls pooled, which is the unit the decision is "
                                 "made in and the only one 1e-3 is resolvable at",
             },
         }
+        if arm == "tdi_permuted":
+            # THE PERMUTED ARM IS READ AT `none` AND NOWHERE ELSE. Its families are
+            # random sets of the same sizes, named `perm::...`, so a removal keyed on
+            # real superfamily names takes nothing away from it -- and there is nothing
+            # to take: the domains of a query's real relative are scattered across many
+            # permuted families, so no tier of this experiment can be expressed on it.
+            # Printing six identical tiers for it would have been six copies of one
+            # number. What it controls is whether a placement is the atlas's GROUPING:
+            # if a gene scores as high against random same-sized sets, the superfamily
+            # label carries nothing.
+            entry["tier_note"] = (
+                "read at `none` only; a tier is a removal of real superfamilies and "
+                "this arm has none")
         if "real" in sets and matched is not None:
             entry["tiers_at_matched"] = tier_table(
-                scores, sets["real"], removed, matched, genomes)
+                scores, sets["real"], removed, matched_exact, genomes)
             entry["tiers_at_imported"] = tier_table(
                 scores, sets["real"], removed, imported, genomes)
             entry["length_bands_found_e3_at_matched"] = length_bands(
-                scores, sets["real"], removed, "found_e3", matched)
+                scores, sets["real"], removed, "found_e3", matched_exact)
             entry["length_bands_none_at_matched"] = length_bands(
-                scores, sets["real"], removed, "none", matched)
+                scores, sets["real"], removed, "none", matched_exact)
         if "background" in sets and matched is not None:
             # THE CONTROL GETS THE SAME REMOVAL AS THE TEST. Scored against the full
             # atlas while the panel had its relatives taken away, this arm would be
@@ -413,7 +452,7 @@ def main(argv: list[str] | None = None) -> int:
                         if sf not in gone}
             placed = {q: max(_bg_row(q).items(), key=lambda kv: kv[1])
                       for q in bg if _bg_row(q)}
-            fired = {q: v for q, v in placed.items() if v[1] >= matched}
+            fired = {q: v for q, v in placed.items() if v[1] >= matched_exact}
             panel_sfs = set()
             if "tiers_at_matched" in entry:
                 panel_sfs = set(entry["tiers_at_matched"]["found_e3"]["superfamilies"])
@@ -433,11 +472,15 @@ def main(argv: list[str] | None = None) -> int:
                 "share_of_panel_superfamilies_that_also_fire_here": (
                     round(len(panel_sfs & {v[0] for v in fired.values()})
                           / len(panel_sfs), 4) if panel_sfs else None),
-                "length_bands": background_length_bands(scores, bg, bg_gone, matched),
+                "length_bands": background_length_bands(scores, bg, bg_gone, matched_exact),
                 "what_it_cannot_say": "a contig Kraken2 placed outside Viruses is not "
                                       "established as non-viral, so this rate is an upper "
                                       "bound in both directions",
             }
+        if arm == "tdi_permuted":
+            for key in ("tiers_at_matched", "tiers_at_imported"):
+                if key in entry:
+                    entry[key] = {"none": entry[key]["none"]}
         if "harness" in sets and arm == "tdi":
             entry["harness"] = harness_block(
                 scores, sets["harness"], harness_rows, imported, census)
