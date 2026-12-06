@@ -1,0 +1,3861 @@
+{
+ "seed": 1,
+ "declaration_sha256": "69cc6974dbbee45b6f2504075e0bc4bda44c41a7555f4853cffecfbd080f5caf",
+ "provenance": {
+  "git_sha": "98444bd55a46902b5472d3c307663c758e319cf9",
+  "tree_dirty": false,
+  "git_sha_source": "repo",
+  "script_sha256": "f5cdd18e9e1a902c",
+  "modules_sha256": {
+   "experiments/conserved_positions.py": "9c4629766d0a8bd6",
+   "experiments/divergent_contig_workup.py": "6e45def80af2c350",
+   "experiments/false_call_cut.py": "0776f56faec90e39",
+   "experiments/family_sort.py": "b275445b4583d7f4",
+   "experiments/library_facts.py": "057c46d53c7a3abd",
+   "experiments/loud.py": "f4092b57016034c2",
+   "experiments/plasmid_calls.py": "d034f7973ce32551",
+   "experiments/plasmid_evidence.py": "4b69adfb9a5c698f",
+   "experiments/provenance.py": "392798d6f6b2b2f4",
+   "experiments/reference_classes.py": "703ce8eaee3ad9ad",
+   "experiments/region_contest.py": "34e7bbb1e683e68a",
+   "experiments/search_hits.py": "bf8df74ed64dbe91",
+   "experiments/shuffle_control.py": "1185d0c48296a803"
+  },
+  "code_sha256": "9d6b9b0668a223ae"
+ },
+ "the_family_set": {
+  "models_in_release": 53275,
+  "pfam_sha256": "277356d1ceeba7ed3fc554bfe0ad58fdd87e52c26c1cf490cc90610dbc098f0e",
+  "words": {
+   "strict": [
+    "transposase",
+    "transposition",
+    "insertion sequence",
+    "IS element",
+    "integrase",
+    "recombinase",
+    "invertase",
+    "resolvase",
+    "relaxase",
+    "mobilisation",
+    "mobilization",
+    "MobA",
+    "MobL",
+    "conjugal",
+    "conjugative",
+    "conjugation",
+    "type IV secretion",
+    "T4SS",
+    "partition",
+    "ParA",
+    "ParB",
+    "plasmid segregation",
+    "TraI",
+    "TraM",
+    "TraD",
+    "VirB",
+    "TrbL",
+    "DDE"
+   ],
+   "wide": [
+    "transposase",
+    "transposition",
+    "insertion sequence",
+    "IS element",
+    "integrase",
+    "recombinase",
+    "invertase",
+    "resolvase",
+    "relaxase",
+    "mobilisation",
+    "mobilization",
+    "MobA",
+    "MobL",
+    "conjugal",
+    "conjugative",
+    "conjugation",
+    "type IV secretion",
+    "T4SS",
+    "partition",
+    "ParA",
+    "ParB",
+    "plasmid segregation",
+    "TraI",
+    "TraM",
+    "TraD",
+    "VirB",
+    "TrbL",
+    "DDE",
+    "plasmid replication",
+    "RepA",
+    "RepB",
+    "replication initiation",
+    "toxin-antitoxin",
+    "antitoxin",
+    "restriction endonuclease",
+    "DNA methyltransferase",
+    "antirestriction",
+    "entry exclusion",
+    "plasmid stability",
+    "post-segregational"
+   ],
+   "virion": [
+    "terminase",
+    "portal protein",
+    "major capsid",
+    "capsid protein",
+    "head-tail",
+    "head morphogenesis",
+    "tail fibre",
+    "tail fiber",
+    "tail sheath",
+    "tail tape measure",
+    "baseplate",
+    "phage tail",
+    "major tail",
+    "minor tail",
+    "scaffold protein",
+    "prohead",
+    "neck protein",
+    "tail terminator",
+    "holin",
+    "endolysin",
+    "spanin",
+    "virion",
+    "packaging"
+   ]
+  },
+  "selected": {
+   "mobile_strict_unaudited": 299,
+   "mobile_strict": 282,
+   "mobile_core": 271,
+   "mobile_strict_no_retro": 275,
+   "mobile_wide": 483,
+   "virion": 465
+  },
+  "the_split_rule_census": {
+   "families_selected_by_both_lists": 0,
+   "the_overlap_family_by_family": [],
+   "what_a_zero_means": "the split rule - a family selected by both lists is virion, never mobile - changes NOTHING here: 0 of the 299 strict and 0 of the 500 wide families are also selected by plasmid_ambiguity.json's virion word list. The two vocabularies are disjoint over Pfam's names and descriptions. The circularity that nearly shipped in results/plasmid_ambiguity/ is therefore not live in this instrument, and C5 is reported as a zero rather than quietly dropped. Note what it does NOT mean: Phage_integrase, Arm-DNA-bind_1 and eleven other phage lysogeny families are in the MOBILE set and no virion word rescues them, which is precisely the mechanism predicted to cost phage calls."
+  },
+  "the_audit": {
+   "dropped": [
+    "5_3_exonuc_N",
+    "Brme1",
+    "CbiA",
+    "Glyco_hydro_100",
+    "Glyco_hydro_68",
+    "Gmx_para_CXXCG",
+    "MukB_C",
+    "PMEI",
+    "PabTrmU54_TRAM_dom",
+    "ParA",
+    "RTT105",
+    "RTT107_BRCT_5",
+    "RTT107_BRCT_6",
+    "TRAM",
+    "TRAM_2",
+    "TRAM_LAG1_CLN8",
+    "UBE4_N"
+   ],
+   "recombination_and_repair_stratum": [
+    "Endonuc_Holl",
+    "GEN1_C",
+    "Hjc",
+    "ResT-TelK_cat",
+    "ResT_C",
+    "ResT_N",
+    "RuvC_2",
+    "RuvX",
+    "Ydc2-catalyt",
+    "YqaJ",
+    "YqgF"
+   ],
+   "retroelement_integrase_stratum": [
+    "IN_DBD_C",
+    "Integrase_p58_C",
+    "MLVIN_C",
+    "SH3_11",
+    "Transposase_22",
+    "Transposase_28",
+    "gag_pre-integrs"
+   ]
+  },
+  "families": {
+   "mobile_strict_unaudited": [
+    "5_3_exonuc_N",
+    "AICE_RepA",
+    "Activator-TraM",
+    "Arm-DNA-bind_1",
+    "Brme1",
+    "CB_ParB_C",
+    "CagE_TrbE_VirB",
+    "CagL",
+    "CagX",
+    "CbiA",
+    "Conj_beta_prop_9",
+    "Conjugal_tfr_repressor_TrbA",
+    "CtnDOT_TraJ",
+    "DBD_Tnp_Hermes",
+    "DBD_Tnp_Mut",
+    "DDE_1",
+    "DDE_2",
+    "DDE_3",
+    "DDE_5",
+    "DDE_Tnp_1",
+    "DDE_Tnp_1_2",
+    "DDE_Tnp_1_3",
+    "DDE_Tnp_1_4",
+    "DDE_Tnp_1_5",
+    "DDE_Tnp_1_6",
+    "DDE_Tnp_1_7",
+    "DDE_Tnp_1_assoc",
+    "DDE_Tnp_2",
+    "DDE_Tnp_4",
+    "DDE_Tnp_IS1",
+    "DDE_Tnp_IS1595",
+    "DDE_Tnp_IS240",
+    "DDE_Tnp_IS66",
+    "DDE_Tnp_IS66_C",
+    "DDE_Tnp_ISAZ013",
+    "DDE_Tnp_ISL3",
+    "DDE_Tnp_Tn3",
+    "DEDD_Tnp_IS110",
+    "DUF3701",
+    "DUF4096",
+    "DUF772",
+    "Dimer_Tnp_Tn5",
+    "DtrJ-like",
+    "Endonuc_Holl",
+    "F_T4SS_TraN",
+    "Flp_C",
+    "Flp_N",
+    "GEN1_C",
+    "Glyco_hydro_100",
+    "Glyco_hydro_68",
+    "Gmx_para_CXXCG",
+    "HTH_48",
+    "HTH_54",
+    "HTH_62",
+    "HTH_7",
+    "HTH_IS1161_2nd",
+    "HTH_IS3_N",
+    "HTH_ParB",
+    "HTH_ParB_Mtase",
+    "HTH_SB",
+    "HTH_Tnp_1",
+    "HTH_Tnp_1_2",
+    "HTH_Tnp_4",
+    "HTH_Tnp_IS1595",
+    "HTH_Tnp_IS630",
+    "HTH_Tnp_ISL3",
+    "HTH_Tnp_Tc3_1",
+    "HTH_Tnp_Tc3_2",
+    "HTH_Tnp_Tc3_2_like",
+    "HTH_Tnp_Tc5",
+    "HTH_TnsB",
+    "Hjc",
+    "ICE_integrase_M",
+    "INT_rpt",
+    "IN_DBD_C",
+    "IS1016_N",
+    "IS1202_4th",
+    "IS21_tnp_C",
+    "IS408_TnpA_2nd",
+    "IS607_recomb",
+    "IS66_C",
+    "ISL3_HTH",
+    "Int_N",
+    "Integrase_1",
+    "Integrase_2",
+    "Integrase_DNA",
+    "Integrase_H2C2",
+    "Integrase_N_phage",
+    "Integrase_Zn",
+    "Integrase_p58_C",
+    "KDZ",
+    "LZ_Tnp_IS66",
+    "Lem25",
+    "MLVIN_C",
+    "MULE",
+    "MbeA_C",
+    "MobA_MobL",
+    "MobC",
+    "MobL",
+    "MobL_C",
+    "Mob_C_put",
+    "Mob_relaxase",
+    "Mobilization_B",
+    "Mu-transpos_C",
+    "Mu-transpos_C_2",
+    "Mu-transpos_M",
+    "MukB_C",
+    "Mutator",
+    "NTP_transf_3",
+    "NikA-like",
+    "Nterm_IS4",
+    "OrfB_IS605",
+    "PDDEXK_2",
+    "PMEI",
+    "P_T4SS_TraN",
+    "PabTrmU54_TRAM_dom",
+    "ParA",
+    "ParB",
+    "ParB-like",
+    "ParB_3rd",
+    "ParB_4th",
+    "ParB_C",
+    "ParB_M",
+    "ParB_N",
+    "ParB_dimer_C",
+    "ParB_sulfo_C",
+    "ParBc_2",
+    "ParM_N",
+    "Parb-CE",
+    "Phage-MuB_C",
+    "PhageInt_N",
+    "Phage_int_CB",
+    "Phage_int_M",
+    "Phage_int_N",
+    "Phage_int_SAM_1",
+    "Phage_int_SAM_2",
+    "Phage_int_SAM_3",
+    "Phage_int_SAM_4",
+    "Phage_int_SAM_5",
+    "Phage_int_SAM_6",
+    "Phage_int_SAM_7",
+    "Phage_integr_3",
+    "Phage_integr_N",
+    "Phage_integrase",
+    "PilI",
+    "Plasmid_mob_TrbF",
+    "Plasmid_parti_C",
+    "Plasmid_parti_N",
+    "Plavaka",
+    "Prok-TraM",
+    "RTT105",
+    "RTT107_BRCT_5",
+    "RTT107_BRCT_6",
+    "Recomb_C",
+    "Recombinase",
+    "Relaxase",
+    "Relaxase_2",
+    "Relaxase_C",
+    "Relaxase_M",
+    "Relaxase_assoc",
+    "ResT-TelK_cat",
+    "ResT_C",
+    "ResT_N",
+    "Resolvase",
+    "RuvC_2",
+    "RuvX",
+    "SH3_11",
+    "StbA_N",
+    "T4SS",
+    "T4SS-DNA_transf",
+    "T4SS_AnkD",
+    "T4SS_BspJ",
+    "T4SS_CagC",
+    "T4SS_Ceg10",
+    "T4SS_Ceg14",
+    "T4SS_Ceg17",
+    "T4SS_Ceg19",
+    "T4SS_Ceg32",
+    "T4SS_Ceg9",
+    "T4SS_LegC2C7",
+    "T4SS_Lem8",
+    "T4SS_TraI",
+    "T4SS_WBM0748",
+    "T4SS_pilin",
+    "THAP9_C",
+    "TRAM",
+    "TRAM_2",
+    "TRAM_LAG1_CLN8",
+    "TcpC-like_C",
+    "Tn2501_Helix",
+    "Tn2501_Tnp_M",
+    "Tn7_TnsC_Int",
+    "TnpA_IS408_C",
+    "TnpB_C",
+    "TnpB_N",
+    "Tnp_DNA_bind",
+    "Tnp_IS1634_N",
+    "Tnp_IS2_N",
+    "Tnp_IS30_N",
+    "Tnp_IS481_C",
+    "Tnp_P_element",
+    "Tnp_P_element_C",
+    "Tnp_cyano_C",
+    "TnsD",
+    "TnsD_small",
+    "TpcC",
+    "TraA_C",
+    "TraA_relax_rpt",
+    "TraD",
+    "TraD-like_N",
+    "TraD_C",
+    "TraD_N",
+    "TraD_b_g-type",
+    "TraG-D_C",
+    "TraG_N_2",
+    "TraG_TM_N",
+    "TraG_hel",
+    "TraH",
+    "TraH_Conjugal",
+    "TraH_VirB8-like",
+    "TraI-like_C",
+    "TraI_2",
+    "TraI_2B",
+    "TraI_2_C",
+    "TraI_2nd",
+    "TraI_C",
+    "TraI_M",
+    "TraI_hel_assoc_N",
+    "TraI_middle",
+    "TraL_transposon",
+    "TraO",
+    "TraP-like",
+    "TraQ",
+    "TraQ_transposon",
+    "TraS",
+    "TraSA_N",
+    "TraV",
+    "TraW-like",
+    "TraX-like",
+    "Tra_M",
+    "Transp_Tc5_C",
+    "Transpos_assoc",
+    "Transposase_1",
+    "Transposase_20",
+    "Transposase_21",
+    "Transposase_22",
+    "Transposase_23",
+    "Transposase_24",
+    "Transposase_28",
+    "Transposase_29",
+    "Transposase_31",
+    "Transposase_mut",
+    "Transposon_TraM",
+    "TrbC",
+    "TrbC_Ftype",
+    "TrbE",
+    "TrbH",
+    "TrbI",
+    "TrbI_Ftype",
+    "TrbK",
+    "TrbL",
+    "TrbL_2",
+    "TrbL_3",
+    "TrbL_4",
+    "TrbL_5",
+    "TrbL_C",
+    "TrwB_AAD_bind",
+    "TrwC",
+    "Tyr_recomb_halo_M",
+    "Tyr_recomb_halo_N",
+    "UBE4_N",
+    "VirB3",
+    "VirB4_C",
+    "VirB4_TrbE_N",
+    "VirB7",
+    "VirB8",
+    "VirB8_like",
+    "VirD4_N",
+    "Y1_Tnp",
+    "Y2_Tnp",
+    "Y4bF_Tpase_C",
+    "Y4rF_N",
+    "Ydc2-catalyt",
+    "YqaJ",
+    "YqgF",
+    "Zn_Tnp_IS91",
+    "Zn_ribbon_IS1595",
+    "Zn_ribbon_ISL3",
+    "Zn_ribbon_recom",
+    "ddrB-ParB",
+    "gag_pre-integrs",
+    "hAT-like_RNase-H",
+    "rve",
+    "rve_2",
+    "rve_3",
+    "rve_4",
+    "ssDNA_TraI_N",
+    "zf-IS66",
+    "zf-Tnp_2"
+   ],
+   "mobile_strict": [
+    "AICE_RepA",
+    "Activator-TraM",
+    "Arm-DNA-bind_1",
+    "CB_ParB_C",
+    "CagE_TrbE_VirB",
+    "CagL",
+    "CagX",
+    "Conj_beta_prop_9",
+    "Conjugal_tfr_repressor_TrbA",
+    "CtnDOT_TraJ",
+    "DBD_Tnp_Hermes",
+    "DBD_Tnp_Mut",
+    "DDE_1",
+    "DDE_2",
+    "DDE_3",
+    "DDE_5",
+    "DDE_Tnp_1",
+    "DDE_Tnp_1_2",
+    "DDE_Tnp_1_3",
+    "DDE_Tnp_1_4",
+    "DDE_Tnp_1_5",
+    "DDE_Tnp_1_6",
+    "DDE_Tnp_1_7",
+    "DDE_Tnp_1_assoc",
+    "DDE_Tnp_2",
+    "DDE_Tnp_4",
+    "DDE_Tnp_IS1",
+    "DDE_Tnp_IS1595",
+    "DDE_Tnp_IS240",
+    "DDE_Tnp_IS66",
+    "DDE_Tnp_IS66_C",
+    "DDE_Tnp_ISAZ013",
+    "DDE_Tnp_ISL3",
+    "DDE_Tnp_Tn3",
+    "DEDD_Tnp_IS110",
+    "DUF3701",
+    "DUF4096",
+    "DUF772",
+    "Dimer_Tnp_Tn5",
+    "DtrJ-like",
+    "Endonuc_Holl",
+    "F_T4SS_TraN",
+    "Flp_C",
+    "Flp_N",
+    "GEN1_C",
+    "HTH_48",
+    "HTH_54",
+    "HTH_62",
+    "HTH_7",
+    "HTH_IS1161_2nd",
+    "HTH_IS3_N",
+    "HTH_ParB",
+    "HTH_ParB_Mtase",
+    "HTH_SB",
+    "HTH_Tnp_1",
+    "HTH_Tnp_1_2",
+    "HTH_Tnp_4",
+    "HTH_Tnp_IS1595",
+    "HTH_Tnp_IS630",
+    "HTH_Tnp_ISL3",
+    "HTH_Tnp_Tc3_1",
+    "HTH_Tnp_Tc3_2",
+    "HTH_Tnp_Tc3_2_like",
+    "HTH_Tnp_Tc5",
+    "HTH_TnsB",
+    "Hjc",
+    "ICE_integrase_M",
+    "INT_rpt",
+    "IN_DBD_C",
+    "IS1016_N",
+    "IS1202_4th",
+    "IS21_tnp_C",
+    "IS408_TnpA_2nd",
+    "IS607_recomb",
+    "IS66_C",
+    "ISL3_HTH",
+    "Int_N",
+    "Integrase_1",
+    "Integrase_2",
+    "Integrase_DNA",
+    "Integrase_H2C2",
+    "Integrase_N_phage",
+    "Integrase_Zn",
+    "Integrase_p58_C",
+    "KDZ",
+    "LZ_Tnp_IS66",
+    "Lem25",
+    "MLVIN_C",
+    "MULE",
+    "MbeA_C",
+    "MobA_MobL",
+    "MobC",
+    "MobL",
+    "MobL_C",
+    "Mob_C_put",
+    "Mob_relaxase",
+    "Mobilization_B",
+    "Mu-transpos_C",
+    "Mu-transpos_C_2",
+    "Mu-transpos_M",
+    "Mutator",
+    "NTP_transf_3",
+    "NikA-like",
+    "Nterm_IS4",
+    "OrfB_IS605",
+    "PDDEXK_2",
+    "P_T4SS_TraN",
+    "ParB",
+    "ParB-like",
+    "ParB_3rd",
+    "ParB_4th",
+    "ParB_C",
+    "ParB_M",
+    "ParB_N",
+    "ParB_dimer_C",
+    "ParB_sulfo_C",
+    "ParBc_2",
+    "ParM_N",
+    "Parb-CE",
+    "Phage-MuB_C",
+    "PhageInt_N",
+    "Phage_int_CB",
+    "Phage_int_M",
+    "Phage_int_N",
+    "Phage_int_SAM_1",
+    "Phage_int_SAM_2",
+    "Phage_int_SAM_3",
+    "Phage_int_SAM_4",
+    "Phage_int_SAM_5",
+    "Phage_int_SAM_6",
+    "Phage_int_SAM_7",
+    "Phage_integr_3",
+    "Phage_integr_N",
+    "Phage_integrase",
+    "PilI",
+    "Plasmid_mob_TrbF",
+    "Plasmid_parti_C",
+    "Plasmid_parti_N",
+    "Plavaka",
+    "Prok-TraM",
+    "Recomb_C",
+    "Recombinase",
+    "Relaxase",
+    "Relaxase_2",
+    "Relaxase_C",
+    "Relaxase_M",
+    "Relaxase_assoc",
+    "ResT-TelK_cat",
+    "ResT_C",
+    "ResT_N",
+    "Resolvase",
+    "RuvC_2",
+    "RuvX",
+    "SH3_11",
+    "StbA_N",
+    "T4SS",
+    "T4SS-DNA_transf",
+    "T4SS_AnkD",
+    "T4SS_BspJ",
+    "T4SS_CagC",
+    "T4SS_Ceg10",
+    "T4SS_Ceg14",
+    "T4SS_Ceg17",
+    "T4SS_Ceg19",
+    "T4SS_Ceg32",
+    "T4SS_Ceg9",
+    "T4SS_LegC2C7",
+    "T4SS_Lem8",
+    "T4SS_TraI",
+    "T4SS_WBM0748",
+    "T4SS_pilin",
+    "THAP9_C",
+    "TcpC-like_C",
+    "Tn2501_Helix",
+    "Tn2501_Tnp_M",
+    "Tn7_TnsC_Int",
+    "TnpA_IS408_C",
+    "TnpB_C",
+    "TnpB_N",
+    "Tnp_DNA_bind",
+    "Tnp_IS1634_N",
+    "Tnp_IS2_N",
+    "Tnp_IS30_N",
+    "Tnp_IS481_C",
+    "Tnp_P_element",
+    "Tnp_P_element_C",
+    "Tnp_cyano_C",
+    "TnsD",
+    "TnsD_small",
+    "TpcC",
+    "TraA_C",
+    "TraA_relax_rpt",
+    "TraD",
+    "TraD-like_N",
+    "TraD_C",
+    "TraD_N",
+    "TraD_b_g-type",
+    "TraG-D_C",
+    "TraG_N_2",
+    "TraG_TM_N",
+    "TraG_hel",
+    "TraH",
+    "TraH_Conjugal",
+    "TraH_VirB8-like",
+    "TraI-like_C",
+    "TraI_2",
+    "TraI_2B",
+    "TraI_2_C",
+    "TraI_2nd",
+    "TraI_C",
+    "TraI_M",
+    "TraI_hel_assoc_N",
+    "TraI_middle",
+    "TraL_transposon",
+    "TraO",
+    "TraP-like",
+    "TraQ",
+    "TraQ_transposon",
+    "TraS",
+    "TraSA_N",
+    "TraV",
+    "TraW-like",
+    "TraX-like",
+    "Tra_M",
+    "Transp_Tc5_C",
+    "Transpos_assoc",
+    "Transposase_1",
+    "Transposase_20",
+    "Transposase_21",
+    "Transposase_22",
+    "Transposase_23",
+    "Transposase_24",
+    "Transposase_28",
+    "Transposase_29",
+    "Transposase_31",
+    "Transposase_mut",
+    "Transposon_TraM",
+    "TrbC",
+    "TrbC_Ftype",
+    "TrbE",
+    "TrbH",
+    "TrbI",
+    "TrbI_Ftype",
+    "TrbK",
+    "TrbL",
+    "TrbL_2",
+    "TrbL_3",
+    "TrbL_4",
+    "TrbL_5",
+    "TrbL_C",
+    "TrwB_AAD_bind",
+    "TrwC",
+    "Tyr_recomb_halo_M",
+    "Tyr_recomb_halo_N",
+    "VirB3",
+    "VirB4_C",
+    "VirB4_TrbE_N",
+    "VirB7",
+    "VirB8",
+    "VirB8_like",
+    "VirD4_N",
+    "Y1_Tnp",
+    "Y2_Tnp",
+    "Y4bF_Tpase_C",
+    "Y4rF_N",
+    "Ydc2-catalyt",
+    "YqaJ",
+    "YqgF",
+    "Zn_Tnp_IS91",
+    "Zn_ribbon_IS1595",
+    "Zn_ribbon_ISL3",
+    "Zn_ribbon_recom",
+    "ddrB-ParB",
+    "gag_pre-integrs",
+    "hAT-like_RNase-H",
+    "rve",
+    "rve_2",
+    "rve_3",
+    "rve_4",
+    "ssDNA_TraI_N",
+    "zf-IS66",
+    "zf-Tnp_2"
+   ],
+   "mobile_core": [
+    "AICE_RepA",
+    "Activator-TraM",
+    "Arm-DNA-bind_1",
+    "CB_ParB_C",
+    "CagE_TrbE_VirB",
+    "CagL",
+    "CagX",
+    "Conj_beta_prop_9",
+    "Conjugal_tfr_repressor_TrbA",
+    "CtnDOT_TraJ",
+    "DBD_Tnp_Hermes",
+    "DBD_Tnp_Mut",
+    "DDE_1",
+    "DDE_2",
+    "DDE_3",
+    "DDE_5",
+    "DDE_Tnp_1",
+    "DDE_Tnp_1_2",
+    "DDE_Tnp_1_3",
+    "DDE_Tnp_1_4",
+    "DDE_Tnp_1_5",
+    "DDE_Tnp_1_6",
+    "DDE_Tnp_1_7",
+    "DDE_Tnp_1_assoc",
+    "DDE_Tnp_2",
+    "DDE_Tnp_4",
+    "DDE_Tnp_IS1",
+    "DDE_Tnp_IS1595",
+    "DDE_Tnp_IS240",
+    "DDE_Tnp_IS66",
+    "DDE_Tnp_IS66_C",
+    "DDE_Tnp_ISAZ013",
+    "DDE_Tnp_ISL3",
+    "DDE_Tnp_Tn3",
+    "DEDD_Tnp_IS110",
+    "DUF3701",
+    "DUF4096",
+    "DUF772",
+    "Dimer_Tnp_Tn5",
+    "DtrJ-like",
+    "F_T4SS_TraN",
+    "Flp_C",
+    "Flp_N",
+    "HTH_48",
+    "HTH_54",
+    "HTH_62",
+    "HTH_7",
+    "HTH_IS1161_2nd",
+    "HTH_IS3_N",
+    "HTH_ParB",
+    "HTH_ParB_Mtase",
+    "HTH_SB",
+    "HTH_Tnp_1",
+    "HTH_Tnp_1_2",
+    "HTH_Tnp_4",
+    "HTH_Tnp_IS1595",
+    "HTH_Tnp_IS630",
+    "HTH_Tnp_ISL3",
+    "HTH_Tnp_Tc3_1",
+    "HTH_Tnp_Tc3_2",
+    "HTH_Tnp_Tc3_2_like",
+    "HTH_Tnp_Tc5",
+    "HTH_TnsB",
+    "ICE_integrase_M",
+    "INT_rpt",
+    "IN_DBD_C",
+    "IS1016_N",
+    "IS1202_4th",
+    "IS21_tnp_C",
+    "IS408_TnpA_2nd",
+    "IS607_recomb",
+    "IS66_C",
+    "ISL3_HTH",
+    "Int_N",
+    "Integrase_1",
+    "Integrase_2",
+    "Integrase_DNA",
+    "Integrase_H2C2",
+    "Integrase_N_phage",
+    "Integrase_Zn",
+    "Integrase_p58_C",
+    "KDZ",
+    "LZ_Tnp_IS66",
+    "Lem25",
+    "MLVIN_C",
+    "MULE",
+    "MbeA_C",
+    "MobA_MobL",
+    "MobC",
+    "MobL",
+    "MobL_C",
+    "Mob_C_put",
+    "Mob_relaxase",
+    "Mobilization_B",
+    "Mu-transpos_C",
+    "Mu-transpos_C_2",
+    "Mu-transpos_M",
+    "Mutator",
+    "NTP_transf_3",
+    "NikA-like",
+    "Nterm_IS4",
+    "OrfB_IS605",
+    "PDDEXK_2",
+    "P_T4SS_TraN",
+    "ParB",
+    "ParB-like",
+    "ParB_3rd",
+    "ParB_4th",
+    "ParB_C",
+    "ParB_M",
+    "ParB_N",
+    "ParB_dimer_C",
+    "ParB_sulfo_C",
+    "ParBc_2",
+    "ParM_N",
+    "Parb-CE",
+    "Phage-MuB_C",
+    "PhageInt_N",
+    "Phage_int_CB",
+    "Phage_int_M",
+    "Phage_int_N",
+    "Phage_int_SAM_1",
+    "Phage_int_SAM_2",
+    "Phage_int_SAM_3",
+    "Phage_int_SAM_4",
+    "Phage_int_SAM_5",
+    "Phage_int_SAM_6",
+    "Phage_int_SAM_7",
+    "Phage_integr_3",
+    "Phage_integr_N",
+    "Phage_integrase",
+    "PilI",
+    "Plasmid_mob_TrbF",
+    "Plasmid_parti_C",
+    "Plasmid_parti_N",
+    "Plavaka",
+    "Prok-TraM",
+    "Recomb_C",
+    "Recombinase",
+    "Relaxase",
+    "Relaxase_2",
+    "Relaxase_C",
+    "Relaxase_M",
+    "Relaxase_assoc",
+    "Resolvase",
+    "SH3_11",
+    "StbA_N",
+    "T4SS",
+    "T4SS-DNA_transf",
+    "T4SS_AnkD",
+    "T4SS_BspJ",
+    "T4SS_CagC",
+    "T4SS_Ceg10",
+    "T4SS_Ceg14",
+    "T4SS_Ceg17",
+    "T4SS_Ceg19",
+    "T4SS_Ceg32",
+    "T4SS_Ceg9",
+    "T4SS_LegC2C7",
+    "T4SS_Lem8",
+    "T4SS_TraI",
+    "T4SS_WBM0748",
+    "T4SS_pilin",
+    "THAP9_C",
+    "TcpC-like_C",
+    "Tn2501_Helix",
+    "Tn2501_Tnp_M",
+    "Tn7_TnsC_Int",
+    "TnpA_IS408_C",
+    "TnpB_C",
+    "TnpB_N",
+    "Tnp_DNA_bind",
+    "Tnp_IS1634_N",
+    "Tnp_IS2_N",
+    "Tnp_IS30_N",
+    "Tnp_IS481_C",
+    "Tnp_P_element",
+    "Tnp_P_element_C",
+    "Tnp_cyano_C",
+    "TnsD",
+    "TnsD_small",
+    "TpcC",
+    "TraA_C",
+    "TraA_relax_rpt",
+    "TraD",
+    "TraD-like_N",
+    "TraD_C",
+    "TraD_N",
+    "TraD_b_g-type",
+    "TraG-D_C",
+    "TraG_N_2",
+    "TraG_TM_N",
+    "TraG_hel",
+    "TraH",
+    "TraH_Conjugal",
+    "TraH_VirB8-like",
+    "TraI-like_C",
+    "TraI_2",
+    "TraI_2B",
+    "TraI_2_C",
+    "TraI_2nd",
+    "TraI_C",
+    "TraI_M",
+    "TraI_hel_assoc_N",
+    "TraI_middle",
+    "TraL_transposon",
+    "TraO",
+    "TraP-like",
+    "TraQ",
+    "TraQ_transposon",
+    "TraS",
+    "TraSA_N",
+    "TraV",
+    "TraW-like",
+    "TraX-like",
+    "Tra_M",
+    "Transp_Tc5_C",
+    "Transpos_assoc",
+    "Transposase_1",
+    "Transposase_20",
+    "Transposase_21",
+    "Transposase_22",
+    "Transposase_23",
+    "Transposase_24",
+    "Transposase_28",
+    "Transposase_29",
+    "Transposase_31",
+    "Transposase_mut",
+    "Transposon_TraM",
+    "TrbC",
+    "TrbC_Ftype",
+    "TrbE",
+    "TrbH",
+    "TrbI",
+    "TrbI_Ftype",
+    "TrbK",
+    "TrbL",
+    "TrbL_2",
+    "TrbL_3",
+    "TrbL_4",
+    "TrbL_5",
+    "TrbL_C",
+    "TrwB_AAD_bind",
+    "TrwC",
+    "Tyr_recomb_halo_M",
+    "Tyr_recomb_halo_N",
+    "VirB3",
+    "VirB4_C",
+    "VirB4_TrbE_N",
+    "VirB7",
+    "VirB8",
+    "VirB8_like",
+    "VirD4_N",
+    "Y1_Tnp",
+    "Y2_Tnp",
+    "Y4bF_Tpase_C",
+    "Y4rF_N",
+    "Zn_Tnp_IS91",
+    "Zn_ribbon_IS1595",
+    "Zn_ribbon_ISL3",
+    "Zn_ribbon_recom",
+    "ddrB-ParB",
+    "gag_pre-integrs",
+    "hAT-like_RNase-H",
+    "rve",
+    "rve_2",
+    "rve_3",
+    "rve_4",
+    "ssDNA_TraI_N",
+    "zf-IS66",
+    "zf-Tnp_2"
+   ],
+   "mobile_strict_no_retro": [
+    "AICE_RepA",
+    "Activator-TraM",
+    "Arm-DNA-bind_1",
+    "CB_ParB_C",
+    "CagE_TrbE_VirB",
+    "CagL",
+    "CagX",
+    "Conj_beta_prop_9",
+    "Conjugal_tfr_repressor_TrbA",
+    "CtnDOT_TraJ",
+    "DBD_Tnp_Hermes",
+    "DBD_Tnp_Mut",
+    "DDE_1",
+    "DDE_2",
+    "DDE_3",
+    "DDE_5",
+    "DDE_Tnp_1",
+    "DDE_Tnp_1_2",
+    "DDE_Tnp_1_3",
+    "DDE_Tnp_1_4",
+    "DDE_Tnp_1_5",
+    "DDE_Tnp_1_6",
+    "DDE_Tnp_1_7",
+    "DDE_Tnp_1_assoc",
+    "DDE_Tnp_2",
+    "DDE_Tnp_4",
+    "DDE_Tnp_IS1",
+    "DDE_Tnp_IS1595",
+    "DDE_Tnp_IS240",
+    "DDE_Tnp_IS66",
+    "DDE_Tnp_IS66_C",
+    "DDE_Tnp_ISAZ013",
+    "DDE_Tnp_ISL3",
+    "DDE_Tnp_Tn3",
+    "DEDD_Tnp_IS110",
+    "DUF3701",
+    "DUF4096",
+    "DUF772",
+    "Dimer_Tnp_Tn5",
+    "DtrJ-like",
+    "Endonuc_Holl",
+    "F_T4SS_TraN",
+    "Flp_C",
+    "Flp_N",
+    "GEN1_C",
+    "HTH_48",
+    "HTH_54",
+    "HTH_62",
+    "HTH_7",
+    "HTH_IS1161_2nd",
+    "HTH_IS3_N",
+    "HTH_ParB",
+    "HTH_ParB_Mtase",
+    "HTH_SB",
+    "HTH_Tnp_1",
+    "HTH_Tnp_1_2",
+    "HTH_Tnp_4",
+    "HTH_Tnp_IS1595",
+    "HTH_Tnp_IS630",
+    "HTH_Tnp_ISL3",
+    "HTH_Tnp_Tc3_1",
+    "HTH_Tnp_Tc3_2",
+    "HTH_Tnp_Tc3_2_like",
+    "HTH_Tnp_Tc5",
+    "HTH_TnsB",
+    "Hjc",
+    "ICE_integrase_M",
+    "INT_rpt",
+    "IS1016_N",
+    "IS1202_4th",
+    "IS21_tnp_C",
+    "IS408_TnpA_2nd",
+    "IS607_recomb",
+    "IS66_C",
+    "ISL3_HTH",
+    "Int_N",
+    "Integrase_1",
+    "Integrase_2",
+    "Integrase_DNA",
+    "Integrase_H2C2",
+    "Integrase_N_phage",
+    "Integrase_Zn",
+    "KDZ",
+    "LZ_Tnp_IS66",
+    "Lem25",
+    "MULE",
+    "MbeA_C",
+    "MobA_MobL",
+    "MobC",
+    "MobL",
+    "MobL_C",
+    "Mob_C_put",
+    "Mob_relaxase",
+    "Mobilization_B",
+    "Mu-transpos_C",
+    "Mu-transpos_C_2",
+    "Mu-transpos_M",
+    "Mutator",
+    "NTP_transf_3",
+    "NikA-like",
+    "Nterm_IS4",
+    "OrfB_IS605",
+    "PDDEXK_2",
+    "P_T4SS_TraN",
+    "ParB",
+    "ParB-like",
+    "ParB_3rd",
+    "ParB_4th",
+    "ParB_C",
+    "ParB_M",
+    "ParB_N",
+    "ParB_dimer_C",
+    "ParB_sulfo_C",
+    "ParBc_2",
+    "ParM_N",
+    "Parb-CE",
+    "Phage-MuB_C",
+    "PhageInt_N",
+    "Phage_int_CB",
+    "Phage_int_M",
+    "Phage_int_N",
+    "Phage_int_SAM_1",
+    "Phage_int_SAM_2",
+    "Phage_int_SAM_3",
+    "Phage_int_SAM_4",
+    "Phage_int_SAM_5",
+    "Phage_int_SAM_6",
+    "Phage_int_SAM_7",
+    "Phage_integr_3",
+    "Phage_integr_N",
+    "Phage_integrase",
+    "PilI",
+    "Plasmid_mob_TrbF",
+    "Plasmid_parti_C",
+    "Plasmid_parti_N",
+    "Plavaka",
+    "Prok-TraM",
+    "Recomb_C",
+    "Recombinase",
+    "Relaxase",
+    "Relaxase_2",
+    "Relaxase_C",
+    "Relaxase_M",
+    "Relaxase_assoc",
+    "ResT-TelK_cat",
+    "ResT_C",
+    "ResT_N",
+    "Resolvase",
+    "RuvC_2",
+    "RuvX",
+    "StbA_N",
+    "T4SS",
+    "T4SS-DNA_transf",
+    "T4SS_AnkD",
+    "T4SS_BspJ",
+    "T4SS_CagC",
+    "T4SS_Ceg10",
+    "T4SS_Ceg14",
+    "T4SS_Ceg17",
+    "T4SS_Ceg19",
+    "T4SS_Ceg32",
+    "T4SS_Ceg9",
+    "T4SS_LegC2C7",
+    "T4SS_Lem8",
+    "T4SS_TraI",
+    "T4SS_WBM0748",
+    "T4SS_pilin",
+    "THAP9_C",
+    "TcpC-like_C",
+    "Tn2501_Helix",
+    "Tn2501_Tnp_M",
+    "Tn7_TnsC_Int",
+    "TnpA_IS408_C",
+    "TnpB_C",
+    "TnpB_N",
+    "Tnp_DNA_bind",
+    "Tnp_IS1634_N",
+    "Tnp_IS2_N",
+    "Tnp_IS30_N",
+    "Tnp_IS481_C",
+    "Tnp_P_element",
+    "Tnp_P_element_C",
+    "Tnp_cyano_C",
+    "TnsD",
+    "TnsD_small",
+    "TpcC",
+    "TraA_C",
+    "TraA_relax_rpt",
+    "TraD",
+    "TraD-like_N",
+    "TraD_C",
+    "TraD_N",
+    "TraD_b_g-type",
+    "TraG-D_C",
+    "TraG_N_2",
+    "TraG_TM_N",
+    "TraG_hel",
+    "TraH",
+    "TraH_Conjugal",
+    "TraH_VirB8-like",
+    "TraI-like_C",
+    "TraI_2",
+    "TraI_2B",
+    "TraI_2_C",
+    "TraI_2nd",
+    "TraI_C",
+    "TraI_M",
+    "TraI_hel_assoc_N",
+    "TraI_middle",
+    "TraL_transposon",
+    "TraO",
+    "TraP-like",
+    "TraQ",
+    "TraQ_transposon",
+    "TraS",
+    "TraSA_N",
+    "TraV",
+    "TraW-like",
+    "TraX-like",
+    "Tra_M",
+    "Transp_Tc5_C",
+    "Transpos_assoc",
+    "Transposase_1",
+    "Transposase_20",
+    "Transposase_21",
+    "Transposase_23",
+    "Transposase_24",
+    "Transposase_29",
+    "Transposase_31",
+    "Transposase_mut",
+    "Transposon_TraM",
+    "TrbC",
+    "TrbC_Ftype",
+    "TrbE",
+    "TrbH",
+    "TrbI",
+    "TrbI_Ftype",
+    "TrbK",
+    "TrbL",
+    "TrbL_2",
+    "TrbL_3",
+    "TrbL_4",
+    "TrbL_5",
+    "TrbL_C",
+    "TrwB_AAD_bind",
+    "TrwC",
+    "Tyr_recomb_halo_M",
+    "Tyr_recomb_halo_N",
+    "VirB3",
+    "VirB4_C",
+    "VirB4_TrbE_N",
+    "VirB7",
+    "VirB8",
+    "VirB8_like",
+    "VirD4_N",
+    "Y1_Tnp",
+    "Y2_Tnp",
+    "Y4bF_Tpase_C",
+    "Y4rF_N",
+    "Ydc2-catalyt",
+    "YqaJ",
+    "YqgF",
+    "Zn_Tnp_IS91",
+    "Zn_ribbon_IS1595",
+    "Zn_ribbon_ISL3",
+    "Zn_ribbon_recom",
+    "ddrB-ParB",
+    "hAT-like_RNase-H",
+    "rve",
+    "rve_2",
+    "rve_3",
+    "rve_4",
+    "ssDNA_TraI_N",
+    "zf-IS66",
+    "zf-Tnp_2"
+   ],
+   "mobile_wide": [
+    "AICE_RepA",
+    "AICE_RepA_C",
+    "AbiEi_1",
+    "AbiEi_2",
+    "AbiEi_3",
+    "AbiEi_3_N",
+    "AbiEi_4",
+    "AbiGi",
+    "Activator-TraM",
+    "Antirestrict",
+    "Antitox_RHH",
+    "Antitox_halo",
+    "ArdA",
+    "Arm-DNA-bind_1",
+    "AvrRxo1-ORF2",
+    "Bac_RepA_C",
+    "BamHI",
+    "BpuJI_N",
+    "BpuSI_TRD",
+    "BrnA_antitoxin",
+    "BrnT_toxin",
+    "Bse634I",
+    "BsuBI_PstI_RE",
+    "BsuBI_PstI_RE_N",
+    "CB_ParB_C",
+    "CDI_toxin_EC869_like",
+    "CagE_TrbE_VirB",
+    "CagL",
+    "CagX",
+    "CbeA_antitoxin",
+    "CbtA_toxin",
+    "CcdA",
+    "CglI_C",
+    "Conj_beta_prop_9",
+    "Conjugal_tfr_repressor_TrbA",
+    "CopG_antitoxin",
+    "Cpta_toxin",
+    "CtnDOT_TraJ",
+    "DBD_Tnp_Hermes",
+    "DBD_Tnp_Mut",
+    "DDE_1",
+    "DDE_2",
+    "DDE_3",
+    "DDE_5",
+    "DDE_Tnp_1",
+    "DDE_Tnp_1_2",
+    "DDE_Tnp_1_3",
+    "DDE_Tnp_1_4",
+    "DDE_Tnp_1_5",
+    "DDE_Tnp_1_6",
+    "DDE_Tnp_1_7",
+    "DDE_Tnp_1_assoc",
+    "DDE_Tnp_2",
+    "DDE_Tnp_4",
+    "DDE_Tnp_IS1",
+    "DDE_Tnp_IS1595",
+    "DDE_Tnp_IS240",
+    "DDE_Tnp_IS66",
+    "DDE_Tnp_IS66_C",
+    "DDE_Tnp_ISAZ013",
+    "DDE_Tnp_ISL3",
+    "DDE_Tnp_Tn3",
+    "DEDD_Tnp_IS110",
+    "DMAP1",
+    "DNA_binding_1",
+    "DNMT1-RFD",
+    "DUF3701",
+    "DUF4096",
+    "DUF772",
+    "Dimer_Tnp_Tn5",
+    "DnaB_2",
+    "DpnII",
+    "DtrJ-like",
+    "EC042_2821",
+    "EcoRI",
+    "EcoRII-N",
+    "Endonuc-BglII",
+    "Endonuc-BsobI",
+    "Endonuc-EcoRV",
+    "Endonuc-HincII",
+    "Endonuc-MspI",
+    "Endonuc-PvuII",
+    "Endonuc-like_C",
+    "Endonuc_BglI",
+    "Endonuc_Holl",
+    "Epsilon_antitox",
+    "F_T4SS_TraN",
+    "FitA-like_RHH",
+    "Flp_C",
+    "Flp_N",
+    "Fst_toxin",
+    "GEN1_C",
+    "GmrSD_C_2",
+    "GmrSD_N",
+    "GnsAB_toxin",
+    "HARE-HTH",
+    "HTH_48",
+    "HTH_54",
+    "HTH_62",
+    "HTH_7",
+    "HTH_IS1161_2nd",
+    "HTH_IS3_N",
+    "HTH_ParB",
+    "HTH_ParB_Mtase",
+    "HTH_SB",
+    "HTH_Tnp_1",
+    "HTH_Tnp_1_2",
+    "HTH_Tnp_4",
+    "HTH_Tnp_IS1595",
+    "HTH_Tnp_IS630",
+    "HTH_Tnp_ISL3",
+    "HTH_Tnp_Tc3_1",
+    "HTH_Tnp_Tc3_2",
+    "HTH_Tnp_Tc3_2_like",
+    "HTH_Tnp_Tc5",
+    "HTH_TnsB",
+    "Halo_RE",
+    "HicA_toxin",
+    "HicB-like_2",
+    "HicB_lk_antitox",
+    "HigA_N",
+    "HigB-like_toxin",
+    "HigB_toxin",
+    "HinfI",
+    "Hjc",
+    "HsdR_C",
+    "ICE_integrase_M",
+    "INT_rpt",
+    "IN_DBD_C",
+    "IS1016_N",
+    "IS1202_4th",
+    "IS21_tnp_C",
+    "IS408_TnpA_2nd",
+    "IS607_recomb",
+    "IS66_C",
+    "ISL3_HTH",
+    "Ibs_toxin",
+    "IncFII_repA",
+    "Int_N",
+    "Integrase_1",
+    "Integrase_2",
+    "Integrase_DNA",
+    "Integrase_H2C2",
+    "Integrase_N_phage",
+    "Integrase_Zn",
+    "Integrase_p58_C",
+    "KDZ",
+    "KfrA_N",
+    "LZ_Tnp_IS66",
+    "L_lactis_RepB_C",
+    "Ldr_toxin",
+    "Lem25",
+    "MLVIN_C",
+    "MT0933_antitox",
+    "MULE",
+    "MazE-like",
+    "MazE1",
+    "MazE_antitoxin",
+    "MazE_antitoxin_C",
+    "MbeA_C",
+    "MethyltransfD12",
+    "Methyltransf_1N",
+    "MobA_MobL",
+    "MobC",
+    "MobL",
+    "MobL_C",
+    "Mob_C_put",
+    "Mob_relaxase",
+    "Mobilization_B",
+    "MqsA_antitoxin",
+    "MraZ",
+    "Mrr_RE",
+    "Mrr_cat",
+    "Mrr_cat_2",
+    "Mu-transpos_C",
+    "Mu-transpos_C_2",
+    "Mu-transpos_M",
+    "Mutator",
+    "MvaI_BcnI",
+    "N6_Mtase_C",
+    "N6_N4_Mtase_C",
+    "NA-iREase1",
+    "NA-iREase2",
+    "NA-iREase3",
+    "NADAR-DarT1",
+    "NTP_transf_3",
+    "NaeI",
+    "NaeI_C",
+    "NikA-like",
+    "NotI",
+    "Nterm_IS4",
+    "OrfB_IS605",
+    "PDDEXK_2",
+    "PHD_like",
+    "P_T4SS_TraN",
+    "ParB",
+    "ParB-like",
+    "ParB_3rd",
+    "ParB_4th",
+    "ParB_C",
+    "ParB_M",
+    "ParB_N",
+    "ParB_dimer_C",
+    "ParB_sulfo_C",
+    "ParBc_2",
+    "ParD",
+    "ParD_antitoxin",
+    "ParD_like",
+    "ParE-like_toxin",
+    "ParE_toxin",
+    "ParM_N",
+    "Parb-CE",
+    "PemK_toxin",
+    "Phage-MuB_C",
+    "PhageInt_N",
+    "Phage_RepB",
+    "Phage_int_CB",
+    "Phage_int_M",
+    "Phage_int_N",
+    "Phage_int_SAM_1",
+    "Phage_int_SAM_2",
+    "Phage_int_SAM_3",
+    "Phage_int_SAM_4",
+    "Phage_int_SAM_5",
+    "Phage_int_SAM_6",
+    "Phage_int_SAM_7",
+    "Phage_integr_3",
+    "Phage_integr_N",
+    "Phage_integrase",
+    "PhdYeFM_antitox",
+    "PilI",
+    "Plasmid_Rep_M",
+    "Plasmid_mob_TrbF",
+    "Plasmid_parti_C",
+    "Plasmid_parti_N",
+    "Plasmid_stab_B",
+    "Plavaka",
+    "PrlF_antitoxin",
+    "Prok-TraM",
+    "Put_antitox",
+    "PvuRts1I-like_N",
+    "R-HINP1I",
+    "REPA_OB_2",
+    "RE_AccI",
+    "RE_Alw26IDE",
+    "RE_AlwI",
+    "RE_ApaLI",
+    "RE_AspBHI_N",
+    "RE_Bpu10I",
+    "RE_BsaWI",
+    "RE_Bsp6I",
+    "RE_BstXI",
+    "RE_CfrBI",
+    "RE_Eco47II",
+    "RE_EcoO109I",
+    "RE_HaeII",
+    "RE_HaeIII",
+    "RE_HgaI_N",
+    "RE_HindIII",
+    "RE_HindVP",
+    "RE_HpaII",
+    "RE_LlaJI",
+    "RE_LlaMI",
+    "RE_MamI",
+    "RE_MjaI",
+    "RE_NgoBV",
+    "RE_NgoFVII",
+    "RE_NgoPII",
+    "RE_R_Pab1",
+    "RE_SacI_C",
+    "RE_SacI_N",
+    "RE_ScaI",
+    "RE_SinI",
+    "RE_TaqI",
+    "RE_XamI",
+    "RE_XcyI",
+    "REase-ARP",
+    "Ral",
+    "Recomb_C",
+    "Recombinase",
+    "RelB",
+    "RelB-like",
+    "RelB3_C",
+    "RelB_like_antitoxin",
+    "RelE",
+    "Relaxase",
+    "Relaxase_2",
+    "Relaxase_C",
+    "Relaxase_M",
+    "Relaxase_assoc",
+    "RepA",
+    "RepA1_leader",
+    "RepA_C",
+    "RepA_N",
+    "RepB",
+    "RepB-RCR_reg",
+    "RepB_C",
+    "RepB_primase",
+    "RepB_primase_C",
+    "RepD-like_N",
+    "RepL",
+    "Rep_OBD",
+    "Rep_assoc_RepA4",
+    "Rep_trans",
+    "ResT-TelK_cat",
+    "ResT_C",
+    "ResT_N",
+    "Resolvase",
+    "RnlB_antitoxin",
+    "Rol_Rep_N",
+    "RuvC_2",
+    "RuvX",
+    "Rv0078B",
+    "Rv0299_toxin",
+    "SH3_11",
+    "SH3_17",
+    "ShoB",
+    "SocA_Panacea",
+    "SpoIISB_antitox",
+    "StbA_N",
+    "SwaI-like",
+    "SymE_toxin",
+    "T2Restr_HpaI",
+    "T4SS",
+    "T4SS-DNA_transf",
+    "T4SS_AnkD",
+    "T4SS_BspJ",
+    "T4SS_CagC",
+    "T4SS_Ceg10",
+    "T4SS_Ceg14",
+    "T4SS_Ceg17",
+    "T4SS_Ceg19",
+    "T4SS_Ceg32",
+    "T4SS_Ceg9",
+    "T4SS_LegC2C7",
+    "T4SS_Lem8",
+    "T4SS_TraI",
+    "T4SS_WBM0748",
+    "T4SS_pilin",
+    "TA_inhibitor",
+    "TA_toxin_S8",
+    "THAP9_C",
+    "TacA1",
+    "TcpC-like_C",
+    "ThaI",
+    "TisB_toxin",
+    "Tn2501_Helix",
+    "Tn2501_Tnp_M",
+    "Tn7_TnsC_Int",
+    "TnpA_IS408_C",
+    "TnpB_C",
+    "TnpB_N",
+    "Tnp_DNA_bind",
+    "Tnp_IS1634_N",
+    "Tnp_IS2_N",
+    "Tnp_IS30_N",
+    "Tnp_IS481_C",
+    "Tnp_P_element",
+    "Tnp_P_element_C",
+    "Tnp_cyano_C",
+    "TnsD",
+    "TnsD_small",
+    "Tox-REase-2",
+    "Tox-REase-3",
+    "Tox-REase-5",
+    "Tox-REase-7",
+    "Tox-REase-9",
+    "ToxN_toxin",
+    "Toxin_YhaV",
+    "TpcC",
+    "TraA_C",
+    "TraA_relax_rpt",
+    "TraD",
+    "TraD-like_N",
+    "TraD_C",
+    "TraD_N",
+    "TraD_b_g-type",
+    "TraG-D_C",
+    "TraG_N_2",
+    "TraG_TM_N",
+    "TraG_hel",
+    "TraH",
+    "TraH_Conjugal",
+    "TraH_VirB8-like",
+    "TraI-like_C",
+    "TraI_2",
+    "TraI_2B",
+    "TraI_2_C",
+    "TraI_2nd",
+    "TraI_C",
+    "TraI_M",
+    "TraI_hel_assoc_N",
+    "TraI_middle",
+    "TraL_transposon",
+    "TraO",
+    "TraP-like",
+    "TraQ",
+    "TraQ_transposon",
+    "TraS",
+    "TraSA_N",
+    "TraV",
+    "TraW-like",
+    "TraX-like",
+    "Tra_M",
+    "Transp_Tc5_C",
+    "Transpos_assoc",
+    "Transposase_1",
+    "Transposase_20",
+    "Transposase_21",
+    "Transposase_22",
+    "Transposase_23",
+    "Transposase_24",
+    "Transposase_28",
+    "Transposase_29",
+    "Transposase_31",
+    "Transposase_mut",
+    "Transposon_TraM",
+    "TrbC",
+    "TrbC_Ftype",
+    "TrbE",
+    "TrbH",
+    "TrbI",
+    "TrbI_Ftype",
+    "TrbK",
+    "TrbL",
+    "TrbL_2",
+    "TrbL_3",
+    "TrbL_4",
+    "TrbL_5",
+    "TrbL_C",
+    "TrwB_AAD_bind",
+    "TrwC",
+    "TscA",
+    "TsiV3",
+    "Tyr_recomb_halo_M",
+    "Tyr_recomb_halo_N",
+    "Uma2",
+    "VAPB_antitox",
+    "VapB",
+    "VapB_antitoxin",
+    "VbhA",
+    "VirB3",
+    "VirB4_C",
+    "VirB4_TrbE_N",
+    "VirB7",
+    "VirB8",
+    "VirB8_like",
+    "VirD4_N",
+    "WHD_RepA_N",
+    "XhoI",
+    "Xre-MbcA-ParS_M",
+    "Xre-like-HTH",
+    "Xre_MbcA_ParS-like_N",
+    "Xre_MbcA_ParS_C",
+    "Y1_Tnp",
+    "Y2_Tnp",
+    "Y4bF_Tpase_C",
+    "Y4rF_N",
+    "YafO_toxin",
+    "YafQ_toxin",
+    "Ydc2-catalyt",
+    "YjhX_toxin",
+    "YmcE_antitoxin",
+    "YoeB_toxin",
+    "YokU",
+    "YqaJ",
+    "YqgF",
+    "YutD-like",
+    "Zn_Tnp_IS91",
+    "Zn_ribbon_IS1595",
+    "Zn_ribbon_ISL3",
+    "Zn_ribbon_recom",
+    "ddrB-ParB",
+    "gag_pre-integrs",
+    "hAT-like_RNase-H",
+    "ptaRNA1_toxin",
+    "rve",
+    "rve_2",
+    "rve_3",
+    "rve_4",
+    "ssDNA_TraI_N",
+    "zf-IS66",
+    "zf-Tnp_2"
+   ],
+   "virion": [
+    "ASFV_P17",
+    "ASFV_p49",
+    "Astro_capsid_N",
+    "Astro_capsid_p",
+    "BW3TFN",
+    "BZARG_797",
+    "Baculo_P15",
+    "Baculo_VP39",
+    "Baculo_VP91_N",
+    "Baculo_p24",
+    "Baseplate_J",
+    "Baseplate_J_3rd",
+    "Baseplate_J_C",
+    "Baseplate_J_C_2",
+    "Baseplate_J_C_3",
+    "Baseplate_J_M",
+    "Baseplate_J_M_2",
+    "Baseplate_J_N",
+    "Baseplate_J_N_2",
+    "Baseplate_N",
+    "Baseplate_Tube_p140",
+    "Baseplate_assoc",
+    "Baseplate_beta_helix",
+    "Baseplate_wedge",
+    "BppL_N",
+    "BppU_IgG",
+    "CIS_wedge",
+    "CRPV_capsid",
+    "Capsid-VNN",
+    "Capsid_N",
+    "Capsid_NCLDV",
+    "Capsid_VP7",
+    "Capsid_pestivir",
+    "Caud_bapl16_1st",
+    "Caud_bapl16_2nd",
+    "Caud_bapl16_3rd",
+    "Caud_bapl16_4th",
+    "Caud_tail_N",
+    "Caudo_TAP",
+    "Caudo_TAP_N",
+    "Caudo_bapla_N_2",
+    "CcFV1_CP",
+    "Chi_tail_term",
+    "Circo_capsid",
+    "Collar",
+    "CrAss_Ring_1",
+    "CrAss_Ring_2",
+    "CrAss_Ring_3_4",
+    "Crass_capsid",
+    "Crypto_dsRNA_S",
+    "DNA_Packaging",
+    "DNA_Packaging_2",
+    "DUF2001",
+    "DUF5899",
+    "DUF6558",
+    "DUF6558_C",
+    "Denso_VP4",
+    "DiSB-ORF2_chro",
+    "Dit_like",
+    "Dpo42_C",
+    "E217_GP41",
+    "E217_Gp32",
+    "E217_gp31_C",
+    "E217_gp31_N",
+    "E217_gp31_insert",
+    "ELLD",
+    "Endolysin",
+    "Endolysin_A",
+    "Fiji_64_capsid",
+    "FimL_2nd",
+    "Flavi_capsid",
+    "Fungal_virus_P2_C",
+    "Fungal_virus_P2_N",
+    "Fusello_VP2_Capsid",
+    "G6P",
+    "GP11",
+    "GP38",
+    "GP3_package",
+    "GP4_Podophage_fiber_N",
+    "GP57",
+    "GP7",
+    "GPW_gp25",
+    "GTA_capsid",
+    "GTA_holin_3TM",
+    "Gp10A-like",
+    "Gp10_C",
+    "Gp10_D3",
+    "Gp124_tail_fiber_C",
+    "Gp13-like",
+    "Gp18_domIII_N",
+    "Gp18_dom_I",
+    "Gp23",
+    "Gp34_2nd",
+    "Gp34_C",
+    "Gp34_trimer",
+    "Gp38_E217",
+    "Gp38_N",
+    "Gp44-like_2nd",
+    "Gp51_C",
+    "Gp53-like_C",
+    "Gp6-like_1st",
+    "Gp63_3rd_G7C",
+    "Gp6_2nd",
+    "Gp6_3rd",
+    "Gp6_C-I",
+    "Gp6_C-III",
+    "Gp7_5th",
+    "Gp7_6th",
+    "Gp7_FN3",
+    "Gp7_M",
+    "Gp7_helical",
+    "GpA_ATPase",
+    "GpA_nuclease",
+    "GpP-like_1st",
+    "GpP_4th",
+    "Gyro_capsid",
+    "HCV_capsid",
+    "HEAT_ECM29",
+    "HEV_ORF1",
+    "HP1_ORF34",
+    "HP1_tail_fiber_b-sand",
+    "HSV_VP16_C",
+    "HV_small_capsid",
+    "Head-tail_con",
+    "Hendrixvirinae_terminase_S",
+    "Herpes_MCP",
+    "Herpes_U34",
+    "Herpes_V23",
+    "Herpes_capsid",
+    "His1_capsid",
+    "Hoc_C",
+    "Hol_Tox",
+    "Holin_2-3",
+    "Holin_9",
+    "Holin_Actino",
+    "Holin_BhlA",
+    "Holin_BlyA",
+    "Holin_SPP1",
+    "Inovirus_G7P_2",
+    "Inovirus_capsid",
+    "KP1_log_tail_fiber",
+    "L_lac_phage_MSP",
+    "L_lactis_ph-MCP",
+    "Lamba1_VP3",
+    "Lentivirus_VIF",
+    "LydB",
+    "MCP1_SIFV",
+    "MCPVI",
+    "MCP_V20_C",
+    "Major_capside",
+    "Minor_capsid_1",
+    "Minor_capsid_2",
+    "Minor_tail_Z",
+    "NCLDV_minor_capsid_P6",
+    "NCTSP_N",
+    "NGO1622",
+    "NP1-WLL",
+    "Nfu_N",
+    "Novirhabdo_Nv",
+    "Nucleo_P87",
+    "O_Spanin_T7",
+    "Orbi_VP2",
+    "Orbi_VP5",
+    "Orbi_VP7",
+    "Ourmia_CP",
+    "P1",
+    "P11_C",
+    "P22_portal",
+    "P23-45_portal_barrel",
+    "P2_Phage_GpR",
+    "P3_C",
+    "P8_CR",
+    "P9_TM",
+    "PBCV_P4",
+    "PBV_CP",
+    "PFV_capsid",
+    "PSA_CBD",
+    "PTL_trimer",
+    "PTR",
+    "PVC11-like",
+    "PVC12_2nd",
+    "PVC12_3rd",
+    "Pa193_gp26",
+    "Packaging_FI",
+    "Pam3_gp18",
+    "Partiti_capsid",
+    "Peptidase_S77",
+    "Peptidase_S78",
+    "Phage-tail_1",
+    "Phage-tail_2",
+    "Phage-tail_3",
+    "PhageMin_Tail",
+    "Phage_B",
+    "Phage_BH2P_C",
+    "Phage_Capsid_P3_N",
+    "Phage_F",
+    "Phage_G278",
+    "Phage_GPD",
+    "Phage_GPD_N0",
+    "Phage_H_T_join_2",
+    "Phage_H_T_join_3",
+    "Phage_H_T_join_4",
+    "Phage_Inh_C",
+    "Phage_Inh_N",
+    "Phage_MCP_M",
+    "Phage_Nu1",
+    "Phage_P1_tail_fiber_R",
+    "Phage_T1_holin",
+    "Phage_T4_Spanin",
+    "Phage_T4_gp13",
+    "Phage_T4_gp36",
+    "Phage_T4_gp68",
+    "Phage_T7_Gp13",
+    "Phage_T7_Gp15",
+    "Phage_T7_tail",
+    "Phage_TAC_1",
+    "Phage_TAC_10",
+    "Phage_TAC_11",
+    "Phage_TAC_12",
+    "Phage_TAC_13",
+    "Phage_TAC_14",
+    "Phage_TAC_15",
+    "Phage_TAC_16",
+    "Phage_TAC_17",
+    "Phage_TAC_18",
+    "Phage_TAC_19",
+    "Phage_TAC_20",
+    "Phage_TAC_3",
+    "Phage_TAC_4",
+    "Phage_TAC_6",
+    "Phage_TAC_7",
+    "Phage_TAC_8",
+    "Phage_TAC_9",
+    "Phage_TAP",
+    "Phage_TMP_beta",
+    "Phage_TTP_1",
+    "Phage_TTP_11",
+    "Phage_TTP_12",
+    "Phage_TTP_13",
+    "Phage_TTP_14",
+    "Phage_TTP_15",
+    "Phage_TTP_16",
+    "Phage_TTP_17",
+    "Phage_TTP_18",
+    "Phage_TTP_19",
+    "Phage_TTP_2",
+    "Phage_Tail_Tip",
+    "Phage_Wedge1",
+    "Phage_attach",
+    "Phage_base_N",
+    "Phage_base_V",
+    "Phage_base_V_C",
+    "Phage_cap",
+    "Phage_cap_E",
+    "Phage_cap_P2",
+    "Phage_capsid_2",
+    "Phage_capsid_3",
+    "Phage_capsid_4",
+    "Phage_connect_1",
+    "Phage_fiber",
+    "Phage_fiber_2",
+    "Phage_fiber_C",
+    "Phage_fiber_rpt",
+    "Phage_holin_1",
+    "Phage_holin_10",
+    "Phage_holin_2",
+    "Phage_holin_2_1",
+    "Phage_holin_2_2",
+    "Phage_holin_2_3",
+    "Phage_holin_2_4",
+    "Phage_holin_3_1",
+    "Phage_holin_3_2",
+    "Phage_holin_3_3",
+    "Phage_holin_3_5",
+    "Phage_holin_3_6",
+    "Phage_holin_3_7",
+    "Phage_holin_4_1",
+    "Phage_holin_4_2",
+    "Phage_holin_5_1",
+    "Phage_holin_5_2",
+    "Phage_holin_6_1",
+    "Phage_holin_7_1",
+    "Phage_holin_8",
+    "Phage_holin_9",
+    "Phage_holin_Dp1",
+    "Phage_holin_T",
+    "Phage_hub_GP28",
+    "Phage_lysozyme2",
+    "Phage_min_cap2",
+    "Phage_min_tail",
+    "Phage_neck_2",
+    "Phage_phiJL001_Gp84_N",
+    "Phage_phiKMV_holin",
+    "Phage_phiTE_241_C",
+    "Phage_phiTE_241_N",
+    "Phage_portal",
+    "Phage_portal_2",
+    "Phage_portal_3",
+    "Phage_portal_4",
+    "Phage_r1t_holin",
+    "Phage_sheath_1",
+    "Phage_sheath_1C",
+    "Phage_sheath_domII",
+    "Phage_spike_CBM",
+    "Phage_tail_1",
+    "Phage_tail_2",
+    "Phage_tail_3",
+    "Phage_tail_APC",
+    "Phage_tail_C",
+    "Phage_tail_CBM",
+    "Phage_tail_C_2",
+    "Phage_tail_C_3",
+    "Phage_tail_C_4",
+    "Phage_tail_Ig",
+    "Phage_tail_L",
+    "Phage_tail_M",
+    "Phage_tail_NK",
+    "Phage_tail_N_2",
+    "Phage_tail_N_3",
+    "Phage_tail_N_4",
+    "Phage_tail_N_5",
+    "Phage_tail_N_6",
+    "Phage_tail_N_7",
+    "Phage_tail_Osc",
+    "Phage_tail_S",
+    "Phage_tail_T",
+    "Phage_tail_U",
+    "Phage_tail_X",
+    "Phage_tail_bb",
+    "Phage_tail_beta",
+    "Phage_tail_fib",
+    "Phage_tail_sandwich",
+    "Phage_tail_sandwich_2",
+    "Phage_tail_term",
+    "Phage_tail_terminator",
+    "Phage_tail_terminator_10",
+    "Phage_tail_terminator_2",
+    "Phage_tail_terminator_3",
+    "Phage_tail_terminator_4",
+    "Phage_tail_terminator_5",
+    "Phage_tail_terminator_6",
+    "Phage_tail_terminator_7",
+    "Phage_tail_terminator_8",
+    "Phage_tail_terminator_9",
+    "Phage_tail_tube_init",
+    "Phage_term_sma",
+    "Phage_term_smal",
+    "Phage_terminase",
+    "Phage_tube",
+    "Phage_tube_2",
+    "Phage_tube_C",
+    "Phage_wedge_2",
+    "Phi-EF24C_VP4",
+    "Phi29_MCP",
+    "Phi6_P8",
+    "PhiKZ_MCP",
+    "Phycodna_minor_capsid",
+    "Phytoreo_P8",
+    "Plectro_ORF9",
+    "Polyoma_VP2",
+    "Portal_Mu",
+    "Portal_Mu_C",
+    "Portal_T4",
+    "Pox_A14",
+    "PsV_CP",
+    "PsV_CP_C",
+    "RNA_capsid",
+    "RON4",
+    "Reo_capsid_M",
+    "Reo_sigmaC",
+    "Reo_sigmaC_M",
+    "Reovirus_M2",
+    "Reovirus_cap",
+    "Rhabdo_NV",
+    "Rhv",
+    "Rota_Capsid_VP6",
+    "Rota_VP6",
+    "Rotavirus_VP2",
+    "Rotavirus_VP7",
+    "Rubella_Capsid",
+    "SP24",
+    "SPP1_portal",
+    "SPV1_VP10",
+    "SPV1_VP4",
+    "STIV-like_capsid",
+    "SU10_MCP",
+    "SU10_portal",
+    "S_tail_recep_bd",
+    "Seadorna_VP2",
+    "Seadorna_VP8",
+    "Sf6_terminase",
+    "Shotoku_capsid",
+    "Sipho_tail",
+    "Skunalike_TailTerm",
+    "Smaco_capsid",
+    "Soc",
+    "Sputnik_MCP_1st",
+    "Ste5",
+    "StfQ_N",
+    "StfR_3rd",
+    "Strepto_tail_C",
+    "T4-gp15_tss",
+    "T4_Gp35_M",
+    "T4_Tape_measure",
+    "T4_baseplate",
+    "T4_neck-protein",
+    "T5_Terminase_small",
+    "T7_gp14",
+    "TIM-barrel_NCTSP",
+    "TYA",
+    "Tail_P2_I",
+    "Tail_fiber_C",
+    "Tail_fiber_C_2",
+    "Tail_fibre_foot",
+    "Tail_tube",
+    "Tape_meas_lam_C",
+    "Tenui_NCP",
+    "TerL_ATPase",
+    "TerL_nuclease",
+    "TerS_C",
+    "TerS_N",
+    "Terminase-T7_RNaseH-like",
+    "Terminase_2",
+    "Terminase_3",
+    "Terminase_3C",
+    "Terminase_4",
+    "Terminase_5",
+    "Terminase_6",
+    "Terminase_6C",
+    "Terminase_6N",
+    "Terminase_7",
+    "V18-19",
+    "VP16-like",
+    "VP2_lagovir",
+    "VP3-like",
+    "VP4_haemagglut",
+    "VP_N-CPKC",
+    "VipB",
+    "VipB_2",
+    "VirionAssem_T7",
+    "Vp20_capsid",
+    "Vp24_capsid",
+    "Vp25_capsid",
+    "Waikav_capsid_1",
+    "XM1_gp53_minor_capsid",
+    "XkdT_N",
+    "YonB",
+    "YonE_C",
+    "crAss_AuxCP",
+    "gp12-short_mid",
+    "gp37_C",
+    "gp37_trimer",
+    "gp6_C-domII",
+    "nvRNAP_74_M",
+    "nvRNAP_M",
+    "nvRNAP_subunit",
+    "phage_tail_N",
+    "phiRSA1_Tail_fiber_M",
+    "vRNAP_1",
+    "vRNAP_C",
+    "vRNAP_dom",
+    "vRNAP_dom_2",
+    "vRNAP_helical",
+    "vRNAP_helical_CTD1",
+    "vRNAP_plug"
+   ]
+  },
+  "matched_words_by_family": {
+   "5_3_exonuc_N": [
+    "resolvase"
+   ],
+   "AbiEi_1": [
+    "antitoxin"
+   ],
+   "AbiEi_2": [
+    "antitoxin"
+   ],
+   "AbiEi_3": [
+    "antitoxin"
+   ],
+   "AbiEi_3_N": [
+    "antitoxin"
+   ],
+   "AbiEi_4": [
+    "antitoxin"
+   ],
+   "AbiGi": [
+    "antitoxin"
+   ],
+   "Activator-TraM": [
+    "tram"
+   ],
+   "AICE_RepA": [
+    "conjugative",
+    "repa"
+   ],
+   "AICE_RepA_C": [
+    "repa"
+   ],
+   "Antirestrict": [
+    "antirestriction"
+   ],
+   "Antitox_halo": [
+    "antitoxin"
+   ],
+   "Antitox_RHH": [
+    "antitoxin"
+   ],
+   "ArdA": [
+    "antirestriction"
+   ],
+   "Arm-DNA-bind_1": [
+    "integrase"
+   ],
+   "AvrRxo1-ORF2": [
+    "antitoxin"
+   ],
+   "Bac_RepA_C": [
+    "repa"
+   ],
+   "BamHI": [
+    "restriction endonuclease"
+   ],
+   "BpuJI_N": [
+    "restriction endonuclease"
+   ],
+   "BpuSI_TRD": [
+    "restriction endonuclease"
+   ],
+   "Brme1": [
+    "recombinase"
+   ],
+   "BrnA_antitoxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "BrnT_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "Bse634I": [
+    "restriction endonuclease"
+   ],
+   "BsuBI_PstI_RE": [
+    "restriction endonuclease"
+   ],
+   "BsuBI_PstI_RE_N": [
+    "restriction endonuclease"
+   ],
+   "CagE_TrbE_VirB": [
+    "virb"
+   ],
+   "CagL": [
+    "t4ss"
+   ],
+   "CagX": [
+    "conjugal"
+   ],
+   "CbeA_antitoxin": [
+    "antitoxin"
+   ],
+   "CbiA": [
+    "para"
+   ],
+   "CbtA_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "CB_ParB_C": [
+    "parb"
+   ],
+   "CcdA": [
+    "antitoxin"
+   ],
+   "CDI_toxin_EC869_like": [
+    "restriction endonuclease"
+   ],
+   "CglI_C": [
+    "restriction endonuclease"
+   ],
+   "Conjugal_tfr_repressor_TrbA": [
+    "conjugal"
+   ],
+   "Conj_beta_prop_9": [
+    "conjugation"
+   ],
+   "CopG_antitoxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "Cpta_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "CtnDOT_TraJ": [
+    "conjugative"
+   ],
+   "DBD_Tnp_Hermes": [
+    "transposase"
+   ],
+   "DBD_Tnp_Mut": [
+    "transposase"
+   ],
+   "DDE_1": [
+    "dde"
+   ],
+   "DDE_2": [
+    "transposase",
+    "dde"
+   ],
+   "DDE_3": [
+    "dde"
+   ],
+   "DDE_5": [
+    "dde"
+   ],
+   "DDE_Tnp_1": [
+    "transposase",
+    "dde"
+   ],
+   "DDE_Tnp_1_2": [
+    "transposase",
+    "dde"
+   ],
+   "DDE_Tnp_1_3": [
+    "transposase",
+    "dde"
+   ],
+   "DDE_Tnp_1_4": [
+    "transposase",
+    "dde"
+   ],
+   "DDE_Tnp_1_5": [
+    "transposase",
+    "dde"
+   ],
+   "DDE_Tnp_1_6": [
+    "transposase",
+    "dde"
+   ],
+   "DDE_Tnp_1_7": [
+    "transposase",
+    "dde"
+   ],
+   "DDE_Tnp_1_assoc": [
+    "dde"
+   ],
+   "DDE_Tnp_2": [
+    "transposase",
+    "dde"
+   ],
+   "DDE_Tnp_4": [
+    "dde"
+   ],
+   "DDE_Tnp_IS1": [
+    "transposase",
+    "dde"
+   ],
+   "DDE_Tnp_IS1595": [
+    "transposase",
+    "dde"
+   ],
+   "DDE_Tnp_IS240": [
+    "dde"
+   ],
+   "DDE_Tnp_IS66": [
+    "transposase",
+    "dde"
+   ],
+   "DDE_Tnp_IS66_C": [
+    "dde"
+   ],
+   "DDE_Tnp_ISAZ013": [
+    "transposase",
+    "dde"
+   ],
+   "DDE_Tnp_ISL3": [
+    "transposase",
+    "dde"
+   ],
+   "DDE_Tnp_Tn3": [
+    "transposase",
+    "dde"
+   ],
+   "ddrB-ParB": [
+    "parb"
+   ],
+   "DEDD_Tnp_IS110": [
+    "transposase"
+   ],
+   "Dimer_Tnp_Tn5": [
+    "transposase"
+   ],
+   "DMAP1": [
+    "dna methyltransferase"
+   ],
+   "DnaB_2": [
+    "replication initiation"
+   ],
+   "DNA_binding_1": [
+    "dna methyltransferase"
+   ],
+   "DNMT1-RFD": [
+    "dna methyltransferase"
+   ],
+   "DpnII": [
+    "restriction endonuclease"
+   ],
+   "DtrJ-like": [
+    "conjugative"
+   ],
+   "DUF3701": [
+    "integrase"
+   ],
+   "DUF4096": [
+    "transposase"
+   ],
+   "DUF772": [
+    "transposase"
+   ],
+   "EC042_2821": [
+    "restriction endonuclease"
+   ],
+   "EcoRI": [
+    "restriction endonuclease"
+   ],
+   "EcoRII-N": [
+    "restriction endonuclease"
+   ],
+   "Endonuc-BglII": [
+    "restriction endonuclease"
+   ],
+   "Endonuc-BsobI": [
+    "restriction endonuclease"
+   ],
+   "Endonuc-EcoRV": [
+    "restriction endonuclease"
+   ],
+   "Endonuc-HincII": [
+    "restriction endonuclease"
+   ],
+   "Endonuc-like_C": [
+    "restriction endonuclease"
+   ],
+   "Endonuc-MspI": [
+    "restriction endonuclease"
+   ],
+   "Endonuc-PvuII": [
+    "restriction endonuclease"
+   ],
+   "Endonuc_BglI": [
+    "restriction endonuclease"
+   ],
+   "Endonuc_Holl": [
+    "resolvase"
+   ],
+   "Epsilon_antitox": [
+    "antitoxin"
+   ],
+   "FitA-like_RHH": [
+    "antitoxin"
+   ],
+   "Flp_C": [
+    "recombinase"
+   ],
+   "Flp_N": [
+    "recombinase"
+   ],
+   "Fst_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "F_T4SS_TraN": [
+    "type iv secretion",
+    "t4ss"
+   ],
+   "gag_pre-integrs": [
+    "integrase"
+   ],
+   "GEN1_C": [
+    "resolvase"
+   ],
+   "Glyco_hydro_100": [
+    "invertase"
+   ],
+   "Glyco_hydro_68": [
+    "invertase"
+   ],
+   "GmrSD_C_2": [
+    "restriction endonuclease"
+   ],
+   "GmrSD_N": [
+    "restriction endonuclease"
+   ],
+   "Gmx_para_CXXCG": [
+    "para"
+   ],
+   "GnsAB_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "Halo_RE": [
+    "restriction endonuclease"
+   ],
+   "HARE-HTH": [
+    "restriction endonuclease"
+   ],
+   "hAT-like_RNase-H": [
+    "transposase"
+   ],
+   "HicA_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "HicB-like_2": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "HicB_lk_antitox": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "HigA_N": [
+    "antitoxin"
+   ],
+   "HigB-like_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "HigB_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "HinfI": [
+    "restriction endonuclease"
+   ],
+   "Hjc": [
+    "resolvase"
+   ],
+   "HsdR_C": [
+    "restriction endonuclease"
+   ],
+   "HTH_48": [
+    "transposase"
+   ],
+   "HTH_54": [
+    "para"
+   ],
+   "HTH_62": [
+    "recombinase"
+   ],
+   "HTH_7": [
+    "resolvase"
+   ],
+   "HTH_IS1161_2nd": [
+    "transposase"
+   ],
+   "HTH_IS3_N": [
+    "transposase"
+   ],
+   "HTH_ParB": [
+    "parb"
+   ],
+   "HTH_ParB_Mtase": [
+    "parb"
+   ],
+   "HTH_SB": [
+    "transposase"
+   ],
+   "HTH_Tnp_1": [
+    "transposase"
+   ],
+   "HTH_Tnp_1_2": [
+    "transposase"
+   ],
+   "HTH_Tnp_4": [
+    "dde"
+   ],
+   "HTH_Tnp_IS1595": [
+    "transposase"
+   ],
+   "HTH_Tnp_IS630": [
+    "transposase"
+   ],
+   "HTH_Tnp_ISL3": [
+    "transposase"
+   ],
+   "HTH_Tnp_Tc3_1": [
+    "transposase"
+   ],
+   "HTH_Tnp_Tc3_2": [
+    "transposase"
+   ],
+   "HTH_Tnp_Tc3_2_like": [
+    "transposase"
+   ],
+   "HTH_Tnp_Tc5": [
+    "transposase"
+   ],
+   "HTH_TnsB": [
+    "transposase"
+   ],
+   "Ibs_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "ICE_integrase_M": [
+    "integrase"
+   ],
+   "IncFII_repA": [
+    "repa"
+   ],
+   "Integrase_1": [
+    "integrase"
+   ],
+   "Integrase_2": [
+    "integrase"
+   ],
+   "Integrase_DNA": [
+    "integrase"
+   ],
+   "Integrase_H2C2": [
+    "integrase"
+   ],
+   "Integrase_N_phage": [
+    "integrase"
+   ],
+   "Integrase_p58_C": [
+    "integrase"
+   ],
+   "Integrase_Zn": [
+    "integrase"
+   ],
+   "Int_N": [
+    "integrase"
+   ],
+   "INT_rpt": [
+    "integrase"
+   ],
+   "IN_DBD_C": [
+    "integrase"
+   ],
+   "IS1016_N": [
+    "transposase"
+   ],
+   "IS1202_4th": [
+    "transposase",
+    "insertion sequence"
+   ],
+   "IS21_tnp_C": [
+    "transposase"
+   ],
+   "IS408_TnpA_2nd": [
+    "transposase"
+   ],
+   "IS607_recomb": [
+    "recombinase"
+   ],
+   "IS66_C": [
+    "transposase"
+   ],
+   "ISL3_HTH": [
+    "transposase"
+   ],
+   "KDZ": [
+    "transposase"
+   ],
+   "KfrA_N": [
+    "plasmid replication"
+   ],
+   "Ldr_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "Lem25": [
+    "t4ss"
+   ],
+   "LZ_Tnp_IS66": [
+    "transposase"
+   ],
+   "L_lactis_RepB_C": [
+    "repb"
+   ],
+   "MazE-like": [
+    "antitoxin"
+   ],
+   "MazE1": [
+    "antitoxin"
+   ],
+   "MazE_antitoxin": [
+    "antitoxin"
+   ],
+   "MazE_antitoxin_C": [
+    "antitoxin"
+   ],
+   "MbeA_C": [
+    "relaxase"
+   ],
+   "MethyltransfD12": [
+    "dna methyltransferase"
+   ],
+   "Methyltransf_1N": [
+    "dna methyltransferase"
+   ],
+   "MLVIN_C": [
+    "integrase"
+   ],
+   "MobA_MobL": [
+    "moba",
+    "mobl"
+   ],
+   "MobC": [
+    "mobilisation"
+   ],
+   "Mobilization_B": [
+    "mobilization"
+   ],
+   "MobL": [
+    "mobl"
+   ],
+   "MobL_C": [
+    "mobl"
+   ],
+   "Mob_C_put": [
+    "mobilisation"
+   ],
+   "Mob_relaxase": [
+    "relaxase",
+    "mobilisation"
+   ],
+   "MqsA_antitoxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "MraZ": [
+    "antitoxin"
+   ],
+   "Mrr_cat": [
+    "restriction endonuclease"
+   ],
+   "Mrr_cat_2": [
+    "restriction endonuclease"
+   ],
+   "Mrr_RE": [
+    "restriction endonuclease"
+   ],
+   "MT0933_antitox": [
+    "antitoxin"
+   ],
+   "Mu-transpos_C": [
+    "transposase"
+   ],
+   "Mu-transpos_C_2": [
+    "transposase"
+   ],
+   "Mu-transpos_M": [
+    "transposase"
+   ],
+   "MukB_C": [
+    "partition"
+   ],
+   "MULE": [
+    "transposase"
+   ],
+   "Mutator": [
+    "transposase"
+   ],
+   "MvaI_BcnI": [
+    "restriction endonuclease"
+   ],
+   "N6_Mtase_C": [
+    "dna methyltransferase"
+   ],
+   "N6_N4_Mtase_C": [
+    "dna methyltransferase"
+   ],
+   "NA-iREase1": [
+    "restriction endonuclease"
+   ],
+   "NA-iREase2": [
+    "restriction endonuclease"
+   ],
+   "NA-iREase3": [
+    "restriction endonuclease"
+   ],
+   "NADAR-DarT1": [
+    "antitoxin"
+   ],
+   "NaeI": [
+    "restriction endonuclease"
+   ],
+   "NaeI_C": [
+    "dna methyltransferase"
+   ],
+   "NikA-like": [
+    "mobilization"
+   ],
+   "NotI": [
+    "restriction endonuclease"
+   ],
+   "Nterm_IS4": [
+    "transposase"
+   ],
+   "NTP_transf_3": [
+    "moba"
+   ],
+   "OrfB_IS605": [
+    "transposase"
+   ],
+   "PabTrmU54_TRAM_dom": [
+    "tram"
+   ],
+   "ParA": [
+    "para"
+   ],
+   "ParB": [
+    "parb"
+   ],
+   "Parb-CE": [
+    "parb"
+   ],
+   "ParB-like": [
+    "parb"
+   ],
+   "ParBc_2": [
+    "parb"
+   ],
+   "ParB_3rd": [
+    "parb"
+   ],
+   "ParB_4th": [
+    "parb"
+   ],
+   "ParB_C": [
+    "parb"
+   ],
+   "ParB_dimer_C": [
+    "parb"
+   ],
+   "ParB_M": [
+    "parb"
+   ],
+   "ParB_N": [
+    "parb"
+   ],
+   "ParB_sulfo_C": [
+    "parb"
+   ],
+   "ParD": [
+    "antitoxin"
+   ],
+   "ParD_antitoxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "ParD_like": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "ParE-like_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "ParE_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "ParM_N": [
+    "plasmid segregation"
+   ],
+   "PDDEXK_2": [
+    "transposase"
+   ],
+   "PemK_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "Phage-MuB_C": [
+    "transposition"
+   ],
+   "PhageInt_N": [
+    "integrase"
+   ],
+   "Phage_integrase": [
+    "integrase"
+   ],
+   "Phage_integr_3": [
+    "integrase"
+   ],
+   "Phage_integr_N": [
+    "integrase"
+   ],
+   "Phage_int_CB": [
+    "integrase"
+   ],
+   "Phage_int_M": [
+    "integrase"
+   ],
+   "Phage_int_N": [
+    "recombinase"
+   ],
+   "Phage_int_SAM_1": [
+    "integrase"
+   ],
+   "Phage_int_SAM_2": [
+    "integrase"
+   ],
+   "Phage_int_SAM_3": [
+    "integrase"
+   ],
+   "Phage_int_SAM_4": [
+    "integrase"
+   ],
+   "Phage_int_SAM_5": [
+    "integrase"
+   ],
+   "Phage_int_SAM_6": [
+    "integrase"
+   ],
+   "Phage_int_SAM_7": [
+    "integrase"
+   ],
+   "Phage_RepB": [
+    "repb"
+   ],
+   "PhdYeFM_antitox": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "PHD_like": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "PilI": [
+    "conjugative"
+   ],
+   "Plasmid_mob_TrbF": [
+    "mobilisation"
+   ],
+   "Plasmid_parti_C": [
+    "partition"
+   ],
+   "Plasmid_parti_N": [
+    "partition"
+   ],
+   "Plasmid_Rep_M": [
+    "plasmid replication"
+   ],
+   "Plasmid_stab_B": [
+    "plasmid stability"
+   ],
+   "Plavaka": [
+    "transposase"
+   ],
+   "PMEI": [
+    "invertase"
+   ],
+   "PrlF_antitoxin": [
+    "antitoxin"
+   ],
+   "Prok-TraM": [
+    "tram"
+   ],
+   "ptaRNA1_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "Put_antitox": [
+    "antitoxin"
+   ],
+   "PvuRts1I-like_N": [
+    "restriction endonuclease"
+   ],
+   "P_T4SS_TraN": [
+    "type iv secretion",
+    "t4ss"
+   ],
+   "R-HINP1I": [
+    "restriction endonuclease"
+   ],
+   "Ral": [
+    "antirestriction"
+   ],
+   "REase-ARP": [
+    "restriction endonuclease"
+   ],
+   "Recombinase": [
+    "recombinase"
+   ],
+   "Recomb_C": [
+    "recombinase"
+   ],
+   "Relaxase": [
+    "relaxase",
+    "moba"
+   ],
+   "Relaxase_2": [
+    "relaxase"
+   ],
+   "Relaxase_assoc": [
+    "relaxase"
+   ],
+   "Relaxase_C": [
+    "relaxase"
+   ],
+   "Relaxase_M": [
+    "relaxase"
+   ],
+   "RelB": [
+    "antitoxin"
+   ],
+   "RelB-like": [
+    "antitoxin"
+   ],
+   "RelB3_C": [
+    "antitoxin"
+   ],
+   "RelB_like_antitoxin": [
+    "antitoxin"
+   ],
+   "RelE": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "RepA": [
+    "repa",
+    "replication initiation"
+   ],
+   "RepA1_leader": [
+    "repa"
+   ],
+   "RepA_C": [
+    "repa"
+   ],
+   "RepA_N": [
+    "repa"
+   ],
+   "REPA_OB_2": [
+    "repa"
+   ],
+   "RepB": [
+    "repb"
+   ],
+   "RepB-RCR_reg": [
+    "repb"
+   ],
+   "RepB_C": [
+    "repb"
+   ],
+   "RepB_primase": [
+    "repb"
+   ],
+   "RepB_primase_C": [
+    "repb"
+   ],
+   "RepD-like_N": [
+    "replication initiation"
+   ],
+   "RepL": [
+    "plasmid replication"
+   ],
+   "Rep_assoc_RepA4": [
+    "repa"
+   ],
+   "Rep_OBD": [
+    "plasmid replication"
+   ],
+   "Rep_trans": [
+    "replication initiation"
+   ],
+   "Resolvase": [
+    "resolvase"
+   ],
+   "ResT-TelK_cat": [
+    "resolvase"
+   ],
+   "ResT_C": [
+    "resolvase"
+   ],
+   "ResT_N": [
+    "resolvase"
+   ],
+   "RE_AccI": [
+    "restriction endonuclease"
+   ],
+   "RE_Alw26IDE": [
+    "restriction endonuclease"
+   ],
+   "RE_AlwI": [
+    "restriction endonuclease"
+   ],
+   "RE_ApaLI": [
+    "restriction endonuclease"
+   ],
+   "RE_AspBHI_N": [
+    "restriction endonuclease"
+   ],
+   "RE_Bpu10I": [
+    "restriction endonuclease"
+   ],
+   "RE_BsaWI": [
+    "restriction endonuclease"
+   ],
+   "RE_Bsp6I": [
+    "restriction endonuclease"
+   ],
+   "RE_BstXI": [
+    "restriction endonuclease"
+   ],
+   "RE_CfrBI": [
+    "restriction endonuclease"
+   ],
+   "RE_Eco47II": [
+    "restriction endonuclease"
+   ],
+   "RE_EcoO109I": [
+    "restriction endonuclease"
+   ],
+   "RE_HaeII": [
+    "restriction endonuclease"
+   ],
+   "RE_HaeIII": [
+    "restriction endonuclease"
+   ],
+   "RE_HgaI_N": [
+    "restriction endonuclease"
+   ],
+   "RE_HindIII": [
+    "restriction endonuclease"
+   ],
+   "RE_HindVP": [
+    "restriction endonuclease"
+   ],
+   "RE_HpaII": [
+    "restriction endonuclease"
+   ],
+   "RE_LlaJI": [
+    "restriction endonuclease"
+   ],
+   "RE_LlaMI": [
+    "restriction endonuclease"
+   ],
+   "RE_MamI": [
+    "restriction endonuclease"
+   ],
+   "RE_MjaI": [
+    "restriction endonuclease"
+   ],
+   "RE_NgoBV": [
+    "restriction endonuclease"
+   ],
+   "RE_NgoFVII": [
+    "restriction endonuclease"
+   ],
+   "RE_NgoPII": [
+    "restriction endonuclease"
+   ],
+   "RE_R_Pab1": [
+    "restriction endonuclease"
+   ],
+   "RE_SacI_C": [
+    "restriction endonuclease"
+   ],
+   "RE_SacI_N": [
+    "restriction endonuclease"
+   ],
+   "RE_ScaI": [
+    "restriction endonuclease"
+   ],
+   "RE_SinI": [
+    "restriction endonuclease"
+   ],
+   "RE_TaqI": [
+    "restriction endonuclease"
+   ],
+   "RE_XamI": [
+    "restriction endonuclease"
+   ],
+   "RE_XcyI": [
+    "restriction endonuclease"
+   ],
+   "RnlB_antitoxin": [
+    "antitoxin"
+   ],
+   "Rol_Rep_N": [
+    "replication initiation"
+   ],
+   "RTT105": [
+    "transposition"
+   ],
+   "RTT107_BRCT_5": [
+    "transposition"
+   ],
+   "RTT107_BRCT_6": [
+    "transposition"
+   ],
+   "RuvC_2": [
+    "resolvase"
+   ],
+   "RuvX": [
+    "resolvase"
+   ],
+   "Rv0078B": [
+    "antitoxin"
+   ],
+   "Rv0299_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "rve": [
+    "integrase"
+   ],
+   "rve_2": [
+    "integrase"
+   ],
+   "rve_3": [
+    "integrase"
+   ],
+   "rve_4": [
+    "integrase"
+   ],
+   "SH3_11": [
+    "integrase"
+   ],
+   "SH3_17": [
+    "restriction endonuclease"
+   ],
+   "ShoB": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "SocA_Panacea": [
+    "antitoxin"
+   ],
+   "SpoIISB_antitox": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "ssDNA_TraI_N": [
+    "trai"
+   ],
+   "StbA_N": [
+    "plasmid segregation"
+   ],
+   "SwaI-like": [
+    "restriction endonuclease"
+   ],
+   "SymE_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "T2Restr_HpaI": [
+    "restriction endonuclease"
+   ],
+   "T4SS": [
+    "type iv secretion",
+    "t4ss"
+   ],
+   "T4SS-DNA_transf": [
+    "conjugative",
+    "t4ss"
+   ],
+   "T4SS_AnkD": [
+    "t4ss"
+   ],
+   "T4SS_BspJ": [
+    "t4ss"
+   ],
+   "T4SS_CagC": [
+    "t4ss"
+   ],
+   "T4SS_Ceg10": [
+    "t4ss"
+   ],
+   "T4SS_Ceg14": [
+    "t4ss"
+   ],
+   "T4SS_Ceg17": [
+    "t4ss"
+   ],
+   "T4SS_Ceg19": [
+    "t4ss"
+   ],
+   "T4SS_Ceg32": [
+    "t4ss"
+   ],
+   "T4SS_Ceg9": [
+    "t4ss"
+   ],
+   "T4SS_LegC2C7": [
+    "t4ss"
+   ],
+   "T4SS_Lem8": [
+    "t4ss"
+   ],
+   "T4SS_pilin": [
+    "type iv secretion",
+    "t4ss"
+   ],
+   "T4SS_TraI": [
+    "conjugal",
+    "t4ss",
+    "trai"
+   ],
+   "T4SS_WBM0748": [
+    "t4ss"
+   ],
+   "TacA1": [
+    "antitoxin"
+   ],
+   "TA_inhibitor": [
+    "antitoxin"
+   ],
+   "TA_toxin_S8": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "TcpC-like_C": [
+    "conjugal"
+   ],
+   "ThaI": [
+    "restriction endonuclease"
+   ],
+   "THAP9_C": [
+    "transposase"
+   ],
+   "TisB_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "Tn2501_Helix": [
+    "transposase"
+   ],
+   "Tn2501_Tnp_M": [
+    "transposase"
+   ],
+   "Tn7_TnsC_Int": [
+    "transposition"
+   ],
+   "TnpA_IS408_C": [
+    "transposase"
+   ],
+   "TnpB_C": [
+    "transposase"
+   ],
+   "TnpB_N": [
+    "transposase"
+   ],
+   "Tnp_cyano_C": [
+    "transposase"
+   ],
+   "Tnp_DNA_bind": [
+    "transposase"
+   ],
+   "Tnp_IS1634_N": [
+    "transposase"
+   ],
+   "Tnp_IS2_N": [
+    "transposase"
+   ],
+   "Tnp_IS30_N": [
+    "transposase"
+   ],
+   "Tnp_IS481_C": [
+    "transposase"
+   ],
+   "Tnp_P_element": [
+    "transposase"
+   ],
+   "Tnp_P_element_C": [
+    "transposase"
+   ],
+   "TnsD": [
+    "transposition"
+   ],
+   "TnsD_small": [
+    "transposition"
+   ],
+   "Tox-REase-2": [
+    "restriction endonuclease"
+   ],
+   "Tox-REase-3": [
+    "restriction endonuclease"
+   ],
+   "Tox-REase-5": [
+    "restriction endonuclease"
+   ],
+   "Tox-REase-7": [
+    "restriction endonuclease"
+   ],
+   "Tox-REase-9": [
+    "restriction endonuclease"
+   ],
+   "Toxin_YhaV": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "ToxN_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "TpcC": [
+    "conjugative"
+   ],
+   "TraA_C": [
+    "conjugal"
+   ],
+   "TraA_relax_rpt": [
+    "relaxase"
+   ],
+   "TraD": [
+    "conjugal",
+    "trad"
+   ],
+   "TraD-like_N": [
+    "trad"
+   ],
+   "TraD_b_g-type": [
+    "conjugal",
+    "trad"
+   ],
+   "TraD_C": [
+    "trad"
+   ],
+   "TraD_N": [
+    "trad"
+   ],
+   "TraG-D_C": [
+    "tram",
+    "trad"
+   ],
+   "TraG_hel": [
+    "conjugal"
+   ],
+   "TraG_N_2": [
+    "conjugal"
+   ],
+   "TraG_TM_N": [
+    "conjugal"
+   ],
+   "TraH": [
+    "conjugative"
+   ],
+   "TraH_Conjugal": [
+    "conjugal"
+   ],
+   "TraH_VirB8-like": [
+    "virb"
+   ],
+   "TraI-like_C": [
+    "trai"
+   ],
+   "TraI_2": [
+    "trai"
+   ],
+   "TraI_2B": [
+    "relaxase",
+    "trai"
+   ],
+   "TraI_2nd": [
+    "trai"
+   ],
+   "TraI_2_C": [
+    "conjugal",
+    "trai"
+   ],
+   "TraI_C": [
+    "trai"
+   ],
+   "TraI_hel_assoc_N": [
+    "trai"
+   ],
+   "TraI_M": [
+    "relaxase",
+    "trai"
+   ],
+   "TraI_middle": [
+    "trai"
+   ],
+   "TraL_transposon": [
+    "conjugative"
+   ],
+   "TRAM": [
+    "tram"
+   ],
+   "TRAM_2": [
+    "tram"
+   ],
+   "TRAM_LAG1_CLN8": [
+    "tram"
+   ],
+   "Transposase_1": [
+    "transposase",
+    "dde"
+   ],
+   "Transposase_20": [
+    "transposase"
+   ],
+   "Transposase_21": [
+    "transposase"
+   ],
+   "Transposase_22": [
+    "transposase"
+   ],
+   "Transposase_23": [
+    "transposase"
+   ],
+   "Transposase_24": [
+    "transposase"
+   ],
+   "Transposase_28": [
+    "transposase"
+   ],
+   "Transposase_29": [
+    "transposase"
+   ],
+   "Transposase_31": [
+    "transposase"
+   ],
+   "Transposase_mut": [
+    "transposase"
+   ],
+   "Transposon_TraM": [
+    "conjugative",
+    "tram"
+   ],
+   "Transpos_assoc": [
+    "transposase"
+   ],
+   "Transp_Tc5_C": [
+    "transposase"
+   ],
+   "TraO": [
+    "conjugative"
+   ],
+   "TraP-like": [
+    "conjugal"
+   ],
+   "TraQ": [
+    "conjugative"
+   ],
+   "TraQ_transposon": [
+    "conjugal"
+   ],
+   "TraS": [
+    "conjugative",
+    "entry exclusion"
+   ],
+   "TraSA_N": [
+    "conjugal"
+   ],
+   "TraV": [
+    "conjugative"
+   ],
+   "TraW-like": [
+    "conjugal"
+   ],
+   "TraX-like": [
+    "conjugal"
+   ],
+   "Tra_M": [
+    "tram"
+   ],
+   "TrbC": [
+    "virb"
+   ],
+   "TrbC_Ftype": [
+    "conjugative"
+   ],
+   "TrbE": [
+    "conjugal"
+   ],
+   "TrbH": [
+    "conjugal"
+   ],
+   "TrbI": [
+    "conjugation"
+   ],
+   "TrbI_Ftype": [
+    "conjugative"
+   ],
+   "TrbK": [
+    "conjugative"
+   ],
+   "TrbL": [
+    "conjugal",
+    "virb",
+    "trbl"
+   ],
+   "TrbL_2": [
+    "conjugal",
+    "virb",
+    "trbl"
+   ],
+   "TrbL_3": [
+    "conjugal",
+    "virb",
+    "trbl"
+   ],
+   "TrbL_4": [
+    "conjugal",
+    "trbl"
+   ],
+   "TrbL_5": [
+    "conjugal",
+    "trbl"
+   ],
+   "TrbL_C": [
+    "trbl"
+   ],
+   "TrwB_AAD_bind": [
+    "type iv secretion"
+   ],
+   "TrwC": [
+    "relaxase"
+   ],
+   "TscA": [
+    "antitoxin"
+   ],
+   "TsiV3": [
+    "antitoxin"
+   ],
+   "Tyr_recomb_halo_M": [
+    "recombinase"
+   ],
+   "Tyr_recomb_halo_N": [
+    "recombinase"
+   ],
+   "UBE4_N": [
+    "conjugation"
+   ],
+   "Uma2": [
+    "restriction endonuclease"
+   ],
+   "VapB": [
+    "antitoxin"
+   ],
+   "VAPB_antitox": [
+    "antitoxin"
+   ],
+   "VapB_antitoxin": [
+    "antitoxin"
+   ],
+   "VbhA": [
+    "antitoxin"
+   ],
+   "VirB3": [
+    "virb"
+   ],
+   "VirB4_C": [
+    "type iv secretion",
+    "virb"
+   ],
+   "VirB4_TrbE_N": [
+    "type iv secretion",
+    "virb"
+   ],
+   "VirB7": [
+    "virb"
+   ],
+   "VirB8": [
+    "virb"
+   ],
+   "VirB8_like": [
+    "virb"
+   ],
+   "VirD4_N": [
+    "type iv secretion"
+   ],
+   "WHD_RepA_N": [
+    "repa"
+   ],
+   "XhoI": [
+    "restriction endonuclease"
+   ],
+   "Xre-like-HTH": [
+    "antitoxin"
+   ],
+   "Xre-MbcA-ParS_M": [
+    "antitoxin"
+   ],
+   "Xre_MbcA_ParS-like_N": [
+    "antitoxin"
+   ],
+   "Xre_MbcA_ParS_C": [
+    "antitoxin"
+   ],
+   "Y1_Tnp": [
+    "transposase"
+   ],
+   "Y2_Tnp": [
+    "transposase"
+   ],
+   "Y4bF_Tpase_C": [
+    "transposase"
+   ],
+   "Y4rF_N": [
+    "integrase",
+    "recombinase"
+   ],
+   "YafO_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "YafQ_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "Ydc2-catalyt": [
+    "resolvase"
+   ],
+   "YjhX_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "YmcE_antitoxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "YoeB_toxin": [
+    "toxin-antitoxin",
+    "antitoxin"
+   ],
+   "YokU": [
+    "antitoxin"
+   ],
+   "YqaJ": [
+    "recombinase"
+   ],
+   "YqgF": [
+    "resolvase"
+   ],
+   "YutD-like": [
+    "antitoxin"
+   ],
+   "zf-IS66": [
+    "transposase"
+   ],
+   "zf-Tnp_2": [
+    "dde"
+   ],
+   "Zn_ribbon_IS1595": [
+    "transposase"
+   ],
+   "Zn_ribbon_ISL3": [
+    "transposase"
+   ],
+   "Zn_ribbon_recom": [
+    "recombinase"
+   ],
+   "Zn_Tnp_IS91": [
+    "transposase"
+   ]
+  }
+ }
+}
