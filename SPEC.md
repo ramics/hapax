@@ -889,6 +889,10 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | It is **free on specificity**: the real non-viral background rate is unchanged to the resolution of BOTH denominators at every tier (10/2,000 = 0.50% and 6/269 = 2.2305% at `id35`, identical in both arms) and the shuffled null reads **0 on 5 seeds in both arms**. The one measured cost is the ICTV family holdout getting leakier, **5.0% → 6.25%** | `results/archaeal_gap/` |
 | **The gates, not the index, cap what acquisition buys.** At `id35` the bare search recovers two archaeal genomes and the shipped cascade keeps one — SkuldV3 is dropped by the **region contest**, not the witness — and at `id25` the bare tier recovers one and the cascade keeps none. Of four bare-tier archaeal recoveries across tiers the gates pass two, which is `results/dna_gap/`'s finding reached from the other side | `results/archaeal_gap/` |
 | **A gate is a barrier given the SUBJECT the index offered, not an absolute one.** *Methanocaldococcus fervens* tailed virus 1 was predicted unreachable by any index content because the bare search already called it and the gates killed it; the addition recovers it at `self`, `id50` and the family holdout by giving the contest a **different viral subject for the same region**. That declared prediction (P3) failed and the failure is the finding | `results/archaeal_gap/` |
+| **The mobile-gene gate does not charge divergence.** Its cost on real phage fragment calls is 0.939% / 0.927% / 0.889% / **0.795%** / **0.683%** at `none`/`self`/`id50`/`id35`/`id25`, flat to falling, and 0 phage genomes of 35 lose every call they had at any tier. The exchange rate RISES with distance, to 4.42 points per % lost at `id25` against the shipped witness's 1.79. Prediction P1 said the opposite and is the finding | `results/mobile_gate_distant/` |
+| **A conserved gene is not a gene with a close relative.** The calls whose winning subject carries a mobile family at all fall 43 / 39 / 32 / 24 / 7 across the tiers, faster than the call count, so the shared mobile gene is not what survives a removal - which is why the gate gets cheaper rather than dearer as relatives go | `results/mobile_gate_distant/` |
+| **The gate's one detection loss at distance is archaeal.** `NC_028256.1` *Betaguttavirus kodakarajimaense* is its only whole-genome refusal at `id35`/`id25`, refused on `Phage_integr_3` carried by a subject at 23.4% identity | `results/mobile_gate_distant/` |
+| **A committed panel can be an instrument twice.** `results/distant_range/`'s 160 genomes rebuild byte-identically from RefSeq 238 (gbff sha256 `c2a2f2cb…`, all 160 lengths and the 7,446-protein CDS count matching the committed fields), so its cost arms are re-runnable in a fresh container even though its background arms are not. The cascade reproduces exactly at `none`/`self`/`id50`/`id35` and 2 genomes deeper at `id25` | `results/mobile_gate_distant/` |
 
 ---
 
@@ -1444,6 +1448,41 @@ Also open from the same run, and smaller: the shipped subject witness costs **7 
 dsDNA phage fragments at 1,500 nt - the first measured sensitivity cost for that rule, on a
 population `results/false_call_cut/` did not have. Whether those 7 are error is the same
 adjudication question.
+
+**THAT MEASUREMENT HAS NOW BEEN RUN AND THE GATE IS CLEAR ON THE DISTANCE AXIS**
+(`results/mobile_gate_distant/`). The ladder's background arms still cannot be re-staged -
+SRA is unreachable and `data/` is gitignored - but that blocks the SPECIFICITY arm only, and
+the question this section asks is about the gate's COST on real divergent viruses, whose
+whole population is the committed 160-genome panel of `results/distant_range/`. That panel
+rebuilds byte-identically from RefSeq release 238, so the cost side is answerable at $0 and
+has been. On the 1,500 nt fragment unit the gate refuses **0.795% of real phage calls at
+`id35` and 0.683% at `id25`**, against the 1.69% that would have put it below the shipped
+witness's exchange rate - **3.80 and 4.42 points per % lost against the witness's 1.79** -
+and **no phage genome at any tier loses every call it had** (0 of 35, 0 of 35, 0 of 35, 0 of
+35, 0 of 32). The prediction that it would charge divergence is **wrong, and that is the
+finding**: the cost runs 0.939% / 0.927% / 0.889% / 0.795% / 0.683% across the five tiers,
+flat to falling, because the calls whose winning subject carries a mobile family at all fall
+43 / 39 / 32 / 24 / 7 - faster than the call count. A conserved gene is not a gene with a
+close relative, and at these tiers the mobile-gene relatives are removed with everything
+else.
+
+**One genome is lost and it is archaeal.** `NC_028256.1`, *Betaguttavirus
+kodakarajimaense*, is the gate's only whole-genome refusal at `id35` and `id25` and the one
+genome of 115 whose every fragment call goes at `id25`; its winning HSP there is
+`YP_002221478.1` at 23.4% identity carrying `Phage_integr_3`. It is outside the phage-named
+arm and inside the group `results/archaeal_gap/` exists to widen, so the gate's only
+detection loss at distance falls on the host group this project has already spent a run
+trying to reach. **What stands between the gate and production is now a decision, not a
+measurement.**
+
+Open from that run, and it is a judgement rather than a gap: **families whose own Pfam name
+begins with `Phage_` do a large share of the refusing** (`Phage_integrase` 10 of 43 at
+`none`, plus `Phage_int_SAM_4/5`, `Phage_int_M`, `Phage_integr_3`, and `YqaJ`, curated as a
+viral recombinase domain). The declared split rule sends a family matching BOTH word lists
+to the virion side, and the virion vocabulary is capsid/tail/portal/terminase with no
+`phage` in it, so a phage integrase matched `integrase` alone. Moving them would lower the
+cost here and lower the plasmid benefit by an unknown amount; settling it means re-staging
+the plasmid arm and is not done.
 
 ---
 

@@ -226,3 +226,41 @@ Berlin assembly contigs that the container could not fetch — and SPEC §12.16 
 behind it. Free reproductions on the way: the published 995/377/188/137, 245/238, 911/910 and
 45,180/5,795/1,133/768 all re-derived, and the plasmid arm built twice, from Zenodo and from
 NCBI, agreeing on 994 of 995 fragments byte for byte.
+
+## `mobile_gate_distant/` — the gate at `id35` and `id25`: it does not charge divergence
+
+`experiments/mobile_gate_distant.py`, declared in `experiments/mobile_gate_distant.json`
+(committed before a genome was fetched). SPEC §12.16's one blocking measurement for
+[`mobile_gene_gate/`](mobile_gene_gate/REPORT.md). The ladder's background arms still
+cannot be re-staged, but that blocks the **specificity** arm only; the gate's **cost** on
+real divergent viruses lives on the committed 160-genome panel of
+[`distant_range/`](distant_range/REPORT.md), which rebuilds byte-identically from RefSeq
+release 238, so the question is answerable at $0 and this run answers it.
+
+On the 1,500 nt fragment unit the gate refuses **0.795% of real phage calls at `id35`** and
+**0.683% at `id25`**, against the **1.69%** that would have put it below the shipped
+witness's exchange rate — **3.80 and 4.42 points per % lost against 1.79** — and **no phage
+genome at any tier loses every call it had** (0 of 35 / 35 / 35 / 35 / 32). On the
+whole-genome unit, **0 of 35 phage genomes** refused at every tier. **Prediction P1 is
+wrong and that is the finding**: the cost runs 0.939% / 0.927% / 0.889% / 0.795% / 0.683%
+across the tiers, flat to falling, because the calls whose winning subject carries a mobile
+family at all fall 43 / 39 / 32 / 24 / 7 — faster than the call count. A conserved gene is
+not a gene with a close relative.
+
+**One genome is lost and it is archaeal**: `NC_028256.1` *Betaguttavirus kodakarajimaense*,
+refused on `Phage_integr_3` at 23.4% identity, the only whole-genome refusal at `id35`/`id25`
+and the one genome of 115 whose every fragment call goes at `id25` — inside the group
+[`archaeal_gap/`](archaeal_gap/REPORT.md) was built to widen.
+
+Three things to read before quoting it. **No specificity number at any tier is claimed**, and
+no benefit either: the 3.02 points are the committed plasmid arm's. **The staging reproduced
+before any gate number was read** — the cascade matches `distant_range/`'s panel exactly at
+`none`/`self`/`id50`/`id35` and 2 genomes deeper at `id25` (this run's `--max-target-seqs 0`,
+required for the hit filter to be valid, makes every tier deeper: 166,984 index proteins out
+against 154,319), the Pfam release hashes to the same `277356d1…` and the family sets
+reproduce family for family, and `distant_range.py verify` agrees 123 against 123 genome by
+genome. **The refusals concentrate in families whose own Pfam name says `Phage_`**, which the
+declared split rule did not catch because the virion vocabulary has no `phage` in it; whether
+they belong in the mobile set is a judgement this run reports and does not settle. Five
+shuffled seeds per tier read 0 calls and 0 refusals from searches that did return rows. One
+seed, CPU, $0.
