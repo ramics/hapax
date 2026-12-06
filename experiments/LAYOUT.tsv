@@ -102,7 +102,7 @@ experiments/mate_separation.py	provenance	9	6	named by results/mate_separation/m
 experiments/measure_library.py	package	25	16	named by src/hapax/driver.py
 experiments/measure_shuffle_fallbacks.py	provenance	0	0	wrote the measured fallback rates in experiments/SHARED.md section 1; it reports to stdout, so the table is its only record
 experiments/megahit_rename.py	package	8	2	named by src/hapax/assembly_input.py
-experiments/mobile_gene_gate.py	test-pinned	3	0	named by tests/test_mobile_gene_gate.py
+experiments/mobile_gene_gate.py	provenance	4	1	named by results/README.md, also pinned by tests/test_mobile_gene_gate.py
 experiments/mobile_gene_gate_plasmid_arm.py	provenance	2	1	named by results/mobile_gene_gate/REPORT.md
 experiments/mobile_gene_gate_run.sh	provenance	1	1	named by results/mobile_gene_gate/REPORT.md
 experiments/mobile_gene_gate_tables.py	provenance	3	2	named by results/mobile_gene_gate/REPORT.md
