@@ -88,6 +88,33 @@ if [ -z "$NO_SUBJECT_WITNESS" ]; then
   VIRAL_FAA="${VIRAL_FAA:?set VIRAL_FAA to INDEX=PATH for each viral index on DMND, or set NO_SUBJECT_WITNESS=1}"
   WITNESS_DB="${WITNESS_DB:?set WITNESS_DB to the de-contaminated cellular comparator, or set NO_SUBJECT_WITNESS=1}"
 fi
+# THE MOBILE-GENE GATE's one input, required on the same terms and for the same reason.
+# The gate refuses a surviving, witnessed viral call whose winning SUBJECT carries a
+# mobile-element Pfam family at the curators' own gathering cutoff when no other surviving
+# row on the contig names a virion-carrying subject: plasmid false calls 13.77% -> 10.75%
+# for 2 of 238 real dsDNA phage fragment calls (results/mobile_gene_gate/), 3.57 points per
+# % lost against the shipped witness's 1.79. With relatives removed the cost does not grow
+# - 0.795% of real phage fragment calls at id35, 0.683% at id25, and no phage genome losing
+# every call it had (results/mobile_gate_distant/); the one whole-genome loss in that panel
+# is archaeal, NC_028256.1 refused on Phage_integr_3.
+# MOBILE_GATE_DIR is the directory `hapax fetch-db --only mobile_gate` writes: sets.json
+# and the two profile libraries. Unlike the witness, an absent gate is RECORDED rather than
+# refused by the stage, which is exactly why it is required here - an unattended paid run
+# has nobody to read a reason, and a run without it reports the 13.77% rate under the
+# post-gate label. Set NO_MOBILE_GATE=1 to run without the rule.
+NO_MOBILE_GATE="${NO_MOBILE_GATE:-}"
+GATE_ARGS=""
+if [ -z "$NO_MOBILE_GATE" ]; then
+  if [ -n "$NO_SUBJECT_WITNESS" ]; then
+    echo "NO_SUBJECT_WITNESS=1 with the gate on is an operating point nothing has" >&2
+    echo "measured: on the pre-witness survivors the gate removes 58 of 188 rather than" >&2
+    echo "30 of 137, and that arm's cost in real phage calls has never been read. Set" >&2
+    echo "NO_MOBILE_GATE=1 too, or drop NO_SUBJECT_WITNESS." >&2
+    exit 2
+  fi
+  MOBILE_GATE_DIR="${MOBILE_GATE_DIR:?set MOBILE_GATE_DIR to the gate profile directory (hapax fetch-db --only mobile_gate), or set NO_MOBILE_GATE=1}"
+  GATE_ARGS="--mobile-gate-dir $MOBILE_GATE_DIR"
+fi
 # Per-read fields whose reference this run does not stage. They are dropped BY NAME, which
 # is recorded as "not searched", and never as 0.0 (results/fail_loudly_audit/). `chimaera`
 # is deliberately NOT in this list: it reads against this sample's own assembly, which this
@@ -231,6 +258,7 @@ if [ ! -s "$OUT/contig_identification.json" ]; then
     ${NO_SUBJECT_WITNESS:---witness-db "$WITNESS_DB"} \
     $(if [ -z "$NO_SUBJECT_WITNESS" ]; then for f in $VIRAL_FAA; do \
         printf '%s %s ' --viral-index-fasta "$f"; done; fi) \
+    $GATE_ARGS \
     --threads "$THREADS" --work "$S/wk/contigs" --out "$OUT"
 fi
 ID_RRNA="$S/wk/asm_baseline/sample_contigs_rrna.fa"

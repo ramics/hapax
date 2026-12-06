@@ -1484,6 +1484,30 @@ to the virion side, and the virion vocabulary is capsid/tail/portal/terminase wi
 cost here and lower the plasmid benefit by an unknown amount; settling it means re-staging
 the plasmid arm and is not done.
 
+**THE DECISION HAS BEEN TAKEN AND THE GATE IS WIRED.** It is now the fourth stage of the
+contig cascade, after the protein tier, the region contest and the subject witness:
+`viral_calls.calls_from_rows` applies the rule, `classify_contigs.py --mobile-gate-dir`
+scans the subjects a call names against the two libraries, and `hapax fetch-db --only
+mobile_gate` builds those libraries and their `sets.json` from a Pfam-A release, refusing
+below 200 mobile and 300 virion families because a library that selects almost nothing
+scans cleanly and refuses almost nothing. The run config key is `mobile_gate`, separate
+from `pfam` for the reason the two sets are separate: the gate's libraries are the AUDITED
+subsets and not the release the family sort searches.
+
+Three things about that wiring are worth reading rather than assuming. **The gate's absence
+is recorded, not refused** - no libraries means no flag, and `viral_calls` writes "not
+applied on this run" into its census, so a run that never had them and a run where the gate
+removed nothing are distinguishable. That is the defect the witness's own wiring shipped
+with, where one missing config key reported the pre-witness false-call rate under the
+post-witness label; `experiments/prod_run.sh` therefore REQUIRES the directory, because an
+unattended paid run has nobody to read a reason. **The gate without the witness is
+refused**, in the config and again at the stage's preflight: on the witness's survivors the
+gate removes 30 of 137, on the pre-witness survivors 58 of 188, and that larger arm's cost
+in real phage calls has never been measured. And **the winning row cannot spare its own
+call** - the witness returns a copy of it, so an identity test would have made the rule
+unable to refuse anything whose subject looks like a phage protein, which is most of what
+it is aimed at; the test for that class is in `tests/test_viral_calls.py`.
+
 ---
 
 ### 12.17 The 733 pile contigs the other tools call and this one cannot

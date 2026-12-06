@@ -162,6 +162,104 @@ def subject_witness_search(evidence, *, viral_indexes, witness_fastas, witness_d
     return subject_cellular, census
 
 
+class MobileGateScanFailed(Exception):
+    """Raised rather than returning an empty family map, which would read as "refused nothing".
+
+    Same reasoning as WitnessSearchFailed one stage up: a run that asked for the gate and
+    could not scan must not reach the end and report the PRE-gate call set under the
+    post-gate label with a zero exit status.
+    """
+
+
+def mobile_gate_scan(evidence, *, viral_indexes, witness_fastas, gate_dir, work, threads,
+                     operating_bitscore):
+    """The two profile libraries over every viral subject a call could name.
+
+    WHY A SCAN AND NOT A LOOKUP, and why it is cheap: the same reason the witness searches
+    rather than reads. Whether a subject carries a mobile-element family is a property of
+    its sequence against Pfam-A at the curators' own gathering cutoffs, which no index
+    carries; and only the subjects an actual call names are scanned, a few thousand of
+    RefSeq viral's 722,823 records.
+
+    THE INSTRUMENT HAS NO THRESHOLD TO TUNE, which is why it is shippable. Each family is
+    searched at its own curated GA cutoff, so this stage adds no operating point of its own
+    beyond the two declared family SETS - and those come from `mobile_gene_gate.select`,
+    imported, over the Pfam release `hapax fetch-db --only mobile_gate` recorded.
+
+    Returns (mobile_by_subject, virion_by_subject, census).
+    """
+    import json as _json
+    import mobile_gene_gate
+    import plasmid_evidence
+    import witness_subjects
+
+    sets_path = gate_dir / "sets.json"
+    if not sets_path.exists():
+        raise MobileGateScanFailed(
+            f"{sets_path} is not there, so the family SETS the gate filters its hits by "
+            f"are unknown. `hapax fetch-db --only mobile_gate` writes it beside the two "
+            f"libraries; a scan without it could only report every Pfam hit, which is a "
+            f"different rule.")
+    sets = _json.loads(sets_path.read_text())
+
+    implicated: dict[str, set[str]] = collections.defaultdict(set)
+    for (contig, index), e in evidence.items():
+        if index in viral_indexes and float(e["bitscore"]) >= operating_bitscore:
+            implicated[index].add(e["subject"])
+    census = {"subjects_implicated": {k: len(v) for k, v in sorted(implicated.items())},
+              "sets": {k: len(v) for k, v in sorted(sets.items())},
+              "per_index": {}}
+    if not implicated:
+        census["state"] = ("no viral subject was implicated at the operating point, so the "
+                           "gate had nothing to scan")
+        return {}, {}, census
+
+    seqs: dict[str, str] = {}
+    for index, names in sorted(implicated.items()):
+        faa = witness_fastas[index]
+        part = work / f"gate_subjects_{index}.faa"
+        got = witness_subjects.extract(faa, names, part)
+        census["per_index"][index] = {**got, "fasta": str(faa)}
+        if got["found_in_the_index"] == 0:
+            raise MobileGateScanFailed(
+                f"none of the {len(names)} subjects named by calls against {index!r} is in "
+                f"{faa} - the FASTA passed for that index is not the one it was built "
+                f"from. Scanning an empty query set would read as the gate refusing "
+                f"nothing.")
+        for name, seq in read_fasta(part):
+            seqs[name.split()[0]] = seq
+
+    scans = {}
+    for library in ("mobile_all", "virion"):
+        hmm = gate_dir / f"{library}.hmm"
+        if not hmm.exists():
+            raise MobileGateScanFailed(
+                f"{hmm} is not there. Both libraries are required: the mobile one decides "
+                f"what fires and the virion one decides what is spared, and a run missing "
+                f"the second would refuse every mobile-gene call with nothing able to "
+                f"spare it - a stricter rule than the one that was measured.")
+        # plasmid_evidence.scan is the same gathering-cutoff scan results/plasmid_ambiguity/
+        # calibrated at 94.25% on 400 real phage records and 0 on a shuffled twin, imported
+        # rather than re-typed, for the reason mobile_gene_gate.py gives: a second scanner
+        # would be a second instrument answering under one name.
+        scans[library] = plasmid_evidence.scan(seqs, hmm, threads, f"gate:{library}")
+
+    mobile = mobile_gene_gate.carries(scans["mobile_all"], sets, "mobile_strict")
+    virion = mobile_gene_gate.carries(scans["virion"], sets, "virion")
+    census["subjects_scanned"] = len(seqs)
+    census["subjects_with_a_mobile_family"] = len(mobile)
+    census["subjects_with_a_virion_family"] = len(virion)
+    census["breadth"] = "mobile_strict"
+    census["why_that_breadth"] = (
+        "the post-audit set results/mobile_gene_gate/ shipped its numbers on. The audit "
+        "cost 7 removals and was still right: `invertase` had selected three sucrose and "
+        "pectin enzymes, `partition` the condensin MukB_C, `conjugation` UBE4_N")
+    census["state"] = "the gate scan ran"
+    # NOT A FAILURE AND SAID OUT LOUD, as for the witness: zero mobile families over a few
+    # thousand viral proteins is what a reader checks before believing a zero refusal rate.
+    return mobile, virion, census
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=1,
@@ -194,6 +292,15 @@ def main() -> None:
                          "manifest and viral_calls' census record that the rule did not "
                          "run, because a run that skipped it and a run where it removed "
                          "nothing look identical otherwise")
+    # THE FOURTH STAGE'S INPUT. The gate needs the two profile libraries and the family
+    # sets `hapax fetch-db --only mobile_gate` writes, and it reuses the witness's
+    # --viral-index-fasta: the sequence the rule reasons about is the record DIAMOND
+    # scored. OFF unless this is given, and the census says which.
+    ap.add_argument("--mobile-gate-dir", type=Path, default=None,
+                    help="the directory holding mobile_all.hmm, virion.hmm and sets.json, "
+                         "as `hapax fetch-db --only mobile_gate` builds it. Given, the "
+                         "mobile-gene gate runs as a fourth stage after the subject "
+                         "witness; omitted, it does not and viral_calls' census says so")
     ap.add_argument("--no-witness-fallback", action="store_true",
                     help="ask the subject witness about the best surviving region ALONE, "
                          "which is what results/false_call_cut/ and "
@@ -264,6 +371,29 @@ def main() -> None:
             pre.file(Path(path), f"FASTA the viral index {name!r} was built from")
         pre.file(args.witness_db, "cellular comparator for the subject witness "
                                   "(--witness-db)")
+    # THE GATE'S REFUSALS, before any search runs, for the reason arm B's are here.
+    if args.mobile_gate_dir is not None:
+        pre.file(args.mobile_gate_dir / "sets.json",
+                 "the mobile-gene gate's family sets (--mobile-gate-dir)")
+        for library in ("mobile_all", "virion"):
+            pre.file(args.mobile_gate_dir / f"{library}.hmm",
+                     f"the gate's {library} profile library (--mobile-gate-dir)")
+        # THE GATE IS A FOURTH STAGE, NOT A THIRD, and that is not a style point: the same
+        # rule applied to the CONTEST survivors instead of the witness's removes 58 calls
+        # against 30 on the plasmid arm (results/mobile_gene_gate/ F7), so it is a
+        # different arm whose cost against real phages was never measured. A run asking for
+        # the gate with the witness off would report that unmeasured arm under this one's
+        # name, so it is refused rather than allowed with a note.
+        pre.require(not args.no_subject_witness,
+                    "--mobile-gate-dir was given with --no-subject-witness. The gate's "
+                    "measured population is the calls the subject witness KEEPS: applied "
+                    "to the contest survivors instead it removes 58 of 188 plasmid calls "
+                    "against 30 of 137, which is an arm with no measured phage cost. Run "
+                    "both stages or neither.")
+        pre.require(bool(args.viral_index_fasta),
+                    "--mobile-gate-dir was given and no --viral-index-fasta INDEX=PATH "
+                    "was. The gate scans the viral SUBJECTS a call names, so it needs the "
+                    "records each viral index was built from, exactly as the witness does.")
     classed = {}
     for db in [*args.dmnd, args.k2_db, Path("silva")]:
         try:
@@ -622,10 +752,28 @@ def main() -> None:
             threads=args.threads, operating_bitscore=args.operating_bitscore)
     print(f"subject witness: {json.dumps(witness_census, sort_keys=True)[:400]}",
           flush=True)
+    # THE FOURTH STAGE'S ONE EXTRA SCAN, run here for the same reason as arm B's search:
+    # this is where the subjects a call names are known. results/mobile_gene_gate/ measures
+    # the rule it feeds at 13.77% -> 10.75% of plasmid false calls for 2 of 238 real phage
+    # fragment calls, and results/mobile_gate_distant/ measures that cost with relatives
+    # REMOVED at 0.795% of phage calls at id35 and 0.683% at id25.
+    if args.mobile_gate_dir is None:
+        mobile_families = virion_families = None
+        gate_census = {"state": "--mobile-gate-dir was not passed, so the gate did not run "
+                                "and this run's plasmid false-call rate is the one "
+                                "results/plasmid_calls/ reports, not the one "
+                                "results/mobile_gene_gate/ reports"}
+    else:
+        mobile_families, virion_families, gate_census = mobile_gate_scan(
+            evidence, viral_indexes=set(can_call_viral), witness_fastas=witness_fastas,
+            gate_dir=args.mobile_gate_dir, work=args.work, threads=args.threads,
+            operating_bitscore=args.operating_bitscore)
+    print(f"mobile-gene gate: {json.dumps(gate_census, sort_keys=True)[:400]}", flush=True)
     viral_rows, viral_census = viral_calls.calls_from_rows(
         ev_rows, operating_bitscore=args.operating_bitscore,
         subject_cellular=subject_cellular,
-        witness_fallback=not args.no_witness_fallback)
+        witness_fallback=not args.no_witness_fallback,
+        mobile_families=mobile_families, virion_families=virion_families)
     viral_calls.write_calls(vc_path, viral_rows)
     viral_contigs = {r["contig"] for r in viral_rows}
 
@@ -651,6 +799,7 @@ def main() -> None:
         # are all here beside the count. `results/known_positive/` exists because a
         # hit-only denominator read 0.707 where the asked-for denominator read 0.097.
         "subject_witness_search": witness_census,
+        "mobile_gene_gate_scan": gate_census,
         "viral_calls": {**viral_census,
                         "contigs_asked": len(contigs),
                         "frac_of_library": len(viral_contigs) / len(contigs),

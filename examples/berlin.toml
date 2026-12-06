@@ -78,6 +78,16 @@ protein_fasta = "data/db/prot/viral.1.protein.faa.gz"
 # not run with its reason and the rate is `results/region_contest/`'s 1.56%.
 witness = "data/db/prot/sprot_nonviral.dmnd"
 pfam = "data/db/pfam/Pfam-A.hmm"
+# The mobile-gene gate's two profile libraries and the family sets it filters their hits
+# by, as `hapax fetch-db --only mobile_gate` writes them. A SEPARATE key from `pfam` above,
+# which is the whole release the family sort searches: the gate's libraries are the two
+# audited subsets (282 mobile-element families, 465 virion-structure ones), and pointing the
+# gate at the release would make every call naming any family a candidate for refusal.
+# Declared, the plasmid false-call rate is 10.75% (`results/mobile_gene_gate/`, for 2 of 238
+# real dsDNA phage fragment calls, and 0.795% / 0.683% of real phage fragment calls with
+# relatives removed to 35% and 25% identity in `results/mobile_gate_distant/`); left out,
+# the stage records the gate as not applied with its reason and the rate is 13.77%.
+mobile_gate = "data/db/pfam/mobile_gate/sets.json"
 # The family sort's BIAS control: non-viral nucleotide sequence. It says what the two arms
 # read on real sequence for the wrong reason, which a shuffled null cannot say - Pfam is
 # overwhelmingly a cellular resource, so the quantity that can be false is the claim about a

@@ -73,6 +73,26 @@ SCHEMA = {
     # unattended paid run has nobody to read the reason.
     "databases": {"nucleotide", "protein", "rrna", "classifier", "classifier_contigs",
                   "cross_sample", "spacers", "pfam", "sprot", "protein_fasta", "witness",
+                  # `mobile_gate` is the mobile-gene gate's PROFILE LIBRARY DIRECTORY -
+                  # `sets.json`, `mobile_all.hmm` and `virion.hmm`, as
+                  # `fetch-db --only mobile_gate` builds them from a Pfam-A release. It is
+                  # a separate key from `pfam`, which is the whole release the family sort
+                  # searches: the gate's two libraries are the AUDITED subsets
+                  # (`mobile_strict` 282 families, `virion` 465), and pointing the gate at
+                  # the full release would make every call that names any Pfam family a
+                  # candidate for refusal. The rule refuses a surviving, witnessed viral
+                  # call whose winning subject carries a mobile family at the curators'
+                  # gathering cutoff and whose contig names no virion-carrying subject
+                  # elsewhere: `results/mobile_gene_gate/` measures 13.77% -> 10.75%
+                  # plasmid false calls for 2 of 238 real dsDNA phage fragment calls
+                  # (3.57 points per % lost, against 1.79 for the shipped witness), and
+                  # `results/mobile_gate_distant/` measures the cost at distance - 0.795%
+                  # of real phage fragment calls at `id35`, 0.683% at `id25`, and one
+                  # whole-genome loss, the archaeal NC_028256.1 on `Phage_integr_3`. Left
+                  # out, the stage records the gate as not applied with its reason and the
+                  # plasmid false-call rate ships at 13.77%, which is the convention
+                  # `witness` and `nonviral_control` already set.
+                  "mobile_gate",
                   # `nonviral_control` is the family-sort stage's BIAS control: non-viral
                   # nucleotide sequence, which says what the two arms read on real
                   # sequence for the wrong reason. It is a separate key and has no default

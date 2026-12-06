@@ -107,6 +107,12 @@ class RefSet:
     #: instrument answering under one name, and this one's answer is the one the region
     #: contest and the subject witness were measured against.
     sprot_nonviral: bool = False
+    #: Build the mobile-gene gate's two profile libraries and their family sets by calling
+    #: `experiments/mobile_gene_gate.py`'s own `select`. Same rule as the two above: the
+    #: word lists and the split rule decide which families are mobile and which are
+    #: virion, and a second copy here would be a second instrument answering under one
+    #: name. The one this gate's published cost was measured with is that function's.
+    mobile_gate_libraries: bool = False
     #: Several directories rather than one path: `--k2-dbs` is the cascade's tier list
     #: and its ORDER is the tier order.
     many: bool = False
@@ -213,6 +219,27 @@ INVENTORY: tuple[RefSet, ...] = (
                         "uniprot_sprot.fasta.gz", rolling=True),),
         fills="prot/sprot_nonviral.dmnd",
         sprot_nonviral=True,
+    ),
+    RefSet(
+        key="mobile_gate",
+        what="two Pfam-A profile libraries - mobile-element families and virion-structure "
+             "families - with the family sets the gate filters their hits by",
+        why="the mobile-gene gate's instrument (SPEC 4.5). The gate refuses a surviving, "
+            "witnessed viral call whose winning SUBJECT carries a mobile-element family "
+            "at the curators' own gathering cutoff and whose contig names no "
+            "virion-carrying subject elsewhere: 30 of 137 plasmid fragment calls removed, "
+            "13.77% -> 10.75% and 10.94% -> 7.52% on the adjudicable tier, for 2 of 238 "
+            "real dsDNA phage fragment calls and 1 of 910 whole genomes "
+            "(`results/mobile_gene_gate/`) - 3.57 points per % phage lost against the "
+            "shipped subject witness's 1.79. With relatives REMOVED the cost does not "
+            "grow: 0.795% of real phage calls at id35 and 0.683% at id25, 0 of 35 phage "
+            "genomes at every tier (`results/mobile_gate_distant/`). Every family is "
+            "searched at its OWN curated GA cutoff, so the stage adds no threshold to "
+            "tune; the two SETS are the operating point and they are recorded here.",
+        sources=(Source("https://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/"
+                        "Pfam-A.hmm.gz", "Pfam-A.hmm.gz", rolling=True),),
+        fills="pfam/mobile_gate/sets.json",
+        mobile_gate_libraries=True,
     ),
     RefSet(
         key="pfam",
@@ -445,6 +472,70 @@ def _build_sprot_nonviral(refset: RefSet, dest: Path, files: list[Path], repo: P
     return built
 
 
+#: The family counts `results/mobile_gene_gate/family_set.json` selected from Pfam release
+#: sha256 277356d1..., which `results/mobile_gate_distant/` reproduced family for family.
+#: A current-release Pfam will legitimately differ, so these are a FLOOR and not an
+#: assertion: a library far smaller than this is a truncated or wrong input, and it would
+#: refuse almost nothing while scanning cleanly - which reads as a gate that found no
+#: mobile genes rather than as an error.
+MOBILE_GATE_MIN = {"mobile_strict": 200, "virion": 300}
+
+
+def _build_mobile_gate(refset: RefSet, dest: Path, files: list[Path], repo: Path) -> dict:
+    """Select the two family sets from Pfam-A and write the two libraries beside them.
+
+    `mobile_gene_gate.select` is imported, for the reason the SILVA conversion and the
+    Swiss-Prot filter are: it holds the declared word lists AND the split rule that sends a
+    family matching both vocabularies to the VIRION side. That rule is not cosmetic - geNomad's
+    hallmark flag counted `DNA invertase Pin` and `Transposase` as viral evidence, which
+    would remove from `results/plasmid_ambiguity/`'s clean tier the very fragments hapax
+    calls, for the same gene. A second copy of the selection here would be a second
+    instrument answering under one name.
+    """
+    import sys
+    experiments = repo / "experiments"
+    if not (experiments / "mobile_gene_gate.py").exists():
+        raise FetchError(
+            f"{experiments}/mobile_gene_gate.py is not there, and the family selection is "
+            f"that module's own function rather than a copy of it. Point HAPAX_REPO at the "
+            f"checkout.")
+    if str(experiments) not in sys.path:
+        sys.path.insert(0, str(experiments))
+    import mobile_gene_gate
+
+    out_dir = (dest / refset.fills).parent
+    out_dir.mkdir(parents=True, exist_ok=True)
+    selected = mobile_gene_gate.select(files[0], out_dir)
+    # `select` returns the set SIZES under "selected"; the family names themselves are in
+    # the sets.json it writes. Read rather than recomputed here for the usual reason: two
+    # places counting one thing is how a floor ends up checking something other than what
+    # the gate filters on.
+    sizes = dict(selected["selected"])
+    short = {k: sizes.get(k, 0) for k, floor in MOBILE_GATE_MIN.items()
+             if sizes.get(k, 0) < floor}
+    if short:
+        raise FetchError(
+            f"the selection over {files[0].name} produced {short} families against the "
+            f"floors {MOBILE_GATE_MIN}. The release every committed number here was "
+            f"measured against gives mobile_strict 282 and virion 465; this input is "
+            f"truncated or is not Pfam-A, and the libraries built from it would scan "
+            f"cleanly while refusing almost nothing - which reads as a gate that found no "
+            f"mobile genes.")
+    # sets.json and the two .hmm files are written by `select` into out_dir; assert rather
+    # than assume, because a missing virion library makes the gate STRICTER than measured
+    # (nothing can spare a call) and the run would not say so.
+    for name in ("sets.json", "mobile_all.hmm", "virion.hmm"):
+        if not (out_dir / name).exists():
+            raise FetchError(f"{out_dir / name} was not written by "
+                             f"mobile_gene_gate.select")
+    return {"built_with": "experiments/mobile_gene_gate.py:select",
+            "families": sizes,
+            "pfam_sha256": selected.get("pfam_sha256"),
+            "models_in_release": selected.get("models_in_release"),
+            "the_breadth_the_gate_uses": "mobile_strict",
+            "libraries": sorted(p.name for p in out_dir.glob("*.hmm"))}
+
+
 def fetch(keys: list[str], dest: Path, repo: Path, *, threads: int = 4,
           diamond: Path | None = None, dry_run: bool = False) -> dict:
     """Fetch the named reference sets into `dest`, and return the manifest.
@@ -521,6 +612,9 @@ def fetch(keys: list[str], dest: Path, repo: Path, *, threads: int = 4,
         elif refset.silva_to_dna:
             if not target.exists():
                 built = _build_silva_dna(refset, dest, files, repo)
+        elif refset.mobile_gate_libraries:
+            if not target.exists():
+                built = _build_mobile_gate(refset, dest, files, repo)
         elif refset.fills.endswith(".hmm"):
             # The only set whose download is the thing itself once decompressed.
             if not target.exists():

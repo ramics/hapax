@@ -284,6 +284,56 @@ def _witness_args(cfg: Config) -> list:
             "--witness-db", witness]
 
 
+def _gate_args(cfg: Config) -> list:
+    """The mobile-gene gate's profile libraries, or nothing at all.
+
+    THE RULE. `results/mobile_gene_gate/` refuses a surviving, witnessed viral call whose
+    winning HSP's viral SUBJECT carries a mobile-element Pfam family at the curators'
+    gathering cutoff, when no other surviving row on the contig names a virion-carrying
+    subject: plasmid false calls 13.77% -> 10.75%, for 2 of 238 real dsDNA phage fragment
+    calls - 3.57 points per % lost against the shipped subject witness's 1.79, the first
+    rule measured on this arm above what already ships. `results/mobile_gate_distant/`
+    then measured the cost at distance, because a shared-gene rule was expected to get
+    dearer as the relatives thin out: it does not (0.795% of real phage fragment calls at
+    `id35`, 0.683% at `id25`, no phage genome losing every call it had), and the one
+    whole-genome loss in the panel is archaeal - NC_028256.1 refused on `Phage_integr_3`.
+
+    `mobile_gate` ALONE DECIDES, the same asymmetry as `_witness_args`: the directory is
+    read by nothing else, so its presence is the only statement that the gate was wanted.
+    Absent, no flag is passed and `viral_calls` records the gate as not applied with its
+    reason, so a run that never had the libraries and a run where the gate removed nothing
+    are distinguishable in the census - the defect [[hapax-witness-stage-wiring]] records
+    for the witness, which one missing key disabled silently.
+
+    IT IS REFUSED WITHOUT THE WITNESS, and that refusal is not symmetry with
+    `protein_fasta`. The gate is measured as the FOURTH stage, on calls the witness has
+    already kept: 30 of 137 removed there against 58 of 188 on the pre-witness survivors,
+    and that larger arm has no measured phage cost at all. Running the gate on the wider
+    pile would be an operating point nothing in `results/` has read, so
+    `classify_contigs.py` refuses it; this says so one layer earlier, where the config can
+    be fixed.
+    """
+    gate = cfg.databases.get("mobile_gate")
+    if not gate:
+        return []
+    if not cfg.databases.get("witness"):
+        raise PrepareError(
+            "[databases] declares 'mobile_gate' and not 'witness'. The gate's measured "
+            "operating point is the fourth stage, applied to calls the subject witness "
+            "kept (30 of 137); on the pre-witness survivors it removes 58 of 188, an arm "
+            "whose cost in real phage calls has never been measured. Declare 'witness' "
+            "too, or remove 'mobile_gate' to ship results/plasmid_gap/'s 13.77% plasmid "
+            "false-call rate instead of results/mobile_gene_gate/'s 10.75%.")
+    # THE DIRECTORY, whichever of its two names the config carries. `fetch-db` fills
+    # `pfam/mobile_gate/sets.json` and prints that path, because the set file is the thing
+    # whose presence says the build finished - a directory exists as soon as it is made.
+    # The stage takes the directory, since it reads three files out of it. Normalising here
+    # is why the block `hapax fetch-db` prints can be pasted into a config unedited; the
+    # alternative was a printed value the run then refuses.
+    gate = Path(gate)
+    return ["--mobile-gate-dir", gate.parent if gate.name == "sets.json" else gate]
+
+
 def split(cfg: Config, contigs: Path, work: Path, out: Path, repo: Path) -> dict:
     """Identify the contigs, and split them by that and never by assembly.
 
@@ -327,7 +377,7 @@ def split(cfg: Config, contigs: Path, work: Path, out: Path, repo: Path) -> dict
               # one container written where a parameter goes. See hapax.tools.
               "--classify-bin", tools.resolve(cfg, "classify"),
               "--diamond-bin", tools.resolve(cfg, "diamond"),
-              *_witness_args(cfg)],
+              *_witness_args(cfg), *_gate_args(cfg)],
              "identifying the contigs", out)
 
     asm_dir = contigs.parent

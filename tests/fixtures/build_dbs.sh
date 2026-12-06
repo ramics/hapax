@@ -127,6 +127,100 @@ with open(dst, "wb") as out:
 print(f"{len(hmms)} profiles")
 HMM
 
+echo "== mobile-gene gate libraries (a toy pair) =="
+# WHY THE GATE GETS A TOY PAIR, AND WHY IT IS A PAIR. The mobile-gene gate refuses a
+# surviving, witnessed viral call whose winning SUBJECT carries a mobile-element Pfam
+# family at the curators' gathering cutoff when no other surviving row on the contig names
+# a virion-carrying subject (results/mobile_gene_gate/: plasmid false calls 13.77% ->
+# 10.75% for 2 of 238 real dsDNA phage fragment calls). It needs TWO libraries and a
+# sets.json: the mobile one decides what fires and the virion one decides what is spared,
+# and a run holding only the first is a STRICTER rule than the one that was measured,
+# which is why classify_contigs.py refuses rather than running on one. Without a toy pair
+# here the end-to-end job would reach the stage, find no directory, and pass the whole
+# production path with the gate never applied - the escape hatch that the witness's own
+# wiring took on its first run, one stage later.
+#
+# WHICH PILE GOES IN WHICH LIBRARY, AND WHY ROUND THAT WAY. Virion profiles are built from
+# the fixture's VIRAL proteins, which are the records the viral index was built from and so
+# the subjects a call here can name; mobile profiles from the background's ORFs, which no
+# viral subject resembles. The gate therefore applies, reads a virion family on this run's
+# subjects and no mobile family, and removes nothing. That is deliberate: a refusal would
+# change the very arm the report sections are measured against, and the removal branch is
+# covered in tests/test_viral_calls.py where a synthetic call can be refused with no report
+# depending on it.
+#
+# AND THE ASSERTION IS NOT "the stage exited". A library that hits nothing and a search
+# that never ran are the same zero - the census rule this repo learned from its shuffle
+# bug - so tests/test_end_to_end.py requires the VIRION side to read ABOVE zero. That is
+# the field which says the scan happened at all.
+#
+# WHAT IT IS NOT. These are not Pfam families and the names below are not Pfam's. The real
+# sets are 282 `mobile_strict` and 465 `virion` families, selected by word from a Pfam-A
+# release and then audited family by family (the audit cost 7 removals and was still
+# right); `hapax fetch-db --only mobile_gate` builds them. No number from this fixture says
+# anything about either set.
+gate="$out/mobile_gate"
+mkdir -p "$gate"
+python3 - "$here/db/prot_known.faa" "$out/prot_broad.faa" "$gate" <<'GATE'
+import json
+import sys
+
+import pyhmmer
+
+viral, background, out_dir = sys.argv[1], sys.argv[2], sys.argv[3]
+alpha = pyhmmer.easel.Alphabet.amino()
+bg = pyhmmer.plan7.Background(alpha)
+# Seeded for the same reason the toy Pfam above is: a fixture whose indexes differ between
+# two builds of one commit cannot tell a code change from a rebuild.
+builder = pyhmmer.plan7.Builder(alpha, seed=1)
+
+
+def library(src, dst, prefix, limit):
+    """Profiles from `src`, named `prefix_N`, and the names, which are the set members.
+
+    The name is what the scan reports as the family and what sets.json is matched on, so
+    the two have to be written from one place - a hand-kept sets.json beside a built
+    library is how a set ends up naming a family that is not in the file it filters.
+    """
+    names = []
+    with pyhmmer.easel.SequenceFile(src, digital=True, alphabet=alpha) as fh:
+        with open(dst, "wb") as fo:
+            for seq in fh:
+                hmm, _, _ = builder.build(seq, bg)
+                name = f"{prefix}_{len(names) + 1}"
+                hmm.name = name.encode()
+                hmm.description = b"fixture profile, not a Pfam family"
+                # A gathering cutoff has to be PRESENT or the scan raises: it runs at
+                # bit_cutoffs="gathering" on purpose, so that no domain threshold in a
+                # report is this repo's opinion. 20 bits is this fixture's opinion, which
+                # is the reason the fixture reports no fraction anywhere.
+                hmm.cutoffs.gathering = (20.0, 20.0)
+                hmm.write(fo)
+                # `name` and not `hmm.name`: pyhmmer hands back str or bytes depending on
+                # its version, and sets.json has to hold the same spelling the scan
+                # reports as the family or the sets filter nothing.
+                names.append(name)
+                if len(names) >= limit:
+                    break
+    if not names:
+        raise SystemExit(f"no profile was built from {src}")
+    return names
+
+
+virion = library(viral, f"{out_dir}/virion.hmm", "Fixture_virion_toy", 8)
+mobile = library(background, f"{out_dir}/mobile_all.hmm", "Fixture_mobile_toy", 8)
+# The keys the gate reads are `mobile_strict` and `virion`. The other breadths of the real
+# sets.json are written here as EMPTY rather than left out, because the stage censuses
+# every key it finds and a missing key would read as a breadth that was never declared
+# rather than one this fixture does not exercise.
+sets = {"mobile_strict": mobile, "virion": virion, "mobile_core": [],
+        "mobile_strict_no_retro": [], "mobile_strict_unaudited": [], "mobile_wide": []}
+with open(f"{out_dir}/sets.json", "w") as fh:
+    json.dump(sets, fh, indent=1)
+    fh.write("\n")
+print(f"{len(mobile)} mobile and {len(virion)} virion toy profiles")
+GATE
+
 echo "== classifier library (Kraken2) =="
 k2="$out/k2_toy"
 rm -rf "$k2"
