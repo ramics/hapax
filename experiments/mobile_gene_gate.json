@@ -1,0 +1,222 @@
+{
+  "status": "a PRE-DECLARED rule, its family set, its grid, its controls, its predictions and its failure conditions, written BEFORE any family was selected, any profile searched, any call re-read or any rate computed",
+  "declared": "2026-12-06",
+  "declared_after": "results/plasmid_calls/ (PR #87) and results/plasmid_ambiguity/ (PR #89). #87 closes with the sentence this experiment exists to attack: `what none of them can do is tell a plasmid's transposase from a phage's, because the gene is the same gene`. #89 isolates the 80 clean-tier survivors that sentence is about.",
+  "declared_before": "a single Pfam family had been selected, hmmsearch had been run on any subject or any contig, and any arm's rate had been computed on any population.",
+  "the_question": {
+    "asked_by": "Imo, 2026-12-06: `shall we create a mobile gene set to grab this stuff?`",
+    "what_this_takes_the_ask_to_mean": "promote arm D of results/plasmid_calls/ - the mobile-element NAME test on the winning subject's description - into a shippable instrument, by replacing the name test with a FAMILY-LEVEL profile HMM set and conditioning it on the absence of virion-structure evidence.",
+    "why_arm_D_is_the_right_place_to_start_and_not_a_new_idea": "arm D is the best exchange rate anything in results/plasmid_calls/ measured: it removes 70 of 188 contest survivors on the plasmid arm (37%) while costing 6 of 245 dsDNA phage fragment calls (2.4%), 1 of 911 whole genomes, and 3 of the wastewater library's calls. results/plasmid_ambiguity/ \u00a76 lists it among the `better-looking ratios` and refuses it for one reason and one only: `arm D is a name test with no production point`. Its own declaration says why - `it is a NAME test on a description field, it cannot travel to an unannotated subject, and a genuine viral contig whose best gene is a transposase is refused by it`. The first objection is an instrument problem a profile HMM fixes. The second is a biology problem a virion-hallmark condition addresses. Neither has been measured.",
+    "what_the_gate_IS_and_what_it_is_NOT": "it is NOT a plasmid-versus-phage classifier and cannot be: a family-level test is strictly LESS discriminating than the sequence-level ones #87 killed, and a plasmid's transposase and a phage's transposase are in the same Pfam family by construction. It is an ABSTENTION rule about the CLASS OF EVIDENCE a call rests on: where the only thing that makes a region look viral is a gene the mobile gene pool shares, the call is not reported. The thing it refuses to do is make a viral claim on shared-mobile-gene evidence alone.",
+    "what_the_answer_has_to_be_able_to_be": "that the HMM instrument costs real phage detections at or above the already-shipped witness's exchange rate, i.e. that arm D's good ratio was an artefact of a name test being too narrow to fire on phage subjects, and widening it to families widens the cost with it. Phages and plasmids share these genes, so that is the expected result and the grid is built to see it."
+  },
+  "the_prior_this_is_measured_against": {
+    "the_shipped_route": "the protein tier at 50 bits, then the region contest (margin 0, overlap 0.5), then the subject witness with the row-level fallback, as results/false_call_cut/ and results/plasmid_calls/ ship it.",
+    "the_numbers_it_must_reproduce_before_any_arm_is_read": {
+      "neg_plasmid_b1500": "995 fragments asked, 377 protein-tier calls, 188 contest survivors, 137 after the witness",
+      "nonrefseq_dsDNAphage_b1500": "245 calls after the witness",
+      "the_clean_tier": "731 of the 995, from the committed results/plasmid_ambiguity/tiers.tsv, where the shipped route reads 80 (10.94%)"
+    },
+    "the_exchange_rate_to_beat": "the already-shipped subject witness buys 1.79 points of plasmid false-call rate per 1% of dsDNA phage fragment calls lost on the labelled population, and 1.77 on the clean tier (results/plasmid_ambiguity/ \u00a76). Arm A reads 0.33, arm E 0.31, arm F 1.60. Arm D, as a name test, reads 7.04/2.45 = 2.87 - the only ratio above the witness anything has measured on this arm, and the reason this experiment exists."
+  },
+  "the_family_set": {
+    "what_it_is": "Pfam-A families whose OWN name or description names mobile-element machinery, selected by the declared word lists below over the whole release, searched with pyhmmer at each family's own curated gathering threshold (GA). The selected accession.version list, the per-word census and the release's sha256 go in the manifest.",
+    "why_Pfam_and_not_ISfinder_MOBscan_CONJscan": "Pfam is already staged, pinned and hashed in this repo (results/plasmid_ambiguity/, results/profile_reach/, results/family_sort/), it is third-party evidence that has never consulted hapax, and every family carries a curated GA threshold, so the instrument has NO free threshold to tune. ISfinder needs registration; MOBscan and CONJscan are MacSyFinder model sets whose reachability from this container is unmeasured. If either is reachable it is an extension, declared here as NOT part of the headline.",
+    "why_a_threshold_free_instrument_matters_here": "CLAUDE.md: every number ships with its operating point, and thresholds dominate. A gate whose sensitivity is set by a knob would let this experiment choose its own answer. GA is Pfam's, per family, and is recorded rather than chosen.",
+    "the_words_strict": {
+      "_basis": "the classes results/plasmid_calls/ \u00a7the_diagnosis counted on the 188 survivors - 45 transposases, 8 ParA-like partition proteins, 6 integrases, 6 invertases - plus the conjugative and relaxase machinery its arm A was built from. These are genes whose FUNCTION is the mobility of DNA between replicons.",
+      "words": [
+        "transposase",
+        "transposition",
+        "insertion sequence",
+        "IS element",
+        "integrase",
+        "recombinase",
+        "invertase",
+        "resolvase",
+        "relaxase",
+        "mobilisation",
+        "mobilization",
+        "MobA",
+        "MobL",
+        "conjugal",
+        "conjugative",
+        "conjugation",
+        "type IV secretion",
+        "T4SS",
+        "partition",
+        "ParA",
+        "ParB",
+        "plasmid segregation",
+        "TraI",
+        "TraM",
+        "TraD",
+        "VirB",
+        "TrbL",
+        "DDE"
+      ]
+    },
+    "the_words_wide": {
+      "_basis": "a declared SECOND breadth, not a widening of the first. These are classes a plasmid carries that are not themselves mobility machinery - replication control, maintenance, defence - which a plasmid-aware reader would also refuse a viral call on. Breadth is the lever this grid prices, so it is two declared sets and never a tuned one.",
+      "words_added": [
+        "plasmid replication",
+        "RepA",
+        "RepB",
+        "replication initiation",
+        "toxin-antitoxin",
+        "antitoxin",
+        "restriction endonuclease",
+        "DNA methyltransferase",
+        "antirestriction",
+        "entry exclusion",
+        "plasmid stability",
+        "post-segregational"
+      ]
+    },
+    "the_virion_words": {
+      "_basis": "IDENTICAL to the `virion_structural` list of experiments/plasmid_ambiguity.json, reused rather than retyped, so that the evidence this gate conditions on is the same instrument results/plasmid_ambiguity/ calibrated at 94.25% on 400 real phage records and 0 on a shuffled twin.",
+      "how": "imported from that file at run time; the manifest records its sha256."
+    },
+    "the_split_rule_and_the_circularity_it_exists_for": "a family matching BOTH lists is VIRION, never mobile. results/plasmid_ambiguity/ records what happens otherwise: geNomad's hallmark flag counted `Site-specific DNA recombinase related to the DNA invertase Pin` and `Transposase` as viral evidence, which would have removed from the clean tier exactly the fragments hapax calls, for the same gene. The overlap is censused family by family in the manifest and is not allowed to be silent.",
+    "the_two_known_substring_traps_inherited_from_that_run": "`choline` contains `holin` and `tetraspanin` contains `spanin`, so every word test matches on word boundaries; and `baseplate` selects `type VI secretion system baseplate subunit Tss[EFGK]`, which is a bacterial secretion system, not a virion. Both are handled as that run handled them, and both move the answer AGAINST this hypothesis."
+  },
+  "the_rule": {
+    "where_it_sits": "a FOURTH stage, applied only to the calls that survive the shipped route (contest + witness fallback). Applying a new rule to every rival instead relaxes the cellular side and reads 250 calls against a 245 baseline - the trap results/plasmid_calls/ records.",
+    "the_production_point": {
+      "arm": "S_strict_Hsubject",
+      "statement": "refuse a surviving viral call where (a) the viral SUBJECT its winning HSP names carries a strict mobile-element family at that family's GA threshold, and (b) no other surviving viral HSP on the same contig names a subject carrying a virion-structure family.",
+      "why_the_subject_side_is_the_production_point": "it needs no new stage in the cascade. The subject witness already fetches every implicated subject's sequence (experiments/witness_subjects.py) and already searches it; this adds one hmmsearch over that same FASTA and no per-contig work. The query side (Q below) requires a gene caller on every contig, which the cascade does not currently run, and is measured as a variant so the cost of adding it can be read.",
+      "why_the_condition_is_subject_side_too": "so that both halves of the rule read the same object and the whole gate is computable from the hits table plus one profile scan."
+    },
+    "the_grid": {
+      "_what_it_prices": "the three levers, declared together, so that no arm can be chosen after the numbers.",
+      "evidence_side": {
+        "S": "the winning HSP's viral subject carries the family",
+        "Q": "a protein predicted on the QUERY contig (pyrodigal-gv, the same caller results/plasmid_ambiguity/ used) overlapping the called region carries the family",
+        "S_or_Q": "either",
+        "S_and_Q": "both"
+      },
+      "breadth": {
+        "strict": "the_words_strict",
+        "wide": "strict + the_words_wide"
+      },
+      "condition": {
+        "Hnone": "unconditioned - arm D's shape with a profile instrument in place of the name test",
+        "Hsubject": "spared where another surviving viral HSP on the contig names a virion-carrying subject",
+        "Hcontig": "spared where any protein predicted anywhere on the contig carries a virion family"
+      },
+      "arms": "all 24 combinations, every one reported on every population. One production point, named above, chosen here."
+    },
+    "the_prediction_the_grid_is_shaped_by": "Hcontig and Hsubject will be NEAR-VACUOUS on 1,500 nt fragments and strong on whole genomes, because a 1,500 nt window holds one or two genes and cannot carry a virion hallmark away from the called region. That asymmetry is the same shape as SPEC \u00a711.32 - a fragment-only positive set cannot see a prophage-shaped rule - and it runs the other way here: the fragment arms will UNDERSTATE how much the condition rescues, while the whole-genome arm will understate how much the gate removes. Both are reported, neither is pooled, and the production point is read on the fragment arms because a wastewater contig is short."
+  },
+  "the_populations": {
+    "the_target": {
+      "clean_tier": "the 731 fragments results/plasmid_ambiguity/tiers.tsv marks clean_screened or clean_unscreened, where the shipped route reads 80. This is the number the experiment is for.",
+      "as_labelled": "all 995, where it reads 137. Reported beside it with its denominator, never instead of it."
+    },
+    "the_cost": {
+      "nonrefseq_dsDNAphage_b1500": "245 real dsDNA phage fragment calls at the same 1,500 nt. The primary cost axis.",
+      "timesplit_whole": "911 whole post-r222 genomes called by the shipped route. The prophage-shaped-rule check (SPEC \u00a711.32): dominance looked clean on fragments and deleted 227 of these.",
+      "nonrefseq_RNA": "the RNA arm. An RNA virus carries no mobile DNA machinery, so a gate that removes RNA calls is reading something other than mobile-element content.",
+      "distant_range": "the 160-genome divergence ladder at self/id50/id35/id25 and the ICTV family holdout. The tool's job is divergent viruses, and a gate that charges distance is the failure this project is built around. If the ladder cannot be re-run inside this container's budget, that is recorded as not measured and the gate does not ship on the strength of the other arms alone.",
+      "the_library": "the 45,180 committed contigs of results/prod_SRR34217566/, and inside them the 383 hapax-only calls results/tool_adjudication/ names. 33 of those 383 carry a mobile-element name on their winning subject; how many this gate retires is the number a reader of the shipped report will want."
+    },
+    "the_null": "the dinucleotide-shuffled twin of every fragment arm, from experiments/shuffle_control.py, imported."
+  },
+  "the_controls_each_of_which_can_fail": {
+    "C1_the_instrument_fires_at_all": "the same scan with the VIRION family set in place of the mobile one, on the real phage arms. A virion instrument that does not fire on most real phage calls means the scan is broken and nothing below it can be read. results/plasmid_ambiguity/ measured 94.25% on 400 phage records with this family set, so this control has a published value to land on.",
+    "C2_the_mobile_set_fires_on_phages_too": "the share of the 245 phage calls and the 911 whole genomes whose subject carries a strict mobile family, BEFORE any condition. This is not a control that passes or fails - it is the exchange rate's mechanism, and it is the number that decides this experiment.",
+    "C3_the_shuffled_twin": "the gate on the shuffled arms must read 0 removals, because there are no calls there to remove and no families to find. Reported as an explicit census, not an empty table.",
+    "C4_the_reproduction": "`--expect neg_plasmid_b1500:995/377/188` before any arm is read, and the shipped witness's 137 and the clean tier's 80 re-derived from the committed tiers.tsv and the fresh call set, fragment by fragment. A difference is a stop, not a note.",
+    "C5_the_overlap_census": "every family selected by both word lists, named, with its description, and the count of calls whose decision the split changes. If the split changes no decision the circularity was not live here; if it changes many, the number is reported at both settings.",
+    "C6_the_size_matched_random_gate": "a gate that removes the same NUMBER of surviving calls, drawn at random under the run's seed, on both the plasmid and phage arms, five draws. It prices what any gate of this size costs the positive set. A measured phage cost inside that distribution means the gate has no content and the result is that it is a random cut of the right size.",
+    "C7_the_mirror_of_the_gate": "the gate applied with the word lists SWAPPED - refuse a call whose subject carries a VIRION family, spare it where a mobile family is present elsewhere. It must be catastrophic on the phage arms and near-free on the plasmid arm. If it reads similar in both directions the instrument is not separating the two classes and the headline is a coin flip. (cognate's mirrored-baseline rule: a mirrored arm whose baseline is not ~0 has been inflating every margin.)"
+  },
+  "the_predictions": {
+    "P1": "the strict family set will select between 150 and 600 of Pfam-A's families, and the overlap with the virion list will be between 1 and 30 families, dominated by integrase/recombinase families that phages use for lysogeny.",
+    "P2": "S_strict_Hnone will remove between 25 and 50 of the 80 clean-tier calls - i.e. it will reproduce arm D's 37% on a stratum arm D was never read on - and at least a few calls arm D missed, because a profile travels to subjects whose description says `hypothetical protein`. 17 of the 80 are hypothetical and 28 unclassified, so there is room for the profile to beat the name test.",
+    "P3": "it will cost MORE than arm D's 6 of 245 phage fragment calls. Stated as a range: 15 to 60. The mechanism is C2: phage genomes carry integrases, IS elements and partition systems, and a family-level test cannot see whose they are.",
+    "P4": "the exchange rate will land BELOW arm D's 2.87 and the live question is whether it stays above the shipped witness's 1.77. Predicted: between 1.0 and 2.5, i.e. straddling the line, which is why the experiment is worth running and why its answer may be that the gate is dead.",
+    "P5": "Hsubject and Hcontig will spare fewer than 5 of the plasmid clean-tier removals and more than a third of the phage-fragment losses - the conditioning is where the exchange rate is won, if it is won.",
+    "P6": "on the 911 whole genomes, Hcontig will spare nearly every loss (a complete phage genome carries a virion hallmark) and Hnone will not. If Hnone deletes more than 100 of the 911 and Hcontig fewer than 10, the gate is shippable only with a condition whose scope the production contig length cannot satisfy - which would be the finding, and a negative one.",
+    "P7": "the RNA arm will lose 0 calls at every strict arm. A non-zero number there is a defect, not a result.",
+    "P8": "on the distant-range ladder the loss will GROW as relatives are removed, because the surviving recognisable relative at id25 is more often a conserved shared gene than a virion gene. If it grows, the gate is dead by F3 whatever it buys on plasmids."
+  },
+  "the_failure_conditions_declared_before_the_run": {
+    "F1": "exchange rate on the clean tier at or below the shipped witness's 1.77 points per % phage lost -> dead, for the same reason arms A, E and F are dead, and it is written into SPEC \u00a711 as such.",
+    "F2": "more than 10% of the 911 whole genomes deleted at the production point -> dead by SPEC \u00a711.32's rule, and the fragment arms are recorded as unable to have seen it.",
+    "F3": "any loss of retention on the distant-range ladder that GROWS with distance -> dead regardless of what it buys. Searching may only remove background; a gate that charges divergence is the failure this project is built around.",
+    "F4": "any removal on a shuffled arm -> the instrument is broken, the run stops, nothing is reported as a result.",
+    "F5": "any RNA call removed by a strict arm -> the instrument is reading something other than mobile-element content; the cause is found before any other number is read.",
+    "F6": "the measured phage cost inside C6's random-gate distribution -> the gate is a random cut of its own size and has no content.",
+    "F7": "the gate's removals on the clean tier are the SAME calls the shipped witness already removes -> it buys nothing new and the conjunction, not the arm, is what is reported."
+  },
+  "what_this_cannot_establish_whatever_it_finds": [
+    "that a removed call was wrong. A plasmid's transposase and a phage's are one family; the gate refuses an evidence class, it does not adjudicate a sequence.",
+    "that a kept call is right.",
+    "anything multi-seed. The fragment draw is seed 1, the same single draw results/plasmid_calls/ and results/plasmid_ambiguity/ used, because the point is to re-read those calls.",
+    "anything at other fragment lengths. 1,500 nt, where the published comparison sits.",
+    "a comparison with geNomad on the clean tier, which results/plasmid_ambiguity/ \u00a75 records as circular in geNomad's favour.",
+    "that Pfam's families are the right partition of the mobile gene pool. They are a third party's partition, used because it is third-party and threshold-free, and its coverage of the pool is unmeasured here."
+  ],
+  "cost": "CPU only, one container, $0. No cloud spend. The expensive items are a Pfam-A scan over the implicated subjects (results/plasmid_ambiguity/ measured 116,540 CDS in 3 minutes against the 465-family hallmark set) and re-searching the arms from nothing, which results/plasmid_ambiguity/ did in about 75 minutes.",
+  "the_amendments_to_this_declaration": {
+    "_the_rule_for_amending": "results/plasmid_ambiguity/ set the precedent: an amendment is recorded in the declaration with what was wrong, which direction the fix moves the answer, and when it was made relative to the numbers. This one was made AFTER the Pfam selection ran and BEFORE any call was re-read or any rate computed.",
+    "A1_the_word_audit": {
+      "what_was_wrong": "the strict word list selected 299 Pfam families and the wide one 500, and reading all 299 by their own curated descriptions found the same class of defect plasmid_ambiguity.json's `choline`/`holin` fix was for: words matched in a sense that has nothing to do with DNA mobility. `invertase` selected three sucrose and pectin enzymes, `partition` selected the chromosome condensin MukB, `conjugation` selected ubiquitin conjugation factor E4, `TraM` selected the tRNA-modification TRAM domain and the TLC domain, `recombinase` selected a meiotic recruitment factor and DNA polymerase I's 5'-3' exonuclease (whose description says `resolvase-like`, a fold statement), `transposition` selected two yeast host regulators of Ty1, and `ParA` matched inside the name fragment `Gmx_para_CXXCG`, a family of unknown function.",
+      "the_drops_with_their_reason": {
+        "Glyco_hydro_100": "alkaline/neutral invertase - a sucrose enzyme, not a DNA invertase",
+        "Glyco_hydro_68": "levansucrase/invertase - the same wrong sense",
+        "PMEI": "plant invertase/pectin methylesterase inhibitor - the same wrong sense",
+        "MukB_C": "chromosome partition protein MukB - a bacterial condensin, not plasmid partition",
+        "Brme1": "break repair meiotic recombinase recruitment factor - eukaryotic meiosis",
+        "RTT105": "regulator of Ty1 transposition - a yeast host factor, not the element's gene",
+        "RTT107_BRCT_5": "as RTT105",
+        "RTT107_BRCT_6": "as RTT105",
+        "UBE4_N": "ubiquitin conjugation factor E4 - `conjugation` in the wrong sense",
+        "TRAM": "the TRAM domain is an RNA-modification domain, not TraM",
+        "TRAM_2": "as TRAM",
+        "TRAM_LAG1_CLN8": "the TLC domain; selected through `TraM`",
+        "PabTrmU54_TRAM_dom": "tRNA uracil-54 methyltransferase TRAM domain",
+        "5_3_exonuc_N": "DNA polymerase I 5'-3' exonuclease; `resolvase-like` is a fold statement",
+        "Gmx_para_CXXCG": "unknown function; `ParA` matched inside a name fragment",
+        "CbiA": "CobQ/CobB/MinD/ParA nucleotide-binding domain - a superfamily whose members include cobalamin biosynthesis enzymes",
+        "ParA": "the family named ParA is curated as `NUBPL iron-transfer P-loop NTPase`; the plasmid partition classes are carried by Plasmid_parti_C/N, ParB*, ParM_N, StbA_N and HTH_54, which stay"
+      },
+      "which_direction_it_moves_the_answer": "an audit drop can move either side, and saying otherwise would be dishonest: it removes removals on the plasmid arm (against the hypothesis) and also removes losses on the phage arm (for it). What protects the result is that every drop is decided on that family's OWN curated description, written down family by family, and made before any rate existed. Both the audited and the unaudited set are reported, so a reader can see exactly what the audit did to every number."
+    },
+    "A2_the_three_declared_breadths_in_place_of_two": {
+      "why": "reading the 299 showed two sub-strata that a plasmid-aware reader would treat differently from a transposase, and both were inside the one declared breadth. Pricing breadth with three sets rather than two is the same lever the declaration already had, at one more point; it is not a new lever and no set is chosen after the numbers.",
+      "mobile_core": "the audited strict set MINUS shared recombination and repair machinery whose function is not transfer between replicons - Endonuc_Holl, GEN1_C, Hjc, RuvC_2, RuvX, YqgF, Ydc2-catalyt, ResT-TelK_cat, ResT_C, ResT_N, YqaJ. results/plasmid_calls/ counted 2 RuvC-like Holliday junction resolvases in its mobile-element stratum, so this stratum is live on this arm and worth a number of its own.",
+      "mobile_strict": "the audited set. The headline.",
+      "mobile_wide": "the audited set plus the replication, maintenance and defence words.",
+      "the_retroelement_variant": "a retroviral or retrotransposon integrase IS a genuine viral protein, so refusing a call on one is a plain error and not an abstention. SH3_11, MLVIN_C, gag_pre-integrs, IN_DBD_C, Integrase_p58_C, Transposase_22 and Transposase_28 are named as that sub-stratum and a variant drops them. Reported, not folded in: the strict set keeps them, because dropping them would be this experiment choosing the kinder instrument for itself.",
+      "the_recombination_and_repair_families": [
+        "Endonuc_Holl",
+        "GEN1_C",
+        "Hjc",
+        "RuvC_2",
+        "RuvX",
+        "YqgF",
+        "Ydc2-catalyt",
+        "ResT-TelK_cat",
+        "ResT_C",
+        "ResT_N",
+        "YqaJ"
+      ],
+      "the_retroelement_integrase_families": [
+        "SH3_11",
+        "MLVIN_C",
+        "gag_pre-integrs",
+        "IN_DBD_C",
+        "Integrase_p58_C",
+        "Transposase_22",
+        "Transposase_28"
+      ],
+      "_why_the_lists_are_arrays_and_not_prose": "the first version of this amendment named these families inside its sentences and the script parsed them out with a regular expression, which silently lost `gag_pre-integrs` on its hyphen - six families where seven were declared. A vocabulary is a list, and the script reads the list."
+    },
+    "A3_the_overlap_census_read_zero": {
+      "what_it_means": "the split rule - a family selected by both lists is virion, never mobile - changes NOTHING here: 0 of the 299 strict and 0 of the 500 wide families are also selected by plasmid_ambiguity.json's virion word list. The two vocabularies are disjoint over Pfam's names and descriptions. The circularity that nearly shipped in results/plasmid_ambiguity/ is therefore not live in this instrument, and C5 is reported as a zero rather than quietly dropped. Note what it does NOT mean: Phage_integrase, Arm-DNA-bind_1 and eleven other phage lysogeny families are in the MOBILE set and no virion word rescues them, which is precisely the mechanism predicted to cost phage calls."
+    }
+  }
+}

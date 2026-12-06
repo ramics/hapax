@@ -1,0 +1,29 @@
+{
+ "seed": 1,
+ "fragments": 995,
+ "records": 995,
+ "band": 1500,
+ "source": "NCBI efetch nuccore, rettype=fasta",
+ "tiers": "results/plasmid_ambiguity/tiers.tsv",
+ "why_not_zenodo": "zenodo.org answered 504 or timed out for every request from this container; the arm is rebuilt from the accessions, versions, record lengths and offsets committed in tiers.tsv",
+ "shuffle_drop_census": {
+  "census": {
+   "kind": "dinuc",
+   "offered": 995,
+   "shuffled": 995,
+   "dropped_identical": 0
+  },
+  "dropped_identical": []
+ },
+ "provenance": {
+  "git_sha": "70770b185419be81e3110f41a87e31b0a0dd4652",
+  "tree_dirty": false,
+  "git_sha_source": "repo",
+  "script_sha256": "b61b4989942a0f5f",
+  "modules_sha256": {
+   "experiments/provenance.py": "392798d6f6b2b2f4",
+   "experiments/shuffle_control.py": "1185d0c48296a803"
+  },
+  "code_sha256": "ec94e9ea23f738e9"
+ }
+}
