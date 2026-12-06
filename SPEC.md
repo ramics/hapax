@@ -788,6 +788,12 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | The profile rescues 81.49% of what pairwise misses on real contigs, against 83.5% predicted on surrogate relatives | `results/family_sort/` |
 | 3 of 2,722 unidentified-contig genes carry a viral structural role; the largest block is 435 ribosomal-protein genes | `results/family_sort/` |
 | The cascade removed 5,804 contigs of 45,180 on the evidence of a viral protein hit and reported none of them; median identity 41.1%, median coverage 0.80, 2,902 at family-level distance | `results/viral_calls/` |
+| The shipped viral call set re-derives from clean to the integer at every stage — 5,795 bare, 1,133 after the region contest, 742 shipped, 110 -> 32 and 8 -> 4 on the two real-background arms, 0 on the shuffled library, withheld genome kept at 66.5% / 812 bits | `results/tool_adjudication/` |
+| 14 of 742 shipped calls were scored by geNomad, Jaeger and VirSorter2 and called by none (123 over the two comparators whose scored sets are established; 383 called by no comparator once refusals are allowed for) | `results/tool_adjudication/` |
+| hapax-only calls are shorter, not more divergent: median 430 nt and 46.7% identity against the shared calls' 729 nt and 43.1%, and mobile-element shapes are 3.4x over-represented (8.6% against 2.5%) | `results/tool_adjudication/` |
+| 15 of 383 hapax-only calls carry a viral-role Pfam family at the gathering cutoff, against 0 of 383 length-matched real non-viral contigs, 0 of three shuffled nulls and 99 of 359 shared calls | `results/tool_adjudication/` |
+| Kraken2 has an opinion on 32 of the 742 shipped calls and places 9 under Viruses, none of them in any hapax-only strict set | `results/tool_adjudication/` |
+| On the 11,491 unidentified contigs the comparators call 733 that hapax does not, and hapax calls 0 — by construction, the pile being defined by failing the search the route calls from | `results/tool_adjudication/` |
 | 4,850 of those 5,804 have a higher-scoring Swiss-Prot hit, so one evidence row per contig deleted the viral evidence before any class could be read off it | `results/viral_calls/` |
 | The viral route's false-call rate on real non-viral sequence from the same water: 0.25% on 10,906 ribosomal contigs, 17.4% on the 7,037 contigs Kraken2 placed outside Viruses | `results/viral_calls/` |
 | At the project's own operating point (r20, ~50% aa identity) the protein tier keeps **100%** of a twelve-genome panel and **93.3%** with those genomes held out of its index, against geNomad 50.0%, VirSorter2 45.0% and Jaeger 16.7% at best; every tool's shuffled rung is 0.0% | `results/bench_matched/` |
@@ -1082,6 +1088,19 @@ section exists to prevent.
     a fragment carrying one gene has a viral share of 1 by construction. An arm measured
     only on fragments cannot see what this one does (`results/plasmid_calls/`).
 
+33. **A structural placement as viral evidence, in any form** — "an unplaceable contig whose
+    gene places in a SCOPe superfamily is more likely to be viral". Measured on 160 real
+    published genomes with every findable atlas relative removed, against the whole
+    >=1,500 nt non-viral stratum of `background_taxonomic` under the identical removal and
+    at one threshold: length-matched, the >400 aa band reads **panel 27.7% against background
+    23.7%**, and the two middle bands favour the **background**. The route reaches far below
+    the pairwise floor (98 of 160 genomes where sequence reaches 0, §12.12) and what it
+    reaches there is a FOLD. Also dead with it: reading a raw 3Di bit score as evidence of
+    the superfamily label, because at equal stringency a permuted atlas - random families of
+    the same sizes - places 93 genes against the real atlas's 150, and only a matched
+    false-positive rate separates them (11 against 150). `results/structure_range/`.
+
+
 ---
 
 ## 12. What is open — with the experiment that would settle it
@@ -1240,7 +1259,7 @@ being inherited: in the 20-35% band the gate is worth **at most 1.6 points** of 
 (96.9% against 95.3% at 20-30%, identical at 30-35%), so it changes nothing qualitative
 there and the choice is still open.
 
-### 12.12 Below 20% identity there is nothing for the protein route to find
+### 12.12 Below 20% identity there is nothing for the protein route to find, and a structural route finds folds there
 
 Not an open question any more on the sensitivity side, and a sharper open one on the other.
 `results/distant_range/` populates 20-35% with 160 real unmutated published genomes by
@@ -1256,13 +1275,33 @@ set restricted to members with no relative above 30% identity would, for its sub
 measure whether this cascade can fail to fire, which it must by construction. **The far
 regime is not a threshold problem for the protein route; it is out of its range.**
 
-**The experiment that is left** is therefore not a positive set for the protein tier. It is
-whether a profile or structural route reaches into 10-20% on real queries:
-`results/structure_sort/` already reports a calibrated 3Di profile reading 65 of the 322
-genes the cascade cannot reach, at 0 of 176 nulls, and that stage has never been run against
-a removal-defined identity band. Running it on this panel's `id15` tier - where the protein
-route reads 0 of 160 - is the one arm that could put a number on the band this tool is
-pointed at.
+**That experiment has now been run, and it answers in two halves** (`results/structure_range/`,
+hapax PR for this thread). It could not be run on the `id15` tier, because that tier is the
+pairwise floor itself; it was run instead by applying the same removal to the index the
+structural route actually consults - SCOPe ASTRAL-40, every superfamily a translated search
+of the atlas reaches taken away, which is the tier `found_e3`, where the pairwise arm reads
+**0 of 160 by construction**.
+
+1. **The route does reach below the floor.** At a matched false-positive rate of one null
+   query in 1,019 (**172.74 bits**, fitted on this run's own two nulls, per query), the
+   calibrated 3Di profile places a gene for **98 of 160 genomes** and **118 of 571 genes**
+   over 31 superfamilies, against **19 of 160** for a served amino-acid profile at its own
+   matched threshold (17.68 bits). It reaches 49 of the 81 genomes whose relative was
+   removed and 49 of the 79 that never had one, while the amino-acid arm reaches 16 of 81
+   against 3 of 79 - so the baseline's placements below the floor are concentrated on
+   genomes that had a close relative, and the structural arm's are not. **So the 20% floor
+   is a property of the alphabet, not of the panel.**
+2. **A placement there is not a viral call, and that is measured rather than hedged.**
+   Against the whole >=1,500 nt non-viral stratum of `background_taxonomic` under the
+   identical removal, length-matched, the >400 aa band reads **panel 27.7% against
+   background 23.7%** - indistinguishable - and the two middle bands favour the background.
+   Any rule of the form "an unplaceable contig that places structurally is viral evidence"
+   is dead (§11.23).
+
+The reach is also an **RNA** reach: 57 of 80 RNA genomes against 41 of 80 DNA at
+`found_e3`, and 45.9% against 19.2% of long genes, where the amino-acid arm is flat in the
+same band. The declared prediction that the split would be gene length is refused in both
+halves.
 
 ### 12.13 The competitors' own decision rules cannot be ablated from outside
 
@@ -1371,6 +1410,35 @@ population `results/false_call_cut/` did not have. Whether those 7 are error is 
 adjudication question.
 
 ---
+
+### 12.17 The 733 pile contigs the other tools call and this one cannot
+
+`results/tool_adjudication/` measures it: on the 11,491 redefined unidentified contigs
+geNomad calls 66 and Jaeger 682, hapax calls 0, and hapax scored every one of them, so
+none of that is a refusal. It is the measured consequence of asking a protein-alignment
+route about sequence selected for having no protein alignment. The two tools agree with
+each other on 18 of those contigs and disagree on the rest, so what the 733 ARE is open.
+
+**The experiment.** Run the C2 family channel of `results/tool_adjudication/` over those
+733 with the same gathering cutoff, the same shuffled null and a length-matched arm of
+pile contigs no tool called. The channel is already measured to fire on 99 of 359 shared
+calls and 0 of 383 matched non-viral contigs, so it can both confirm and refuse. What it
+cannot do is make a novelty claim (§11.18), and a fire there would say "this pile contig
+carries a known viral family", which is the first independent evidence either way about
+material this cascade's own route cannot reach.
+
+### 12.18 VirSorter2's scored set is not recoverable from its committed output
+
+Its census says it scored 695 of the 1,416 contigs it was given and not which, so for any
+contig it did not call, membership of its scored set is unestablished. Every three-tool
+"hapax-only" figure is therefore an upper bound with a lower bound of zero, and
+`results/tool_adjudication/` quotes the two-comparator figure for that reason.
+
+**The experiment.** Re-run VirSorter2 on the `ge1500` arm keeping
+`iter-0/all.pdg.gff` and the per-group score tables, which name the contigs that reached
+its classifier. It is 1,147 s for 1,416 contigs, so this is cheap; it was not done here
+because nothing else in this run needed the tool re-run, and an inferred scored set would
+have been a second unestablished denominator rather than a fix for the first.
 
 ## 13. Interface
 
