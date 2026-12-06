@@ -1,0 +1,130 @@
+{
+  "status": "a PRE-DECLARED set of arms, their comparators, their thresholds, their controls and their predictions, written after the diagnosis below and before any arm had been run",
+  "declared": "2026-12-05",
+  "declared_after": "results/public_bench/ (PR #80), results/false_call_cut/ (PR #79) and results/dna_gap/ (PR #84), and after the diagnosis of the 188 surviving plasmid calls recorded in `the_diagnosis` below",
+  "declared_before": "the plasmid-protein comparator had been searched against anything - its DIAMOND database was being built while this file was written",
+
+  "the_question": {
+    "asked_by": "Imo, 2026-12-05: bring hapax's false-call rate on real plasmid DNA close to geNomad's without losing its one-gene sensitivity.",
+    "where_it_starts": "results/public_bench/ measures 995 real plasmid fragments at 1,500 nt: hapax's protein tier calls 37.9% of them viral, the region contest takes that to 18.9%, geNomad reads 0.6% and VirSorter2 11.6% of asked. That 18.9% is also ONE RULE BEHIND what ships - the subject witness of results/false_call_cut/ was never run on this arm, and claim 7 of that report says so in writing.",
+    "what_is_reproduced_first": "the whole published column, from a fresh container: 995 asked, 377 called before the contest, 188 after, 0 on the shuffled twin. Nothing below is read until those four numbers match."
+  },
+
+  "the_diagnosis": {
+    "why_it_comes_first": "results/false_call_cut/ found its shipped arm by looking at what the survivors WERE - host genes deposited in viral records - rather than by proposing rules. The same procedure, on this different negative population, gives a different answer, and the answer selects the arm.",
+    "what_the_188_survivors_are": "The viral subject that wins the region is a MOBILE-ELEMENT gene, not a virion gene. Of 188 survivors naming 159 distinct subjects: 45 are transposases (32 named plainly, 11 IS6-like/IS26 family, one IS21-family IstB helper ATPase, one DNA transposition protein), 8 ParA-like partition proteins, 6 integrases, 6 DNA invertases, 5 DNA methyltransferases, 6 transcriptional repressors/regulators/activators, 2 RuvC-like Holliday junction resolvases, 2 putative replication proteins, 2 DnaD/DnaC-like helicase loaders. Only 8 name a virion gene - 3 terminase large subunit, 2 major capsid, 1 minor tail, 1 minor head, 1 head morphogenesis - and two more name hypothetical proteins of SSU5, which is a phage-plasmid.",
+    "the_second_fact": "77 of the 188 have NO significant cellular hit anywhere on the fragment. The contest cannot fire where its comparator holds nothing, and Swiss-Prot's reviewed non-viral half holds very little of the plasmid mobile gene pool.",
+    "what_that_makes_this": "a CONTENT gap, the same shape results/archaeal_gap/ measured on the other side: the gate is a barrier given the subject the index offered. A plasmid's genes are neither viral nor chromosomal-cellular; the contest is asked a question whose right answer is 'neither' and answers 'viral' because that is the only rival index it was given. Phages and plasmids are one mobile gene pool, and RefSeq's phage genomes carry IS elements, partition systems and invertases.",
+    "the_stratum_that_is_probably_not_error": "the ~10 survivors naming a virion gene or an SSU5 protein. A plasmid record carrying a phage's terminase and capsid is a phage-plasmid or a prophage-bearing replicon and it genuinely contains viral protein. Those are reported apart, never pooled into an error rate, exactly as results/false_call_cut/ reported its >=97%-identity stratum apart."
+  },
+
+  "the_arms": {
+    "_the_shape_of_all_four": "The region contest asks whether anything else explains the called region better. A and B change WHAT may explain it without changing the rule or its operating point; C asks for a second kind of evidence; D is a diagnostic bound with no production point.",
+
+    "A_plasmid_competitor": {
+      "the_rule": "The region contest, unchanged at overlap 0.5 and margin 0 bits, with the rival set widened from `sprot_nonviral` alone to `sprot_nonviral` PLUS a plasmid-protein index: every unique CDS /translation in the RefSeq plasmid release (11 parts, 11,747,670 CDS, 3,828,295 distinct sequences after exact deduplication), built by `experiments/plasmid_proteins.py`.",
+      "why_this_is_not_SPEC_11_25": "11.25 killed WIDENING THE CELLULAR COMPARATOR: UniRef50, 41,045,899 entries, 60x Swiss-Prot's non-viral half, which cost ~10 points of retention per point of false-call rate because UniRef50 holds the cellular homologues of viral polymerases, helicases, proteases and structural folds. This is not that index, not that width and not that content: it is one named class - the mobile gene pool plasmids carry - chosen because the diagnosis says the survivors ARE that class. 11.29 killed archaeal proteomes on the measurement that Swiss-Prot already holds 19,926 archaeal proteins; Swiss-Prot does NOT already hold the plasmid gene pool, and the 77 survivors with no cellular hit at all are the measurement of that.",
+      "the_direction_of_its_bias_and_the_risk_that_kills_it": "A phage-plasmid's genes ARE phage genes. P1, N15 and SSU5 are in both populations by biology, so a plasmid index can refuse a real phage call, and the risk is concentrated on dsDNA phages and polintons rather than spread evenly - the same asymmetry results/dna_gap/ measured for the two existing gates, where the whole bill was charged to DNA. This is the arm's kill condition, not a caveat.",
+      "the_leak_and_how_it_is_handled": "The negatives are VirSorter2's deposited plasmid set, which is RefSeq plasmid records, so the comparator contains the negatives' OWN records. That is a total leak and a rate measured against it answers 'is a plasmid already in RefSeq identifiable', which is not the question. So the arm has two comparators and the HELD-OUT one is the production point: `plasmid_heldout`, the same index with every protein sequence of the 1,000 sampled plasmid records removed by sha256 of its residues - by sequence and not by accession, because exact deduplication means the identical protein can have been written under whichever record reached it first. `plasmid_full` is reported beside it as the leaky upper bound and is NOT the shipped point.",
+      "production_point": {"comparator": "sprot_nonviral + plasmid_heldout", "overlap": 0.5, "margin_bits": 0},
+      "the_control_that_can_fail": "the same arm at margin +50 bits, a knowingly over-aggressive point - the contest's margin is the number of bits the viral hit must beat its rival BY, so +50 hands the rival 50 free bits - run on the POSITIVE arms. If a plasmid comparator handed 50 free bits still costs no positive call, the plasmid search is a dead code path on the positives and this arm's zero cost is not a finding."
+    },
+
+    "B_comparator_taxonomy": {
+      "the_rule": "The region contest, unchanged, with the cellular comparator's viral entries removed by NCBI taxonomy LINEAGE (the OX= taxid of every Swiss-Prot header, walked to Viruses 10239) instead of by the four description words `virus/phage/viridae/viroid`. Same release, same size to within a thousandth.",
+      "why_it_is_here": "The name filter is wrong in BOTH directions and `experiments/comparators.py` measures by how much: 588 entries are removed from the cellular comparator although they are cellular by taxonomy - abortive phage resistance proteins, anti-bacteriophage proteins, SPbeta prophage-derived Bacillus proteins - and 18 viral entries are kept in it. results/false_call_cut/ recorded the first direction as a known cost in prose; this measures it. Prophage-derived bacterial genes are exactly the class a plasmid fragment carries.",
+      "it_is_not_a_width_change": "557,962 entries become 558,532. 11.25's exchange rate is about width and does not apply; what changes is which side of the boundary 606 entries sit on.",
+      "production_point": {"comparator": "sprot_nonviral_by_taxonomy", "overlap": 0.5, "margin_bits": 0},
+      "the_control_that_can_fail": "Swiss-Prot as shipped, 3.14% viral by entry, which must cost positive calls. If it does not, no comparator change on this axis can be read."
+    },
+
+    "C_dominance": {
+      "the_rule": "A contig is reported as a viral call only where the viral-best fraction of its protein-explained span - the share of aligned contig positions whose best explanation across both indexes is viral - is at least f.",
+      "why_f_is_declared_and_where_it_comes_from": "f = 0.75, the point `experiments/false_call_cut.json` arm D measured at 0.923% on the Kraken2-named background arm with no ladder cost and no positive-set loss. It was withheld there for ONE reason - no threshold had been declared in advance - and declaring it here does not tune it, because it was measured on a different negative population before this arm existed.",
+      "production_point": {"f": 0.75},
+      "what_it_will_do_and_why_that_is_the_problem": "It removes the prophage-shaped class: a plasmid fragment carrying one phage island has a low viral share by construction. That class includes the ~10 survivors this file has already named as probably NOT error, so this arm buys rate partly by removing correct calls, and its number is read as that trade."
+    },
+
+    "D_mobile_element_name": {
+      "the_rule": "Refuse a call whose winning viral subject's own RefSeq description names a mobile element: transposase, IS element, integrase, invertase, recombinase, resolvase, partition/ParA/ParB, relaxase, mobilisation.",
+      "no_production_point_is_declared": "deliberately, and this arm is not shippable. It is a NAME test on a description field, it cannot travel to an unannotated subject, and a genuine viral contig whose best gene is a transposase is refused by it. It is here to BOUND the class - to say what share of the residue is nameable as mobile-element machinery - so that arm A's cut can be read against the size of the class it is aimed at rather than against nothing.",
+      "it_is_the_vocabulary_convention_applied_to_a_rule": "CLAUDE.md keeps every plain-English biological claim in experiments/virus_vocabulary.json with its basis. The word list above is the same kind of object and is written here, in the declaration, rather than inside the script."
+    }
+  },
+
+  "what_must_be_measured_before_any_arm_is_reportable": [
+    "The published column reproduced first: 995 / 377 / 188 / 0, and the arm refuses to continue if it does not.",
+    "The shipped route's own number on this arm - the region contest PLUS the subject witness, both as it ships (row-level fallback, viral_calls.calls_from_rows(witness_fallback=True)) and as results/false_call_cut/ measured it (argmax only) - because the 18.9% is one rule behind and the difference between those two is itself unmeasured here.",
+    "Every arm on the POSITIVE sets, over what was ASKED: timesplit_whole and timesplit_b1500 (934 post-snapshot RefSeq genomes, split RNA/DNA by the ICTV VMR label), nonrefseq_RNA (VirSorter2's own 365 non-RefSeq RNA contigs) and nonrefseq_dsDNAphage_b1500 (400 phage fragments - the arm where A is expected to cost).",
+    "The family-held-out index arm (rFAM, all 76 query families' proteins removed, median 44.8% identity to what remains) for whichever arms survive the in-index positives, because an arm evaluated only where the answer is in the database is evaluated at the wrong distance.",
+    "The dinucleotide-shuffled twin of every arm, which must stay at 0.",
+    "The per-arm control that can fail, named above.",
+    "The strata, reported apart and never pooled: the virion-gene/phage-plasmid survivors, and the leak census of the plasmid comparator (the share of fragments whose best plasmid hit is >=95% identity over >=50 aligned residues)."
+  ],
+
+  "the_decision_rule_declared_in_advance": {
+    "an_arm_ships_only_if_all_of": [
+      "it reduces the false-call rate on neg_plasmid_b1500 at its production point with the HELD-OUT comparator where it has one,",
+      "no positive arm loses a sequence - not within noise, unchanged - on timesplit_whole, timesplit_b1500, nonrefseq_RNA and nonrefseq_dsDNAphage_b1500, in both nucleic-acid types,",
+      "the shuffled twins stay at 0,",
+      "and its own control demonstrably CAN cost sensitivity."
+    ],
+    "what_happens_otherwise": "it is reported as a negative result with its cut and its cost both stated, and it is not shipped. An arm that buys plasmid specificity with DNA phage retention is the trade this project refuses by construction, and naming the exchange rate is the deliverable.",
+    "if_more_than_one_arm_passes": "the shipped rule is their conjunction, measured as a conjunction and never inferred from the parts.",
+    "nothing_is_tuned_after_these_numbers_exist": "the production points above are fixed here. The positives are the sensitivity tests and no arm's threshold moves after seeing them."
+  },
+
+  "the_predictions": {
+    "why_they_are_written_down": "so that being wrong is on the record rather than reinterpreted afterwards.",
+    "A_plasmid_competitor_heldout": "the largest cut of the four, because 45 of 188 survivors name a transposase and 77 have no cellular rival at all. Guess: 18.9% falls below 8%. Expected cost: zero on RNA, NON-ZERO on nonrefseq_dsDNAphage_b1500, and that is where it may be killed.",
+    "A_plasmid_competitor_full": "a bigger cut, below 4%, and uninterpretable as a rate because it contains the negatives' own records.",
+    "B_comparator_taxonomy": "a small cut, 0 to 5 of 188, and essentially a correctness fix rather than a rate fix. Expected cost: zero, with its can-fail control costing something.",
+    "C_dominance": "a large cut that includes most of the ~10 probably-correct virion-gene survivors.",
+    "D_mobile_element_name": "bounds the nameable mobile-element class at roughly 40-50% of the 188."
+  },
+
+  "the_second_round_declared_after_the_first": {
+    "status": "declared 2026-12-05, AFTER arm A's numbers existed and BEFORE either arm below had been run. Written as a separate block rather than edited into the first round, so that what was known when each point was fixed is on the record.",
+    "what_the_first_round_found": "Arm A does cut the rate - 18.9% to 5.93% on the held-out comparator - and it FAILS the decision rule above: on VirSorter2's own non-RefSeq dsDNA phage fragments at 1,500 nt the region contest keeps 245 of 400 and arm A keeps 149, a loss of 96 phage calls. 24 points of DNA phage retention for 13 points of plasmid false-call rate. That is the trade this project refuses, so arm A is a negative result and does not ship.",
+    "why_a_second_round_exists_at_all": "The diagnosis says the defect is in the VIRAL INDEX's content - RefSeq phage genomes carry IS elements, partition systems and invertases - and arm A acts on the QUERY, which is why it cannot tell a plasmid fragment carrying a transposase from a phage fragment carrying one. The question can be asked one level up instead, where results/false_call_cut/ already found power the contest does not have.",
+
+    "E_subject_plasmid_witness": {
+      "the_rule": "A surviving call is refused where the VIRAL SUBJECT it names is itself better explained as a PLASMID protein over the span the contig matched: for the surviving viral HSP against subject S covering S's residues [sstart, send], refuse if the best plasmid HSP against S overlapping at least `overlap` of that span scores more than `margin` bits above the contig's own viral bitscore. Exactly arm B of experiments/false_call_cut.json with the witness index changed from sprot_nonviral to the plasmid protein index, and `false_call_cut.witness_refuses` applied unchanged.",
+      "why_it_can_separate_what_arm_A_cannot": "It reads a property of the REFERENCE, not of the contig. A phage's capsid, terminase or tail protein has no plasmid explanation, so a genuine phage fragment carrying one is untouched whatever else the contig holds. A RefSeq viral entry that is an IS26 transposase is better explained as a plasmid protein whoever queried it. The 45 transposases, 8 ParA-like partition proteins and 6 invertases the diagnosis names are index entries, and this arm is aimed at them rather than at the sequence that matched them.",
+      "production_point": {"overlap": 0.5, "margin_bits": 0},
+      "how_it_could_be_wrong": "A phage-plasmid's proteins can be deposited in BOTH the RefSeq viral release and the RefSeq plasmid release, so the witness can fire on near self-identity and refuse a genuine phage call. That is measured, not assumed: the dsDNAphage arm is the test, and the arm is killed by the same decision rule as arm A if it costs phage retention.",
+      "the_control_that_can_fail": "the same arm at margin +50 bits on the positive arms, as for arm A.",
+      "the_prediction": "it cuts less than arm A and costs little or nothing on dsDNA phages. Guess: 13.8% (the shipped route) falls to 8-11%, with at most a handful of the 245 phage calls lost. If it costs more than 5 of 245 it does not ship."
+    },
+
+    "A_margin_grid": {
+      "the_rule": "Arm A at a range of contest margins. The contest's margin is the number of bits the viral hit must beat its rival BY, so a NEGATIVE margin is lenient: the call stands unless the plasmid protein beats the viral one by more than |margin| bits.",
+      "grid": {"margin_bits": [-200, -100, -50, -25, 0]},
+      "no_production_point_is_declared": "deliberately, and nothing from this grid ships out of this run. A threshold chosen after seeing the curve is not a threshold - the repo has withdrawn numbers for exactly that. The grid is here to PRICE the trade arm A failed on: one curve, plasmid false-call rate against dsDNA phage retention, so that the exchange rate is a measurement rather than a single failing point. If the curve has a knee, the experiment that would settle it is a fresh declaration on a negative population this run did not use."
+    }
+  },
+
+  "the_third_round_declared_after_the_second": {
+    "status": "declared 2026-12-05, AFTER arm E's numbers existed and BEFORE arm F had been run.",
+    "what_the_second_round_found": "Arm E is WORSE than arm A, and the prediction written for it - 'at most a handful of the 245 phage calls lost' - is wrong and is recorded as wrong. It takes the plasmid rate to 2.61% and removes 130 of 245 dsDNA phage calls, 53%. The mechanism is in the census: 11,235 of the 17,853 implicated viral subjects have SOME significant plasmid hit, because phage-plasmids, integrated prophages inside plasmid records and the plasmid release's own mobile content give most phage proteins a plasmid homologue. 'Has a better plasmid explanation' is not a selective property of a viral index entry.",
+    "F_plasmid_gene_in_a_viral_record": {
+      "the_rule": "Arm E with a NEAR-EXACT floor on the witness: refuse a surviving call only where the viral subject's best plasmid HSP over the matched span is at least 95% identity over at least 50 aligned residues AND beats the contig's viral bitscore by more than `margin`. Overlap 0.5, margin 0, as everywhere else.",
+      "where_the_floor_comes_from": "it is not a new number. 95% identity over 50 aligned residues is the near-exact class `results/public_bench/` already defines and this experiment already uses for its leak census: the index holding the query's own protein rather than a homologue. Applied here it says the viral record and the plasmid record hold THE SAME GENE, rather than two members of one fold.",
+      "why_this_is_the_selective_form": "`results/false_call_cut/` shipped on exactly this shape one index over: the class its witness reached was HOST GENES DEPOSITED IN VIRAL RECORDS - a ubiquitin, an elongation factor, a ribosomal protein L19p in an E. coli phage. This is the plasmid version of that sentence: a transposase or a ParA deposited in a viral record. Distant homology, which is what killed arms A and E, is excluded by the floor.",
+      "production_point": {"overlap": 0.5, "margin_bits": 0, "min_pident": 95.0, "min_aln_aa": 50},
+      "how_it_could_be_wrong": "a phage-plasmid's own proteins are in both releases at 100% identity, so a genuine phage call whose subject is a P1, N15 or SSU5 protein is refused. The dsDNAphage arm decides, under the same decision rule as A and E.",
+      "the_prediction": "it cuts less than arm E and more than nothing: 13.77% (the shipped route) to 9-12%, with 0 to 10 of the 245 phage calls lost. It ships only if that cost is zero."
+    },
+    "the_real_assembly_check": {
+      "why_it_is_here": "the wastewater-adjudication thread reports that among hapax-only viral calls on the real 45,180-contig assembly, mobile-element shapes are over-represented 3.4-fold (8.6% against 2.5%), so this weakness is not confined to a benchmark negative set. The arms are therefore also run over the committed contigs of `results/prod_SRR34217566/`, with the protein tier and the comparator re-searched here.",
+      "what_it_cannot_be": "a reproduction of the shipped cascade's call set. The cascade removes nucleotide-identifiable sequence in earlier tiers and this run has only the protein tier and the contest, so the call set here is its own population. The hapax-only list from that thread is used to STRATIFY these calls, never to claim the same denominator."
+    }
+  },
+
+  "what_no_arm_here_can_establish": [
+    "That a removed call was wrong. A plasmid record carrying a prophage genuinely contains viral protein, and this experiment has no index of prophage boundaries. The strata are reported apart rather than pooled.",
+    "That geNomad's 0.6% and hapax's number after an arm are the same measurement. geNomad has a trained plasmid class and scores a statistic over genes; hapax reports a nearest named relative per region. The comparison is of rates on one negative set, not of mechanisms.",
+    "Anything about plasmids outside RefSeq. The negatives are RefSeq plasmid records and so is the comparator's content, which is why the held-out comparator is the production point and the leak census is reported beside every rate.",
+    "That a surviving call is novel. SPEC 11.1 and 11.19 stand: searching removes background, it does not score novelty."
+  ]
+}

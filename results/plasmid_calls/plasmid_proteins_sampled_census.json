@@ -1,0 +1,35 @@
+{
+  "cds_with_translation": 91741,
+  "duplicate_sequence": 19658,
+  "empty_translation": 0,
+  "excluded_by_holdout": 0,
+  "only_records": {
+    "accessions": 1000,
+    "path": "/home/user/stage/plasmiddb/sampled_accessions.txt"
+  },
+  "parts": [
+    "/home/user/stage/plasmiddb/plasmid.1.genomic.gbff.gz",
+    "/home/user/stage/plasmiddb/plasmid.2.genomic.gbff.gz",
+    "/home/user/stage/plasmiddb/plasmid.3.genomic.gbff.gz",
+    "/home/user/stage/plasmiddb/plasmid.4.genomic.gbff.gz",
+    "/home/user/stage/plasmiddb/plasmid.5.genomic.gbff.gz",
+    "/home/user/stage/plasmiddb/plasmid.6.genomic.gbff.gz",
+    "/home/user/stage/plasmiddb/plasmid.7.genomic.gbff.gz",
+    "/home/user/stage/plasmiddb/plasmid.8.genomic.gbff.gz",
+    "/home/user/stage/plasmiddb/plasmid.9.genomic.gbff.gz",
+    "/home/user/stage/plasmiddb/plasmid.10.genomic.gbff.gz",
+    "/home/user/stage/plasmiddb/plasmid.11.genomic.gbff.gz"
+  ],
+  "provenance": {
+    "code_sha256": "94e30d0a86680e08",
+    "git_sha": "43b74bce6e642a205484cce7ba15ec22a2236f29",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/provenance.py": "392798d6f6b2b2f4"
+    },
+    "script_sha256": "cf57f13174ded3a8",
+    "tree_dirty": false
+  },
+  "seconds": 94.6,
+  "written": 72083
+}
