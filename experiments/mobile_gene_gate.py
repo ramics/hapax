@@ -1,0 +1,330 @@
+"""The mobile-gene gate: arm D of `results/plasmid_calls/` with a profile instrument.
+
+READ `experiments/mobile_gene_gate.json` FIRST. The rule, the three levers, the seven
+controls, eight numbered predictions and seven failure conditions were committed before a
+single Pfam family was selected, and this script's job is to compute them, not to choose
+them.
+
+WHY THIS EXISTS AND WHAT IT IS NOT. `results/plasmid_calls/` arm D refused a call whose
+winning viral subject's RefSeq *description* names a mobile element: 70 of 188 contest
+survivors on the plasmid arm for 6 of 245 real phage fragment calls, 1 of 911 whole
+genomes. That is the only exchange rate on this arm above the already-shipped witness's,
+and it was declared unshippable for one reason - it is a name test on a description field,
+so it cannot travel to a subject annotated `hypothetical protein`, and nothing conditions
+it on whether the contig looks like a virion. This replaces the name test with Pfam-A
+families at each family's own curated gathering cutoff, and adds that condition.
+
+It is NOT a plasmid-versus-phage classifier and cannot be one. A family-level test is
+strictly LESS discriminating than the sequence-level arms `results/plasmid_calls/` killed:
+a plasmid's transposase and a phage's transposase are in the same Pfam family by
+construction. What the gate does is refuse to make a viral claim on an evidence CLASS - a
+gene the mobile pool shares - which is a statement about what hapax knows, not about what
+the sequence is.
+
+THREE THINGS INHERITED RATHER THAN RETYPED, each because a copy of it was a bug once:
+  * the virion family selection and the gathering-cutoff scan come from
+    `plasmid_evidence.select_hallmarks` and `plasmid_evidence.scan`, imported, so the
+    evidence this gate conditions on is the same instrument `results/plasmid_ambiguity/`
+    calibrated at 94.25% on 400 real phage records and 0 on a shuffled twin;
+  * the contest, the witness and the call construction come from `region_contest` and
+    `plasmid_calls`, imported, so the baseline this gate is applied to is the shipped
+    route and not a re-implementation of it;
+  * the split rule - a family matching both word lists is VIRION, never mobile - exists
+    because geNomad's hallmark flag counted `DNA invertase Pin` and `Transposase` as viral
+    evidence, which would have removed from `results/plasmid_ambiguity/`'s clean tier the
+    very fragments hapax calls, for the same gene.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import random
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import false_call_cut as fcc  # noqa: E402
+import plasmid_calls as pc  # noqa: E402
+import plasmid_evidence as pe  # noqa: E402
+import provenance  # noqa: E402
+import region_contest as rc  # noqa: E402
+import search_hits  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+DECL = HERE / "mobile_gene_gate.json"
+AMB_DECL = HERE / "plasmid_ambiguity.json"
+
+
+def declaration() -> dict:
+    """The declared object, or a refusal. An undeclared run has no production point."""
+    d = json.loads(DECL.read_text())
+    for key in ("the_family_set", "the_rule", "the_controls_each_of_which_can_fail",
+                "the_predictions", "the_failure_conditions_declared_before_the_run"):
+        if key not in d:
+            raise SystemExit(f"{DECL} has no `{key}`: refusing to run an undeclared gate")
+    return d
+
+
+def virion_words() -> list[str]:
+    """The virion word list of `plasmid_ambiguity.json`, read from that file.
+
+    Not copied here. `results/plasmid_ambiguity/` is the run that calibrated this list, and
+    a second copy of it would be free to drift away from the calibration while still
+    quoting it - the same failure the shuffle module exists to stop.
+    """
+    return list(json.loads(AMB_DECL.read_text())["the_hallmark_words"]["virion_structural"])
+
+
+# ----------------------------------------------------------------- stage 1: the family set
+
+
+def select(pfam_gz: Path, out_dir: Path) -> dict:
+    """The profile libraries, the set memberships, and the overlap census (C5).
+
+    `select_hallmarks` is a word-boundary match over Pfam-A's own NAME and DESC lines,
+    streamed; it already carries the `choline`/`holin` and `tetraspanin`/`spanin` fixes and
+    it records which word selected each family. Run twice over the same release: the virion
+    list, and the WIDEST mobile list.
+
+    ONE SCAN, SEVERAL SETS. The declared breadths are nested - core in strict in wide - so
+    one profile library holding the widest selection is searched and every set is a filter
+    on the family names of the hits. Four scans of the same proteins against four nested
+    libraries would be the same measurement at four times the cost, and would let the sets
+    disagree about a protein for a reason that is not biology.
+
+    THE AUDIT IS APPLIED HERE AND CENSUSED, NEVER FOLDED IN SILENTLY. Amendment A1 of the
+    declaration drops 18 families selected in a sense that has nothing to do with DNA
+    mobility - sucrose invertases, a chromosome condensin, the TRAM domain, ubiquitin
+    conjugation. The unaudited set is kept as a reported variant so that every number can
+    be read at both settings.
+
+    THE SPLIT IS APPLIED AFTERWARDS AND CENSUSED. A family that both lists select is
+    virion, never mobile, and the overlap goes in the output with its descriptions, because
+    a reader has to be able to see what the split moved. Here it moves nothing, and that
+    zero is reported rather than dropped.
+    """
+    decl = declaration()
+    fam = decl["the_family_set"]
+    amd = decl["the_amendments_to_this_declaration"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    strict_words = list(fam["the_words_strict"]["words"])
+    wide_words = strict_words + list(fam["the_words_wide"]["words_added"])
+    sel_v = pe.select_hallmarks(pfam_gz, virion_words(), out_dir / "virion.hmm")
+    sel_m = pe.select_hallmarks(pfam_gz, wide_words, out_dir / "mobile_all.hmm")
+
+    def names_of(words: list[str]) -> set[str]:
+        """The families whose matched word is in `words`, from the recorded match."""
+        ws = {w.lower() for w in words}
+        return {n for n, hit in sel_m["matched_words_by_family"].items()
+                if ws & set(hit)}
+
+    drops = set(amd["A1_the_word_audit"]["the_drops_with_their_reason"])
+    a2 = amd["A2_the_three_declared_breadths_in_place_of_two"]
+    recomb = set(a2["the_recombination_and_repair_families"])
+    retro = set(a2["the_retroelement_integrase_families"])
+    all_names = set(sel_m["matched_words_by_family"])
+    strict_raw = names_of(strict_words)
+    for label, named in (("recombination and repair", recomb), ("retroelement", retro)):
+        missing = sorted(named - all_names)
+        if missing:
+            raise SystemExit(f"amendment A2's {label} list names families the selection "
+                             f"does not hold: {', '.join(missing)}")
+    sets = {
+        "mobile_strict_unaudited": strict_raw,
+        "mobile_strict": strict_raw - drops,
+        "mobile_core": strict_raw - drops - recomb,
+        "mobile_strict_no_retro": strict_raw - drops - retro,
+        "mobile_wide": all_names - drops,
+        "virion": set(_names_from_lines(sel_v["families"])),
+    }
+    virion_accs = set(sel_v["accessions"])
+    overlap = [ln for ln in sel_m["families"] if ln.split("\t")[0] in virion_accs]
+    unmatched_drops = sorted(drops - all_names)
+    if unmatched_drops:
+        raise SystemExit("amendment A1 names families the selection does not hold: "
+                         + ", ".join(unmatched_drops))
+    (out_dir / "sets.json").write_text(json.dumps(
+        {k: sorted(v) for k, v in sets.items()}, indent=1) + "\n")
+    return {"models_in_release": sel_m["models_in_release"],
+            "pfam_sha256": sel_m["source_sha256"],
+            "words": {"strict": strict_words, "wide": wide_words,
+                      "virion": virion_words()},
+            "selected": {k: len(v) for k, v in sets.items()},
+            "the_split_rule_census": {
+                "families_selected_by_both_lists": len(overlap),
+                "the_overlap_family_by_family": sorted(overlap),
+                "what_a_zero_means": amd["A3_the_overlap_census_read_zero"]
+                                        ["what_it_means"]},
+            "the_audit": {"dropped": sorted(drops),
+                          "recombination_and_repair_stratum": sorted(recomb),
+                          "retroelement_integrase_stratum": sorted(retro)},
+            "families": {k: sorted(v) for k, v in sets.items()},
+            "matched_words_by_family": sel_m["matched_words_by_family"]}
+
+
+def _names_from_lines(lines: list[str]) -> list[str]:
+    return [ln.split("\t")[1] for ln in lines]
+
+
+def _filter_hmm(src: Path, dst: Path, keep: set[str]) -> None:
+    """Keep the models whose ACC is in `keep`. Refuses to write an empty library.
+
+    An empty profile library scans cleanly and reads as `nothing in this class anywhere`,
+    which is the failure mode `plasmid_evidence.select_hallmarks` raises for and the same
+    one `witness_subjects.py` raises for. Same rule here.
+    """
+    model, acc, n = [], "", 0
+    with src.open() as fh, dst.open("w") as out:
+        for line in fh:
+            model.append(line)
+            if line.startswith("ACC "):
+                acc = line[4:].strip()
+            elif line.startswith("//"):
+                if acc in keep:
+                    out.writelines(model)
+                    n += 1
+                model, acc = [], ""
+    if not n:
+        raise SystemExit(f"{dst} would hold 0 models; an empty library scans cleanly and "
+                         f"reads as 'no family of this class anywhere'")
+
+
+# ------------------------------------------------------------------------ stage 2: the scan
+
+
+def scan_fasta(faa: Path, hmm: Path, threads: int, label: str) -> dict:
+    """`plasmid_evidence.scan` over a FASTA, at the curators' gathering cutoff."""
+    seqs = {k.split()[0]: v for k, v in pe.read_fasta(faa)}
+    return pe.scan(seqs, hmm, threads, label)
+
+
+def families_by_protein(scan: dict) -> dict[str, list[str]]:
+    return {q: [h["family"] for h in rows] for q, rows in scan.get("hits", {}).items()}
+
+
+# ------------------------------------------------------------------------ stage 3: the gate
+
+
+def orfs(fasta: Path) -> dict[str, list[dict]]:
+    """Predicted proteins per contig with their nucleotide coordinates (pyrodigal-gv).
+
+    The same caller `results/plasmid_ambiguity/` used for both sides of its hallmark
+    control, so a share measured here and a share measured there differ by biology and not
+    by gene caller. Coordinates are kept because the query-side arm asks whether a family
+    sits ON the called region, which a per-contig answer cannot say.
+    """
+    import pyrodigal_gv
+    finder = pyrodigal_gv.ViralGeneFinder(meta=True)
+    out: dict[str, list[dict]] = {}
+    for name, seq in pe.read_fasta(fasta):
+        n = name.split()[0]
+        out[n] = [{"id": f"{n}#{i}", "start": g.begin, "end": g.end,
+                   "aa": g.translate()} for i, g in enumerate(finder.find_genes(seq), 1)]
+    return out
+
+
+def _fires(subject_fams: dict, row: dict, which: dict) -> bool:
+    return bool(which.get(row["subject"]))
+
+
+def gate(surv: dict[str, list], kept: set[str], *, mobile: dict, virion: dict,
+         orf_fams: dict | None, orf_pos: dict | None, side: str, condition: str) -> dict:
+    """One arm of the grid, over the calls the shipped route reports.
+
+    `surv` is contig -> surviving contest rows; `kept` is the contigs the subject witness
+    keeps. The gate is a FOURTH stage and is applied to `kept` only: applying a rule to
+    every rival instead relaxes the cellular side, which `results/plasmid_calls/` records
+    as reading 250 calls against a 245 baseline.
+
+    THE WINNING ROW IS THE REPORTED CALL. The cascade reports the best surviving viral HSP
+    per contig, so that is the row the subject-side test reads and the region the
+    query-side test reads. The condition reads the OTHER rows, which is what makes it a
+    statement about the contig rather than about the call.
+    """
+    removed, reasons = [], collections.Counter()
+    for name in sorted(kept):
+        rows = sorted(surv[name], key=lambda r: -r["bits"])
+        win = rows[0]
+        s_fires = bool(mobile.get(win["subject"]))
+        q_fires = False
+        if orf_fams is not None:
+            lo, hi = sorted((win["qs"], win["qe"]))
+            for g in (orf_pos or {}).get(name, []):
+                if g["end"] >= lo and g["start"] <= hi and orf_fams.get(g["id"]):
+                    q_fires = True
+                    break
+        fires = {"S": s_fires, "Q": q_fires, "S_or_Q": s_fires or q_fires,
+                 "S_and_Q": s_fires and q_fires}[side]
+        if not fires:
+            reasons["kept: no mobile family on the called evidence"] += 1
+            continue
+        spared = False
+        if condition == "Hsubject":
+            spared = any(virion.get(r["subject"]) for r in rows[1:])
+        elif condition == "Hcontig":
+            spared = any(orf_fams is not None and virion.get(g["id"])
+                         for g in (orf_pos or {}).get(name, []))
+        if spared:
+            reasons["kept: a virion family elsewhere on the contig"] += 1
+            continue
+        removed.append(name)
+        reasons["removed: the call rests on a shared mobile gene"] += 1
+    return {"removed": sorted(removed), "n_removed": len(removed),
+            "kept": len(kept) - len(removed), "census": dict(reasons)}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--stage", required=True, choices=("select", "scan", "gate"))
+    ap.add_argument("--pfam-hmm-gz", type=Path)
+    ap.add_argument("--hmm-dir", type=Path, required=True)
+    ap.add_argument("--faa", action="append", default=[], help="label=path")
+    ap.add_argument("--contigs", action="append", default=[], help="arm=path.fna")
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--seed", type=int, default=1)
+    args = ap.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    man = {"seed": args.seed, "declaration_sha256": pe.sha256(DECL),
+           "provenance": provenance.provenance(Path(__file__))}
+
+    if args.stage == "select":
+        if not args.pfam_hmm_gz:
+            raise SystemExit("--pfam-hmm-gz is required for --stage select")
+        man["the_family_set"] = select(args.pfam_hmm_gz, args.hmm_dir)
+        (args.out / "family_set.json").write_text(json.dumps(man, indent=1) + "\n")
+        print(json.dumps(man["the_family_set"]["the_split_rule_census"], indent=1))
+        print(json.dumps(man["the_family_set"]["selected"], indent=1))
+        print(json.dumps(man["the_family_set"]["the_audit"], indent=1))
+        return
+
+    if args.stage == "scan":
+        out: dict = {}
+        for spec in args.faa:
+            label, path = spec.split("=", 1)
+            out[label] = {k: scan_fasta(Path(path), args.hmm_dir / f"{k}.hmm",
+                                        args.threads, f"{label}:{k}")
+                          for k in ("virion", "mobile_strict", "mobile_wide")}
+        for spec in args.contigs:
+            arm, path = spec.split("=", 1)
+            genes = orfs(Path(path))
+            (args.out / f"orfs_{arm}.json").write_text(json.dumps(
+                {c: [{"id": g["id"], "start": g["start"], "end": g["end"]} for g in gs]
+                 for c, gs in genes.items()}) + "\n")
+            seqs = {g["id"]: g["aa"] for gs in genes.values() for g in gs}
+            out[f"contigs:{arm}"] = {
+                k: pe.scan(seqs, args.hmm_dir / f"{k}.hmm", args.threads, f"{arm}:{k}")
+                for k in ("virion", "mobile_strict", "mobile_wide")}
+        man["scans"] = out
+        (args.out / "scans.json").write_text(json.dumps(man, indent=1) + "\n")
+        for label, per in out.items():
+            print(label, {k: v.get("proteins_with_a_hallmark") for k, v in per.items()},
+                  "of", {k: v.get("queries") for k, v in per.items()})
+        return
+
+
+if __name__ == "__main__":
+    main()
