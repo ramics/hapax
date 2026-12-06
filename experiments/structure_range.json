@@ -73,5 +73,25 @@
   "seeds": 1,
   "why_one_seed": "The only stochastic steps are the shuffle and the member cap's sampling. A single-seed conclusion from SIMULATED data is noise (CLAUDE.md), and nothing here is simulated: the panel is 160 real unmutated genomes and the atlas is SCOPe's own. The seed governs the null, so the null is what a second seed would move, and the declared range comes from the full score distribution of one seed rather than from five point counts - which is the same reasoning behind not quoting a five-seed variance (results/block_position_bias/). If the null fires at all, it is re-run at five seeds before anything is reported.",
   "declared_on": "2026-12-05",
-  "declared_by": "the thread Imo asked for the below-20% structural reach in, before any arm ran"
+  "declared_by": "the thread Imo asked for the below-20% structural reach in, before any arm ran",
+  "amendments": [
+    {
+      "when": "2026-12-05, while staging, before any arm was scored",
+      "what": "The real non-viral background arm is the WHOLE 1,500 nt stratum of background_taxonomic - 269 contigs, 626 ORFs - rather than the 200-contig sample the declaration implied by calling it a seeded sample.",
+      "why": "The stratum is small enough to run entire, and a whole stratum needs no sampling rule to defend. It costs 0.78 CPU hours of ProstT5 against 0.58.",
+      "cost": "None. The arm is larger, so its rate has a tighter denominator than declared."
+    },
+    {
+      "when": "2026-12-05, after the query sets were built and BEFORE any arm was scored, which is when the honest version of this can be recorded",
+      "what": "A SECOND null is added: the real queries' own amino-acid sequences shuffled, length- and composition-matched exactly, translated by the same ProstT5 and scored by the same profiles. The declared contig-shuffle null is kept.",
+      "why": "The contig-shuffle null CANNOT be length-matched and this run measured by how much: a dinucleotide-shuffled genome holds no long open reading frames, so its 448 ORFs have a median length of 141 residues and a maximum of 630 against the real queries' median 659 and maximum 13,556. A bit score grows with alignable length, so a threshold fitted on that null is permissive exactly where the placements live, and the headline would have rested on a control that does not cover its own regime. The protein shuffle covers the regime and skips the gene caller; the contig shuffle covers the gene caller and not the regime. Neither alone is the control, so the threshold is fitted on both and the stricter is reported.",
+      "cost": "2.4 CPU hours of ProstT5, $0. The protein shuffle comes from shuffle_control, imported, never reimplemented."
+    },
+    {
+      "when": "2026-12-06, after the harness check and before the panel arms were scored",
+      "what": "The harness did not reproduce on the first attempt - 65 of 322 placed, but 63 of the 65 the same gene and 255 bit scores different - and the disagreement was chased before any panel number was read, as CLAUDE.md requires of two instruments disagreeing about a control. TWO causes, both measured, and the harness then reproduces EXACTLY: 65 of 65 the same genes, 0 bit differences across all 322, the same 32 superfamilies. (1) structure_sort draws its member cap from the same rng the shuffle arm has already drawn from, so at a fixed seed the 40 members of a large superfamily depend on how many numbers the null consumed first: 69 of its 70 capped superfamilies get a different draw. This stage uses a dedicated stream and --library-rng structure_sort replays that order. (2) The committed stage's manifest records foldseek 427df8a (release 9) as its translator, which reads ProstT5 as model.safetensors, while TOOLS.md pins release 10-941cd33, which reads prostt5-f16.gguf and is what this stage would use if run today. The two disagree on 2.17% of the 105,211 harness residues and on up to 27.8% of one protein's.",
+      "why": "A stage that does not reproduce its own committed number is not an instrument, and a count that reproduces while the genes behind it move is a weaker fact than it looks.",
+      "cost": "One extra ProstT5 pass and two extra scoring passes, $0. The headline panel arms run on TOOLS.md's current pin (release 10, f16) so that all four query sets and both nulls go through ONE translator, and the 2.17% divergence is reported as a bias statement rather than averaged away. A consequence for the repository beyond this experiment: the per-sequence token cache is keyed by the sequence alone, so a cache written by one foldseek build and read by another silently blends two translators."
+    }
+  ]
 }
