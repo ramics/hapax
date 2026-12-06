@@ -155,6 +155,57 @@ def length_bands(scores: dict[str, dict[str, float]], queries: dict[str, str],
             for b, v in sorted(bands.items())}
 
 
+def harness_block(scores: dict, queries: dict, harness_rows: dict, threshold: float,
+                  census: dict) -> dict:
+    """`results/structure_sort/`'s own table, recomputed and compared row by row.
+
+    A count that reproduces while the genes behind it move is a weaker fact than it looks,
+    so the per-gene agreement and the bit differences are reported beside the count.
+    """
+    committed = sum(1 for r in harness_rows.values() if r["placed"] == "True")
+    got, got_sfs, agree, disagree, bitdiff, sfdiff = 0, set(), 0, 0, 0, 0
+    for query in queries:
+        row = scores.get(query, {})
+        best = max(row.items(), key=lambda kv: kv[1]) if row else (None, -math.inf)
+        placed = best[1] >= threshold
+        got += placed
+        if placed:
+            got_sfs.add(best[0])
+        was = harness_rows[query]["placed"] == "True"
+        agree += (placed == was)
+        disagree += (placed != was)
+        stated = harness_rows[query]["bits"]
+        if stated:
+            if abs(float(stated) - best[1]) > 0.01:
+                bitdiff += 1
+            if harness_rows[query]["superfamily"] != best[0]:
+                sfdiff += 1
+    exact = (got == committed and disagree == 0 and bitdiff == 0)
+    return {
+        "genes": len(queries),
+        "committed_placed": committed,
+        "recomputed_placed": got,
+        "committed_superfamilies": len({r["superfamily"] for r in harness_rows.values()
+                                        if r["placed"] == "True"}),
+        "recomputed_superfamilies": len(got_sfs),
+        "per_gene_agreement": agree,
+        "per_gene_disagreement": disagree,
+        "bit_scores_differing": bitdiff,
+        "best_superfamily_differing": sfdiff,
+        "library_rng": census["library"].get("library_rng"),
+        "threshold": threshold,
+        "reads": ("the stage reproduces its own committed table exactly: the same count, "
+                  "the same genes and the same bit scores"
+                  if exact else
+                  "the count reproduces and the genes behind it do not entirely: see the "
+                  "declaration's amendment 3, which names the two causes and measures both"
+                  if got == committed else
+                  "THE HARNESS DOES NOT REPRODUCE: no number from this run is readable "
+                  "until this is chased (CLAUDE.md: when two instruments disagree about a "
+                  "control, chase that before any result)"),
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -164,6 +215,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--panel-genomes", type=Path, required=True)
     ap.add_argument("--calls", type=Path,
                     default=Path("results/structure_sort/structure_calls_s1.tsv"))
+    ap.add_argument("--harness-exact-work", type=Path, default=None,
+                    help="the work directory of the harness arm run under the COMMITTED "
+                         "stage's own conditions - its rng consumption order replayed and "
+                         "its own ProstT5 weights - which is the arm that reproduces gene "
+                         "for gene. The arm in --work runs under TOOLS.md's current pin "
+                         "and the same dedicated rng as the panel, so it reproduces the "
+                         "count and not every gene, and the difference between the two is "
+                         "the measurement rather than a nuisance.")
     ap.add_argument("--fpr", type=float, default=SR.MATCHED_FPR)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--table", type=Path, required=True)
@@ -273,36 +332,20 @@ def main(argv: list[str] | None = None) -> int:
                                       "bound in both directions",
             }
         if "harness" in sets and arm == "tdi":
-            committed = sum(1 for r in harness_rows.values() if r["placed"] == "True")
-            got, got_sfs = 0, set()
-            agree = disagree = 0
-            for query in sets["harness"]:
-                row = scores.get(query, {})
-                best = max(row.items(), key=lambda kv: kv[1]) if row else (None, -math.inf)
-                placed = best[1] >= imported
-                got += placed
-                if placed:
-                    got_sfs.add(best[0])
-                was = harness_rows[query]["placed"] == "True"
-                agree += (placed == was)
-                disagree += (placed != was)
-            entry["harness"] = {
-                "genes": len(sets["harness"]),
-                "committed_placed": committed,
-                "recomputed_placed": got,
-                "committed_superfamilies": len({r["superfamily"] for r in
-                                                harness_rows.values()
-                                                if r["placed"] == "True"}),
-                "recomputed_superfamilies": len(got_sfs),
-                "per_gene_agreement": agree,
-                "per_gene_disagreement": disagree,
-                "threshold": imported,
-                "reads": ("the stage reproduces its own committed count from the "
-                          "committed assembly" if got == committed and disagree == 0 else
-                          "THE HARNESS DOES NOT REPRODUCE: no number from this run is "
-                          "readable until this is chased (CLAUDE.md: when two instruments "
-                          "disagree about a control, chase that before any result)"),
-            }
+            entry["harness"] = harness_block(
+                scores, sets["harness"], harness_rows, imported, census)
+        if args.harness_exact_work and arm == "tdi":
+            exact_table = args.harness_exact_work / "scores_tdi.tsv.gz"
+            exact_faa = args.harness_exact_work / "harness.faa"
+            manifest = args.harness_exact_work / f"score_{arm}_s{args.seed}.json"
+            if exact_table.exists() and exact_faa.exists() and manifest.exists():
+                entry["harness_exact"] = harness_block(
+                    SR.read_scores(exact_table), SS.read_fasta(exact_faa),
+                    harness_rows, imported, json.loads(manifest.read_text()))
+                entry["harness_exact"]["conditions"] = (
+                    "the committed stage's own conditions: its rng consumption order "
+                    "replayed, and its own ProstT5 weights (foldseek release 9, "
+                    "model.safetensors) rather than TOOLS.md's current pin")
         out["arms"][arm] = entry
 
         if "tiers_at_matched" in entry:
