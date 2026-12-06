@@ -170,3 +170,33 @@ on both axes (142/160 at 0.50% background against 117/160 at 0.85%). Regions are
 `distant_panel.json`'s 160 DNA/RNA labels are wrong** — the field is the GenBank LOCUS
 molecule word and a cDNA deposit of an RNA virus reads DNA — which takes hapax's RNA cell
 off 100.0% to 98.7%, and the band holds **no single-gene record from a genuine DNA virus**.
+
+## `structure_range/` — the structural route below the pairwise floor: reaches, but reads folds
+
+`experiments/structure_range.py`, declared in `experiments/structure_range.json` with four
+amendments. The experiment SPEC §12.12 named, run on the index the structural route actually
+consults: `distant_range/`'s 160 real published genomes with every SCOPe superfamily a
+translated search of the atlas reaches **removed** (tier `found_e3`, where the pairwise arm
+reads **0 of 160 by construction**). At a matched rate of one null query in 1,019 — 172.74
+bits, fitted on a contig shuffle AND a length-matched protein shuffle, per query — the
+calibrated 3Di profile places a gene for **98 of 160 genomes** and **118 of 571 genes**
+against **19 of 160** for a served amino-acid profile at its own matched threshold. 49 of the
+81 genomes whose relative was removed and 49 of the 79 that never had one, where the
+baseline reads 16 of 81 against 3 of 79. **So the 20% floor is the alphabet's, not the
+panel's.**
+
+**And a placement is not a viral call.** Against the whole ≥1,500 nt non-viral stratum of
+`background_taxonomic` under the identical removal, length-matched, the >400 aa band reads
+**27.7% panel against 23.7% background** and the two middle bands favour the background;
+only 5 of the panel's 31 superfamilies are shared with it. SPEC §11.30. The reach is an
+**RNA** reach (57 of 80 RNA genomes against 41 of 80 DNA; 45.9% against 19.2% of long genes,
+where the amino-acid arm is flat). The permuted-atlas control places 11 genes at its own
+matched rate but **93 against 150 at equal stringency**, so a raw 3Di bit score is largely
+grouping-independent and only the matched rate separates them.
+
+Two provenance findings came out of making this reproduce `structure_sort/` first:
+`structure_sort` drew its superfamily member cap from the rng its null had already consumed,
+and **TOOLS.md's foldseek pin is not the build behind that committed result** (2.17% of
+105,211 residues differ). Both are recorded in TOOLS.md and amendment 3. Four of six declared
+predictions were confirmed; the two refused are the two that decide what the result means.
+One seed, CPU, $0.
