@@ -1,0 +1,137 @@
+{
+  "status": "a PRE-DECLARED tiering rule, its evidence channels, its controls and its predictions, written after results/plasmid_calls/ and BEFORE any tier had been assigned or any rate recomputed",
+  "declared": "2026-12-06",
+  "declared_after": "results/plasmid_calls/ (PR #87), whose closing section names exactly this object as the thing it lacks: \"a negative set whose phage-plasmid and prophage regions are annotated, so that a removed call can be adjudicated rather than counted\". SPEC 12.16 carries it as the open question.",
+  "declared_before": "the published phage-plasmid catalogue had been joined to a single accession, any hallmark profile had been searched, geNomad had been run on any record, and any rate had been recomputed on any subset.",
+  "the_question": {
+    "asked_by": "Imo, 2026-12-06: think about the plasmid false positives and remove the ambiguity.",
+    "the_hypothesis_being_tested": "that the plasmid negative set's LABELS are ambiguous - plasmids and phages are one mobile gene pool and the set contains phage-plasmids, prophage-bearing replicons and satellites - so that hapax's 13.77% on it cannot be read as an error rate, and some unknown share of it is a correct call against a wrong label.",
+    "what_the_answer_has_to_be_able_to_be": "that the ambiguity is small and hapax's rate is an error rate after all. A tiering that cannot leave the rate where it found it is not a measurement."
+  },
+  "the_population": {
+    "what_it_is": "995 fragments of 1,500 nt, one per sampled record, drawn seed 1 from a 1,000-record sample of VirSorter2's own deposited plasmid negative set (Zenodo 4297575 `genomes-plasmid.fna.gz`, 6,642 records). Declared in experiments/public_benchmarks.json as `vs2_plasmids`, labels assigned by that paper's authors, and that entry ALREADY says what this experiment is testing: \"Plasmids carry phage-derived genes and some are prophage-bearing, so a false-call rate on this arm is an upper bound on error\".",
+    "how_it_is_reproduced_here": "experiments/public_bench_sets.py, seed 1, the full invocation with no --bands override (the bands list is consumed by the shared RNG; restricting it draws 997 fragments, not 995). The check that it reproduced is not a count: every one of the 188 fragment identifiers results/plasmid_calls/ publishes as a contest survivor must be present in the regenerated 995, and the script RAISES otherwise.",
+    "why_the_calls_are_not_re_searched": "results/plasmid_calls/plasmid_calls_s1.json carries, per fragment, the identifier of every contest survivor and the identifiers every arm removes. A tier is a PARTITION of that same population, so each tier's rate is exact arithmetic over those committed lists and re-running 1.5 Mbp of DIAMOND against five comparators would reproduce them, not improve them. What is re-staged is the fragment draw, because the list of the 807 fragments that were asked and NOT called exists nowhere on disk and is the denominator of every number here."
+  },
+  "the_evidence_channels": {
+    "_the_rule_for_all_of_them": "Every channel is evidence somebody else produced, and every channel is recorded per record with its coordinates where it has any. No channel may consult hapax's call, hapax's index or hapax's output. A channel is named `positional` where it carries coordinates on the record and `record` where it does not.",
+    "PP_catalogue": {
+      "what_it_is": "Pfeifer & Rocha 2024, Nat Commun 15:1545, doi:10.1038/s41467-024-45757-3, Supplementary Dataset 1: 25,275 mobile genetic elements each with an NCBI accession and a class - 20,274 `Plasmid`, 3,585 `Phage`, 1,416 `P-P` (phage-plasmid) - plus the P-P group it was assigned to.",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-45757-3/MediaObjects/41467_2024_45757_MOESM4_ESM.xlsx",
+      "licence": "CC BY 4.0 (Nature Communications open access)",
+      "why_this_one": "It is the largest published phage-plasmid catalogue keyed to NCBI accessions, built by a group that is neither this repo nor any tool being compared, and it was assembled over the same RefSeq population VirSorter2 drew its plasmid negatives from. It carries the NEGATIVE statement too: a record in its `Plasmid` class was screened by that pipeline and not called a phage-plasmid, which is the only evidence available anywhere that a record is unambiguously a plasmid.",
+      "kind": "record",
+      "join": "versionless accession (NC_/NZ_ prefix, version stripped on both sides)",
+      "its_bias": "a catalogue of elements present in its own 2024 snapshot. A record it does not list is NOT evidence of cleanliness - it is absence of screening - and the tiering treats `absent` and `Plasmid` as different states for exactly that reason.",
+      "what_cannot_be_claimed_from_it": "that a P-P call is correct. It is one pipeline's call, reported as such."
+    },
+    "HALLMARK_pfam": {
+      "what_it_is": "Virion structural hallmark genes, found by Pfam profile HMM at each family's own curated gathering threshold (GA), searched with pyhmmer against the proteins predicted on the record.",
+      "which_families": "selected from Pfam-A's own family names and descriptions by the word list in `the_hallmark_words` below, over the whole release, with the selected accession.version list and the release's hash recorded in the manifest. The selection is a NAME test on a curated description field - the same class of instrument as the comparator's four-word viral filter, and declared as such.",
+      "kind": "positional",
+      "its_bias": "a hallmark call needs a detectable profile match, so divergent virion genes are missed and the channel UNDER-reports viral content. That direction keeps viral records in the clean tier, which RAISES hapax's measured rate there. The bias runs against the hypothesis this experiment is testing, which is the direction it should run.",
+      "the_control_that_can_fail": "the identical scan on VirSorter2's own non-RefSeq dsDNA phage records - real phages, labelled by somebody else. A hallmark instrument that does not fire on most of those cannot clean anything, and the result is reported as a share, not asserted.",
+      "the_second_control": "the same scan on the dinucleotide-shuffled twin of the plasmid arm (experiments/shuffle_control.py, imported), which must read ~0."
+    },
+    "GENOMAD_marker": {
+      "what_it_is": "geNomad 1.9 (database 1.7) `annotate`, whose per-gene table names the marker a gene matched, whether that marker is a VIRUS HALLMARK, and the marker's own specificity class, plus `find-proviruses`, which predicts prophage boundaries inside a host replicon.",
+      "kind": "positional",
+      "why_it_is_here_and_the_circularity_it_creates": "it is the only instrument available in this container that predicts PROPHAGE BOUNDARIES, which is the one thing results/plasmid_calls/ says it lacks. It is also the tool hapax is being compared against, so a tier defined with it and then used to compare the two is circular IN GENOMAD'S FAVOUR: removing the records geNomad flags drives geNomad's own rate on the clean tier towards zero by construction. Therefore: geNomad's clean-tier rate is reported with that sentence attached and is NOT read as a comparison, while hapax's clean-tier rate is the number this experiment is for.",
+      "its_memory_bound": "the full 227,897-profile marker set does not fit 15 GB (measured, and in TOOLS.md). `annotate --use-minimal-db` (42,098 profiles) is what runs. Fewer markers means fewer hallmarks found, i.e. the same under-reporting direction as HALLMARK_pfam, and the same consequence: it keeps viral records in the clean tier."
+    },
+    "NCBI_annotation": {
+      "what_it_is": "the record's own NCBI product names and their coordinates, from `efetch rettype=fasta_cds_aa`, matched against the two word lists below.",
+      "kind": "positional",
+      "why_it_is_independent": "it is the deposit's curated annotation, written before any of these four tools existed, and it is the channel a human reviewer would use. It is also the channel most likely to be silent: a plasmid record annotated only with `hypothetical protein` says nothing either way, and that silence is counted and reported rather than read as cleanliness.",
+      "its_bias": "annotation depth varies by record age and submitter, so this channel reads viral content more often on well-annotated records. Direction: it over-calls ambiguity on curated records and under-calls it on bare ones; it is never the only channel a tier rests on."
+    },
+    "XLIST_refseq_viral": {
+      "what_it_is": "whether the record's accession appears in the RefSeq `viral` directory of release 238's catalogue - i.e. NCBI itself files this sequence as viral - or in the PP catalogue's `Phage` class.",
+      "kind": "record",
+      "why_it_is_cheap_and_worth_having": "a record that is in both a plasmid negative set and a viral database is a labelling contradiction with no interpretation needed. The catalogue is already staged for the time split."
+    }
+  },
+  "the_hallmark_words": {
+    "_what_this_is": "the vocabulary convention of CLAUDE.md applied to a tiering rule: every plain-English biological claim lives in a declared file with its basis, not inside a script.",
+    "virion_structural": [
+      "terminase",
+      "portal protein",
+      "major capsid",
+      "capsid protein",
+      "head-tail",
+      "head morphogenesis",
+      "tail fibre",
+      "tail fiber",
+      "tail sheath",
+      "tail tape measure",
+      "baseplate",
+      "phage tail",
+      "major tail",
+      "minor tail",
+      "scaffold protein",
+      "prohead",
+      "neck protein",
+      "tail terminator",
+      "holin",
+      "endolysin",
+      "spanin",
+      "virion",
+      "packaging"
+    ],
+    "phage_nonstructural": [
+      "phage integrase",
+      "excisionase",
+      "antirepressor",
+      "phage repressor",
+      "cI repressor",
+      "phage replication",
+      "phage portal",
+      "prophage",
+      "phage protein",
+      "bacteriophage",
+      "lysis",
+      "lysogen",
+      "anti-CBASS",
+      "phage antitermination",
+      "phage-like",
+      "P1-like",
+      "plasmid prophage"
+    ],
+    "the_basis": "the hallmark list is the virion-morphogenesis vocabulary geNomad, VirSorter2 and the phage-plasmid literature all use to mean 'this element builds a particle'; a plasmid does not need any of it. The non-structural list is phage machinery a plasmid CAN carry without being a virus, which is why it grades to ambiguous and never to likely-viral.",
+    "the_known_defect": "`holin`, `endolysin` and `lysis` also name bacterial autolysins and colicin-release proteins, so the structural list over-calls on some chromosomal content. Direction: over-calls ambiguity, shrinking the clean tier and RAISING hapax's rate on it.",
+    "the_matching_rule": "word-boundary match over the family's name (underscores normalised to spaces) and its description. A plain substring test was written first and selected 498 Pfam families including Choline_kinase, Carn_acyltransf and BCCT - `choline` contains `holin` - and Tetraspanin, which contains `spanin`. Four bacterial metabolic families would have been virion hallmarks. Tightened to word boundaries on 2026-12-06 BEFORE any tier was assigned or any rate recomputed; the selection is 465 families and both counts are recorded here so the change is visible rather than tidied away.",
+    "the_declared_robustness_variant": "`no_lysis_words`: the whole tiering recomputed with every evidence item dropped whose ONLY matched word is holin, endolysin, spanin or lysis - the four the known_defect above names as also labelling bacterial autolysins and colicin-release proteins, which plasmids carry. If the ambiguity census moves materially between the two, the census rests on a lysis cassette rather than on a particle, and the report says so."
+  },
+  "the_tiering_rule": {
+    "_declared_before_any_tier_was_assigned": true,
+    "the_unit": "the FRAGMENT, because the fragment is what was scored. Evidence is gathered on the record and then split by whether it falls inside or outside the fragment's own 1,500 nt span.",
+    "why_there_are_two_tierings_and_which_one_is_primary": "A fragment's own span is where hapax found its viral protein. An instrument that looks there is detecting viral protein homology by a second route, so 'clean' would mean 'nothing viral is detectable here', which is nearly the complement of 'hapax called it'. That tiering would lower hapax's rate for a reason that is not about labels at all, and it is the exact shape of the trap [[cognate-serve-the-baseline]] records. So: the PRIMARY tiering uses OFF-FRAGMENT evidence only - evidence on the record outside the scored 1,500 nt, which for a median plasmid is >95% of it, and which hapax never saw. The ON-FRAGMENT tiering is computed too and reported beside it, labelled as sharing a mechanism with the call.",
+    "tier_likely_viral": "The record is viral content by evidence that does not depend on reading the fragment: (a) the record is in the RefSeq viral directory, or in the PP catalogue's `Phage` class; or (b) geNomad `find-proviruses` predicts a provirus covering at least 50% of the record; or (c) the record carries at least THREE distinct virion-structural hallmarks, by any of HALLMARK_pfam, GENOMAD_marker virus-hallmark, or NCBI_annotation virion words. Three, not one, because one terminase is a satellite or a transfer-related gene and three is a particle.",
+    "tier_ambiguous": "Not likely-viral, and any of: (d) the record is in the PP catalogue's `P-P` class; or (e) the record carries one or two virion-structural hallmarks; or (f) geNomad predicts a provirus covering under 50% of the record; or (g) the record's NCBI annotation or geNomad markers name phage non-structural machinery.",
+    "tier_clean": "Everything else: no viral evidence of any kind from any channel anywhere on the record. Reported in two sub-strata, because they are not the same claim: `clean_screened`, which the PP catalogue lists in its `Plasmid` class - somebody looked and said plasmid - and `clean_unscreened`, which the catalogue does not list at all.",
+    "the_fragment_overlay": "For each fragment, three further flags are recorded and NEVER used to assign the primary tier: whether the fragment's own span overlaps a virion hallmark, a phage non-structural gene, or a predicted provirus. The on-fragment tiering is the primary rule re-run with those flags included."
+  },
+  "the_predictions": {
+    "_why_they_are_written_down": "two of results/plasmid_calls/'s predictions were wrong and are recorded as wrong. That is the only reason the ones that were right are worth anything.",
+    "P1": "At least 10% of the 995 fragments come from records that are not clean - the set is measurably ambiguous. If this is under 5%, the hypothesis is wrong and hapax's 13.77% is an error rate on a sound label.",
+    "P2": "hapax's shipped rate falls on the clean tier, but by a MINORITY of the gap to geNomad: the clean-tier rate is above 8%. The reason is results/plasmid_calls/'s own diagnosis - the survivors are transposases, relaxases, partition ATPases and invertases, which are plasmid genes shared with phages, NOT virion genes. No label-ambiguity channel can touch a transposase, because a transposase on a plasmid is not a mislabelled virus. If the clean-tier rate instead collapses below 3%, the gap was mostly a labelling artefact and that is the headline.",
+    "P3": "The 15 virion-gene survivors results/plasmid_calls/ already reports apart land in the likely-viral or ambiguous tiers, not in clean. This is the can-fail check on the tiering instrument itself: those 15 are the one stratum both reports agree is probably not error, so a tiering that calls them clean has no discriminating power and nothing below it may be read.",
+    "P4": "The call rate is higher in the non-clean tiers than in the clean tier, on both hapax and geNomad. If enrichment is ~1.0 the tiering is unrelated to what either tool calls, and the only honest reading is that ambiguity and false calls are independent - which would leave the 13.77% standing in full.",
+    "P5": "Arm A, E and F's exchange rates against real phage detections do not improve on the clean tier. The phage cost is paid on the positive set, which is not tiered, so a tiering can only change the numerator: if the clean-tier gap is smaller, every arm's points-per-percent gets WORSE, not better. Stated so that a worse exchange rate is not read as a defect of the re-measurement.",
+    "P6": "the `no_lysis_words` variant moves the clean tier by under a fifth of its size. If it moves more, the hallmark channel is reading colicin lysis genes and the headline is the variant's number, not the primary one."
+  },
+  "the_controls": {
+    "C1_the_instrument_must_separate_two_published_classes": "Run the hallmark channels blind over the PP catalogue's own `P-P` and `Plasmid` classes, restricted to records in this negative set. The instrument must read substantially more virion hallmarks on the P-P class. If it does not, the hallmark channels are not measuring what their name says, and the tiering rests on the catalogue alone.",
+    "C2_the_positive_control": "the same hallmark scan on real phage records (VirSorter2's non-RefSeq dsDNA phage set). A share well below 1 is a statement about the instrument, and it is reported next to every hallmark number as that instrument's own sensitivity.",
+    "C3_the_shuffled_null": "the hallmark scan on the shuffled twin of the plasmid arm, from experiments/shuffle_control.py, imported, never reimplemented. Must read ~0. An explicit census either way, because an empty table and a scan that never ran look identical.",
+    "C4_the_reproduction_check": "all 188 published contest-survivor identifiers must be in the regenerated 995. The script raises if one is missing, because a fragment draw that differs by one fragment is a different population wearing the published numbers.",
+    "C5_the_denominator_is_published_per_tier": "every rate ships with its numerator and denominator, and a tier under 100 fragments is reported with that fact beside it rather than as a percentage alone."
+  },
+  "what_this_experiment_cannot_establish": [
+    "That a call on an ambiguous fragment was RIGHT. The tiers say what evidence exists, not what the sequence is. A fragment of a phage-plasmid's plasmid backbone is still plasmid DNA.",
+    "That the clean tier is clean. Every detection channel under-reports divergent viral content, and absence from a catalogue is absence of screening. `clean` means no evidence from five channels, which is the strongest statement available here and weaker than the word sounds.",
+    "A geNomad comparison on the clean tier. The tier is defined partly with geNomad's own annotation, so that number is circular in geNomad's favour and is reported with the circularity named.",
+    "A multi-seed result. Seed 1, the same single draw results/plasmid_calls/ used, because the point is to re-read THOSE numbers.",
+    "Anything about plasmids outside RefSeq, or about the 5,642 records of the deposit that were not sampled."
+  ]
+}
