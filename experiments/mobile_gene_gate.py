@@ -53,6 +53,14 @@ import provenance  # noqa: E402
 import region_contest as rc  # noqa: E402
 import search_hits  # noqa: E402
 
+# THE TWO LIBRARIES ACTUALLY SEARCHED. The declared breadths are nested, so one widest
+# mobile library is searched and every set is a filter on the family names of its hits.
+# An earlier version of this script searched one library per breadth and read them by
+# name - which silently picked up a STALE library left in the stage directory by the
+# pre-audit selection, and reported audited set sizes from unaudited profiles. Two
+# libraries, named here, and the sets live in sets.json beside them.
+LIBRARIES = ("virion", "mobile_all")
+
 HERE = Path(__file__).resolve().parent
 DECL = HERE / "mobile_gene_gate.json"
 AMB_DECL = HERE / "plasmid_ambiguity.json"
@@ -231,7 +239,8 @@ def _fires(subject_fams: dict, row: dict, which: dict) -> bool:
 
 
 def gate(surv: dict[str, list], kept: set[str], *, mobile: dict, virion: dict,
-         orf_fams: dict | None, orf_pos: dict | None, side: str, condition: str) -> dict:
+         orf_fams: dict | None, orf_pos: dict | None, side: str, condition: str,
+         virion_orf: dict) -> dict:
     """One arm of the grid, over the calls the shipped route reports.
 
     `surv` is contig -> surviving contest rows; `kept` is the contigs the subject witness
@@ -265,8 +274,7 @@ def gate(surv: dict[str, list], kept: set[str], *, mobile: dict, virion: dict,
         if condition == "Hsubject":
             spared = any(virion.get(r["subject"]) for r in rows[1:])
         elif condition == "Hcontig":
-            spared = any(orf_fams is not None and virion.get(g["id"])
-                         for g in (orf_pos or {}).get(name, []))
+            spared = any(virion_orf.get(g["id"]) for g in (orf_pos or {}).get(name, []))
         if spared:
             reasons["kept: a virion family elsewhere on the contig"] += 1
             continue
@@ -274,6 +282,97 @@ def gate(surv: dict[str, list], kept: set[str], *, mobile: dict, virion: dict,
         reasons["removed: the call rests on a shared mobile gene"] += 1
     return {"removed": sorted(removed), "n_removed": len(removed),
             "kept": len(kept) - len(removed), "census": dict(reasons)}
+
+
+SIDES = ("S", "Q", "S_or_Q", "S_and_Q")
+CONDITIONS = ("Hnone", "Hsubject", "Hcontig")
+BREADTHS = ("mobile_core", "mobile_strict", "mobile_wide", "mobile_strict_unaudited",
+            "mobile_strict_no_retro")
+
+
+def carries(scan: dict, sets: dict, key: str) -> dict[str, list[str]]:
+    """protein -> the families of set `key` it carries at the gathering cutoff.
+
+    One scan against the widest library, filtered per set. A protein `carries` a set where
+    any of its included hits is a family of that set; the families are kept rather than a
+    boolean so the report can say WHICH family refused a call, which is the only way a
+    reader can audit one.
+    """
+    want = set(sets[key])
+    out = {}
+    for q, rows in scan.get("hits", {}).items():
+        fams = [r["family"] for r in rows if r["family"] in want]
+        if fams:
+            out[q] = fams
+    return out
+
+
+def random_gate(kept: set[str], n: int, rng: random.Random, draws: int) -> list[int]:
+    """C6: what a gate that removes `n` calls costs, drawn at random. Returns the draws."""
+    pool = sorted(kept)
+    return [len(set(rng.sample(pool, min(n, len(pool))))) for _ in range(draws)]
+
+
+def arm_pass(arm: str, names: list[str], viral: dict, rivals: dict, subject_cellular: dict,
+             *, mobile_scan: dict, virion_scan: dict, sets: dict, orf_fams: dict | None,
+             orf_pos: dict | None, operating_bitscore: float, overlap: float,
+             margin: float, seed: int) -> dict:
+    """The baseline, then every arm of the declared grid, over one population.
+
+    THE BASELINE IS THE SHIPPED ROUTE AND IS RECOMPUTED HERE, not read from a committed
+    number: the contest at the production point, then the subject witness with the
+    row-level fallback. `--expect` asserts the published asked/contest counts against it
+    before any grid arm is read, because a gate measured against a baseline that did not
+    reproduce is a measurement of the staging.
+    """
+    surv = pc.calls(names, viral, rivals, overlap=overlap, margin=margin,
+                    operating_bitscore=operating_bitscore)
+    protein_called = [n for n in names
+                      if viral.get(n) and max(v["bits"] for v in viral[n])
+                      >= operating_bitscore]
+    kept, wcensus = pc.witness_kept(surv, subject_cellular, fallback=True,
+                                    overlap=overlap, margin=margin)
+    virion_by_protein = carries(virion_scan, sets, "virion")
+    virion_orf = (carries(orf_fams, sets, "virion") if orf_fams else {})
+    out = {"asked": len(names), "protein_tier": len(protein_called),
+           "contest_survivors": len(surv), "shipped_route": len(kept),
+           "witness_census": wcensus, "arms": {},
+           "the_calls_the_shipped_route_reports": sorted(kept)}
+    # C2: the mechanism, before any condition.
+    out["C2_subjects_carrying_a_mobile_family"] = {}
+    winners = {}
+    for name in kept:
+        winners[name] = max(surv[name], key=lambda r: r["bits"])["subject"]
+    for b in BREADTHS:
+        m = carries(mobile_scan, sets, b)
+        out["C2_subjects_carrying_a_mobile_family"][b] = sum(
+            1 for n in kept if m.get(winners[n]))
+    out["C1_subjects_carrying_a_virion_family"] = sum(
+        1 for n in kept if virion_by_protein.get(winners[n]))
+    for b in BREADTHS:
+        m = carries(mobile_scan, sets, b)
+        m_orf = carries(orf_fams, sets, b) if orf_fams else {}
+        for side in SIDES:
+            if side != "S" and orf_fams is None:
+                continue
+            for cond in CONDITIONS:
+                if cond == "Hcontig" and orf_fams is None:
+                    continue
+                key = f"{side}_{b}_{cond}"
+                out["arms"][key] = gate(surv, kept, mobile=m, virion=virion_by_protein,
+                                        orf_fams={**m_orf, **{}} if m_orf else None,
+                                        orf_pos=orf_pos, side=side, condition=cond,
+                                        virion_orf=virion_orf)
+    # C7: the mirror. Refuse on a VIRION family, spare on a mobile one.
+    m = carries(mobile_scan, sets, "mobile_strict")
+    out["C7_the_mirror"] = gate(surv, kept, mobile=virion_by_protein, virion=m,
+                                orf_fams=None, orf_pos=None, side="S",
+                                condition="Hnone", virion_orf={})
+    # C6: a size-matched random gate, at the production arm's size.
+    n = out["arms"][f"S_mobile_strict_Hsubject"]["n_removed"]
+    out["C6_random_gate_of_the_same_size"] = {
+        "n": n, "draws": random_gate(kept, n, random.Random(seed), 5)}
+    return out
 
 
 def main() -> None:
@@ -286,6 +385,16 @@ def main() -> None:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--scans", type=Path, help="scans.json from --stage scan")
+    ap.add_argument("--sets", type=Path, help="public_bench_sets.py --out")
+    ap.add_argument("--protein", type=Path, help="public_bench_tools.py --out")
+    ap.add_argument("--rivals", type=Path, help="where rivals_cellular_name_<arm>.tsv live")
+    ap.add_argument("--subject-cellular", type=Path)
+    ap.add_argument("--index", default="r222")
+    ap.add_argument("--gate-arm", action="append", default=[])
+    ap.add_argument("--expect", action="append", default=[],
+                    metavar="ARM:ASKED/PROTEIN/CONTEST[/SHIPPED]")
+    ap.add_argument("--operating-bitscore", type=float, default=50.0)
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     man = {"seed": args.seed, "declaration_sha256": pe.sha256(DECL),
@@ -307,7 +416,7 @@ def main() -> None:
             label, path = spec.split("=", 1)
             out[label] = {k: scan_fasta(Path(path), args.hmm_dir / f"{k}.hmm",
                                         args.threads, f"{label}:{k}")
-                          for k in ("virion", "mobile_strict", "mobile_wide")}
+                          for k in LIBRARIES}
         for spec in args.contigs:
             arm, path = spec.split("=", 1)
             genes = orfs(Path(path))
@@ -317,13 +426,77 @@ def main() -> None:
             seqs = {g["id"]: g["aa"] for gs in genes.values() for g in gs}
             out[f"contigs:{arm}"] = {
                 k: pe.scan(seqs, args.hmm_dir / f"{k}.hmm", args.threads, f"{arm}:{k}")
-                for k in ("virion", "mobile_strict", "mobile_wide")}
+                for k in LIBRARIES}
         man["scans"] = out
         (args.out / "scans.json").write_text(json.dumps(man, indent=1) + "\n")
         for label, per in out.items():
             print(label, {k: v.get("proteins_with_a_hallmark") for k, v in per.items()},
                   "of", {k: v.get("queries") for k, v in per.items()})
         return
+
+    # ------------------------------------------------------------------ stage 3: the gate
+    sets = json.loads((args.hmm_dir / "sets.json").read_text())
+    scans = json.loads(args.scans.read_text())["scans"]
+    overlap, margin = rc.production_point()
+    subject_cellular = rc.read_hsps(args.subject_cellular, program="diamond_blastp")
+    expect = {}
+    for spec in args.expect:
+        arm, nums = spec.split(":", 1)
+        expect[arm] = tuple(int(x) for x in nums.split("/"))
+    man.update({"index": args.index, "production_point": {"overlap": overlap,
+                "margin_bits": margin}, "operating_bitscore": args.operating_bitscore,
+                "rule": declaration()["the_rule"]["the_production_point"]["statement"],
+                "sets": {k: len(v) for k, v in sets.items()},
+                "subject_cellular": {"path": str(args.subject_cellular),
+                                     "subjects_with_a_cellular_hit": len(subject_cellular)},
+                "arms": {}})
+    for arm in args.gate_arm:
+        fa = args.sets / "arms" / f"{arm}.fna"
+        if not fa.exists():
+            raise SystemExit(f"{fa} is missing")
+        names = [ln[1:].split()[0] for ln in fa.open() if ln.startswith(">")]
+        viral_tsv = args.protein / f"calls_protein_tier_{args.index}_{arm}.tsv"
+        if not viral_tsv.exists():
+            raise SystemExit(f"{viral_tsv} is missing: the protein tier has not been run "
+                             f"over {arm} at index {args.index}, and the arm would read as "
+                             f"zero calls while looking like a measurement")
+        viral = rc.read_hsps(viral_tsv)
+        rivals_tsv = args.rivals / f"rivals_cellular_name_{arm}.tsv"
+        if not rivals_tsv.exists():
+            raise SystemExit(f"{rivals_tsv} is missing: without the cellular comparator "
+                             f"the contest cannot run and every call would survive it")
+        rivals = rc.read_hsps(rivals_tsv)
+        orf_pos = orf_fams = None
+        key = f"contigs:{arm}"
+        if key in scans:
+            orf_pos = json.loads((args.scans.parent / f"orfs_{arm}.json").read_text())
+            orf_fams = scans[key]["mobile_all"]
+        res = arm_pass(arm, names, viral, rivals, subject_cellular,
+                       mobile_scan=scans[f"subjects:{arm}"]["mobile_all"],
+                       virion_scan=scans[f"subjects:{arm}"]["virion"],
+                       sets=sets, orf_fams=orf_fams, orf_pos=orf_pos,
+                       operating_bitscore=args.operating_bitscore, overlap=overlap,
+                       margin=margin, seed=args.seed)
+        if arm in expect:
+            got = (res["asked"], res["protein_tier"], res["contest_survivors"],
+                   res["shipped_route"])[:len(expect[arm])]
+            if got != expect[arm]:
+                raise SystemExit(
+                    f"{arm} does not reproduce the published column: expected "
+                    f"{expect[arm]}, got {got}. A gate measured against a baseline that "
+                    f"did not reproduce is a measurement of the staging.")
+        man["arms"][arm] = res
+        print(arm, "asked", res["asked"], "protein", res["protein_tier"], "contest",
+              res["contest_survivors"], "shipped", res["shipped_route"])
+        for k in ("S_mobile_strict_Hnone", "S_mobile_strict_Hsubject",
+                  "S_mobile_strict_Hcontig"):
+            if k in res["arms"]:
+                print("   ", k, res["arms"][k]["n_removed"])
+    (args.out / f"mobile_gene_gate_s{args.seed}.json").write_text(
+        json.dumps(man, indent=1) + "\n")
+
+
+GATE_EXTRA = None
 
 
 if __name__ == "__main__":
