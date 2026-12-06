@@ -194,7 +194,7 @@ def main() -> None:
       "nothing to adjudicate in it. Points per percent is the fall in false-call rate, in "
       "percentage points, bought per percent of real phage fragments lost.\n")
     w("**Two rows must not be read as exchange rates: arms C and D.** "
-      "`results/plasmid_calls/` killed arm C (SPEC 11.32) on the measurement this table "
+      "`results/plasmid_calls/` killed arm C (SPEC 11.33) on the measurement this table "
       "cannot see - on WHOLE genomes it deletes 227 of 911, where on 1,500 nt fragments it "
       "looks cheap because a fragment carrying one gene has a viral share of 1 by "
       "construction. Arm D is a diagnostic bound with no production point and is a name "

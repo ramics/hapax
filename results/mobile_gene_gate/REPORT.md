@@ -264,3 +264,9 @@ sha256, `code_sha256` over the script and every module it imports, and `tree_dir
 at **one commit and one `script_sha256` across all six** - the code was committed first and
 every generator re-run against it, because a mixture of script hashes in one directory is
 the defect CLAUDE.md names and this run produced one on its first pass.
+
+**One citation in the declaration is stale and is left stale on purpose.** It cites the
+dominance kill as SPEC §11.32, which is what that entry was numbered when the declaration
+was committed; PR #88 renumbered the plasmid items and it is now **§11.33**. Every manifest
+pins the declaration by `declaration_sha256`, so editing the file would break the link
+between the pre-registration and the runs that cite it. The number moved, the entry did not.

@@ -79,7 +79,7 @@ Reported second and never alone: an instrument that reads the scored 1,500 nt is
 
 The phage column is NOT tiered: the positive set is real phage sequence and there is nothing to adjudicate in it. Points per percent is the fall in false-call rate, in percentage points, bought per percent of real phage fragments lost.
 
-**Two rows must not be read as exchange rates: arms C and D.** `results/plasmid_calls/` killed arm C (SPEC 11.32) on the measurement this table cannot see - on WHOLE genomes it deletes 227 of 911, where on 1,500 nt fragments it looks cheap because a fragment carrying one gene has a viral share of 1 by construction. Arm D is a diagnostic bound with no production point and is a name test on a description field. Both are here for completeness, and neither is a candidate.
+**Two rows must not be read as exchange rates: arms C and D.** `results/plasmid_calls/` killed arm C (SPEC 11.33) on the measurement this table cannot see - on WHOLE genomes it deletes 227 of 911, where on 1,500 nt fragments it looks cheap because a fragment carrying one gene has a viral share of 1 by construction. Arm D is a diagnostic bound with no production point and is a name test on a description field. Both are here for completeness, and neither is a candidate.
 
 | arm | every tier | clean tier | dsDNA phage lost, of 245 | points per % phage, every tier | points per % phage, clean tier |
 |---|---:|---:|---:|---:|---:|
