@@ -1,13 +1,66 @@
-# Production from one install and one command, over an unseen library: SRR34217566
+# Production over an unseen library: SRR34217566
 
 **Municipal wastewater, Szeged, Hungary, collected 2024 (the archive gives the year only and
-does not say influent or effluent), RNA, 11,589,124 pairs (PRJNA1282049). The archive states a
-150 nt read; the file is 151, and the run measures it rather than taking either on trust.**
+does not say influent or effluent), RNA, 11,589,124 pairs (PRJNA1282049), 2 x 151 nt. Five
+seeds of 200,000 pairs, one instance, one command, $3.82.**
 
-The Yeongdok pass (`results/prod_SRR23702504/REPORT.md`) asked whether the pipeline would run
-end to end on water nobody had measured. It did, after five things were edited in code. This
-pass asks a narrower and harder question: whether the **documented install and the documented
-command** reach a finished report.
+This is the production record for this library: what the run did with every read and every
+contig, what it reports, what it refuses to report, and what has moved since the pass ran.
+Numbers are regenerated — [`TABLES.md`](TABLES.md) from this directory by
+`experiments/report_prod.py`, and the contig-level partition from
+[`../contig_fates/`](../contig_fates/REPORT.md) — and nothing below is typed by hand that
+is not in one of them.
+
+**Six things in this report were not in the version the pass itself produced.** The contig
+split it recorded was taken against one of its two declared protein indexes and understated
+identification by 29 points; the run made 5,804 viral calls and reported none of them; the
+false-call rate that made those calls reportable had not been cut; the residue was a
+number with no account of what it was; the comparison with published tools has since been
+run on real divergence and one of its headlines withdrawn; and the three gates between a
+viral hit and a reported call had not been measured against what they cost. Each is marked
+**[changed]** where it appears, and §9 lists them in one place with what the old text said.
+
+*One water on one date. The same plant eight months apart moves its identifiable fraction
+from 22.7% to 40.7% (`results/dna_rna_pair/`), so nothing below is a statement about Szeged,
+about Hungary or about wastewater.*
+
+---
+
+## 1. Summary
+
+| quantity | value | source |
+|---|---|---|
+| read pairs the cascade removes | **94.10%** (92.40–96.54 over 5 seeds) | [`TABLES.md`](TABLES.md) |
+| read-level residue | **5.90%** (3.46–7.60) | [`TABLES.md`](TABLES.md) |
+| reads no tier could place at all (tier 3) | **3.05%** (2.11–3.74) | [`TABLES.md`](TABLES.md) |
+| whole-library assembly | **45,180 contigs, 25,843,777 nt**, N50 574, 215 at ≥3 kb | [`TABLES.md`](TABLES.md) |
+| contigs an index names **[changed]** | **33,689 — 74.57% of contigs, 78.75% of bases** | [`../contig_fates/`](../contig_fates/TABLES.md) |
+| contigs reported as a viral call **[changed]** | **742** (1.64% of the assembly) | [`../tool_adjudication/`](../tool_adjudication/REPORT.md) |
+| contigs with a viral protein hit the gates refuse **[changed]** | **5,062** | [`../contig_fates/`](../contig_fates/TABLES.md) |
+| false-call rate on real non-viral background **[changed]** | **0.454%** (from 17.53% bare) | [`../false_call_cut/`](../false_call_cut/REPORT.md) |
+| contigs left unidentified | **11,491** (25.4% of contigs, 21.3% of bases) | [`../redefine_pile/`](../redefine_pile/REPORT.md) |
+| of those, a curated family places | **3,361** (29.25%) | [`../family_floor/`](../family_floor/TABLES.md) |
+| of those, nothing reached at all | **7,899** (68.7% of the residue) | [`../contig_fates/`](../contig_fates/TABLES.md) |
+| assembled viruses below 90% protein identity | **14 of 34** | [`TABLES.md`](TABLES.md) |
+| anything pointing at a human host | **none; host confidence never exceeds 0.30** | `run_s1/public_health_profile_s1.json` |
+
+**What this page is not.** No number here is a novelty score. Searching only ever removes
+background: an index can answer *is this already known*, and it cannot answer *is this new*,
+because score ordering tracks database proximity (SPEC §11.1). A viral call is an
+identification statement — "like X" — and the absence of one is "nothing named this", never
+"this is not a virus" (SPEC §11.19). Family placement is not a distance either (SPEC §11.18).
+Every fraction above is of the unit named beside it, at the operating point its own stage
+declares; read-level and contig-level shares answer different questions and are not
+comparable.
+
+---
+
+## 2. What the pass was testing
+
+The Yeongdok pass (`results/prod_SRR23702504/REPORT.md`) asked whether the pipeline would
+run end to end on water nobody had measured. It did, after five things were edited in code.
+This pass asked a narrower and harder question: whether the **documented install and the
+documented command** reach a finished report.
 
 ```
 conda env create -f environment.yml && pip install .
@@ -15,479 +68,626 @@ hapax fetch-db --all
 hapax run --config run.toml --seed N --report
 ```
 
-`experiments/prod_oneshot.sh` runs those three and nothing else between them. It writes its own
-`run.toml`, appending the `[databases]` block that `fetch-db` prints, so the handover between
-the commands is the tool's own output rather than a path typed twice. What this report
-records is the honest ledger of what a person still had to supply, and a refusal that was
-correct is recorded as a success.
+`experiments/prod_oneshot.sh` runs those three and nothing else between them. It writes its
+own `run.toml`, appending the `[databases]` block that `fetch-db` prints, so the handover
+between commands is the tool's own output rather than a path typed twice. They reach a
+finished report. §7 is the ledger of what a person still had to supply and §8 of what
+reading the page it produced found.
 
-*One water on one date. The same plant eight months apart moves its identifiable fraction from
-22.7% to 40.7% (`results/dna_rna_pair/`), so nothing below is a statement about Szeged or about
-Hungary.*
+The library was chosen under the Yeongdok constraints plus one: it is not a member of any of
+the six studies the cross-plant panel was drawn from, because a library must not be
+subtracted against a panel it is inside — its own reads are abundant in that panel by
+construction, giving 54% false growth against a 6% swap control (`results/crossplant/`).
+That condition costs the cross-plant stratum, which is why that stage is absent here with
+its reason rather than run on a pairing that would compare continents while reporting a
+plant. It also adds something no library here has had: **2 x 150 nt** as deposited, 151 as
+measured, where Berlin is 107 and 93 after its trim and the holdout is single-end.
 
-## Why this sample
+---
 
-The constraint list is the Yeongdok list with one addition, and the addition is what was hard
-to satisfy.
+## 3. The read-level cascade
 
-- Not the discriminating dataset (SRR23973193), whose every per-library fact is committed, so
-  running it proves only that its own defaults survive.
-- Not the holdout (SRR23421544), whose value is a withheld genome.
-- Not the New York correctness fixture.
-- Not a member of `results/crossplant/panel.tsv`: a library must not be subtracted against a
-  panel it is inside, because its own reads are abundant in that panel by construction, giving
-  54% false growth against a 6% swap control (`results/crossplant/`).
-- **Not a member of any of the six studies the panel was drawn from either**, which
-  SRR23702504 was not required to satisfy. Its plant was in the panel while it was not, which
-  is what kept the paired within-plant stratum alive. Here there is no such stratum, so the
-  cross-plant stage is absent with its reason rather than run on a pairing that would compare
-  continents while reporting a plant.
+Percentages are of read **pairs**, the occurrence-weighted unit, which is what a read sees;
+averaging over distinct k-mers instead differs by two orders of magnitude for conserved
+sequence. Spread is the observed range over five seeds and is **not** an estimate of
+dispersion: the seeds are contiguous blocks of one flow cell, and off five of them this
+repo's own dispersion statistic reverses its sign (`results/block_position_bias/`).
 
-It also adds something no library here has had: **2 x 150 nt**. Berlin is 107 and 93 after its
-trim, and the holdout is single-end despite its archive layout, so SPEC 4.3's mate merge, the
-largest measured gain in recognition at distance at 10.5% to 38.4% at 20% divergence, has never
-been testable on real reads in this repo.
+The union of every tier removes **94.10%** (92.40–96.54), so the residue is **5.90%**,
+against 22.90% on the discriminating dataset and 21.58% on Yeongdok. The ribosomal fraction
+is the reason: it is about three quarters of this library, where Yeongdok effluent had almost
+none. Read every one of these as "on this sample".
 
-## What the run refused, and what had to be supplied
+**The sample's own assembly is where the efficiency is, and this is the third library to say
+so.** By marginal contribution: SILVA takes 79.32 points on 1.05 GB, the sample's own
+ribosomal contigs take **7.47 points on 0.007 GB**, and the 16 GB Kraken2 PlusPF database
+takes **1.21**. Per byte of reference that is four orders of magnitude between the first and
+the last. Which index you consult beats how fast you consult it.
 
-| # | Where | What it refused | What was supplied | Was the refusal right? |
+**3.05% of pairs are tier 3** — matched by nothing, not even the sample's own contigs. That
+is the floor this tool's distance claims have to live above, and `results/residue_census/`
+measures it to be thin rather than hidden: exact whole-library 31-mer counts put the
+equivalent Berlin pile at median depth 1, with 32.5% of it fully unwitnessed, below the
+~1-in-100,000 floor where neighbourhood grouping dies.
+
+The per-tier table, each tier's own index size, and the operating point every figure was
+read at are in [`TABLES.md`](TABLES.md).
+
+---
+
+## 4. The contig level, and the correction to it **[changed]**
+
+### 4a. What the run recorded, and why it was low
+
+`run_s1/contig_identification.json` records `protein_dbs: ["viral"]` from a run whose
+configuration declared the viral release **and** Swiss-Prot. `prepare.py` passed one index
+while the read cascade got the declared pair, and `classify_contigs.py` then skipped a
+declared index absent from disk and exited 0, recording what existed rather than what was
+asked for. Both defects are fixed and under test (PR #69); the pass ran before the fix.
+This is `results/PROVENANCE.md` **debt 7**, the only debt in that file that moves a number.
+
+[`../redefine_pile/`](../redefine_pile/REPORT.md) re-derived the split at the run's own
+operating point — DIAMOND, bitscore ≥ 50, the same call — and opened the index that was not
+handed over:
+
+| identification | contigs | of the assembly | of the bases |
+|---|---|---|---|
+| **re-derived, both declared indexes** | **33,689** | **74.57%** | **78.75%** |
+| as the run recorded it | 20,738 | 45.90% | 50.08% |
+
+The index that was skipped names **12,951 contigs** at median **56.1%** identity over median
+**87.9%** of the contig — flagellin, ATP synthase, ribosomal proteins, RNA polymerase, by
+subject name. The unidentified pile is therefore **11,491 contigs, not 24,442**, and the
+dinucleotide-shuffled arm reads **0 of 24,442 at 50 bits** (7 at 40, 2,740 at 30), so the
+production threshold sits clear of chance and 30 bits does not.
+
+**The read-level cascade in §3 is unaffected**: it received the declared pair, and
+`removed_by_tier` carries `prot_viral` and `prot_sprot` separately in every seed.
+
+### 4b. The fate of every contig
+
+Until now no committed file said what happens to all 45,180 contigs: every result reported a
+fraction of a different denominator. [`../contig_fates/`](../contig_fates/REPORT.md) derives
+one mutually exclusive partition from committed files, asserted to sum to the assembly in
+both contigs and bases.
+
+| fate | contigs | share | bases | share of bases |
 |---|---|---|---|---|
-| 1 | `library_facts.resolve_args` | every stage, on an accession with no entry | a committed entry in `experiments/libraries.json`: the archive's own facts, the read paths, and the two panel pointers, each with its basis | Yes, and it is the one refusal a new library cannot avoid. |
-| 2 | `stage_refs.resolve` | the truth-panel, positive-control and cross-plant stages | `truth_panel: null`, `crossplant_panel: null` and `positive_control_absent_because`, each with a reason | Yes. Absent with a reason is not zero recovery, and the cross-plant absence is the price of the condition that made this library worth running. |
-| 3 | `experiments/trim_from_prefix.py` | naming a mate-2 trim, on an ample measurement | `--trim-r2 0` with the measurement as its written basis | Yes, and it is the most interesting result of the pass. See below. |
-| 4 | the classify preflight | the whole run, 3 minutes in | nothing: the preflight itself was wrong | The ordering was right and the check was wrong. See below. |
-| 5 | `nontemplate_prefix_map.py` | the prefix measurement, 29 minutes in | `--libraries` in place of `--r1/--r2` | Yes. That script resolves read paths through the registry precisely so a caller cannot point it at one library's reads while it reads another's facts. |
-| 6 | nothing | nothing: the per-gene workup reported `0 divergent contigs, 0 near-reference controls` and DIAMOND then exited on a blank query file | the taxa stage's output in place of `strains.json` | No, and this is the one fault in the pass that did not announce itself. See below. |
-| 7 | `hapax run`, after every stage of seed 1 | writing a page, on a second committed file the renderer reads | `results/web/controls.json` in the payload | Yes, and it is the same refusal as launch 5's, one import further out. |
+| **reported as a viral call** | **742** | 1.64% | 677,038 | 2.62% |
+| viral protein hit, refused by the false-call gates | 5,062 | 11.20% | 3,510,876 | 13.58% |
+| named cellular, ribosomal or taxonomic background | 14,934 | 33.05% | 8,754,281 | 33.87% |
+| named by the protein index the run never opened | 12,951 | 28.67% | 7,410,800 | 28.68% |
+| residue: curated family placed | 3,361 | 7.44% | 1,630,570 | 6.31% |
+| residue: structural superfamily placed only | 58 | 0.13% | 98,466 | 0.38% |
+| residue: a raw call its own control could not keep | 173 | 0.38% | 160,742 | 0.62% |
+| residue: nothing reached it | 7,899 | 17.48% | 3,601,004 | 13.93% |
+| **total** | **45,180** | **100.00%** | **25,843,777** | **100.00%** |
 
-### The trim is still the thing that cannot be inherited, and this time the measurement was good
+Three things about this table are worth more than the shares in it.
 
-The one fact production cannot carry across libraries is how much non-template 5' sequence to
-cut from mate 2. Berlin's is 14 nt, measured; a silent default of 14 on a library with no
-prefix deletes fourteen real bases from every mate, in the direction of less recognition.
+**The 28.67% slice is a measurement, not a subtraction.** It was previously read as
+`45,180 − 20,738 − 11,491`. It is now the distinct contigs of
+`../redefine_pile/newly_identified_s1.tsv`, counted at 12,951, and the generator refuses
+unless that set is disjoint from both others and the three tile the assembly exactly. The
+census and the arithmetic agree, which is a result rather than an assumption.
 
-On Yeongdok the instrument could not be used at all: treated effluent anchored 0.13-0.14% of
-pairs to SILVA, under `trim_from_prefix.py`'s floor of 2,000, so the trim was stated rather
-than measured. That is not what happened here. Over 5 x 100,000 pairs this library anchored
-**17,930 to 18,192 mate-2 reads per seed**, nine times the floor and two orders of magnitude
-more support than Yeongdok, and read a mate-2 5' clip **mode of 0 in 5 of 5 seeds**.
+**The fate is a declared priority order and not a property of the contig.** 2,992 identified
+contigs carry two tier-1 routes and 13 carry all three, so the order — a shipped viral call,
+then a refused viral hit, then any other name — is a rule, and the overlap census is printed
+beside it.
 
-It refused anyway, on two of its four conditions:
+**Two censuses on the viral route differ by nine and the gap is not attributed.** The
+evidence table holds 5,804 contigs with a viral protein hit at bitscore 50; the false-call
+gates scored 5,795. Which nine differ is not recoverable from committed output, because the
+gates commit the count and not the membership, so they sit inside the refused row and are
+neither named nor subtracted.
 
-- the mode holds only **21.4% to 21.9%** of anchored reads, under the floor of 25%
-- mate 1's mode is **0 as well**, where the rule requires the two to differ
+---
 
-Both are the same observation: the clip histogram is **flat**. Mate-2 5'-minus-3' mean runs
-+4.96 to +5.06 against mate 1's -3.08 to -3.25, an excess with no spike under it. A fixed
-length of non-template sequence makes a spike; priming and end quality make a tail
-(`results/nontemplate_prefix/REPORT.md`).
+## 5. The viral calls, which this run made and did not report **[changed]**
 
-So the refusal is correct and the reading is clear: **this library has no non-template prefix,
-and "no prefix" is not a prefix of length zero.** The rule is written to detect a prefix and
-cannot certify its absence, which is why a person has to state the 0. The bias runs the safe
-way: adapter read-through clips 3' ends and inflates the within-read control, so every
-failure of this test errs towards refusing to trim, and not trimming leaves kit sequence in
-the reads rather than deleting template.
+### 5a. The run had them and threw them away
 
-`--trim-r2-basis` now exists so that the sentence travels with the value into the run config
-and onto the page. Before it, a stated trim recorded "stated on the launcher", which says that
-a person chose but not what they chose on, and a stated trim is the one library fact here that
-no instrument can certify.
+`results/holdout_cascade/` found the withheld genome removed in tier 1 at 66.5% identity
+over 620 aa at bitscore 812 and **reported nowhere**, while all three published tools report
+it. Two defects in `experiments/classify_contigs.py`, each of which would have survived
+fixing the other:
 
-This is the live gap in one command on unseen water. Everything else the instance did, it
-did by itself.
+1. **No index knew what it was.** `identified` was a union over every index and no output
+   carried which *kind* of index fired, so a RefSeq viral hit and a Swiss-Prot hit were one
+   word. The class is now declared as data in `experiments/reference_classes.json` and read
+   through a module that **raises for an undeclared index**, because defaulting one to
+   background is how the virus was lost.
+2. **The evidence table kept one protein row per contig** by maximum bitscore across
+   indexes, so the viral row vanished whenever anything outscored it: **4,850 of 5,804 viral
+   calls have a higher-scoring Swiss-Prot hit**, 83.6% of them. The key is now
+   `(contig, index)`.
 
-### The classify preflight, which cost three minutes and is worth recording
+The two hid each other, because the run that would have exposed the second is the run that
+opened only one index. On this production assembly the fix surfaces **5,804 contigs that
+were viral calls the run removed and never reported**, at median 41.1% identity and 0.80
+coverage: 52 near-reference, 38 divergent strain, 144 same genus, **2,902 at family level or
+looser**, 2,668 below any band in which a name survives. Nothing new is searched, no
+threshold is added, nothing extra is subtracted. The withheld genome is reported at
+`YP_010771404.1`, 66.5%, 620 aa, 812 bits, coverage 0.4624.
 
-The first launch refused itself after about three minutes and $0.03, on its own check that
-Kraken2's `classify` helper is findable. The environment was correct: Python 3.13.18, MEGAHIT
-1.2.9, diamond 2.1.10, Kraken 2.17.2, minimap2 2.31 all resolved and logged. The check was
-wrong. It ran before `pip install .` and with the working directory at `/opt/hapax`, where
-`import hapax` reaches the repository's root `hapax.py`, the legacy driver, which has no
-`tools`. A correct environment failed on an import that could never have worked.
+**The 11,491 unidentified contigs still get 0 viral calls, and that is arithmetic rather
+than a finding**: the pile is defined as the contigs that failed a search against the same
+722,823 proteins the viral route calls from. The fix adds a route over what tier 1
+*removed*; it says nothing about the residue.
 
-The package and the driver share a name, which is why `src/hapax/cli.py` loads the driver by
-path and never by name. A plain `python` launched from the checkout is the same trap one layer
-out. The check now runs after the install, from `/tmp`, under `python -I`.
+### 5b. From 5,804 hits to 742 calls
 
-Recorded because the ordering worked as designed: the refusal cost three minutes rather than
-four hours, and three of this pass's four launches ended the same way.
+The bare tier is unusable as output: on the 7,046 contigs Kraken2 places outside Viruses —
+real non-viral sequence from this same water, membership decided by the nucleotide route so
+the protein route under test can fire on it — it reads **17.53%**. Two gates cut that, both
+pre-declared before they ran, and both asking the same question: *does anything else explain
+this sequence better?*
 
-### A flag name is the cheapest thing in a launch to check and was among the last
+| stage | calls on this assembly | false-call rate, Kraken2 arm | ribosomal arm |
+|---|---|---|---|
+| bare protein tier at bitscore 50 | 5,795 | 17.53% | 0.25% |
+| after the region contest | 1,133 | 1.561% | 0.073% |
+| **after the subject witness — shipped** | **742** | **0.454%** | **0.037%** |
 
-The second launch died 29 minutes in, having completed the install, all five reference sets
-(39 GB) and 1.8 GB of reads, because the template passed `--r1` and `--r2` to a script that
-takes neither. `tests/test_oneshot_flags.py` now reads the long flags each EC2 template passes
-against the long options the command itself declares, through `--help` for the experiments
-scripts and through the installed entry point for the `hapax` subcommands. It needs no instance
-and no network, and it reproduces that failure.
+The **region contest** reports a region's viral call only where its best viral HSP beats the
+best overlapping cellular HSP. The census is why it works: for 1,142 of 1,235 false calls,
+92.5%, a cellular protein explains the same region of the same contig better, at a median
+bitscore margin of 109. The **subject witness** refuses a call whose viral subject has a
+better cellular explanation over the subject's own matched span — the 50 survivors that fit
+no description pattern were host genes deposited in viral records: ubiquitin, elongation
+factor 2, a ribosomal protein L19p in an *E. coli* phage. That is a property of the subject,
+which the contest cannot see.
 
-### Two files in one run directory answer to the word strains
+**Every ladder rung is identical before and after both gates**, all / RNA / DNA, in-index and
+held out, with the withheld genome kept at its published numbers, the shuffled null at 0 and
+zero losses on all three positive sets. The witness is a pipeline stage and not only a
+measurement: `classify_contigs.py` records the subject span and searches the implicated
+subjects against a de-contaminated comparator, and it **refuses to start** rather than
+reporting the pre-witness rate under the post-witness label (PR #81). A viral index with no
+FASTA, a missing comparator, a *viral* comparator and a FASTA holding none of the named
+subjects are four separate refusals. One missing configuration key silently disables the
+stage, which is why the census records whether it ran.
 
-`divergent_contig_workup.py --strains` documents `known_strain_divergence_s*.json` and
-reads it under a `taxa` key. The package passed it `strains.json`, which is the `strains`
-stage's own output and a read-level table of subjects with no such key. Both sides are a
-`Path`, so nothing a type checker reads was wrong, and nothing raised: selection found no
-contig in either arm, the ORF file came out empty, and DIAMOND exited 1 on a blank query
-after eleven stages. The log line was **`0 divergent contigs, 0 near-reference controls`**,
-which is a statement about the water. With the file the script documents there are 15
-divergent contigs and 30 near-reference controls in this library.
+**What is left is not all error.** 9 of the 32 surviving false calls are at ≥97% identity to
+a named virus, so excluding that stratum the rate is 23/7,046 = **0.33%**, mostly
+transposases at 25–50% identity. geNomad's 0.16% is 2.8x away, or 2.1x on the stratified
+rate, and that gap stands.
 
-It is the fault in this pass worth keeping, because it is the only one that produced a
-plausible number rather than a traceback, and because the repo's standing rule covers it
-exactly: a plausible zero and an absent measurement look identical, so an empty search is
-recorded as a census. `divergent_contig_workup.py` now writes that census and runs no
-search rather than handing DIAMOND an empty file; `tests/test_stage_inputs.py` compares
-the filename the package passes against the filename each script's own `--help` declares,
-for every file-valued flag in the glue.
+**One quantifier was wrong and the reproduction caught it.** The witness decides on the
+contig's **best surviving call**, not per region: `false_call_cut.apply_arms` takes
+`max(surv, key=bits)`. Per-region logic reads **768** against 742 with nothing in the rule
+changed (`../tool_adjudication/`). Quantifiers are part of a rule.
 
-## What reading the report found
+### 5c. What the gates cost, and who pays
 
-The stages exited zero on every seed and the generator refused nothing. Everything below
-was found by reading the page the run produced and the tables beside it, and not one of them
-would have been found by reading an exit code. Each is now either covered by a test,
-asserted where the quantity is computed, or made impossible by resolving a declaration
-against the run instead of asserting it.
+**The whole bill is charged to DNA.** At a measured 20–30% amino-acid identity the bare
+protein tier calls 90.6% (29/32) of DNA genomes — above geNomad's 87.9%, VirSorter2's 84.8%
+and Jaeger's 84.8% — and the two gates take it to 78.1%: the contest 6.2 points, the witness
+6.3. **On RNA in the same band the two gates cost 0.0 points.** Both ask whether a cellular
+protein explains the sequence better; a phage, a polinton or a giant virus shares genes with
+cellular life, and an RNA virus hands the search one polyprotein. So the 34-fold specificity
+gain is paid for entirely in DNA recognition (`../dna_gap/`). The repo's own manifest already
+said this would happen — *stated, not separated* — and that run separates it.
 
-They fall into three shapes, and the shapes matter more than the count. **A declared
-absence that was false**: the spectrum input, the controls that said their stage had not
-run, the ring legend for marks that were not drawn, the field that printed its own
-measurement as a dash, four table sections whose files had moved. **A number computed and
-discarded**: the chimaera flag, the borrowed-correction flag, the closest row's own
-alignment length. **A sentence true of another library**: six of them, each measured
-somewhere and typed here. A thirteenth was only typography, and is recorded because it
-came from the same place as the rest: the incomplete-run note appended a full stop to each
-stage's reason, and a reason written as a finished sentence printed two.
+**One free move came out of it.** The witness was only ever asked about one region per
+contig although the contest returns every region that passed, so a contig whose best row
+named a badly-explained subject was dropped whole. Refusing a *row* instead recovers 2 of
+160 panel genomes at the band tier and 3 at `id25`, **loses nothing at any of four tiers**,
+holds the shuffled null at 0 on five seeds, and costs one contig in two thousand
+(0.50% → 0.55%). It is now the default in `viral_calls.calls_from_rows`, with
+`--no-witness-fallback` to reproduce the older reports.
 
-### Reading the page found four claims it had no right to make
+### 5d. One index-content gap closed
 
-The run's numbers all carry a seed, a script hash and an operating point. The sentences
-around them did not, and four of them were facts about the discriminating dataset written
-where a parameter belongs.
+The protein tier is `viral.1.protein.faa.gz` and nothing else, and **36 of the 82 ICTV
+archaeal-host families have zero proteins in it** (`../archaeal_gap/`). Adding those
+families' INSDC proteins is **9,963 proteins** — 23,822 of 33,785 fetched were already there,
+14,909 by byte-identical sequence — taking the index 722,823 → 732,786, +1.38%. It is worth
+**+1 genome of 160 shipped** at three tiers and +3 on the ICTV family holdout, every gain
+archaeal and DNA, and it is **free on specificity**: background unchanged to the resolution
+of both denominators, shuffled null 0 on five seeds in both arms. The one measured cost is
+the family holdout getting leakier, 5.0% → 6.25%.
 
-- The heading read `<accession>, untreated wastewater` and the line under it `Untargeted
-  RNA sequencing of untreated wastewater`. The archive does not say whether this run is
-  influent or effluent, and this library's own committed basis says so in as many words,
-  because the ribosomal fraction differs by two orders of magnitude between them. Both
-  now come from the water's own facts.
-- The watchlist panel read `No row reaches 1 pair in 100,000` directly under its own top
-  row of 1 in 44,000. True of the library the sentence was written on. Now counted.
-- The composition ring read `0% of that is viral` above a table listing eight named virus
-  taxa and 448 reads. A share that is present and below the printed precision now reads
-  as a bound.
-- The host paragraph read `Those 0 reads are the enteric viruses sewage is expected to
-  carry, matched over about 34 amino acids`: an identification the host group does not
-  support, an expectation this run did not measure, and an alignment length measured on
-  another library, in a sentence whose own number was zero.
+The prediction that failed is the useful part: one genome was predicted unreachable by any
+index content because the gates kill it, and the addition recovers it by giving the contest
+a *different* viral subject for the same region. **A gate is a barrier given the subject the
+index offered, not an absolute one.**
 
-The convention this repo arrived at for numbers, and then for the vocabulary file, had
-not reached the renderer's own prose. These four were found by reading the page rather
-than by any test, which is the argument for reading it.
+---
 
-### The headline figure was empty, and the page gave a reason that was not true
+## 6. What the residue is **[changed]**
 
-The distance spectrum is the figure the whole class-A output is, one mark per assembled
-virus on a continuous identity axis. On the finished seed it drew nothing, and three of
-its controls read "the spectrum stage was not run on this library: the divergent-contig
-workup is not yet a stage of `hapax run`". The run directory next to that page held
-1.7 MB of that stage's output.
+**11,491 contigs, 25.4% of the assembly and 21.3% of its bases.** The November text reported
+this as a size and nothing else. [`../contig_fates/`](../contig_fates/REPORT.md) classifies
+every one of them by cause, mutually exclusive, summing to the pile:
 
-The page descriptor is assembled by `hapax report`, and the line declaring this input was
-a sentence typed when the statement was true. `inputs.spectrum` is required to be exactly
-one of a path or `{"not_run": reason}`, so that nobody-said and does-not-apply cannot
-render the same, and the hardcoded `not_run` satisfied that contract while being false.
-It now resolves by looking in the run directory for the stage's own output, which is the
-only way the answer is about the run in hand.
+| cause | contigs | share of the residue |
+|---|---|---|
+| curated family placed over its own band's null | 3,361 | 29.25% |
+| structural superfamily placed, no family | 58 | 0.50% |
+| raw family call withdrawn by its band's null | 113 | 0.98% |
+| raw family call only in the uncalibrated 401+ aa band | 60 | 0.52% |
+| gene asked, nothing reached it | 5,097 | 44.36% |
+| no gene of 60 aa or more was called, so nothing was searched | 2,802 | 24.38% |
+| **total** | **11,491** | **100.00%** |
 
-This is the harder of the two directions to notice. An input declared present but absent
-is a refusal, and the generator raises on it. An input declared absent but present is a
-quiet omission, and a declared absence renders as scrupulousness: the page said what it
-could not show and why, in the register the rest of it uses for genuine limits.
+Read it as how far the pipeline got, never as a property of the sequence.
 
-### A third of the Methods table was blank, and nine rows were blank for the wrong reason
+**Nothing in this residue is too short for the instrument.** A 60-residue gene needs 183 nt
+and the shortest contig in the whole assembly is 200 nt, the assembler's own floor, so **not
+one** of the 2,802 contigs with no gene called is too short to carry the gene the family sort
+asks for. On those contigs pyrodigal looked and declined; their median length is 368 nt and
+76 are over 1,000 nt. What length does explain is the *rate*: placement runs 20.18% at
+≤299 nt to 37.78% at 750–999 nt, so length is a sensitivity ceiling here and not a floor on
+whether anything could be asked. The bias has no control: pyrodigal's score is a codon and
+GC model, so failing it means "not distinguishable from a shuffle artefact" and never "does
+not translate".
 
-Every headline cites a Methods entry of six fixed rows, and a row holding a number
-measured on one library is stored under that library's accession so it cannot print on
-another page. On a library nobody has written about, 28 of the 90 rows therefore read
-"Not measured on this library.", including the control arm and bias direction of figures
-that had just rendered.
+**Low complexity is measured and accounts for almost none of it.** Over the 8,130 residue
+contigs with no calibrated family call, the tandem-repeat channel's **maximum sits below its
+bar** (0.6393 against 0.80), so a repeat shape explains no part of this residue; the
+16-mer duplicate channel clears 0.50 on 78 contigs, 0.99% of those read. The reference-free
+join test, 95% sensitive on 500 planted joins, fires on **1**. So this is not a
+low-complexity pile and not an assembly-artefact pile.
 
-Nine of those rows state no number in the first place. Which control arm a figure carries
-and which way its bias points are properties of the procedure, and they hold whatever
-water is in the tube. They were blank because the sentence saying so had been written
-inside the per-library text rather than beside it. Each such row now carries a committed
-design sentence, printed on every page, and the per-library number is appended where one
-is recorded; where none is, the row says that the number is not recorded for this library
-rather than that nothing was measured. The two are different claims and the page had been
-making the stronger one.
+**A mobile-element shape can only be asked where something was placed.** 64 genes on 64
+contigs carry a Pfam family described as transposase, integrase or plasmid-borne. That is a
+floor from a non-exhaustive word list, and it is **undeterminable for the other 8,130**: with
+nothing placed there is no description to read. It is reported for the placed residue and is
+not a category of the partition.
 
-### The same shape twice more, in the tables and in a caption
+**What the placed part is**: 3,437 genes standing over their own band's null in 1,505
+families, headed by bacterial envelope and transport — `Campylo_MOMP` 234 genes,
+`HemolysinCabind` 69, `Porin_4` 37, the two phasins 62 between them. The committed viral
+vocabulary fires on 12 genes in a structural role.
 
-The production tables printed `mate-2 trim used: unmeasured` and `block stride: -`. Both
-are read from the library's registry entry, which deliberately records neither, because
-both are measured on the instance and that is the point of the one-command path. The run's
-own manifest held 0 and 2,500,000 and the page printed the first in its operating point
-two sections down. The registry answers what was supplied; only the run answers what ran,
-and the table now says which of the two answered.
+**Two things were never asked, and neither is a negative.** A structural profile was asked
+about 253 of the 11,491 — `../structure_sort/` ran on the earlier long-contig residue — so
+its 58 contigs are a **floor** on what that stage would reach, and costing the full ask is
+most of a day of compute. And the 401+ aa gene band has no control at all: a dinucleotide
+shuffle cannot leave a long ORF, so it drew 1 null gene in 8,299 over three replicates, 152
+genes sit in it, and for 60 contigs that is the only raw call there is. This is why the two
+contig bands above 1,000 nt read lower than the four below them. SPEC §12.8 carries the
+experiment that fills it.
 
-The headline of the divergence section counts assembled viruses, 34 of them, and the
-figure under it marked 15 with no denominator anywhere near it. The two counts come from
-two piles: the gene-level workup selects its own contigs, so the page now states both side
-by side and does not call the second a subset of the first, which is an overlap nothing
-here has measured.
+**A stricter reading of the same bar is committed and moves this table.** Read band-wide
+rather than matched on model length, placement is 1,902 contigs rather than 3,361 and
+`nothing reached it` becomes 9,531. The matched reading is the one used above and it is the
+one that flatters the stage; both are in `../family_floor/`.
 
-### The chimaera number was computed, carried into the page, and read by nothing
+**And 733 of these contigs are called viral by geNomad or Jaeger where this tool, having
+scored all 11,491, calls 0** (SPEC §12.16). That is not a cause — those contigs sit inside
+the rows above — but it is reach this partition does not have, and it is the largest open
+item about the residue.
 
-`CLAUDE.md` requires a chimaera number beside every contiguity claim, because a longer
-contig that is wrong is worse than a short contig that is right. The divergence section
-counts complete genomes carried at over 100x depth, and the per-contig
-subject-disagreement flag that answers it was computed by the workup stage for both arms,
-kept in the page's payload, and read by no line of the renderer. The Methods entry
-describing it was the one entry on the page that nothing cited, which the build reports
-and no test failed on.
+---
 
-Surfacing it exposed a second fault in the number itself. The flag can only fire on a
-contig carrying two or more named genes, and the summary divided by every contig in the
-arm, so it read 40.0% against a 36.7% control. Over the contigs that could be flagged the
-same rows read 100% against 84.6%. The first invites the reading that the flag separates
-the two arms a little; the second says what the entry's own bias row already said, that it
-tracks how the assembler joined genes and not how far they sit from a reference. Both
-denominators are now written out, the conditional one is `None` rather than `0.0` where
-nothing was testable, and the numerator is asserted against its own denominator where it
-is computed.
+## 7. What this library itself contains
 
-### A directory is not a seed
+Every figure in this section is in [`TABLES.md`](TABLES.md).
 
-Fetching the run while its last seed was still going left four manifests and a fifth
-directory holding one file. The stage census read "0 stages failed across 5 seeds" and
-"0 of 5 complete" off that, while the cascade table two sections above it, which reads
-numbers rather than counting directories, correctly said four. The same run described
-over two denominators, with the larger one in the sentence that looks like the summary.
-Counts are now over the seeds that produced a manifest, the partial ones are named, and a
-results directory holding no manifest at all is a refusal rather than a table of empty
-cells.
+**Nothing is pointed at a person, and the page says so rather than scoring it.** Of the
+leftover mates carrying a named relative at all, none points at a record whose host is
+human-associated, and host confidence never exceeds 0.30 across the matched records, so no
+relative is close enough for its host label to transfer. The closest resemblance in the
+residue is 96.3% identity over **31 amino acids**, a ratio of small integers, printed with
+that length beside it.
 
-### Four whole table sections were missing, and the file ended tidily
+**The watchlist fires low, with its control beside it.** The highest row is *Leptospira* at
+about one pair in 44,000; 9 of 44 taxa are detected at the working confidence; the same panel
+over composition-matched shuffled reads detects 23 of 44 at confidence zero and **none** at
+the working setting. The shuffled arm is why the detected rows are readable at all.
 
-The generated tables are this repo's defence against prose drifting from its outputs, so a
-generated file that is silently short is worse than no file. Three of the records the
-tables read sit at the results root on the per-library path and inside each seed's own
-directory on the one-command path, and one of them is spelled differently there. Each
-section was guarded by a bare "if the file loaded", so this run's tables lost the
-whole-library assembly, the contig split, and the comparison of what was measured off the
-reads against what the registry states, and still ended with a stage census and a
-provenance line.
+**At contig level the gene-by-gene asymmetry reproduces on a third library.** Fourteen of
+thirty-four assembled viruses sit below 90% protein identity to their closest published
+protein. Within one contig the genes disagree by a median **8.6 points** against **0.95** on
+contigs that match their reference, so a single identity per contig reports whichever gene
+won on bitscore. By role, divergent against near-reference: polymerase 80.9 / 98.6,
+maturation 83.0 / 96.3, coat 81.5 / 98.7 — the same ordering, drawn by the same code.
 
-With them back, the comparison they carry earns its place on its own: the archive states
-a 150 nt read and the reads are 151, the registry's stated value is what ran because
-stating it is the override, and the table now prints both sides and which one ran rather
-than reconciling them. Paths tried are recorded whether or not one hits, and a section
-with no file anywhere is a line naming the file it needed.
+**The chimaera flag carries almost no information here either**, and it ships beside the
+contiguity claim because a longer contig that is wrong is worse than a short contig that is
+right. Over the contigs it *could* fire on it reads 100% on the divergent arm against 84.6%
+on the near-reference control, which is what its own bias row says: it tracks how the
+assembler joined genes, not how far they sit from a reference. Nothing is dropped on it, and
+both denominators are printed because the unconditional pair (40.0% against 36.7%) invites
+the reading that the flag separates the arms a little.
 
-### The named band lost every Kraken2 tier to a database release date
-
-`hapax fetch-db` names each Kraken2 directory after the release it downloaded, so this
-run's cascade tiers arrive as `k2_viral_20261022.d` and `k2_pluspf_16_GB_20261022.d`. Two
-panels held a literal map of which tiers can return a name, keyed on the undated names the
-per-library scripts use. Nothing matched. Every Kraken2 read moved out of the named band
-and into recognised-but-unnamed: the band read 2.24% against the cascade's own 4.07%, and
-the reconciliation panel went on printing "agrees with the row above" beside two figures
-fifteen points apart.
-
-A tier is now classified by what it is, with an unrecognised one reported as unknown
-rather than defaulting into the larger band, and whether the two named rows agree is read
-off the gap instead of asserted.
-
-Two faults in the same figure came out with it. The sub-label under the unnamed band read
-"mostly own-sample contigs (2.26%), rest adapter and low complexity" over a band of
-14.18%, where the 2.26% named only the non-ribosomal self-assembly tier and left out the
-9.73% of own-sample ribosomal contigs, and the artefact filters it blamed for the
-remainder had removed 0.61%. And the ribosomal band carried that index's own reach while
-the band beside it was computed from marginals, so the stacked parts summed to more than
-the stack. Every band is a marginal, the sub-label lists each tier with its own share, and
-the five are asserted to sum to the library where they are built, because a stacked bar
-normalises by its own total and will draw any set of numbers as a full width.
-
-### Six more sentences were about another library
-
-The page's numbers are read from the run. A set of sentences around them were not, and
-each was true of the sample it was written on.
-
-- The cannot-move table said the mate-2 trim "ships as two measured runs, 14 and 16, 1.7
-  points apart" on a page whose own trim is 0, said assembly flags "move the residue by
-  8.79 points", and reported an agreement between five search methods measured over
-  sixteen contigs of another library. Each reason is general and now prints everywhere;
-  each number is stored under the accession it was measured on, as the Methods rows
-  already were.
-- The distance spectrum's reading note said the genes of a divergent contig "disagree by a
-  median 12.8 points", which is the figure from an 11,361-contig pile elsewhere. This run
-  measured 8.6 against a near-reference control of 0.95, and had printed both two sections
-  above.
-- The same note taught a three-colour code for rings marking contigs checked against a
-  319 GB nucleotide index, over a count of zero. No larger-index block ran, so the figure
-  says that and describes no colours.
-- The interval widening read "Measured over all 8.7 million pairs" and put its source in
-  the final clause. The producer records that the correction is borrowed and applied here
-  unmeasured, and the page printed neither. Borrowed now comes before the numbers.
-- The linkage stage's own bias statement ended "mate 2 is 93 nt against mate 1's 107 and
-  carries 62 scorable 31-mers against 76". Every library's output carries that string, so
-  a library of two 151 nt mates was told its mates were 93 and 107. The stage measures
-  them now; the page states the run's measured lengths beside the sentence, because runs
-  produced before the fix still carry it.
-
-The asymmetry those lengths describe is real and load-bearing where it exists, which is
-why the sentence was written. It is a property of one sequencing run, so it is measured
-like one.
-
-### A measurement rendered as its own absence
-
-One field shipped a bare number where the calibration table expected a mean and a standard
-deviation. The table's fallback for an unreadable value is the same dash it uses for not
-measured, so `frame_identifiable_frac` printed empty cells on both arms, at 0.1615 on the
-residue against 0.0950 on the null, with "calibrated" in the state column beside them. The
-bare number is read now, and a shape the function cannot read at all is loud rather than
-blank: a dash is indistinguishable from the honest case, which is what let this sit.
-
-## What the run produced
-
-Every number here is in `TABLES.md`, generated from the committed run directories by
-`experiments/report_prod.py`. Spread is the observed range over the seeds and is not an
-estimate of dispersion: five seeds are contiguous blocks of one flow cell, and off five of
-them this repo's own dispersion statistic reverses its sign.
-
-Identification removes most of the library, and the sample's own assembly is again where the
-efficiency is. The whole-library assembly is 45,180 contigs over 25.8 Mb, N50 574,
-with 215 contigs at or above 3 kb; identification names 45.9% of those contigs and 50.1%
-of their bases. Against the cascade, the ribosomal index takes the largest single bite and
-the sample's own ribosomal contigs, 7.2 MB of them, take the most per byte of any reference
-in the stack: more than the 16 GB Kraken2 database by four orders of magnitude on that
-ratio. This is the third library to say so.
-
-The residue is small here, which is a property of this water rather than of the tool. The
-union of every tier removes 94.10% of read pairs over five seeds, 92.40 to 96.54, so the
-remainder is 5.90%, against 22.9% on the discriminating dataset and 21.6% on Yeongdok. The ribosomal fraction is the reason: it is
-about three quarters of this library, where effluent had almost none. Read every one of
-these fractions as "on this sample".
-
-Nothing here is pointed at a person, and the page says so rather than scoring it. Of
-the leftover mates that carry a named relative at all, none points at a record whose host
-is human-associated, and host confidence never exceeds 0.30 across the matched records, so
-no relative is close enough for its host label to transfer. The closest resemblance in the
-residue is 96.3% identity over 31 amino acids, which is a ratio of small integers and is
-printed with that length beside it.
-
-The watchlist fires low, with its control beside it. The highest row is Leptospira at about
-one pair in 44,000, nine of forty-four taxa are detected at the working confidence, and the
-same panel over composition-matched shuffled reads detects twenty-three of forty-four at
-confidence zero and none at the working setting. The shuffled arm is why the detected rows
-are readable at all.
-
-At the contig level the gene-by-gene asymmetry reproduces. Fourteen of thirty-four
-assembled viruses sit below 90% protein identity to their closest published protein. Within
-one contig the genes disagree by a median 8.6 points against 0.95 on contigs that match
-their reference, so a single identity per contig reports whichever gene won on bitscore.
-By role, divergent against near-reference: polymerase 80.9 against 98.6, maturation 83.0
-against 96.3, coat 81.5 against 98.7. That is the same ordering, on a third library, with
-the control arm drawn by the same code.
-
-The chimaera flag carries almost no information here either. Over the contigs it could
-fire on it reads 100% on the divergent arm against 84.6% on the near-reference control,
-which is what its own bias row says: it tracks how the assembler joined genes, not how far
-they sit from a reference. Nothing is dropped on it, and the contiguity claims above now sit
-beside it on the page.
-
-Two stages are absent with reasons rather than estimated. The cross-plant stage refuses
+**Two stages are absent with reasons rather than estimated.** The cross-plant stage refuses
 because Szeged is not one of the thirty-two plants in the panel and no library from this
 plant is, so there is no within-plant stratum; searching it against the existing 530 would
 measure how far Hungary is from four other continents, which is a real quantity and not the
-one the stage reports. The calibration ladder was not requested, so no sensitivity-at-
-divergence figure may be read off this page. Both appear on the report as stated absences.
+one the stage reports. The calibration ladder was not requested here, so **no
+sensitivity-at-divergence figure may be read off this page** — it was run on this same
+library in [`../prod_SRR34217566_oneshot/`](../prod_SRR34217566_oneshot/REPORT.md), where
+tier 1 removes 100% of spiked material at no divergence and 3.4–16.4% at 30%, and where the
+spread *between* genomes is wider at every rung than the spread between seeds.
 
-## What a person still had to supply, end to end
+---
 
-The claim under test is one install and one command on a library nobody here had looked
-at. What the pass needed from a person, in order:
+## 8. How it compares with the published tools **[changed]**
 
-1. **The accession.** `experiments/prod_oneshot.sh` stages the reads from SRA in region;
-   nothing was downloaded by hand and nothing was copied between libraries.
-2. **An entry in `experiments/libraries.json`.** `library_facts` raises for a library it
-   does not know rather than falling back, so there is no run without one. Every sample
-   fact in it came from this study's ENA `filereport`, with the basis recorded beside it:
-   the archive gives the collection year and no month, so the page says 2024 and invents
-   no date, and it does not say influent or effluent, so the entry does not either.
-3. **The reasons the panels are absent.** Four of them, hand-written: no depositor truth
-   panel exists for this water, Szeged is not one of the 32 plants in the cross-plant
-   panel, the spiked ladder needs a reference assembly this pass does not stage, and the
-   mate-2 trim is deliberately not stated. `stage_refs` refuses a null panel with no
-   reason, so these are the price of a stage being absent rather than silently skipped.
+The November text made no comparison. Four directories now do, and one of them withdraws a
+headline this project had been quoting.
 
-What a person did **not** have to supply is the part that had been written into about
-twenty scripts as a default. The mate-2 trim was measured on the instance against SILVA
-before the expensive half of the pass and came back 0, which is the honest answer for a
-library with no non-template prefix and the answer a Berlin default would have got
-wrong by fourteen bases in the direction of less recognition. The seed stride was
-measured off the read count in the file at 2,500,000 pairs, with 200,000 pairs read per
-seed, where Berlin's committed stride would have crowded all five seeds into part of this
-library. Two quantities, two names, and the production table prints each with the value the
-run used beside the registry's: the archive states a 150 nt read here and the file is 151,
-and the table says which of the two answered.
+**On real post-snapshot divergence** (`../public_bench/`): 934 genomes deposited after every
+tool's database snapshot, over four index dates including one with all 76 query families
+removed. Whole-genome, hapax **97.5%** (RNA 93.8) against geNomad's **86.4%** (RNA 88.1, DNA
+83.7) and Jaeger's 58.0% at defaults, 48.7% relaxed. On the family holdout hapax still
+calls 93.0% whole-genome and 85.6% of RNA with the shuffled arm flat at 0.0%.
 
-What remains hand-written is the registry entry itself, and it is the last committed file
-an unseen library needs a line in. Most of it is sample facts that the archive will
-answer for and panel pointers that are absences with reasons. The run configuration
-already carries sample facts as an override the page marks as supplied; letting it carry
-the panel pointers too would leave an accession and a pair of FASTQs as the whole input,
-which is what the claim says. That is not done here, and the Methods numbers for this
-library are still unwritten: twelve of the fifteen entries print their design and say
-that no number is recorded for this water.
+**THE RETRACTION.** `../bench_matched/` publishes geNomad at 35.6% on divergent RNA and
+Jaeger at 0%. **Neither reproduces on real divergence**; geNomad is slightly *better* on RNA
+than DNA there, the opposite sign; and both published figures were artefacts of uniform
+random substitution. The ~11-point overall margin survives. The "far better on distant RNA"
+framing does not, and must not be quoted from this page or any other.
 
-## Cost and wall clock
+**A time split is not a divergence split**, which is why that benchmark needed four index
+dates: at the 2024 index 26.3% of the query set still has a ≥95% identity hit and the median
+is 68.6%, where the family holdout reads 4.1% and **44.8%** — the only arm at this project's
+measured 47.8% operating point. The leak census fired on the first arm it was pointed at and
+is now run before any held-out claim.
 
-`LEDGER.md` carries the table, generated by `experiments/run_ledger.py` from the committed
-launch manifests and each instance's own writes to S3. Every figure there is a **lower
-bound**: a terminated instance leaves `describe_instances` within hours and every one of
-them had already gone, so the gap between an instance's last upload and its terminate call
-is not recoverable and is not estimated. The previous library's report carries the same
-table typed by hand with two rows marked as approximations, which is why this one is a
-script.
+**On real sequence at 20–35% identity** (`../distant_range/`), with distance made by removing
+relatives from the index rather than by mutating the query, the verdict splits and half of it
+is a loss. **On DNA the shipped cascade is behind**: 78.8% against geNomad's 87.9% at 20–30%
+and 95.6% against 97.8% at 30–35%, and behind Jaeger's defaults at 20–30% too. **On RNA it
+keeps everything**: 100% against 90.3%, and 97.7% against 86.0%. `../dna_gap/` then showed
+the DNA deficit is this tool's own false-call rule and not its search (§5c).
 
-The pass that produced the committed result is the last row, on `r6i.2xlarge` on-demand
-with a 300 GB volume, at **$3.82 for five seeds** against its launcher's own projection
-of $6.39 and the 720-minute dead-man timer's worst case of $6.36. It is inside the $10 that
-is pre-approved for a single run. The five seeds took 65.2, 65.9, 66.1, 68.7 and 68.3
-minutes, so a seed is about an hour on eight cores and the pass is about five and a half
-hours of compute on top of staging.
+**Why the RNA margin exists, and where it stops** (`../rna_margin/`): it is a
+**narrow-evidence** margin, not an RNA margin. It is +6 of 36 against geNomad and +9 of 36
+against VirSorter2 among genomes with at most one protein having a surviving relative, and
+**zero** among genomes with five or more. The causal arm: giving hapax a two-region
+requirement costs 36.5 points of RNA retention and 6.5 of DNA, 89 on single-gene genomes. The
+mechanism is structural and visible in geNomad's own gene table — its decision is marker
+enrichment over genes with a minimum gene count beside it, and an RNA virus is one
+polyprotein. No threshold fixes a statistic with one observation.
 
-The eight launches before it cost **$5.76** between them and every one of them bought
-a defect in staging rather than in the pipeline: the two that wrote nothing to S3 at all
-died before their first upload. That is the cost of a one-command path being genuinely one
-command: each failure was a line in a shell script that only a clean machine could expose.
+**Specificity is where this tool loses and the loss is not softened.** On plasmid fragments
+38.1% before the region contest and **18.9%** after, against geNomad's **0.6%**. On real
+non-viral background from this water, 0.454% against 0.16%. The nulls run the other way:
+geNomad calls 3.2% of shuffled genomes (6.6% at 3 kb) where hapax reads 0.0% at every date
+and band.
 
-A second library on this instance type should cost about what the last row did, with no
-further staging.
+**And the 742 calls adjudicated** (`../tool_adjudication/`), with each tool's own scored
+census as the denominator because a contig a tool never scored is a refusal and not a miss:
+**14** were scored by all three comparators and called by none, **123** by the two whose
+scored sets are established, **383** by no comparator once refusals are allowed for — and
+the gap is **length floors, not disagreement**. The hapax-only calls are **shorter, not more
+divergent** (median 430 nt / 46.7% identity against the shared calls' 729 nt / 43.1%), and
+mobile-element shapes are 3.4x over-represented in them. A Pfam viral-role family fires on
+15 of 383 hapax-only calls against **0** of 383 length-matched real non-viral contigs, 0 on
+three shuffled nulls and 99 of 359 shared calls. **No novel family is established and none
+can be** by this route: a placement is in a known family, and placement is database
+proximity.
 
-## Provenance
+---
+
+## 9. What changed since the pass, in one place
+
+| # | what the November text said | what the record says now |
+|---|---|---|
+| 1 | "identification names 45.9% of those contigs and 50.1% of their bases" | **74.57% / 78.75%.** The split ran against one of two declared protein indexes; `../redefine_pile/` opens the other at the same operating point. `PROVENANCE.md` debt 7 |
+| 2 | the unidentified pile is 24,442 contigs | **11,491.** Everything derived from the pile moves with it; §6 |
+| 3 | the pile is a size, with no account of what it is | **six exclusive causes summing to 11,491**, and nothing in it is too short for the instrument; §6 |
+| 4 | no viral calls are reported | **5,804 hits, 742 reported calls** after two pre-declared gates; §5 |
+| 5 | no false-call rate for the viral route | **17.53% → 1.561% → 0.454%** on real background from this water, with the DNA cost of the gates separated; §5b, §5c |
+| 6 | no comparison with published tools | four benchmark directories, and `bench_matched/`'s RNA headline **withdrawn**; §8 |
+
+Nothing in this file is a quiet deletion: each old reading is above with the measurement
+that replaced it, and the directories that produced both are committed.
+
+---
+
+## 10. What a person had to supply, and what the run refused
+
+Seven refusals, every one correct. The table is the ledger; the three worth reading are below
+it.
+
+| # | where | what it refused | what was supplied | right? |
+|---|---|---|---|---|
+| 1 | `library_facts.resolve_args` | every stage, on an accession with no entry | a committed entry in `experiments/libraries.json`: the archive's facts, the read paths and the two panel pointers, each with its basis | Yes, and it is the one refusal a new library cannot avoid |
+| 2 | `stage_refs.resolve` | the truth-panel, positive-control and cross-plant stages | `truth_panel: null`, `crossplant_panel: null` and `positive_control_absent_because`, each with a reason | Yes. Absent with a reason is not zero recovery |
+| 3 | `experiments/trim_from_prefix.py` | naming a mate-2 trim, on an ample measurement | `--trim-r2 0` with the measurement as its written basis | Yes, and it is the most interesting result of the pass |
+| 4 | the classify preflight | the whole run, 3 minutes in | nothing: the preflight itself was wrong | The ordering was right and the check was wrong |
+| 5 | `nontemplate_prefix_map.py` | the prefix measurement, 29 minutes in | `--libraries` in place of `--r1/--r2` | Yes. That script resolves read paths through the registry so a caller cannot point it at one library's reads while reading another's facts |
+| 6 | nothing | nothing: the per-gene workup reported `0 divergent contigs, 0 near-reference controls` and DIAMOND then exited on a blank query | the taxa stage's output in place of `strains.json` | **No.** The one fault in the pass that did not announce itself |
+| 7 | `hapax run`, after every stage of seed 1 | writing a page, on a second committed file the renderer reads | `results/web/controls.json` in the payload | Yes, and it is refusal 5 one import further out |
+
+### The trim cannot be inherited, and this time the measurement was good
+
+The one fact production cannot carry across libraries is how much non-template 5' sequence
+to cut from mate 2. Berlin's is 14 nt, measured; a silent default of 14 on a library with no
+prefix deletes fourteen real bases from every mate, in the direction of less recognition.
+
+Over 5 x 100,000 pairs this library anchored **17,930 to 18,192 mate-2 reads per seed**, nine
+times the floor and two orders of magnitude more support than Yeongdok, and read a mate-2 5'
+clip **mode of 0 in 5 of 5 seeds**. It refused anyway, on two of its four conditions: the
+mode holds only **21.4–21.9%** of anchored reads against a floor of 25%, and mate 1's mode is
+0 as well where the rule requires the two to differ. Both are the same observation — the clip
+histogram is **flat**. Mate-2 5'-minus-3' mean runs +4.96 to +5.06 against mate 1's −3.08 to
+−3.25, an excess with no spike under it. A fixed length of non-template sequence makes a
+spike; priming and end quality make a tail.
+
+So the refusal is correct and the reading is clear: **this library has no non-template prefix,
+and "no prefix" is not a prefix of length zero.** The rule is written to detect a prefix and
+cannot certify its absence, which is why a person states the 0. The bias runs the safe way:
+adapter read-through clips 3' ends and inflates the within-read control, so every failure of
+this test errs towards refusing to trim. `--trim-r2-basis` now exists so the sentence travels
+with the value into the run config and onto the page.
+
+### Two files in one run directory answer to the word strains
+
+`divergent_contig_workup.py --strains` documents `known_strain_divergence_s*.json` and reads
+it under a `taxa` key. The package passed it `strains.json`, which is the `strains` stage's
+own output and a read-level table with no such key. Both sides are a `Path`, so nothing a
+type checker reads was wrong and nothing raised: selection found no contig in either arm, the
+ORF file came out empty, and DIAMOND exited 1 on a blank query after eleven stages. The log
+line was `0 divergent contigs, 0 near-reference controls`, **which is a statement about the
+water**. With the file the script documents there are 15 divergent contigs and 30
+near-reference controls here.
+
+It is the fault worth keeping, because it is the only one that produced a plausible number
+rather than a traceback, and because the standing rule covers it exactly: a plausible zero
+and an absent measurement look identical, so an empty search is recorded as a census.
+`divergent_contig_workup.py` now writes that census and runs no search rather than handing
+DIAMOND an empty file, and `tests/test_stage_inputs.py` compares the filename the package
+passes against the filename each script's `--help` declares, for every file-valued flag in
+the glue.
+
+### What a person did not have to supply
+
+The part that had been written into about twenty scripts as a default. The mate-2 trim was
+measured on the instance against SILVA before the expensive half of the pass and came back 0,
+which is the answer a Berlin default would have got wrong by fourteen bases. The seed stride
+was measured off the read count at 2,500,000 pairs, 200,000 read per seed, where Berlin's
+committed stride would have crowded all five seeds into part of this library. The archive
+states a 150 nt read and the file is 151, and the table prints both sides and which one ran
+rather than reconciling them.
+
+What remains hand-written is the registry entry itself. Most of it is sample facts the
+archive answers for and panel pointers that are absences with reasons; letting the run
+configuration carry the panel pointers too would leave an accession and a pair of FASTQs as
+the whole input. That is not done here, and the Methods numbers for this library are still
+unwritten: twelve of the fifteen entries print their design and say that no number is
+recorded for this water.
+
+---
+
+## 11. What reading the page found
+
+The stages exited zero on every seed and the generator refused nothing. Thirteen faults were
+found by **reading the page the run produced**, and not one of them would have been found by
+reading an exit code. Each is now covered by a test, asserted where the quantity is computed,
+or made impossible by resolving a declaration against the run instead of asserting it.
+
+They fall into three shapes, and the shapes matter more than the count.
+
+**A declared absence that was false.** The distance spectrum — the figure the whole class-A
+output *is* — drew nothing and said "the spectrum stage was not run on this library", with
+1.7 MB of that stage's output sitting in the run directory next to it. `inputs.spectrum` is
+required to be exactly one of a path or `{"not_run": reason}` so that nobody-said and
+does-not-apply cannot render the same, and a hardcoded `not_run` satisfied that contract while
+being false. It now resolves by looking in the run directory. This is the harder direction to
+notice: an input declared present but absent is a refusal and the generator raises; an input
+declared absent but present renders as scrupulousness, in the register the rest of the page
+uses for genuine limits. Also here: the controls that said their stage had not run, the ring
+legend for marks that were not drawn, four table sections whose files had moved, and a third
+of the Methods table — 28 of 90 rows reading "Not measured on this library", nine of them
+describing a *procedure* (which control arm a figure carries, which way its bias points) that
+holds whatever water is in the tube. Each such row now carries a committed design sentence
+printed on every page, and says that the number is not recorded for this library rather than
+that nothing was measured. The two are different claims and the page was making the stronger
+one.
+
+**A number computed and discarded.** The chimaera flag, computed for both arms, kept in the
+payload and read by no line of the renderer — the one Methods entry nothing cited, which the
+build reports and no test failed on. Surfacing it exposed a second fault in the number: it can
+only fire on a contig with two or more named genes and the summary divided by every contig in
+the arm. Both denominators are written out now, the conditional one is `None` rather than
+`0.0` where nothing was testable, and the numerator is asserted against its own denominator.
+Also here: the borrowed-correction flag, the closest row's own alignment length, and a
+measurement that rendered as its own absence — a bare number where the calibration table
+expected a mean and a standard deviation, whose fallback is the same dash it uses for *not
+measured*, so `frame_identifiable_frac` printed empty cells on both arms at 0.1615 against a
+null of 0.0950 with "calibrated" beside them.
+
+**A sentence true of another library.** Ten of them. The heading read "untreated wastewater"
+where the archive does not say influent or effluent and the ribosomal fraction differs by two
+orders of magnitude between them. The watchlist panel read "No row reaches 1 pair in 100,000"
+directly under its own top row of 1 in 44,000. The composition ring read "0% of that is
+viral" above a table listing eight named virus taxa and 448 reads. The host paragraph
+identified "those 0 reads" as enteric viruses "matched over about 34 amino acids", an
+alignment length measured on another library in a sentence whose own number was zero. The
+cannot-move table priced the mate-2 trim as "two measured runs, 14 and 16, 1.7 points apart"
+on a page whose own trim is 0. The spectrum's reading note quoted a 12.8-point gene spread
+from an 11,361-contig pile elsewhere where this run measured 8.6 against 0.95 and had printed
+both two sections above, and taught a three-colour code for rings over a count of zero. The
+interval widening said "measured over all 8.7 million pairs" with "borrowed" in the final
+clause. And the linkage stage's bias statement told a library of two 151 nt mates that its
+mates were 93 and 107.
+
+The convention this repo arrived at for numbers, and then for the vocabulary file, had not
+reached the renderer's own prose — and the claims beside a number are usually larger than the
+number. Each reason that is general now prints everywhere; each number is stored under the
+accession it was measured on.
+
+Two more were structural. **A directory is not a seed**: fetching the run while its last seed
+was still going left four manifests and a fifth directory holding one file, and the stage
+census read "0 of 5 complete" off that while the cascade table two sections above correctly
+said four. Counts are now over the seeds that produced a manifest. **The named band lost every
+Kraken2 tier to a database release date**: `fetch-db` names each directory after the release,
+so the tiers arrive as `k2_viral_20261022.d`, two panels held a literal map keyed on the
+undated names, nothing matched, and every Kraken2 read moved into recognised-but-unnamed — the
+band reading 2.24% against the cascade's own 4.07% while a reconciliation panel went on
+printing "agrees with the row above" beside two figures fifteen points apart. A tier is now
+classified by what it is, with an unrecognised one reported as unknown rather than defaulting
+into the larger band. Two faults in the same figure came out with it: a sub-label blaming
+artefact filters that had removed 0.61% for a 14.18% band, and a ribosomal band carrying its
+index's own reach while the band beside it was computed from marginals, so the stacked parts
+summed to more than the stack. Every band is a marginal now and the five are asserted to sum
+to the library, because a stacked bar normalises by its own total and will draw any set of
+numbers as a full width.
+
+---
+
+## 12. Cost and wall clock
+
+[`LEDGER.md`](LEDGER.md) carries the table, generated by `experiments/run_ledger.py` from the
+committed launch manifests and each instance's own writes to S3. Every figure there is a
+**lower bound**: a terminated instance leaves `describe_instances` within hours and every one
+of them had already gone, so the gap between an instance's last upload and its terminate call
+is not recoverable and is not estimated.
+
+The pass that produced the committed result is the last row, `r6i.2xlarge` on-demand with a
+300 GB volume, at **$3.82 for five seeds** against its launcher's own projection of $6.39 and
+the 720-minute dead-man timer's worst case of $6.36. The five seeds took 65.2, 65.9, 66.1,
+68.7 and 68.3 minutes, so a seed is about an hour on eight cores. The eight launches before it
+cost **$5.76** between them and every one bought a defect in staging rather than in the
+pipeline; the two that wrote nothing to S3 at all died before their first upload. That is the
+cost of a one-command path being genuinely one command: each failure was a line in a shell
+script that only a clean machine could expose.
+
+Everything in §4b, §5 and §6 was derived on 4 vCPU in a container for **$0**.
+
+---
+
+## 13. Provenance
 
 - `launch_i-*.json`, one per launch, keyed by the commit the payload was built from. The
   launcher refuses to ship a dirty tree, so the commit identifies the code that ran.
 - `LEDGER.md` and `ledger.json`, generated, with the rate table and the date it was taken
-  written into the script rather than queried, so regenerating the table later cannot
-  re-price this run.
-- `TABLES.md`, generated by `experiments/report_prod.py` from the run directories. No
-  number in this file is typed by hand that is not in there.
-- `nontemplate_prefix/nontemplate_prefix_s{1..5}.json`: the trim measurement, which
-  refused, with the rule it applied and the direction of its bias.
+  written into the script rather than queried, so regenerating the table cannot re-price this
+  run.
+- [`TABLES.md`](TABLES.md), generated by `experiments/report_prod.py` from the run
+  directories. No number in it is typed by hand.
+- `nontemplate_prefix/nontemplate_prefix_s{1..5}.json`: the trim measurement, which refused,
+  with the rule it applied and the direction of its bias.
 - `run_s{1..5}/library_measured.json`: what the launcher measured off the FASTQ before any
-  stage ran, which is the only answer to what the reads are as against what the archive
-  says they are.
-- `pip_freeze.txt`, `run.toml`: the environment and the configuration the pass ran on.
-- `run_s{1..5}/manifest.json`: per seed, the git SHA, the script content hash, the
-  parameters and the per-stage status and timings. Read the per-seed manifest rather than
-  the directory: the pages were rebuilt in-container at a later commit than the one the
-  stages ran at, and each page records both.
+  stage ran, which is the only answer to what the reads are as against what the archive says.
+- `run_s{1..5}/manifest.json`: per seed, the git SHA, the script content hash, the parameters
+  and the per-stage status and timings. **Read the per-seed manifest rather than the
+  directory**: the pages were rebuilt in-container at a later commit than the one the stages
+  ran at, and each page records both.
+- `pip_freeze.txt`, `run.toml`: the environment and the configuration.
+- The contig-level and residue-level partitions are `../contig_fates/`, derived from committed
+  files by `experiments/contig_fates.py` with its own manifest; `tests/test_contig_fates.py`
+  re-derives both and fails if either stops summing, if any two categories overlap, or if this
+  report stops quoting what the JSON says.
 
-The pages in this directory were rebuilt in-container rather than taken from the instance.
-The run executed at the commit in its manifests; every fault in the list above was found by
-reading what that build produced and fixed after it. Rebuilding is what CLAUDE.md's rule
-about a provenance change forcing a re-run asks for, and it is free: the page generator
-reads committed result files and takes about two seconds a seed.
+The pages in this directory were rebuilt in-container rather than taken from the instance. The
+run executed at the commit in its manifests; every fault in §11 was found by reading what that
+build produced and fixed after it. Rebuilding is what CLAUDE.md's rule about a provenance
+change forcing a re-run asks for, and it is free: the page generator reads committed result
+files and takes about two seconds a seed.
+
+**The one thing this record still cannot claim** is that the pipeline reproduces end to end:
+re-running the cascade on this library is hours of compute and indexes this container cannot
+hold. What has been reproduced from clean is the stage that decides the output — the shipped
+742-call set, re-derived from both indexes re-fetched with every gate imported, landing on
+every integer PRs #77 and #79 committed (`../tool_adjudication/`) — and the read-level
+cascade, which agrees to the digit with
+[`../prod_SRR34217566_oneshot/`](../prod_SRR34217566_oneshot/REPORT.md) across a refactor of
+the driver.

@@ -1,0 +1,15 @@
+{
+  "script": "experiments/contig_fates_tables.py",
+  "git_sha": "93651ec5ba292c92ea6fb6268b2e2ef053ed803a-dirty",
+  "tree_dirty": true,
+  "git_sha_source": "repo",
+  "script_sha256": "a4f7ef3a22b0c1f9",
+  "modules_sha256": {
+    "experiments/provenance.py": "392798d6f6b2b2f4"
+  },
+  "code_sha256": "8b4d9169b9bdde0b",
+  "seed": 1,
+  "input": "results/contig_fates/contig_fates_s1.json",
+  "out": "results/contig_fates/TABLES.md",
+  "bytes": 8140
+}
