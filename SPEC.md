@@ -1047,6 +1047,17 @@ section exists to prevent.
     of false-call rate, with UniRef50 at 41M entries measuring worse on both axes. The
     archaeal gap is a VIRAL-index gap and `results/archaeal_gap/` closes the reachable part
     of it for 2.4 MB.
+30. **A structural placement as viral evidence, in any form** — "an unplaceable contig whose
+    gene places in a SCOPe superfamily is more likely to be viral". Measured on 160 real
+    published genomes with every findable atlas relative removed, against the whole
+    >=1,500 nt non-viral stratum of `background_taxonomic` under the identical removal and
+    at one threshold: length-matched, the >400 aa band reads **panel 27.7% against background
+    23.7%**, and the two middle bands favour the **background**. The route reaches far below
+    the pairwise floor (98 of 160 genomes where sequence reaches 0, §12.12) and what it
+    reaches there is a FOLD. Also dead with it: reading a raw 3Di bit score as evidence of
+    the superfamily label, because at equal stringency a permuted atlas - random families of
+    the same sizes - places 93 genes against the real atlas's 150, and only a matched
+    false-positive rate separates them (11 against 150). `results/structure_range/`.
 
 ---
 
@@ -1206,7 +1217,7 @@ being inherited: in the 20-35% band the gate is worth **at most 1.6 points** of 
 (96.9% against 95.3% at 20-30%, identical at 30-35%), so it changes nothing qualitative
 there and the choice is still open.
 
-### 12.12 Below 20% identity there is nothing for the protein route to find
+### 12.12 Below 20% identity there is nothing for the protein route to find, and a structural route finds folds there
 
 Not an open question any more on the sensitivity side, and a sharper open one on the other.
 `results/distant_range/` populates 20-35% with 160 real unmutated published genomes by
@@ -1222,13 +1233,33 @@ set restricted to members with no relative above 30% identity would, for its sub
 measure whether this cascade can fail to fire, which it must by construction. **The far
 regime is not a threshold problem for the protein route; it is out of its range.**
 
-**The experiment that is left** is therefore not a positive set for the protein tier. It is
-whether a profile or structural route reaches into 10-20% on real queries:
-`results/structure_sort/` already reports a calibrated 3Di profile reading 65 of the 322
-genes the cascade cannot reach, at 0 of 176 nulls, and that stage has never been run against
-a removal-defined identity band. Running it on this panel's `id15` tier - where the protein
-route reads 0 of 160 - is the one arm that could put a number on the band this tool is
-pointed at.
+**That experiment has now been run, and it answers in two halves** (`results/structure_range/`,
+hapax PR for this thread). It could not be run on the `id15` tier, because that tier is the
+pairwise floor itself; it was run instead by applying the same removal to the index the
+structural route actually consults - SCOPe ASTRAL-40, every superfamily a translated search
+of the atlas reaches taken away, which is the tier `found_e3`, where the pairwise arm reads
+**0 of 160 by construction**.
+
+1. **The route does reach below the floor.** At a matched false-positive rate of one null
+   query in 1,019 (**172.74 bits**, fitted on this run's own two nulls, per query), the
+   calibrated 3Di profile places a gene for **98 of 160 genomes** and **118 of 571 genes**
+   over 31 superfamilies, against **19 of 160** for a served amino-acid profile at its own
+   matched threshold (17.68 bits). It reaches 49 of the 81 genomes whose relative was
+   removed and 49 of the 79 that never had one, while the amino-acid arm reaches 16 of 81
+   against 3 of 79 - so the baseline's placements below the floor are concentrated on
+   genomes that had a close relative, and the structural arm's are not. **So the 20% floor
+   is a property of the alphabet, not of the panel.**
+2. **A placement there is not a viral call, and that is measured rather than hedged.**
+   Against the whole >=1,500 nt non-viral stratum of `background_taxonomic` under the
+   identical removal, length-matched, the >400 aa band reads **panel 27.7% against
+   background 23.7%** - indistinguishable - and the two middle bands favour the background.
+   Any rule of the form "an unplaceable contig that places structurally is viral evidence"
+   is dead (§11.23).
+
+The reach is also an **RNA** reach: 57 of 80 RNA genomes against 41 of 80 DNA at
+`found_e3`, and 45.9% against 19.2% of long genes, where the amino-acid arm is flat in the
+same band. The declared prediction that the split would be gene length is refused in both
+halves.
 
 ### 12.13 The competitors' own decision rules cannot be ablated from outside
 

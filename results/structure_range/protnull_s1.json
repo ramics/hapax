@@ -1,0 +1,43 @@
+{
+ "arm": "protein shuffle, length- and composition-matched",
+ "kind": "mono",
+ "census": {
+  "kind": "mono",
+  "offered": 571,
+  "shuffled": 571,
+  "dropped_identical": 0
+ },
+ "queries": 571,
+ "residues": 518369,
+ "median_aa": 659,
+ "max_aa": 13556,
+ "real_median_aa": 659,
+ "real_max_aa": 13556,
+ "matched_exactly": "every query's length and amino-acid composition, by construction; shuffle_control.check_shuffle refuses anything that is not a permutation of its input or that is its input",
+ "what_it_does_not_control": "the gene caller, which the contig-shuffle null does",
+ "fasta": "/home/user/wk/sr/protnull.faa",
+ "prostt5": {
+  "proteins": 571,
+  "residues_translated": 518369,
+  "seconds": 15960.5,
+  "ms_per_residue": 30.79,
+  "threads": 4,
+  "from_cache": 0,
+  "translated": 571
+ },
+ "declaration_sha256": "73a765a54ab61757",
+ "seed": 1,
+ "git_sha": "1d7751f0d02ed0e1d7d2a5f5324f5ad034b55e86",
+ "tree_dirty": false,
+ "git_sha_source": "repo",
+ "script_sha256": "894d2c6f8b04f51d",
+ "modules_sha256": {
+  "experiments/provenance.py": "392798d6f6b2b2f4",
+  "experiments/shuffle_control.py": "1185d0c48296a803",
+  "experiments/structure_alphabet.py": "6f75b083bf0ca2b8",
+  "experiments/structure_sort.py": "0990937d55867e7c",
+  "experiments/token_profile.py": "11fbcc37950f9eb4"
+ },
+ "code_sha256": "da4ed96dd18c6b46",
+ "seconds": 15960.6
+}

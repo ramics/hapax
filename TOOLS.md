@@ -23,7 +23,7 @@ has failed. Moving a pin is a provenance change: re-run what it describes.
 
 | Tool | Version | Pinned in | Used by | Why this version |
 |---|---|---|---|---|
-| foldseek | **10-941cd33 or later** | `ec2_reach.py` `FOLDSEEK_VERSION` | `reach_arms.py` structure arm | **9-427df8a segfaults** loading the f16 ProstT5 gguf (it reads only `model.gguf` / `model.safetensors`); 10-941cd33 reads `prostt5-f16.gguf` and writes 3Di on CPU. Cost four EC2 runs. See the comment at the pin. |
+| foldseek | **10-941cd33 or later** (but the committed `results/structure_sort/` was produced by **9-427df8a**; see the note under this table) | `ec2_reach.py` `FOLDSEEK_VERSION` | `reach_arms.py` structure arm | **9-427df8a segfaults** loading the f16 ProstT5 gguf (it reads only `model.gguf` / `model.safetensors`); 10-941cd33 reads `prostt5-f16.gguf` and writes 3Di on CPU. Cost four EC2 runs. See the comment at the pin. |
 | DIAMOND | 2.1.10 | `ec2_reach.py` `DIAMOND_VERSION` | the protein tier of `subtract_known.py` and 20 other scripts | Every timing in `results/diamond_scaling/` was measured with it, and it is the production search. Five older manifests record 2.1.9. |
 | BLAST+ | 2.17.0 | `ec2_reach.py` `BLAST_VERSION` | `blastn`: `holdout_*`, `bigindex_search.py`; `blastp`: `reach_arms.py`, `divergent_contig_workup.py`; `makeblastdb`: `holdout_indexes.py` | Recorded in 14 manifests. |
 | HMMER | 3.4 | `ec2_reach.py` `HMMER_VERSION` | `hmmsearch`, `jackhmmer` arms of `reach_arms.py` | Recorded in 9 manifests. Separate from `pyhmmer` in `requirements.txt`. |
@@ -90,3 +90,18 @@ writes that version into its own manifest; whether it changes a number is unmeas
 dependencies (it also drives `seqkit`, `samtools` and `genomad`). Its Rust crate builds
 with `cargo test --release` from that directory and its Python tests run with
 `python3 -m pytest python/tests` from there; neither is part of the root suite.
+
+### The pin is not the build behind every committed structural result
+
+`results/structure_sort/` was produced by foldseek **9-427df8a**, which reads ProstT5 as
+`model.safetensors`, and its own run manifest records that; this table pins
+**10-941cd33**, which reads `prostt5-f16.gguf`. The two translators are not
+interchangeable: on the 322 genes of that stage they disagree on **2.17% of 105,211
+residues**, on 202 of the 322 proteins, and on up to **27.8% of one protein's**. Scoring
+the same genes under the current pin reproduces the stage's count (65) but 255 bit scores
+and 85 best-superfamily calls differ; replaying release 9 reproduces it exactly, gene for
+gene. Measured in `results/structure_range/`.
+
+**The token cache is keyed by each sequence's own hash and not by the translator**, so a
+cache shared between two foldseek releases silently blends them inside one result. Keep
+one cache per translator build, and record which build a cache was filled by.

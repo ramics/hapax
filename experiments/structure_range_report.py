@@ -51,7 +51,8 @@ import numpy as np  # noqa: E402
 import profile_arms as PA  # noqa: E402
 import provenance  # noqa: E402
 import structure_range as SR  # noqa: E402
-import structure_sort as SS  # noqa: E402
+import structure_sort as SS
+import distant_range_panel as DRP  # noqa: E402
 
 #: The null sets, in the order their thresholds are reported. `protnull` is the one the
 #: headline threshold comes from unless it is the more permissive of the two.
@@ -162,6 +163,88 @@ def tier_table(scores: dict[str, dict[str, float]], queries: dict[str, str],
 BACKGROUND_TIER = "found_e3"
 
 
+def read_types(path: Path) -> dict[str, str]:
+    """DNA or RNA per accession, from the GenBank LOCUS molecule word.
+
+    The SAME source and the same mapping `experiments/distant_range_panel.py` used, by
+    import rather than by a second copy of the word list -- `ms-DNA` and `cRNA` both
+    occur in the release and a bare `"DNA" in word` test reads `cRNA` correctly by
+    accident. The label is carried with its known defect rather than fixed: 4 of the
+    160 are wrong (`hapax-panel-type-labels-wrong`), and leaving them wrong is what
+    keeps this column comparable to `results/dna_arm/` and `results/distant_range/`.
+    """
+    out: dict[str, str] = {}
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt") as handle:
+        for line in handle:
+            if line.startswith("LOCUS"):
+                parts = line.split()
+                word = parts[4] if len(parts) > 4 else ""
+                # The gbff's LOCUS line carries the accession WITHOUT its version
+                # ("NC_001447") while every other file here uses "NC_001447.1", which
+                # `distant_range_panel.py` records as well. Both spellings are keyed so
+                # a caller cannot silently get "?" for all 160.
+                kind = DRP.MOLECULE_TYPE.get(word, word or "?")
+                out[parts[1]] = kind
+                out[parts[1].split(".")[0]] = kind
+    return out
+
+
+def type_of(types: dict[str, str], accession: str) -> str:
+    return types.get(accession, types.get(accession.split(".")[0], "?"))
+
+
+def type_split(scores: dict[str, dict[str, float]], queries: dict[str, str],
+               removed: dict, types: dict[str, str], threshold: float,
+               genomes: list[str]) -> dict:
+    """P5: is the DNA/RNA difference here a statement about gene length?
+
+    `results/dna_arm/` measured the same confound from the other side. A genome-level
+    split alone cannot answer it, because DNA genomes carry longer genes, so the split is
+    reported per tier AND inside one length band, where the length mixture is held
+    roughly fixed and whatever is left is not length.
+    """
+    out: dict[str, dict] = {}
+    by_genome: dict[str, list[str]] = collections.defaultdict(list)
+    for query in queries:
+        by_genome[SR.genome_of(query)].append(query)
+    for tier in SR.TIERS:
+        cell: dict[str, dict[str, int]] = collections.defaultdict(
+            lambda: {"genomes": 0, "reached": 0})
+        for genome in genomes:
+            kind = type_of(types, genome.split()[0])
+            gone = set(removed.get(tier, {}).get(genome, ()))
+            hit = any(
+                (lambda row: bool(row) and max(row.values()) >= threshold)(
+                    {sf: b for sf, b in scores.get(q, {}).items() if sf not in gone})
+                for q in by_genome.get(genome, ()))
+            cell[kind]["genomes"] += 1
+            cell[kind]["reached"] += int(hit)
+        out[tier] = {k: {**v, "rate": round(v["reached"] / max(1, v["genomes"]), 4)}
+                     for k, v in sorted(cell.items())}
+    bands: dict[str, dict[str, dict[str, int]]] = collections.defaultdict(
+        lambda: collections.defaultdict(lambda: {"asked": 0, "placed": 0}))
+    for query, protein in queries.items():
+        genome = SR.genome_of(query)
+        kind = type_of(types, genome)
+        gone = set(removed.get(BACKGROUND_TIER, {}).get(genome, ()))
+        row = {sf: b for sf, b in scores.get(query, {}).items() if sf not in gone}
+        band = SS.band_of(len(protein))
+        bands[band][kind]["asked"] += 1
+        if row and max(row.values()) >= threshold:
+            bands[band][kind]["placed"] += 1
+    return {
+        "genomes_reached_per_tier": out,
+        "genes_per_band_at_" + BACKGROUND_TIER: {
+            band: {k: {**v, "rate": round(v["placed"] / max(1, v["asked"]), 4)}
+                   for k, v in sorted(kinds.items())}
+            for band, kinds in sorted(bands.items())},
+        "label_is": "the GenBank LOCUS molecule word, 4 of 160 known wrong, carried "
+                    "rather than fixed so the column stays comparable to "
+                    "results/dna_arm/ and results/distant_range/",
+    }
+
+
 def background_length_bands(scores: dict[str, dict[str, float]],
                             background: dict[str, str],
                             gone_by_contig: dict[str, list[str]],
@@ -269,6 +352,8 @@ def main(argv: list[str] | None = None) -> int:
                          "and the same dedicated rng as the panel, so it reproduces the "
                          "count and not every gene, and the difference between the two is "
                          "the measurement rather than a nuisance.")
+    ap.add_argument("--panel-gb", type=Path, default=None,
+                    help="the panel's GenBank records, for the DNA/RNA label (P5)")
     ap.add_argument("--fpr", type=float, default=SR.MATCHED_FPR)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--table", type=Path, required=True)
@@ -477,10 +562,53 @@ def main(argv: list[str] | None = None) -> int:
                                       "established as non-viral, so this rate is an upper "
                                       "bound in both directions",
             }
+        if arm == "tdi_permuted" and "real" in sets:
+            # AND AT THE 3Di ARM'S OWN THRESHOLD, which is the comparison a reader wants:
+            # each arm at its own matched rate answers "what does this arm place at 1e-3",
+            # but the grouping control is sharper read at EQUAL stringency, because then
+            # the only thing that differs between the two arms is whether the 1,245
+            # families are SCOPe's superfamilies or random sets of the same sizes.
+            tdi_matched = out["arms"].get("tdi", {}).get(
+                "thresholds", {}).get("matched_used")
+            if tdi_matched is not None:
+                entry["at_the_3di_threshold"] = {
+                    "threshold": tdi_matched,
+                    "none": tier_table(scores, sets["real"], removed,
+                                       float(tdi_matched), genomes)["none"],
+                    "why": "the same bit score that reads 150 genes with SCOPe's "
+                           "grouping, applied to random families of the same sizes",
+                }
         if arm == "tdi_permuted":
             for key in ("tiers_at_matched", "tiers_at_imported"):
                 if key in entry:
                     entry[key] = {"none": entry[key]["none"]}
+        if "real" in sets and matched is not None:
+            # THE TWO CELLS, counted rather than described. A genome whose atlas relative
+            # was TAKEN AWAY and one that never had one both read "every findable
+            # relative removed" at found_e3, and the first is the stronger test, so the
+            # reach is reported separately for each. The genomes with a findable relative
+            # are exactly the keys of the removal at this tier.
+            had = set(removed[BACKGROUND_TIER])
+            reached = set(tier_table(scores, sets["real"], removed, matched_exact,
+                                     genomes)[BACKGROUND_TIER]["genomes_reached_list"])
+            full = {g for g in genomes
+                    if any(max((b for sf, b in scores.get(q, {}).items()
+                                if sf not in set(removed[BACKGROUND_TIER].get(g, ()))),
+                               default=-math.inf) >= matched_exact
+                           for q in sets["real"] if SR.genome_of(q) == g)}
+            entry["two_cells_at_" + BACKGROUND_TIER] = {
+                "relative_removed": {"genomes": len(had),
+                                     "reached": len(full & had)},
+                "never_had_one": {"genomes": len(set(genomes) - had),
+                                  "reached": len(full - had)},
+                "truncated_list_agrees": len(reached & had) <= len(full & had),
+                "why": "both cells have zero findable relatives at this tier; only the "
+                       "first had one to lose",
+            }
+        if args.panel_gb and "real" in sets and matched is not None:
+            entry["type_split"] = type_split(
+                scores, sets["real"], removed, read_types(args.panel_gb),
+                matched_exact, genomes)
         if "harness" in sets and arm == "tdi":
             entry["harness"] = harness_block(
                 scores, sets["harness"], harness_rows, imported, census)
