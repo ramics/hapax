@@ -22,7 +22,7 @@ here is a quiet deletion.
 | 4 | `divergent_known` and `divergent_contig_workup` mapped back at a mate-2 trim of 16 where the measured prefix is 14 | pinned with the discrepancy stated; **decision below** | no load-bearing number; see 4 |
 | 5 | Three scripts default their read paths to `data/ww_berlin/`, which neither `libraries.json` nor `data/MANIFEST.md` documents | **found 2026-11-23, open, not fixed here** | no — it fails loudly |
 | 6 | A *correct* dinucleotide shuffle is not interchangeable with the canonical one, so "switch it to the shared module" is a re-run | measured and pinned by a test | no — but it would if switched blind |
-| 7 | `prod_SRR34217566/run_s1` identified contigs against `viral` alone while its config declared `viral` **and** `sprot`, because `prepare.py` passed one index and `classify_contigs.py` skipped the other silently | **found and fixed 2026-12-03**; the pile re-derived in `redefine_pile/`, both defects under test | **yes — 52.99% of the pile, and the family headline from 81.74% to 35.79%**; see 7 |
+| 7 | `prod_SRR34217566/run_s1` identified contigs against `viral` alone while its config declared `viral` **and** `sprot`, because `prepare.py` passed one index and `classify_contigs.py` skipped the other silently | **found and fixed 2026-12-03**; the pile re-derived in `redefine_pile/`, both defects under test | **yes — 52.99% of the pile, and the family headline from 81.74% to 35.79%**; the shipped report and tables now carry the re-derivation (2026-12-05, `results/contig_fates/`); see 7 |
 
 ## 1. SILVA is named in manifests that did not read it
 
@@ -231,13 +231,35 @@ structural calls survive. The pile lost 80% of its scored genes and kept its ent
 signal, so the removal is background removal — which is what the tier is for — and no
 viral finding in `results/` is withdrawn by this.
 
-**What is still owed.** Every production number computed *from* the pile is still the
-one-index pile's: `identified_frac` 0.4590, `identified_bases_frac` 0.5008,
-`route_protein_only` 0.1012, the tier-2 population census, and the blind-spot, ranking and
-public-health stages downstream of them. Re-deriving the pile does not re-run those, and a
-production re-run needs the 16 GB Kraken2 database, which is not on the container this was
-measured on. Until that run exists, a reader comparing a tier-2 figure from
-`prod_SRR34217566/` with one from `redefine_pile/` is comparing two different piles.
+**What was still owed, and what has been paid, 2026-12-05.** The shipped report and its
+generated tables quoted the one-index pile throughout, so the largest number in this tree
+had to be corrected by hand in every sentence that cited it. `results/contig_fates/` now
+re-derives the split at the run's own operating point — **33,689 contigs named, 74.57% of
+the assembly and 78.75% of its bases**, against `identified_frac` 0.4590 and
+`identified_bases_frac` 0.5008 — and partitions the whole 45,180-contig assembly into
+mutually exclusive fates asserted to sum in contigs and in bases.
+`experiments/report_prod.py` prints that re-derivation inside
+`prod_SRR34217566/TABLES.md`, beside the run's own split and labelled as a re-derivation,
+so the tables and the report can no longer disagree, and `prod_SRR34217566/REPORT.md` §9
+lists each old reading against the measurement that replaced it. The one quantity that had
+been read as `45,180 − 20,738 − 11,491` is now counted from
+`redefine_pile/newly_identified_s1.tsv` at **12,951** and checked for disjointness.
+
+**What is still owed.** Three things, and none of them is the pile's size.
+
+- `route_protein_only` 0.1012, the tier-2 population census, and the blind-spot, ranking
+  and public-health stages downstream of them are still the one-index pile's. Re-deriving
+  the pile does not re-run those, and a production re-run needs the 16 GB Kraken2 database,
+  which is not on the container this was measured on. Until that run exists, a reader
+  comparing a tier-2 figure from `prod_SRR34217566/` with one from `redefine_pile/` or
+  `contig_fates/` is comparing two different piles.
+- The run's own `contig_identification.json` is left exactly as the run wrote it. Rewriting
+  a committed manifest to carry a number the run did not produce is the one thing this
+  convention exists to prevent, which is why the correction lives beside it and is labelled
+  rather than substituted for it.
+- `prod_SRR34217566_oneshot/` ran before the fix as well and says so in its own §"The
+  contig split in this pass saw one protein index"; its read-level cascade, ladder and
+  field calibration are unaffected and stand as written.
 
 ## 8. Two discarded runs of `family_sort.py` for `results/family_floor/`
 

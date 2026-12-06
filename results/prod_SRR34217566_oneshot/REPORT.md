@@ -104,7 +104,10 @@ main after this pass had started, so the pass ran without it. The contig-level n
 `TABLES.md` (`identified_frac` 0.4590, the 24,442-contig unidentified pile and anything derived
 from it) therefore undercount identification and inflate the pile;
 [`../redefine_pile/`](../redefine_pile/REPORT.md) measures the size of that error on this same
-assembly, and 52.99% of the pile is identifiable by the index that was not handed over.
+assembly, and 52.99% of the pile is identifiable by the index that was not handed over. **The
+corrected figures are in [`../contig_fates/`](../contig_fates/REPORT.md)**: 33,689 contigs
+named, 74.57% of the assembly and 78.75% of its bases, and an 11,491-contig pile. Read those
+in place of this pass's contig split, which is left as the run wrote it.
 
 The read-level cascade and the ladder are unaffected: both received the declared pair, and
 `removed_by_tier` in each seed carries `prot_viral` and `prot_sprot` separately. So the

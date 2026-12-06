@@ -1,0 +1,342 @@
+{
+  "what_this_is": "two mutually exclusive partitions over the committed production assembly of prod_SRR34217566, derived from committed files only; neither is a novelty score and neither is an accuracy",
+  "seed": 1,
+  "seed_is_a_label": "every input is committed and every rule here is a set operation, so this script is deterministic; the upstream directories commit seed 1 only",
+  "library": "SRR34217566, Szeged municipal wastewater, 11,589,124 pairs",
+  "total_contigs": 45180,
+  "total_bases": 25843777,
+  "sources": {
+    "tier_1_routes": "results/prod_SRR34217566/run_s1/removal_evidence.tsv",
+    "the_pile_the_run_committed": "results/prod_SRR34217566/run_s1/contigs.jsonl",
+    "the_pile_after_the_skipped_index_is_opened": "results/redefine_pile/pile_after_s1.txt",
+    "the_slice_that_index_names": "results/redefine_pile/newly_identified_s1.tsv",
+    "the_shipped_viral_calls": "results/tool_adjudication/hapax_shipped_calls.txt",
+    "family_placement_per_gene": "results/family_floor/family_calls_s1.tsv",
+    "structural_placement_per_gene": "results/structure_sort/structure_calls_s1.tsv",
+    "per_contig_shape_fields": "results/unknown_census/per_contig_s1.tsv"
+  },
+  "priority_order": [
+    "reported as a viral call",
+    "viral protein hit, refused by the false-call gates",
+    "named cellular, ribosomal or taxonomic background",
+    "named by the protein index the run never opened",
+    "residue: curated family placed",
+    "residue: structural superfamily placed only",
+    "residue: a raw call its own control could not keep",
+    "residue: nothing reached it"
+  ],
+  "fates": {
+    "reported as a viral call": 742,
+    "viral protein hit, refused by the false-call gates": 5062,
+    "named cellular, ribosomal or taxonomic background": 14934,
+    "named by the protein index the run never opened": 12951,
+    "residue: curated family placed": 3361,
+    "residue: structural superfamily placed only": 58,
+    "residue: a raw call its own control could not keep": 173,
+    "residue: nothing reached it": 7899
+  },
+  "fate_shares": {
+    "reported as a viral call": 0.016423,
+    "viral protein hit, refused by the false-call gates": 0.112041,
+    "named cellular, ribosomal or taxonomic background": 0.330544,
+    "named by the protein index the run never opened": 0.286653,
+    "residue: curated family placed": 0.074391,
+    "residue: structural superfamily placed only": 0.001284,
+    "residue: a raw call its own control could not keep": 0.003829,
+    "residue: nothing reached it": 0.174834
+  },
+  "fate_bases": {
+    "reported as a viral call": 677038,
+    "viral protein hit, refused by the false-call gates": 3510876,
+    "named cellular, ribosomal or taxonomic background": 8754281,
+    "named by the protein index the run never opened": 7410800,
+    "residue: curated family placed": 1630570,
+    "residue: structural superfamily placed only": 98466,
+    "residue: a raw call its own control could not keep": 160742,
+    "residue: nothing reached it": 3601004
+  },
+  "fate_base_shares": {
+    "reported as a viral call": 0.026197,
+    "viral protein hit, refused by the false-call gates": 0.13585,
+    "named cellular, ribosomal or taxonomic background": 0.338738,
+    "named by the protein index the run never opened": 0.286754,
+    "residue: curated family placed": 0.063093,
+    "residue: structural superfamily placed only": 0.00381,
+    "residue: a raw call its own control could not keep": 0.00622,
+    "residue: nothing reached it": 0.139337
+  },
+  "identification_re_derived": {
+    "contigs_named": 33689,
+    "contig_share": 0.7457,
+    "base_share": 0.7875,
+    "what_the_run_itself_recorded": {
+      "indexes_the_stage_actually_read": [
+        "viral"
+      ],
+      "identified_frac": 0.459,
+      "identified_bases_frac": 0.5008,
+      "why_it_is_lower": "the run identified contigs against the viral index alone because prepare.py passed one of the two declared protein indexes (results/PROVENANCE.md debt 7); the re-derived figure opens the second one at the same operating point and nothing else changes"
+    }
+  },
+  "identified_contigs": 20738,
+  "route_overlaps": {
+    "kraken2": 4055,
+    "kraken2+protein": 1221,
+    "kraken2+protein+rrna": 13,
+    "kraken2+rrna": 1757,
+    "protein": 4556,
+    "protein+rrna": 14,
+    "rrna": 9122
+  },
+  "routes_per_contig": {
+    "1": 17733,
+    "2": 2992,
+    "3": 13
+  },
+  "viral_hit_contigs": 5804,
+  "shipped_calls": 742,
+  "two_censuses_that_do_not_line_up": {
+    "contigs_with_a_viral_protein_hit_in_the_evidence_table": 5804,
+    "contigs_the_false_call_gates_scored": 5795,
+    "difference": 9,
+    "consequence": "the refused count below is a difference between two censuses that differ by 9: the evidence table holds 5804 contigs with a viral protein hit at bitscore 50 and the gates scored 5795. WHICH contigs those are cannot be recovered from committed output, because the gates commit the count and not the membership, so the nine sit inside 'refused' and are neither named nor subtracted"
+  },
+  "residue": {
+    "contigs": 11491,
+    "causes": {
+      "curated family placed over its own band's null": 3361,
+      "structural superfamily placed, no family": 58,
+      "raw family call withdrawn by its band's null": 113,
+      "raw family call only in the uncalibrated 401+ aa band": 60,
+      "gene asked, nothing reached it": 5097,
+      "no gene of 60 aa or more was called, so nothing was searched": 2802
+    },
+    "cause_shares": {
+      "curated family placed over its own band's null": 0.29249,
+      "structural superfamily placed, no family": 0.005047,
+      "raw family call withdrawn by its band's null": 0.009834,
+      "raw family call only in the uncalibrated 401+ aa band": 0.005221,
+      "gene asked, nothing reached it": 0.443565,
+      "no gene of 60 aa or more was called, so nothing was searched": 0.243843
+    },
+    "length_bands_by_cause": {
+      "curated family placed over its own band's null": {
+        "<=299": 66,
+        "300-499": 2232,
+        "500-749": 750,
+        "750-999": 187,
+        "1000-1999": 122,
+        "2000+": 4
+      },
+      "structural superfamily placed, no family": {
+        "<=299": 0,
+        "300-499": 0,
+        "500-749": 0,
+        "750-999": 0,
+        "1000-1999": 49,
+        "2000+": 9
+      },
+      "raw family call withdrawn by its band's null": {
+        "<=299": 5,
+        "300-499": 75,
+        "500-749": 27,
+        "750-999": 5,
+        "1000-1999": 1,
+        "2000+": 0
+      },
+      "raw family call only in the uncalibrated 401+ aa band": {
+        "<=299": 0,
+        "300-499": 0,
+        "500-749": 0,
+        "750-999": 0,
+        "1000-1999": 49,
+        "2000+": 11
+      },
+      "gene asked, nothing reached it": {
+        "<=299": 105,
+        "300-499": 3726,
+        "500-749": 900,
+        "750-999": 211,
+        "1000-1999": 127,
+        "2000+": 28
+      },
+      "no gene of 60 aa or more was called, so nothing was searched": {
+        "<=299": 151,
+        "300-499": 2101,
+        "500-749": 382,
+        "750-999": 92,
+        "1000-1999": 73,
+        "2000+": 3
+      }
+    },
+    "genes_asked": 9071,
+    "contigs_with_a_gene_asked": 8689,
+    "median_length_nt": 398,
+    "shortest_nt": 200,
+    "too_short_for_a_60_aa_gene_by_arithmetic": 0,
+    "min_nt_for_a_60_aa_gene": 183,
+    "assembler_shortest_contig_nt": 200
+  },
+  "what_was_never_asked": {
+    "structural_profile": {
+      "contigs_asked": 253,
+      "contigs_placed": 64,
+      "contigs_in_the_residue_never_asked": 11238,
+      "why": "results/structure_sort/ ran on the 322 genes of the long-contig residue of the family sort, not on the 9,071 genes the floor-free run asks, so its placements are a floor on what a structural profile would reach and the count beside it is not a negative"
+    },
+    "uncalibrated_gene_band": {
+      "genes_in_the_401_plus_band": 152,
+      "contigs_whose_only_raw_call_is_in_it": 60,
+      "why": "a dinucleotide shuffle cannot leave a long ORF, so that band drew 1 null gene in 8,299 over three replicates and has no bar; SPEC \u00a712.8 carries the experiment that would fill it"
+    }
+  },
+  "low_complexity_is_not_the_cause": {
+    "channel_1": {
+      "field": "kmer16_duplicate_frac",
+      "bar": 0.5,
+      "contigs_with_a_reading": 7869,
+      "median": 0.0,
+      "max": 0.8811,
+      "over_the_bar": 78
+    },
+    "channel_2": {
+      "field": "tandem_identity",
+      "bar": 0.8,
+      "contigs_with_a_reading": 7869,
+      "median": 0.3145,
+      "max": 0.6393,
+      "over_the_bar": 0
+    },
+    "contigs_with_no_reading": 261,
+    "join_flagged": 1,
+    "reading": "both channels are read over the 8,130 residue contigs with no calibrated family call, which is the population the question is about; the tandem channel's maximum over all of them sits below its bar, so a repeat shape accounts for no part of this residue, and the duplicate-k-mer channel accounts for at most its own count."
+  },
+  "what_the_placed_residue_is": {
+    "calibrated_genes": 3437,
+    "distinct_families": 1505,
+    "top_families": [
+      [
+        "Campylo_MOMP | Campylobacter major outer membrane protein",
+        234
+      ],
+      [
+        "HemolysinCabind | RTX calcium-binding nonapeptide repeat (4 copies)",
+        69
+      ],
+      [
+        "N_methyl | Prokaryotic N-terminal methylation motif",
+        38
+      ],
+      [
+        "Porin_4 | Gram-negative porin",
+        37
+      ],
+      [
+        "Phasin | Poly(hydroxyalcanoate) granule associated protein (phasin)",
+        35
+      ],
+      [
+        "Phasin_2 | Phasin protein",
+        27
+      ],
+      [
+        "SusD_RagB | SusD family",
+        20
+      ],
+      [
+        "GGGtGRT | GGGtGRT protein",
+        19
+      ],
+      [
+        "NifU-like_C | NifU-like C-terminal domain",
+        17
+      ],
+      [
+        "SBP_bac_5 | Bacterial extracellular solute-binding proteins, family 5 Middle",
+        17
+      ],
+      [
+        "Cohesin | Cohesin domain",
+        17
+      ],
+      [
+        "DUF17726 | Domain of unknown function (DUF17726)",
+        17
+      ]
+    ],
+    "roles_the_vocabulary_fired": {
+      "protease": 63,
+      "methyltransferase": 5,
+      "glycosyltransferase": 42,
+      "maturation": 2,
+      "ribosomal": 15,
+      "helicase": 7,
+      "coat": 6,
+      "polymerase": 10,
+      "capsid": 4
+    },
+    "mobile_element_shaped": {
+      "genes": 64,
+      "contigs": 64,
+      "families": [
+        [
+          "DDE_Tnp_1",
+          11
+        ],
+        [
+          "PRiA4_ORF3",
+          4
+        ],
+        [
+          "DDE_Tnp_ISL3",
+          4
+        ],
+        [
+          "DDE_Tnp_ISAZ013",
+          4
+        ],
+        [
+          "HTH_Tnp_1",
+          4
+        ],
+        [
+          "Tnp_DNA_bind",
+          3
+        ],
+        [
+          "DUF772",
+          3
+        ],
+        [
+          "Transposase_20",
+          3
+        ],
+        [
+          "DDE_Tnp_1_6",
+          2
+        ],
+        [
+          "DEDD_Tnp_IS110",
+          2
+        ]
+      ],
+      "bound": "read off a Pfam family description with a non-exhaustive word list, so a floor; it can only be asked of the 3,361 residue contigs that carry a placed family at all, and is undeterminable for the rest, because there is no description to read"
+    }
+  },
+  "bounds": [
+    "the fate is the highest route in a declared priority order, not a property of the contig: 2,992 identified contigs carry two routes and 13 carry three",
+    "every count is a count at the operating point its own stage declares, and none of them is an accuracy: there is no independent label for any contig here",
+    "'nothing reached it' is the absence of an identification, never a claim of novelty (SPEC \u00a711.1)",
+    "the structural stage asked 322 genes of a long-contig residue, so its 58 contigs are a floor and the residue it did not reach is not a negative",
+    "this is one library on one date; the identifiable fraction of the same plant eight months apart moves 22.7% to 40.7% (results/dna_rna_pair/)"
+  ],
+  "script": "experiments/contig_fates.py",
+  "git_sha": "93651ec5ba292c92ea6fb6268b2e2ef053ed803a",
+  "tree_dirty": false,
+  "git_sha_source": "repo",
+  "script_sha256": "19a1d15c1b9b8a56",
+  "modules_sha256": {
+    "experiments/provenance.py": "392798d6f6b2b2f4"
+  },
+  "code_sha256": "399eb6debb49b941"
+}

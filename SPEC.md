@@ -845,6 +845,11 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | At the gathering cutoff the per-band control reads **1 false placement in 8,299 shuffled genes**, in one band, against 0.49–0.71% at E < 1e-3 — so the floor can come down at the first operating point and not the second | `results/family_floor/` |
 | **22 genes carry a viral structural role raw, 12 survive their band's control, and 10 of those 12 sit on contigs under 1,000 nt** (ssRNA phage maturation and coat proteins, 339–809 nt), so the published census missed them for want of asking rather than for want of signal | `results/family_floor/` |
 | **A band-wide maximum over `family_bits_per_pos` is not a control.** It is a ratio, so the maximum is set by the shortest model the null hit: one 13-position repeat (`CXCXC`, PF03128) at 1.2737 withdrew 1,557 of 1,758 real calls against models of median length 127. The channel judges a call only against null placements on models within 2× its own and declines where there are none; both readings are reported (3,437 matched, 1,947 band-wide) | `results/family_floor/` |
+| **The only exact partition of the production assembly**, mutually exclusive and asserted to sum in contigs AND in bases: 742 reported viral calls / 5,062 viral hits the gates refuse / 14,934 named background / 12,951 named by the index the run never opened / 3,361 residue contigs with a family / 58 structural only / 173 whose own control could not keep the call / 7,899 nothing reached = 45,180 | `results/contig_fates/` |
+| The 12,951-contig Swiss-Prot slice is **counted, not subtracted**: the generator refuses unless that set is disjoint from the 20,738 the cascade named and the 11,491 that survive, and unless the three tile the committed 24,442 exactly | `results/contig_fates/`, over `results/redefine_pile/` |
+| **Nothing in the residue is too short for the instrument.** A 60 aa gene needs 183 nt and the assembler's floor is 200, so all 2,802 residue contigs with no gene called are ones the gene caller looked at and declined; length explains the placement RATE (20.18% at ≤299 nt to 37.78% at 750–999) and not whether anything could be asked | `results/contig_fates/`, `results/family_floor/` |
+| **Low complexity is not what the residue is.** Over the 8,130 unplaced contigs the tandem-repeat channel's MAXIMUM (0.6393) sits below its bar (0.80) and the 16-mer duplicate channel clears 0.50 on 78 of 7,869; the reference-free join flag, 95% sensitive on planted joins, fires on 1 | `results/contig_fates/`, `results/unknown_census/` |
+| A mobile-element shape is **undeterminable where nothing placed** — 64 genes on 64 contigs by family description, and no description to read on the other 8,130 — so it is reported for the placed residue and is not a category of any partition | `results/contig_fates/` |
 | A calibrated 3Di structure-token profile reads **0.374** of held-out superfamily members below 10% identity at a matched 1e-3 false-positive rate, against **0.082** for a properly served amino-acid profile and 0.293 for the same tokens through HMMER's amino-acid calibration — and **loses above 20% identity** (0.404 against 0.665) | `ramics/cognate` PR 12, `notes/deep_families.md` §9-§10; 1,803 SCOPe ASTRAL-40 superfamily-holdout splits |
 | The calibration is the prior, not the aligner: of the 0.409 gained below 15%, the mat3di emission prior is 0.211, the 3Di-aware training alignment 0.007 and not significant, and a 3Di null with an amino-acid prior is **worse** than the fully amino-acid arm | `ramics/cognate` PR 12, `notes/deep_families.md` §10c |
 | Foldseek's own aligner beats every profile in every identity band (0.645 below 10%) and needs coordinates a contig does not have, which is the only reason the token route exists | `ramics/cognate` PR 12, `notes/deep_families.md` §9 |
@@ -1053,7 +1058,18 @@ section exists to prevent.
     archaeal gap is a VIRAL-index gap and `results/archaeal_gap/` closes the reachable part
     of it for 2.4 MB.
 
-30. **A plasmid-protein index as a rival in the region contest, in either of its two
+30. **A structural placement as viral evidence, in any form** — "an unplaceable contig whose
+    gene places in a SCOPe superfamily is more likely to be viral". Measured on 160 real
+    published genomes with every findable atlas relative removed, against the whole
+    >=1,500 nt non-viral stratum of `background_taxonomic` under the identical removal and
+    at one threshold: length-matched, the >400 aa band reads **panel 27.7% against background
+    23.7%**, and the two middle bands favour the **background**. The route reaches far below
+    the pairwise floor (98 of 160 genomes where sequence reaches 0, §12.12) and what it
+    reaches there is a FOLD. Also dead with it: reading a raw 3Di bit score as evidence of
+    the superfamily label, because at equal stringency a permuted atlas - random families of
+    the same sizes - places 93 genes against the real atlas's 150, and only a matched
+    false-positive rate separates them (11 against 150). `results/structure_range/`.
+31. **A plasmid-protein index as a rival in the region contest, in either of its two
     places.** The plasmid false calls ARE a content gap - 45 of 188 survivors name a
     transposase, 8 a ParA-like partition protein, 6 an integrase, 6 an invertase, and 77 of
     188 have no cellular hit at all - and filling it is measured, priced and refused. Giving
@@ -1070,7 +1086,7 @@ section exists to prevent.
     ships: the same trade bought again, with no knee in the curve
     (`results/plasmid_calls/`). This is not §11.25 - that killed WIDTH on the cellular side,
     and this content is correct and shared.
-31. **Drawing the cellular comparator's viral boundary by taxonomy instead of by the four
+32. **Drawing the cellular comparator's viral boundary by taxonomy instead of by the four
     description words.** The name filter is wrong in both directions and now measured: 588
     Swiss-Prot entries are excluded from the cellular comparator although they are cellular
     by NCBI lineage (abortive phage resistance, anti-bacteriophage proteins, SPbeta
@@ -1080,25 +1096,24 @@ section exists to prevent.
     real. 606 entries of 576,073 is not where a 23-fold gap lives. Dead as a lever; the
     measurement stands as the correctness note `results/false_call_cut/` had only in prose
     (`results/plasmid_calls/`).
-32. **Dominance - the viral share of a contig's protein-explained span - at any f.**
+33. **Dominance - the viral share of a contig's protein-explained span - at any f.**
     `results/false_call_cut/` left f = 0.75 unshipped for want of a declared threshold, with
     "no ladder cost and no positive-set loss" beside it. Declared in advance and run on
     whole genomes it removes **227 of 911**, a quarter of the headline positive set, 186 of
     them DNA. On 1,500 nt fragments it costs 4 of 245, for the reason it looked free before:
     a fragment carrying one gene has a viral share of 1 by construction. An arm measured
     only on fragments cannot see what this one does (`results/plasmid_calls/`).
+34. **"The residue is short junk the gene caller cannot read."** The intuitive account of the
+    unidentified pile, and it is arithmetically false: a 60-residue gene needs 183 nt, the
+    assembler's own floor is 200 nt, so **not one** of the 11,491 residue contigs is too
+    short to carry the gene the family sort asks for, and the 2,802 with no gene called are
+    ones pyrodigal looked at and declined. Low complexity does not rescue the reading either
+    — the tandem-repeat channel's maximum over the pile sits *below* its bar. What length
+    does explain is the placement rate, which is a sensitivity ceiling and a different
+    claim. Any proposal that begins by discarding the short end of the residue is
+    discarding the part where 10 of the 12 surviving viral-role calls were found
+    (`results/family_floor/`). Measured: `results/contig_fates/`.
 
-33. **A structural placement as viral evidence, in any form** — "an unplaceable contig whose
-    gene places in a SCOPe superfamily is more likely to be viral". Measured on 160 real
-    published genomes with every findable atlas relative removed, against the whole
-    >=1,500 nt non-viral stratum of `background_taxonomic` under the identical removal and
-    at one threshold: length-matched, the >400 aa band reads **panel 27.7% against background
-    23.7%**, and the two middle bands favour the **background**. The route reaches far below
-    the pairwise floor (98 of 160 genomes where sequence reaches 0, §12.12) and what it
-    reaches there is a FOLD. Also dead with it: reading a raw 3Di bit score as evidence of
-    the superfamily label, because at equal stringency a permuted atlas - random families of
-    the same sizes - places 93 genes against the real atlas's 150, and only a matched
-    false-positive rate separates them (11 against 150). `results/structure_range/`.
 
 
 ---

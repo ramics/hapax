@@ -172,7 +172,7 @@ not move: 1.79 against 1.77, 1.60 against 1.63. **P5 is recorded as wrong in its
 right in its substance** - de-ambiguation does not make any of the dead arms live, and
 `results/plasmid_calls/`'s conclusion that no free fix exists on this axis is unchanged.
 Arms C and D appear in `TABLES.md` with better-looking ratios and are not candidates: arm C
-is SPEC §11.32, killed on whole genomes where it deletes 227 of 911, which a
+is SPEC §11.33, killed on whole genomes where it deletes 227 of 911, which a
 fragment-only table cannot see, and arm D is a name test with no production point.
 
 ## 7. What can be claimed
