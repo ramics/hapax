@@ -440,6 +440,35 @@ def arm_pass(arm: str, names: list[str], viral: dict, rivals: dict, subject_cell
                 "calls_of_the_shipped_route": len(in_tier),
                 "removed": {k: len(set(v["removed"]) & in_tier)
                             for k, v in out["arms"].items()}}
+    # THE SAME GRID ON THE CONTEST SURVIVORS, i.e. the gate in place of the subject
+    # witness rather than after it. Two things need it: arm D's published 70 of 188 is on
+    # this population and cannot otherwise be compared, and whether the gate ADDS to the
+    # witness or SUBSTITUTES for it is a production question - a rule that removes the
+    # calls the witness already removes buys nothing (F7).
+    all_surv = set(surv)
+    out["before_the_witness"] = {"calls": len(all_surv), "arms": {}}
+    for b in BREADTHS:
+        m2 = carries(mobile_scan, sets, b)
+        m2_orf = carries(orf_mobile_scan, sets, b) if orf_mobile_scan else {}
+        for cond in CONDITIONS:
+            if cond == "Hcontig" and orf_virion_scan is None:
+                continue
+            out["before_the_witness"]["arms"][f"S_{b}_{cond}"] = gate(
+                surv, all_surv, mobile=m2, virion=virion_by_protein,
+                orf_fams=m2_orf or None, orf_pos=orf_pos, side="S", condition=cond,
+                virion_orf=virion_orf)
+    witness_removed = all_surv - kept
+    prod = out["before_the_witness"]["arms"]["S_mobile_strict_Hsubject"]["removed"]
+    out["F7_overlap_with_the_witness"] = {
+        "the_witness_removes": len(witness_removed),
+        "the_gate_before_the_witness_removes": len(prod),
+        "both_remove": len(witness_removed & set(prod)),
+        "the_gate_alone_and_not_the_witness": len(set(prod) - witness_removed),
+        "what_it_answers": "F7 asks whether the gate buys anything the shipped witness "
+                           "does not. The overlap is that answer, and it is also the "
+                           "production question: a rule whose removals are a subset of "
+                           "the witness's is not a fourth stage, it is a second copy of "
+                           "the third."}
     # F3, THE DIVERGENCE AXIS, as cheaply as it can honestly be read here. The ladder of
     # results/distant_range/ cannot be re-staged in this container (its background arms are
     # Berlin assembly contigs and data/ is gitignored), so distance is read two other ways:

@@ -170,3 +170,27 @@ on both axes (142/160 at 0.50% background against 117/160 at 0.85%). Regions are
 `distant_panel.json`'s 160 DNA/RNA labels are wrong** — the field is the GenBank LOCUS
 molecule word and a cDNA deposit of an RNA virus reads DNA — which takes hapax's RNA cell
 off 100.0% to 98.7%, and the band holds **no single-gene record from a genuine DNA virus**.
+
+## `mobile_gene_gate/` — abstaining on the shared mobile gene pool
+
+`experiments/mobile_gene_gate.py`, declared in `experiments/mobile_gene_gate.json`
+(committed before a Pfam family was selected). Arm D of [`plasmid_calls/`](plasmid_calls/REPORT.md)
+with the name test replaced by a profile: **refuse a surviving viral call whose winning
+subject carries a mobile-element Pfam family at the curators' gathering cutoff, where no
+other surviving row on the contig names a virion-carrying subject.** It removes **30 of the
+137** calls the shipped route makes on 995 plasmid fragments (13.77% → 10.75%) and **25 of
+the 80** on the adjudicable stratum of [`plasmid_ambiguity/`](plasmid_ambiguity/REPORT.md)
+(10.94% → 7.52%), for **2 of 238** real dsDNA phage fragment calls, **1 of 910** whole
+genomes, **0** RNA calls and **0** on five shuffled arms — **3.57 points per % phage lost
+against 1.79** for the subject witness that ships, the first rule on this arm above it. It
+retires **49 of 768** calls on the real wastewater library.
+
+Two things to read before quoting it. **The premise is measured false**: the profile reaches
+**1** call the RefSeq description misses and misses **11** it catches, so it wins on
+specificity rather than reach, and prediction P2 is recorded as wrong. **The cost
+denominator is 2**, so the ordering against 1.79 is robust and the value 3.57 is not.
+`results/distant_range/` at `id35` and `id25` is the one arm unmeasured — its ladder needs
+Berlin assembly contigs that the container could not fetch — and SPEC §12.16 holds the gate
+behind it. Free reproductions on the way: the published 995/377/188/137, 245/238, 911/910 and
+45,180/5,795/1,133/768 all re-derived, and the plasmid arm built twice, from Zenodo and from
+NCBI, agreeing on 994 of 995 fragments byte for byte.

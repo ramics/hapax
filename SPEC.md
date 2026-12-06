@@ -806,6 +806,9 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | **A quarter of that negative set is not a plasmid-only label**: 264 of 995 fragments come from records carrying viral evidence AWAY from the scored fragment, 61 of them from records a published catalogue calls phage-plasmids, and geNomad's own classifier calls 53 of the 1,000 whole records viral while calling 0.6% of their fragments viral | `results/plasmid_ambiguity/` |
 | **The shipped route reads 10.94% (80 of 731) on the adjudicable stratum against 13.77% on the population as labelled** — so label ambiguity is **21% of the 13.2-point gap** to geNomad and no more; the residue there is still the mobile gene pool (33 of 80 named mobile-element genes, 2 virion genes) and no arm's exchange rate against real phage detections improves on it | `results/plasmid_ambiguity/` |
 | The tiering instrument is calibrated both ways: **94.25%** of 400 real phage records carry a virion hallmark, **0** of a dinucleotide-shuffled twin, and the catalogue's own `P-P` and `Plasmid` classes separate **96.72% against 18.01%** | `results/plasmid_ambiguity/` |
+| **A mobile-gene FAMILY gate is the first rule on this arm whose exchange rate beats what ships**: refusing a call whose winning subject carries a mobile-element Pfam family at the curators' gathering cutoff, where no other surviving row names a virion-carrying subject, removes **30 of 137** shipped calls (13.77% → 10.75%) and **25 of 80** on the adjudicable stratum (10.94% → 7.52%) for **2 of 238** real dsDNA phage fragment calls — **3.57 points per % phage lost on the 188 contest survivors against 1.79** for the subject witness and 2.87 for the name test. Free on every other positive arm measured: 1 of 910 whole genomes, 0 of 874 and 861 fragment calls at two index dates, 0 of 365 RNA calls, 0 on five shuffled arms | `results/mobile_gene_gate/` |
+| **A profile does NOT travel further than a description here, and that was the premise**: on the same 137 calls the Pfam instrument reaches **1** call the RefSeq description misses and misses **11** it catches (8 of them `ParA-like partition protein`, whose two Pfam families are curated as superfamilies and were dropped by the word audit). The gate wins on specificity, not reach; the prediction that said otherwise is recorded as wrong | `results/mobile_gene_gate/` |
+| The gate is **additive, not a second copy of the witness**: 28 of its 58 removals on the 188 contest survivors are also the witness's, 30 are not. A size-matched random gate removing the same 32 of the pooled 375 calls costs **14–26** phage calls over 200 draws; this one costs 2 | `results/mobile_gene_gate/` |
 | The two withdrawals agree on the conclusion and disagree about the cause, which bounds both. `results/dna_arm/` attributes 40 of the missing points to geNomad's reduced marker set (44% → 84% on the full one at r20). `results/public_bench/` ran the **reduced** set and still read **88.1%** on real post-snapshot RNA deposits — so on real divergence the marker set cannot be most of it, and the substitution ladder was the larger artefact of the two | `results/public_bench/`, `results/dna_arm/` |
 | **hapax loses on specificity, worst to geNomad: 17.53% against 0.16%** on the 7,046 Kraken2-named contigs, and no point on a declared 6x10 grid reaches any competitor's rate on that arm, so six of eight matched comparisons are refused | `results/bench_matched/` |
 | Jaeger at its defaults scores **126 of 7,046** contigs on that arm, shortest 2,000 nt, so it answers for 0 of the 6,777 under 1,500 nt and its published 3.48% describes 1.8% of the arm; relaxed it reaches 2,797 and still declines everything under 500 nt. geNomad scores all 7,046 down to 200 nt | `results/bench_matched/` |
@@ -1356,11 +1359,29 @@ to geNomad's 0.6%, 21%.** The other 10.3 points are not a labelling artefact, an
 residue is the same mobile gene pool the earlier run diagnosed - 33 of the 80 clean-tier
 survivors name a mobile-element gene and 2 name a virion gene.
 
-**What is still open is narrower and now isolated: those 80 fragments.** Telling a plasmid's
-transposase from a phage's needs a plasmid-versus-phage marker set of the kind geNomad
-trains, which is a classifier over genes - the mechanism §11.22 records as the reason geNomad
-is weak on RNA - and the 80 are a committed list (`results/plasmid_ambiguity/tiers.tsv`) if
-anyone wants to adjudicate them directly instead. The cheap half is a reporting change and
+**Those 80 fragments are now addressed, and the remaining question is one run.** It is not
+addressed by telling a plasmid's transposase from a phage's - `results/mobile_gene_gate/`
+still cannot, and a family-level test is strictly less discriminating than the sequence-level
+arms §11.30 killed. It is addressed by **refusing to make a viral claim when the only
+evidence is a gene the mobile pool shares**: 25 of the 80 go, and 30 of the 137 as labelled,
+for 2 of 238 real phage fragment calls - an exchange rate of 3.57 points per % phage lost
+against the shipped witness's 1.79, the first on this arm above it. The instrument is Pfam-A
+at the curators' own gathering cutoffs, so it has no threshold to tune, and the two
+vocabularies are disjoint over Pfam, so §11.30's circularity is not live in it.
+
+**WHAT STANDS BETWEEN IT AND PRODUCTION IS ONE MEASUREMENT: `results/distant_range/` at
+`id35` and `id25`.** Those tiers are the population this project exists for and the only one
+where a shared-gene abstention rule could plausibly be expensive - a divergent virus whose
+only surviving relative is a shared mobile gene is exactly what the rule refuses. The ladder
+could not be re-staged in that run's container (its background arms are Berlin assembly
+contigs and `data/` is gitignored), so distance was read two weaker ways instead: a second
+index date, release 97's 371,454 proteins, where the gate costs 0 of 909 whole genomes and 0
+of 861 fragment calls; and the identity of the winning HSP inside every arm, where the
+removal rate is flat. Neither removes relatives, which is what the ladder does. Until the
+ladder is run the gate is measured and not shipped.
+
+The 80 are a committed list (`results/plasmid_ambiguity/tiers.tsv`) if anyone wants to
+adjudicate them directly instead. The cheap half is a reporting change and
 costs nothing: this arm's honest headline is two numbers with their denominators, 10.94% on
 the adjudicable stratum and 13.77% as labelled, in the same way `results/false_call_cut/`
 reports its >=97%-identity stratum apart.
