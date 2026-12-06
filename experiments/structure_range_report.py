@@ -69,7 +69,18 @@ def load_sets(work: Path, names: list[str]) -> dict[str, dict[str, str]]:
 
 def matched_thresholds(scores: dict[str, dict[str, float]], nulls: dict[str, dict],
                         n_families: int, fpr: float) -> dict:
-    """A threshold per null set, with the achieved rate and the loudest null beside it."""
+    """A threshold per null set, on both units, with the loudest null beside it.
+
+    TWO UNITS, AND THE HEADLINE USES THE ONE THE DECISION IS MADE IN (amendment 4). A
+    negative as one (null query, superfamily) PAIR is cognate's unit, and it is the right
+    one there because its positives are pairs too: the question is whether a held-out
+    family member is recovered BY ITS OWN FAMILY. Here the decision is per query -- does
+    this gene place in any superfamily at all -- so a per-pair rate of 1e-3 over 1,245
+    families is a per-QUERY rate of about 0.7, and the threshold it fits is permissive by
+    two orders of magnitude. Measured on this run: the pair unit gives 30.4 bits for the
+    3Di arm, at which 25.7% of null queries place. Both are reported; the per-query one is
+    what every count in this report is read at.
+    """
     out = {}
     for name, proteins in nulls.items():
         queries = sorted(proteins)
@@ -78,17 +89,25 @@ def matched_thresholds(scores: dict[str, dict[str, float]], nulls: dict[str, dic
             row = scores.get(query, {})
             pool.extend(row.values())
             pool.extend([-math.inf] * (n_families - len(row)))
-        value, resolvable = PA.threshold_at_fpr(np.array(pool, dtype=float), fpr)
+        pair_value, pair_resolvable = PA.threshold_at_fpr(
+            np.array(pool, dtype=float), fpr)
         best = [max(scores.get(q, {}).values(), default=-math.inf) for q in queries]
+        value, resolvable = PA.threshold_at_fpr(np.array(best, dtype=float), fpr)
         finite = [b for b in best if math.isfinite(b)]
         fired = [b for b in best if b >= value]
+        pair_fired = [b for b in best if b >= pair_value]
         out[name] = {
             "queries": len(queries),
             "pairs": len(pool),
             "pairs_scored": sum(1 for p in pool if math.isfinite(p)),
             "fpr_asked": fpr,
+            "unit": "one null QUERY; the pair-unit threshold is beside it",
             "threshold": None if math.isinf(value) else round(value, 3),
             "resolvable": bool(resolvable),
+            "threshold_pair_unit": None if math.isinf(pair_value) else round(pair_value, 3),
+            "pair_unit_resolvable": bool(pair_resolvable),
+            "per_query_rate_at_the_pair_unit_threshold": round(
+                len(pair_fired) / max(1, len(queries)), 5),
             "per_query_rate_at_this_threshold": round(
                 len(fired) / max(1, len(queries)), 5),
             "loudest_best_score": round(max(finite), 2) if finite else None,
@@ -138,6 +157,33 @@ def tier_table(scores: dict[str, dict[str, float]], queries: dict[str, str],
             "superfamilies": sorted({r[2] for r in rows}),
         }
     return out
+
+
+BACKGROUND_TIER = "found_e3"
+
+
+def background_length_bands(scores: dict[str, dict[str, float]],
+                            background: dict[str, str],
+                            gone_by_contig: dict[str, list[str]],
+                            threshold: float) -> dict:
+    """The background's rate per length band, which is the comparison that matters.
+
+    The panel's rate is dominated by its long genes and the background's length
+    distribution is not the panel's, so a pooled pair of rates compares two different
+    mixtures of lengths. Bands are `structure_sort`'s own, so this reads against every
+    length figure already in the archive.
+    """
+    bands: dict[str, dict[str, int]] = collections.defaultdict(
+        lambda: {"asked": 0, "placed": 0})
+    for query, protein in background.items():
+        gone = set(gone_by_contig.get(SR.genome_of(query), ()))
+        row = {sf: b for sf, b in scores.get(query, {}).items() if sf not in gone}
+        band = SS.band_of(len(protein))
+        bands[band]["asked"] += 1
+        if row and max(row.values()) >= threshold:
+            bands[band]["placed"] += 1
+    return {k: {**v, "rate": round(v["placed"] / max(1, v["asked"]), 4)}
+            for k, v in sorted(bands.items())}
 
 
 def length_bands(scores: dict[str, dict[str, float]], queries: dict[str, str],
@@ -305,9 +351,17 @@ def main(argv: list[str] | None = None) -> int:
         n_families = census["library"]["superfamilies"]
         nulls = {k: sets[k] for k in NULL_SETS if k in sets}
         thresholds = matched_thresholds(scores, nulls, n_families, args.fpr)
-        candidates = [v["threshold"] for v in thresholds.values()
-                      if v["threshold"] is not None]
-        matched = max(candidates) if candidates else None
+        # ONE threshold over BOTH nulls pooled, which is what makes 1e-3 resolvable at
+        # all: 1,019 null queries give k=1, and the finest honest rate a pool of N
+        # queries can express is 1/N. Taking the stricter of two separately fitted
+        # thresholds would be fitting on the louder null alone and calling it a rate.
+        pooled = []
+        for proteins in nulls.values():
+            pooled.extend(max(scores.get(q, {}).values(), default=-math.inf)
+                          for q in sorted(proteins))
+        matched, matched_resolvable = PA.threshold_at_fpr(
+            np.array(pooled, dtype=float), args.fpr)
+        matched = None if math.isinf(matched) else round(matched, 3)
         imported = SR.IMPORTED[arm]
 
         entry: dict = {
@@ -322,8 +376,13 @@ def main(argv: list[str] | None = None) -> int:
                 "imported_from": SR.IMPORTED_FROM,
                 "matched_per_null": thresholds,
                 "matched_used": matched,
-                "matched_rule": "the stricter of the two nulls' matched thresholds, so "
-                                "the count beside it is the conservative one",
+                "matched_pooled_queries": len(pooled),
+                "matched_fires": sum(1 for b in pooled if matched is not None
+                                     and b >= matched),
+                "matched_resolvable": bool(matched_resolvable),
+                "matched_rule": "fitted at a matched per-QUERY false-positive rate over "
+                                "both nulls pooled, which is the unit the decision is "
+                                "made in and the only one 1e-3 is resolvable at",
             },
         }
         if "real" in sets and matched is not None:
@@ -336,15 +395,35 @@ def main(argv: list[str] | None = None) -> int:
             entry["length_bands_none_at_matched"] = length_bands(
                 scores, sets["real"], removed, "none", matched)
         if "background" in sets and matched is not None:
+            # THE CONTROL GETS THE SAME REMOVAL AS THE TEST. Scored against the full
+            # atlas while the panel had its relatives taken away, this arm would be
+            # running under easier conditions than the thing it controls -- the exact
+            # shape CLAUDE.md names, a control that moves with the test. So the
+            # background's own contigs were put through the identical removal stage
+            # (--stage removal_set, keyed by its own contigs: 202 of 269 have a findable
+            # atlas relative) and each of its genes is read with ITS OWN found_e3 set
+            # gone.
             bg = sets["background"]
-            placed = {q: max(scores.get(q, {}).items(), key=lambda kv: kv[1])
-                      for q in bg if scores.get(q)}
+            bg_removed = json.loads(
+                (args.work / "removed_background.json").read_text())
+            bg_gone = bg_removed[BACKGROUND_TIER]
+            def _bg_row(query: str) -> dict[str, float]:
+                gone = set(bg_gone.get(SR.genome_of(query), ()))
+                return {sf: b for sf, b in scores.get(query, {}).items()
+                        if sf not in gone}
+            placed = {q: max(_bg_row(q).items(), key=lambda kv: kv[1])
+                      for q in bg if _bg_row(q)}
             fired = {q: v for q, v in placed.items() if v[1] >= matched}
             panel_sfs = set()
             if "tiers_at_matched" in entry:
                 panel_sfs = set(entry["tiers_at_matched"]["found_e3"]["superfamilies"])
             entry["background"] = {
-                "arm": "background_taxonomic >= 1500 nt, whole stratum",
+                "arm": "background_taxonomic >= 1500 nt, whole stratum, read at its "
+                       "own " + BACKGROUND_TIER + " removal so that the control runs "
+                       "under the same conditions as the test",
+                "contigs_with_a_findable_atlas_relative": len(bg_gone),
+                "superfamilies_removed_from_it": sum(
+                    len(v) for v in bg_gone.values()),
                 "genes_asked": len(bg),
                 "genes_placed": len(fired),
                 "rate": round(len(fired) / max(1, len(bg)), 5),
@@ -354,6 +433,7 @@ def main(argv: list[str] | None = None) -> int:
                 "share_of_panel_superfamilies_that_also_fire_here": (
                     round(len(panel_sfs & {v[0] for v in fired.values()})
                           / len(panel_sfs), 4) if panel_sfs else None),
+                "length_bands": background_length_bands(scores, bg, bg_gone, matched),
                 "what_it_cannot_say": "a contig Kraken2 placed outside Viruses is not "
                                       "established as non-viral, so this rate is an upper "
                                       "bound in both directions",
@@ -391,6 +471,32 @@ def main(argv: list[str] | None = None) -> int:
             handle.write("\t".join(rows_for_table[0]) + "\n")
             for row in rows_for_table:
                 handle.write("\t".join(str(row[k]) for k in rows_for_table[0]) + "\n")
+
+    # THE LENGTH-MATCHED READ, which is the one that decides what a placement means.
+    # Panel and background rates pooled compare two different length mixtures, and the
+    # panel's genes are longer. Band by band is the comparison; the >400 aa band is
+    # where both have enough genes to read.
+    for arm, entry in out["arms"].items():
+        if not entry.get("ran") or "background" not in entry:
+            continue
+        panel = entry.get("length_bands_found_e3_at_matched", {})
+        bg = entry["background"].get("length_bands", {})
+        entry["length_matched"] = {
+            band: {
+                "panel": f"{panel[band]['placed']}/{panel[band]['asked']}",
+                "panel_rate": panel[band]["fraction"],
+                "background": f"{bg[band]['placed']}/{bg[band]['asked']}"
+                              if band in bg else None,
+                "background_rate": bg[band]["rate"] if band in bg else None,
+            }
+            for band in sorted(panel)
+        }
+        entry["length_matched_why"] = (
+            "both sides at the same threshold, both with their own found_e3 removal "
+            "applied, bands from structure_sort. A panel rate above a background rate "
+            "in the same band is the only form in which this experiment can say a "
+            "placement carries anything viral; equal rates say it is fold recognition "
+            "and nothing more.")
 
     out.update({
         "not_a_novelty_score": "every arm here is a search; a placement answers whether a "
