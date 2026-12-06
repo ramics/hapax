@@ -1,0 +1,97 @@
+{
+  "status": "a PRE-DECLARED population, unit, distance axis, rule, controls, predictions and KILL conditions, written BEFORE any sequence was fetched, any search run, any call re-read or any rate computed",
+  "declared": "2026-12-06",
+  "declared_after": "results/mobile_gene_gate/ (PR #90) and results/distant_range/ (PR #82). #90 measured the gate and SPEC 12.16 holds it out of production behind exactly one missing measurement, quoted verbatim below.",
+  "declared_before": "a single panel genome had been fetched, any DIAMOND index built, any hmmsearch run, and any call or rate computed on this population.",
+  "the_question": {
+    "asked_by": "Imo, 2026-12-06, through the project's channel session: test the mobile-gene gate on distant phages at about 35% and 25% identity, where a shared-gene rule would most plausibly lose real divergent viruses, and report whether it is safe to ship.",
+    "the_sentence_this_run_answers": "SPEC 12.16: `WHAT STANDS BETWEEN IT AND PRODUCTION IS ONE MEASUREMENT: results/distant_range/ at id35 and id25. Those tiers are the population this project exists for and the only one where a shared-gene abstention rule could plausibly be expensive - a divergent virus whose only surviving relative is a shared mobile gene is exactly what the rule refuses.`",
+    "what_the_answer_has_to_be_able_to_be": "that the gate is expensive exactly where this project operates - that the cost rises as relatives are removed, because what survives removal is enriched for the conserved mobile gene pool, so a rule that refuses mobile-gene-only evidence refuses divergent phages preferentially. That is the mechanism the gate's own design predicts, and the grid below is built to see it rather than to avoid it."
+  },
+  "what_is_in_scope_and_what_is_not": {
+    "in_scope": "the COST side only: how many real, published, UNMUTATED prokaryotic-virus calls the gate refuses once their relatives are removed, at every tier.",
+    "out_of_scope_and_why": "the BENEFIT side at distance, and the false-call rate at distance. The benefit is a plasmid-arm quantity, already measured in results/mobile_gene_gate/ on a committed negative set, and it does not move when the viral index is stripped of the panel's relatives. The distant-range false-call arms are Berlin assembly contigs that cannot be re-staged here (data/ is gitignored, SRA is unreachable from this container), so NO specificity number at id35/id25 is claimed by this run. The earlier thread treated that as blocking the whole measurement; it blocks the specificity arm only, and this declaration records that reading before the run rather than after it.",
+    "what_a_PASS_therefore_means": "the gate does not cost real divergent prokaryotic-virus calls at a rate that destroys its exchange rate. It does NOT mean the gate's benefit has been re-measured at distance."
+  },
+  "the_population": {
+    "source": "experiments/distant_panel.json, the COMMITTED 160-genome panel of results/distant_range/ - one genome per ICTV family, the family's median-length eligible record, families drawn equally from three family-size terciles. Not re-selected: re-selection off a newer RefSeq release would change the panel and break comparability with the committed retention numbers this run must reproduce.",
+    "the_headline_arm": "the panel genomes whose organism name contains `phage`, case-insensitive - a rule over a committed field, not a hand-picked list. Expected 35 records, 33 of them carrying the molecule word DNA.",
+    "a_known_defect_in_the_panel_that_is_reported_not_fixed": "the panel's DNA/RNA split is the GenBank LOCUS molecule word and 4 of 160 are wrong (SPEC 11.x, [[hapax-panel-type-labels-wrong]]). At least one phage-named record, NC_055056.1 `ssRNA phage LeviOr01`, carries DNA and is an RNA phage. Every phage-arm number is reported for the arm as the rule selects it, with the mislabelled records named.",
+    "the_wider_arms_reported_beside_it": "all 80 DNA-word panel genomes, all 80 RNA, and all 160. One search covers them all, so they are free.",
+    "sequences": "fetched by versioned accession - from the current RefSeq viral release where present, otherwise NCBI efetch, as experiments/mobile_gene_gate_plasmid_arm.py does - and each one's length asserted against the panel's committed `length` field. A length mismatch refuses that accession rather than substituting a different record."
+  },
+  "the_unit": {
+    "two_units_are_reported_and_neither_alone": [
+      "whole genomes, as results/distant_range/ reads them",
+      "1,500 nt fragments, tiled from offset 0 with no overlap, any trailing remainder under 1,500 nt discarded - the unit results/mobile_gene_gate/ measured its 238 phage fragment calls in, and the unit the shipped pipeline actually sees"
+    ],
+    "fragments_of_one_genome_are_not_independent": "a fragment count is always reported with the number of DISTINCT genomes its removals come from. A single divergent genome whose whole length is refused would read as a large fragment cost and a cost of one genome, and those are different findings.",
+    "the_resolution_this_run_has_and_the_consequence": "33 phage-named DNA genomes means the smallest non-zero whole-genome reading is 1/33 = 3.03%. The kill threshold declared below is 1.69%, which is BELOW that resolution, so the whole-genome unit cannot decide it and the fragment unit is the deciding one. Declared here so that it cannot be chosen afterwards."
+  },
+  "the_distance_axis": {
+    "instrument": "the tiers of results/distant_range/, imported from experiments/distant_range.py and not re-typed: distance is made by REMOVING RELATIVES from the reference, never by mutating the query, and measured per genome as the realised best length-weighted aa identity to what survived.",
+    "tiers": [
+      "none",
+      "self",
+      "id50",
+      "id35",
+      "id25"
+    ],
+    "id15_is_not_run": "it reads nothing - 160 of 160 genomes have no findable relative and the lowest realised identity any tier produces is 19.6%, the ~20% floor of translated pairwise search (amendment 5 of experiments/distant_range.json).",
+    "the_removal_is_a_hit_filter": "valid only because every search runs --max-target-seqs 0. distant_range.py's verify_filter_equals_rebuild is re-run on THIS arm at id25 - the index is rebuilt for real, the search re-run, and the two call sets must agree genome by genome. The same check caught the route bug that would have been that run's headline.",
+    "the_union_removal": "the removal is the union of what the blastp-of-CDS route and the six-frame blastx-of-genome route reach, because they do not reach the same index - 2,738 subjects only the blastx sees. Taking one route's removal is the bug that made id15 read 45% called."
+  },
+  "the_rule_under_test": {
+    "it_is_the_declared_production_point_and_nothing_new": "`S_mobile_strict_Hsubject` of experiments/mobile_gene_gate.json: refuse a surviving viral call where the winning HSP's viral SUBJECT carries a mobile-element Pfam family at the curators' gathering cutoff, and no other surviving row on the contig names a virion-carrying subject.",
+    "applied_by_import": "experiments/mobile_gene_gate.py `arm_pass`, imported. No part of the rule, the cascade, the contest, the witness, the shuffle or the search parsing is re-typed in this experiment's script. The whole grid it computes is reported, but the production point is the only number the verdict rests on, and that choice is made here, before the grid exists.",
+    "the_instrument_must_be_the_same_instrument": "the family set is re-selected by mobile_gene_gate.py --stage select from Pfam-A.hmm.gz, whose sha256 must equal 277356d1ceeba7ed3fc554bfe0ad58fdd87e52c26c1cf490cc90610dbc098f0e - the release results/plasmid_ambiguity/ and results/mobile_gene_gate/ hashed. If the current release has moved, the hash mismatch is reported, the family-set difference against the committed results/mobile_gene_gate/family_set.json is counted family by family, and the run continues ONLY if the mobile_strict and virion sets are identical. A different instrument measured at a new distance is two changes at once and answers neither question.",
+    "the_audited_setting_is_the_headline": "mobile_strict (282 families, post-audit), as PR #90 shipped it. mobile_strict_unaudited (299) is reported beside it because PR #90 reported both."
+  },
+  "the_baseline_that_must_reproduce_before_any_gate_number_is_read": {
+    "what": "the shipped cascade's retention per tier on this panel, recomputed here, against the committed results/distant_range/ numbers for the same tiers and the same genome sets.",
+    "why": "a gate measured against a baseline that did not reproduce is a measurement of the staging. The search index here is a newer RefSeq release than that run's, so exact equality is NOT expected; what is asserted is the per-tier retention within a declared tolerance and the per-genome call agreement census, both reported.",
+    "and_the_nulls": "five dinucleotide-shuffled arms of the same genomes, from experiments/shuffle_control.py, imported, must read 0 calls. A null that cannot fail is this repo's most expensive recurring bug."
+  },
+  "the_predictions": {
+    "P1": "the gate's cost on real phage calls RISES monotonically as tiers remove relatives: cost(id25) > cost(id35) > cost(self) >= cost(none). This is the mechanism and the reason the measurement was held out.",
+    "P2": "the cost at id25 nonetheless stays under 1.69% of the shipped route's phage fragment calls, i.e. the exchange rate stays above the shipped witness's 1.79 points per %.",
+    "P3": "the removals concentrate in the lowest realised-identity bins and in genomes whose surviving relatives are few - a genome with one surviving relative that happens to be a mobile gene is the refusal case.",
+    "P4": "the gate's cost on the RNA arm is 0 at every tier, as it was 0 of 365 in PR #90: the mobile gene pool is a DNA-replicon pool.",
+    "P1_and_P2_can_both_be_true": "they are not the same claim. P1 is about the slope and P2 about the level, and a rule can charge divergence and still be cheap enough to ship. Both are reported whatever the other does."
+  },
+  "the_kill_conditions": {
+    "K1_ship_blocking": "at id35 or id25 the gate removes 1.69% or more of the shipped route's real phage FRAGMENT calls. 1.69% is not a round number chosen for comfort: the gate's measured benefit is 3.02 points of plasmid false-call rate (13.77% -> 10.75%), and 3.02 / 1.69 = 1.79, exactly the shipped subject witness's measured exchange rate. At or above that cost the gate buys less per phage call lost than a rule that already ships, which is the repo's own standard for this arm. If K1 fires the verdict is DO NOT SHIP and it is written up as that.",
+    "K2_no_content_at_distance": "the measured cost at id35/id25 sits inside the fixed random-gate null - pool the committed plasmid-arm calls with this arm's calls, remove the same TOTAL at random, 200 draws, count how many land on the positive arm. If the measured cost is not far below the draws, the gate is a random cut of its own size at this distance.",
+    "K3_could_not_fail": "if 0 of the distant phage calls have a winning subject carrying a mobile_strict family at all, the arm cannot refuse anything and the result is reported as `the gate could not fire on this population`, never as a pass. The C2 census is read BEFORE any removal count.",
+    "K4_staging": "if the baseline cascade does not reproduce results/distant_range/'s retention per tier within the declared tolerance, or verify_filter_equals_rebuild disagrees at id25, no gate number is read from this run at all.",
+    "K5_the_instrument_moved": "if the Pfam release's sha256 differs AND the mobile_strict or virion family set differs from the committed one, the run reports the instrument difference and does not issue a ship verdict."
+  },
+  "the_controls": {
+    "C1": "the virion-family census on the winning subjects, which is what Hsubject spares a call on.",
+    "C2": "the mobile-family census on the winning subjects, per tier - the number of calls the gate COULD refuse. K3 reads this.",
+    "C7_the_mirror": "refuse on a virion family and spare on a mobile one. PR #90 found C7 at Hnone is C1 restated and reported it as a tautology; it is reported here the same way and not as independent evidence.",
+    "the_shuffled_nulls": "five seeds, from the shared module, expected 0 calls and therefore 0 removals.",
+    "the_identity_bins": "removal rate by the realised identity of the winning HSP, inside each tier, which is the weaker axis PR #90 had and is kept so the two readings can be compared."
+  },
+  "cost": {
+    "money": "$0. One 4-vCPU 15 GB cloud container, CPU only, no paid compute, no GPU, no EC2.",
+    "wall_clock_estimate": "staging plus one DIAMOND index of the RefSeq viral release, one blastx of ~160 genomes and their ~2,000 fragments, one Swiss-Prot comparator pass, one Pfam scan over a few hundred implicated subjects: a few hours."
+  },
+  "amendments": [
+    {
+      "n": 1,
+      "dated": "2026-12-06",
+      "after": "the first pass of the gate step, and BEFORE any verdict or report prose was written",
+      "what": "a third reported unit: genomes whose EVERY fragment call the gate refuses.",
+      "why": "a percentage of fragment calls is the unit results/mobile_gene_gate/ measured in and stays the headline, but it cannot say whether a genome STOPPED BEING FOUND. A phage with ten called fragments that loses one is still reported; a phage with one called fragment that loses it is not, and for a tool that reports contigs that difference is the sensitivity question. It is an addition, not a replacement, and it is declared post hoc rather than presented as foreseen.",
+      "does_it_change_a_threshold": "no. K1 is still read on the percentage of phage fragment calls, at 1.69%, as declared."
+    },
+    {
+      "n": 2,
+      "dated": "2026-12-06",
+      "after": "the baseline comparison against results/distant_range/cascade.json",
+      "what": "a recorded, not corrected, difference in the removal sets: this run's identity tiers remove MORE index proteins than the committed run's at id50 and below (58,358 vs 55,274 at id50; 110,851 vs 100,438 at id35; 166,984 vs 154,319 at id25), while `self` matches exactly at 8,502.",
+      "why": "this run's searches pass --max-target-seqs 0, which the declaration requires for the hit filter to be valid, so more subjects clear each identity threshold and each tier is DEEPER than the committed one. The direction is conservative for everything this run reports: fewer calls survive, so the gate has fewer calls to charge and the realised identity is lower. The axis lands in the same place regardless - this run's phage medians are 39.7 / 31.0 / 23.8 against the committed panel-wide 38.9 / 30.8 / 23.8 - and the cascade's call counts agree EXACTLY at none, self, id50 and id35, and read 2 genomes lower at id25. Recorded as a difference between two runs rather than reconciled, because a reconciliation would mean re-running the committed one."
+    }
+  ]
+}

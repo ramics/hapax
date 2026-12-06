@@ -242,6 +242,31 @@ def test_reads_to_report_in_one_command(tmp_path):
         f"fixture config declares `witness`, so this is the production path failing or "
         f"the escape hatch being taken silently.")
 
+    # The mobile-gene gate ran, and the virion side of it READ something. Same reason as
+    # above and one stage later: the gate's absence is recorded rather than refused, so a
+    # config missing `mobile_gate` produces the same stages, the same exit status and a
+    # plasmid false-call rate that is the pre-gate 13.77% under the post-gate label. The
+    # second assertion is the one that costs something: a library that hits nothing and a
+    # search that never ran are the same zero, so the fixture requires the virion scan to
+    # read above zero on the subjects this run's own calls named. The mobile side reads
+    # zero here BY CONSTRUCTION - its profiles are built from the background's ORFs - and
+    # the removal branch is covered in tests/test_viral_calls.py, because a refusal here
+    # would change the arm every section below is measured against.
+    gate = ident.get("mobile_gene_gate_scan") or {}
+    assert gate.get("state"), (
+        "contig_identification.json records no mobile_gene_gate_scan census at all, so "
+        "nothing in this run says whether the gate ran")
+    assert "did not" not in gate["state"] and "nothing to scan" not in gate["state"], (
+        f"the mobile-gene gate did not scan on the fixture: {gate['state']!r}. The fixture "
+        f"config declares `mobile_gate`, so this is the production path failing or the "
+        f"stage being skipped silently.")
+    assert gate.get("subjects_with_a_virion_family", 0) > 0, (
+        f"the gate scanned {gate.get('subjects_scanned')} viral subjects and read a virion "
+        f"family on none of them. The fixture's virion profiles are built from the very "
+        f"proteins the viral index was built from, so a zero here is the search not "
+        f"running rather than the sequence not carrying anything - which is the one "
+        f"failure a zero refusal rate hides.")
+
     assembly = manifest.get("assembly") or {}
     assert assembly.get("assembled_at_run_time") is True, (
         "PLAN.md step 5: the contigs were supplied rather than assembled by the run, so "
@@ -394,4 +419,12 @@ classifier_contigs = "{dbs}/k2_toy"
 # built by build_dbs.sh, which is why this run reports no domain fraction: the gathering
 # cutoff in them is the fixture's and not a curator's.
 pfam = "{dbs}/pfam_toy.hmm"
+# The mobile-gene gate's two profile libraries and their family sets, built by
+# build_dbs.sh. Declared rather than left out for the witness's reason: absent, no flag is
+# passed and the gate records itself as not applied, so this job - the one that drives the
+# whole production path - would never exercise the stage. It is a separate key from `pfam`
+# because the gate's libraries are the two AUDITED subsets and not the release the family
+# sort searches; pointing it at the release would make every call naming any family a
+# candidate for refusal.
+mobile_gate = "{dbs}/mobile_gate"
 """

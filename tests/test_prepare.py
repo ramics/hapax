@@ -308,3 +308,63 @@ def test_the_manifest_says_whether_the_run_assembled_its_own_contigs(tmp_path):
                     unidentified=Path("/u.fa"),
                     removal_evidence=None).as_manifest()["assembly_record"] == {}, (
         "an empty record must not read as an assembly this run built")
+
+
+# ---------------------------------------------------------------------------
+# The mobile-gene gate's wiring. Same shape as the witness's one key above it, and the
+# same reason: the gate is recorded as not applied when its libraries are absent, so the
+# only thing standing between a config and a run that reports the pre-gate plasmid
+# false-call rate under the post-gate label is which flag reaches the stage.
+# ---------------------------------------------------------------------------
+
+def test_the_gate_directory_reaches_the_stage_when_it_is_declared(tmp_path):
+    from hapax.prepare import _gate_args
+
+    cfg = _cfg(tmp_path, extra='\n[databases]\nwitness = "/w/cell.dmnd"\n'
+                               'protein_fasta = "/a/viral.faa"\n'
+                               'mobile_gate = "/g/mobile_gate"\n')
+    assert _gate_args(cfg) == ["--mobile-gate-dir", Path("/g/mobile_gate")]
+
+
+def test_the_printed_fetch_db_value_is_one_the_stage_accepts(tmp_path):
+    """`fetch-db` prints the sets.json path; the stage takes the directory.
+
+    The set file is what says the build finished - a directory exists the moment it is
+    made - so `fills` names it, and the block `hapax fetch-db` prints therefore names it
+    too. A printed value the run then refuses is a worse fault than normalising here, and
+    this is the test that keeps the two ends in step.
+    """
+    from hapax.prepare import _gate_args
+
+    cfg = _cfg(tmp_path, extra='\n[databases]\nwitness = "/w/cell.dmnd"\n'
+                               'protein_fasta = "/a/viral.faa"\n'
+                               'mobile_gate = "/db/pfam/mobile_gate/sets.json"\n')
+    assert _gate_args(cfg) == ["--mobile-gate-dir", Path("/db/pfam/mobile_gate")]
+
+
+def test_no_gate_key_passes_no_flag_at_all(tmp_path):
+    """Absent, the gate is recorded as not applied by `viral_calls` rather than refused.
+
+    There is no `--no-mobile-gate` to pass: the libraries are the statement. What makes
+    the omission readable is the census field, which `tests/test_viral_calls.py` asserts
+    and `tests/test_end_to_end.py` requires to say the gate ran on the fixture.
+    """
+    from hapax.prepare import _gate_args
+
+    assert _gate_args(_cfg(tmp_path, extra='\n[databases]\n')) == []
+
+
+def test_the_gate_is_refused_without_the_witness_and_says_what_it_would_cost(tmp_path):
+    """The gate's measured operating point is the FOURTH stage, and only the fourth.
+
+    On the witness's survivors it removes 30 of 137; on the pre-witness survivors, 58 of
+    188 - an arm whose cost in real phage calls nothing in results/ has read. Running it
+    there would be an unmeasured operating point, so the config is refused one layer
+    before `classify_contigs.py` refuses the same combination.
+    """
+    from hapax.prepare import PrepareError, _gate_args
+
+    cfg = _cfg(tmp_path, extra='\n[databases]\nmobile_gate = "/g/mobile_gate"\n')
+    with pytest.raises(PrepareError) as err:
+        _gate_args(cfg)
+    assert "'witness'" in str(err.value) and "58 of 188" in str(err.value)

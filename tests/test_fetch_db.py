@@ -552,3 +552,126 @@ def test_the_witness_refuses_without_the_module_rather_than_filtering_here(tmp_p
         fetchdb.fetch(["witness"], tmp_path / "db", tmp_path / "not-a-checkout",
                       diamond=_fake_diamond(tmp_path))
     assert "sprot_nonviral.py" in str(e.value) and "HAPAX_REPO" in str(e.value)
+
+
+# --------------------------------------------------------------- the mobile-gene gate
+
+#: A stand-in release: the lines `select_hallmarks` streams, nothing else. The selection
+#: reads NAME, ACC and DESC and buffers to `//`, so a model's statistics are irrelevant
+#: here - what is under test is the floor and the three files, not HMMER.
+#:
+#: IT IS BUILT FROM THE DECLARATION AND NOT TYPED OUT. `mobile_gene_gate.select` refuses a
+#: release whose selection does not hold every family its amendment A2 names for the
+#: recombination and retroelement breadths - a guard against a changed release quietly
+#: redefining a declared breadth - so a hand-written fixture of five models cannot reach
+#: the floor this test is about. Reading the lists here means the fixture cannot drift from
+#: the declaration either. Each declared family is given a DESC carrying one strict word,
+#: which is what puts it in the selection; the real release's words are its own.
+def _amendments() -> dict:
+    """The gate's declared amendments, which name every family the selection must hold."""
+    decl = json.loads(
+        (Path(__file__).resolve().parents[1] / "experiments"
+         / "mobile_gene_gate.json").read_text())
+    return decl["the_amendments_to_this_declaration"]
+
+
+def _a2() -> dict:
+    """Amendment A2's two named family lists, out of the gate's own declaration."""
+    return _amendments()["A2_the_three_declared_breadths_in_place_of_two"]
+
+
+def _pfam_fixture() -> bytes:
+    a2 = _a2()
+    declared = (list(a2["the_recombination_and_repair_families"])
+                + list(a2["the_retroelement_integrase_families"])
+                # A1's drops too: the audit removed each of these from the set, and the
+                # selection refuses a release that does not hold a family it dropped,
+                # because an audit silently applying to nothing is an audit that has
+                # stopped being applied.
+                + list(_amendments()["A1_the_word_audit"]
+                       ["the_drops_with_their_reason"]))
+    models = [("Phage_capsid", "Phage capsid protein"),
+              ("Terminase_1", "Phage terminase large subunit"),
+              ("ParB", "ParB-like nuclease domain"),
+              ("Transposase_11", "Transposase"),
+              ("Enolase", "Enolase, C-terminal TIM barrel domain")]
+    models += [(name, "Transposase") for name in declared]
+    return b"".join(
+        f"HMMER3/f [3.3 | Nov 2019]\nNAME  {name}\nACC   PF{n:05d}.1\n"
+        f"DESC  {desc}\nLENG  100\n//\n".encode()
+        for n, (name, desc) in enumerate(models, start=1))
+
+
+def _gate_refset(served: Path) -> "fetchdb.RefSet":
+    return fetchdb.RefSet(
+        key="mobile_gate", what="a local stand-in",
+        why="tests the selection and the floor, not the network",
+        sources=(fetchdb.Source(_as_url(served), "Pfam-A.hmm.gz", rolling=True),),
+        fills="pfam/mobile_gate/sets.json", mobile_gate_libraries=True)
+
+
+def _served_pfam(tmp_path: Path) -> Path:
+    served = tmp_path / "served" / "Pfam-A.hmm.gz"
+    served.parent.mkdir(parents=True, exist_ok=True)
+    served.write_bytes(gzip.compress(_pfam_fixture()))
+    return served
+
+
+def test_a_truncated_pfam_is_refused_rather_than_built_into_a_gate(tmp_path, monkeypatch):
+    """A library that selects almost nothing scans cleanly and refuses almost nothing.
+
+    That reads as a gate finding no mobile genes, which is the same failure shape as the
+    truncated Swiss-Prot above and as a half-unpacked Kraken2 database: the run succeeds
+    and the number it reports is the one the rule exists to move. The refusal names the
+    counts the committed numbers were measured against, so a reader can tell a truncated
+    download from a changed release.
+    """
+    monkeypatch.setitem(fetchdb.BY_KEY, "mobile_gate", _gate_refset(_served_pfam(tmp_path)))
+    with pytest.raises(fetchdb.FetchError) as e:
+        fetchdb.fetch(["mobile_gate"], tmp_path / "db",
+                      Path(__file__).resolve().parents[1])
+    assert "282" in str(e.value) and "465" in str(e.value)
+
+
+def test_the_gate_build_writes_the_sets_and_both_libraries(tmp_path, monkeypatch):
+    """Three files, and the manifest says which release they came from.
+
+    Both libraries are asserted and not just the one that fires. A run with only the
+    mobile library is a STRICTER rule than the one that was measured - nothing could spare
+    a call - and it would not say so, so the absence is caught at build time here and
+    again at preflight in `classify_contigs.py`.
+    """
+    monkeypatch.setitem(fetchdb.BY_KEY, "mobile_gate", _gate_refset(_served_pfam(tmp_path)))
+    monkeypatch.setattr(fetchdb, "MOBILE_GATE_MIN", {"mobile_strict": 1, "virion": 1})
+    repo = Path(__file__).resolve().parents[1]
+    manifest = fetchdb.fetch(["mobile_gate"], tmp_path / "db", repo)
+    built = manifest["sets"]["mobile_gate"]["built"]
+    assert built["built_with"] == "experiments/mobile_gene_gate.py:select"
+    assert built["the_breadth_the_gate_uses"] == "mobile_strict"
+    assert built["models_in_release"] == len(_pfam_fixture().split(b"//\n")) - 1
+    assert built["libraries"] == ["mobile_all.hmm", "virion.hmm"]
+    gate_dir = tmp_path / "db" / "pfam" / "mobile_gate"
+    sets = json.loads((gate_dir / "sets.json").read_text())
+    # The split rule sends a family matching BOTH vocabularies to the virion side, which is
+    # why the gate is an abstention about a class of evidence and not a plasmid classifier.
+    assert "Phage_capsid" in sets["virion"] and "ParB" in sets["mobile_strict"]
+    assert "Phage_capsid" not in sets["mobile_strict"]
+    assert "Enolase" not in sets["virion"] + sets["mobile_strict"]
+
+
+def test_the_gate_is_a_separate_set_from_pfam_and_says_why():
+    """Two keys over one download, because the gate's libraries are the audited subsets.
+
+    `pfam` is the whole release the family sort scans ORFs against. Handing the gate that
+    release would make every call naming any family a candidate for refusal, which is a
+    different rule from the one `results/mobile_gene_gate/` measured - and the audit is why
+    the subsets are not just a word match: reading all 299 selected families found
+    `invertase` selecting three sucrose and pectin enzymes.
+    """
+    gate, pfam = fetchdb.BY_KEY["mobile_gate"], fetchdb.BY_KEY["pfam"]
+    assert gate.fills != pfam.fills
+    assert gate.mobile_gate_libraries and not pfam.mobile_gate_libraries
+    assert "3.57 points per %" in gate.why
+    from hapax.config import load as load_cfg
+    cfg = load_cfg(Path(__file__).resolve().parents[1] / "examples" / "berlin.toml")
+    assert str(cfg.database("mobile_gate")).endswith(gate.fills)

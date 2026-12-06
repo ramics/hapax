@@ -597,3 +597,105 @@ def test_the_fallback_changes_nothing_when_the_best_row_is_not_refused():
     off, _ = viral_calls.calls_from_rows(rows, operating_bitscore=50.0,
                                          subject_cellular={}, witness_fallback=False)
     assert [c["subject"] for c in on] == ["CAPSID"] == [c["subject"] for c in off]
+
+
+# ---------------------------------------------------------------------------
+# The mobile-gene gate, as the pipeline applies it. `results/mobile_gene_gate/` measures
+# the rule (plasmid false calls 13.77% -> 10.75% for 2 of 238 real dsDNA phage fragment
+# calls, 3.57 points per % lost against the shipped witness's 1.79) and
+# `results/mobile_gate_distant/` measures its cost at distance (0.795% of real phage
+# fragment calls at `id35`, 0.683% at `id25`, no phage genome losing every call). These
+# assert that `viral_calls.py` applies the SAME rule as the fourth stage, and in
+# particular the two things a reading of the output caught in the arm scripts: that the
+# gate cannot be unable to fire, and that the winning row cannot spare its own call.
+# ---------------------------------------------------------------------------
+
+MOBILE = {"PARTITION": ["ParB"]}
+VIRION = {"CAPSID": ["Phage_capsid"], "TAIL": ["Phage_tail"]}
+
+
+def test_a_call_on_a_mobile_gene_with_nothing_else_on_the_contig_is_refused():
+    """The rule, in its one-row form: a plasmid partition gene is not a virus."""
+    rows = [_witnessable("c1", "PARTITION", 300, 1, 300, 1, 100)]
+    calls, census = viral_calls.calls_from_rows(
+        rows, operating_bitscore=50.0, mobile_families=MOBILE, virion_families=VIRION)
+    assert calls == []
+    assert census["mobile_gene_gate"]["applied"] is True
+    assert census["mobile_gene_gate"]["rows"][
+        "removed: the call rests on a shared mobile gene"] == 1
+
+
+def test_a_virion_family_elsewhere_on_the_contig_spares_the_call():
+    """The other half of the rule, and the half that makes it an abstention.
+
+    The gate refuses a call whose only evidence is a gene that moves between replicons. A
+    contig that ALSO names a virion-carrying subject has evidence of a particle, so the
+    mobile gene is no longer the whole case and the call stands.
+    """
+    rows = [_witnessable("c1", "PARTITION", 300, 1, 300, 1, 100),
+            _witnessable("c1", "CAPSID", 200, 1000, 1300, 1, 100)]
+    calls, census = viral_calls.calls_from_rows(
+        rows, operating_bitscore=50.0, mobile_families=MOBILE, virion_families=VIRION)
+    assert [c["subject"] for c in calls] == ["PARTITION"]
+    assert census["mobile_gene_gate"]["rows"][
+        "kept: a virion family elsewhere on the contig"] == 1
+
+
+def test_the_winning_row_cannot_spare_its_own_call():
+    """A control that could not fail, caught before this stage ever ran.
+
+    `_subject_witnessed` returns a COPY of the winning row, so an identity test (`r is not
+    call`) is always true and a subject carrying both a mobile and a virion family would
+    spare itself - the gate would then be unable to refuse anything whose subject looks
+    like a phage protein, which is most of what it is aimed at. The rule is "another row",
+    and `_row_key` is what makes "another" mean the position and not the object.
+    """
+    rows = [_witnessable("c1", "BOTH", 300, 1, 300, 1, 100)]
+    calls, census = viral_calls.calls_from_rows(
+        rows, operating_bitscore=50.0,
+        mobile_families={"BOTH": ["ParA"]}, virion_families={"BOTH": ["Phage_capsid"]})
+    assert calls == []
+    assert census["mobile_gene_gate"]["rows"][
+        "removed: the call rests on a shared mobile gene"] == 1
+
+
+def test_a_call_whose_subject_carries_no_mobile_family_is_untouched():
+    """The common case, which has to cost nothing or the gate is a rewrite."""
+    rows = [_witnessable("c1", "CAPSID", 300, 1, 300, 1, 100)]
+    calls, census = viral_calls.calls_from_rows(
+        rows, operating_bitscore=50.0, mobile_families=MOBILE, virion_families=VIRION)
+    assert [c["subject"] for c in calls] == ["CAPSID"]
+    assert census["mobile_gene_gate"]["rows"][
+        "kept: no mobile family on the called evidence"] == 1
+
+
+def test_no_library_records_the_gate_as_not_applied_rather_than_removing_nothing():
+    """The escape hatch, named in the census, because a zero cannot say which happened.
+
+    A run with no profile library and a run where the gate refused nothing produce the
+    same calls; the only difference is this field. That is the defect
+    [[hapax-witness-stage-wiring]] records one stage earlier, where one missing config key
+    silently reported the pre-witness false-call rate under the post-witness label.
+    """
+    rows = [_witnessable("c1", "PARTITION", 300, 1, 300, 1, 100)]
+    calls, census = viral_calls.calls_from_rows(rows, operating_bitscore=50.0)
+    assert [c["subject"] for c in calls] == ["PARTITION"]
+    assert census["mobile_gene_gate"]["applied"] is False
+    assert census["mobile_gene_gate"]["rows"][
+        "not applied on this run: no profile library was staged"] == 1
+
+
+def test_a_mobile_call_with_only_a_non_virion_row_beside_it_is_still_refused():
+    """"Another row" is not enough; the other row has to name a PARTICLE.
+
+    Without this the rule would be "a contig with two viral hits is a virus", which is
+    what the plasmid arm's survivors already look like: the mobile gene pool is where the
+    13.77% sits, and those contigs carry several mobile genes each.
+    """
+    rows = [_witnessable("c1", "PARTITION", 300, 1, 300, 1, 100),
+            _witnessable("c1", "HYPOTHETICAL", 200, 1000, 1300, 1, 100)]
+    calls, census = viral_calls.calls_from_rows(
+        rows, operating_bitscore=50.0, mobile_families=MOBILE, virion_families=VIRION)
+    assert calls == []
+    assert census["mobile_gene_gate"]["rows"][
+        "removed: the call rests on a shared mobile gene"] == 1

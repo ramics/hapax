@@ -1,0 +1,3152 @@
+{
+ "what_this_is": "the cost of the declared production gate on REAL published prokaryotic-virus calls, per identity tier, with the relatives removed. The benefit side is the committed plasmid arm and is not re-measured here; no specificity number at any tier is claimed.",
+ "the_production_arm": "S_mobile_strict_Hsubject",
+ "the_plasmid_arm_it_is_weighed_against": {
+  "source": "results/mobile_gene_gate/mobile_gene_gate_plasmid_s1.json",
+  "fragments_asked": 995,
+  "shipped_route_calls": 137,
+  "gate_removes": 30,
+  "false_call_points_removed": 3.02
+ },
+ "index_proteins_removed": {
+  "none": 0,
+  "self": 8502,
+  "id50": 58358,
+  "id35": 110851,
+  "id25": 166984
+ },
+ "tiers": {
+  "none": {
+   "realised_identity": {
+    "phage_named": {
+     "genomes": 35,
+     "with_a_surviving_relative": 35,
+     "no_measurable_relative": 0,
+     "median": 100.0,
+     "min": 100.0,
+     "max": 100.0
+    },
+    "phage_named_DNA_word": {
+     "genomes": 33,
+     "with_a_surviving_relative": 33,
+     "no_measurable_relative": 0,
+     "median": 100.0,
+     "min": 100.0,
+     "max": 100.0
+    },
+    "DNA_word": {
+     "genomes": 80,
+     "with_a_surviving_relative": 80,
+     "no_measurable_relative": 0,
+     "median": 100.0,
+     "min": 100.0,
+     "max": 100.0
+    },
+    "RNA_word": {
+     "genomes": 80,
+     "with_a_surviving_relative": 80,
+     "no_measurable_relative": 0,
+     "median": 100.0,
+     "min": 100.0,
+     "max": 100.0
+    },
+    "all_160": {
+     "genomes": 160,
+     "with_a_surviving_relative": 160,
+     "no_measurable_relative": 0,
+     "median": 100.0,
+     "min": 100.0,
+     "max": 100.0
+    }
+   },
+   "units": {
+    "panel_genomes": {
+     "whole_arm": {
+      "asked": 160,
+      "protein_tier": 160,
+      "contest_survivors": 160,
+      "shipped_route": 160
+     },
+     "C2_subjects_carrying_a_mobile_family": {
+      "mobile_core": 2,
+      "mobile_strict": 3,
+      "mobile_wide": 4,
+      "mobile_strict_unaudited": 3,
+      "mobile_strict_no_retro": 3
+     },
+     "C1_subjects_carrying_a_virion_family": 14,
+     "F7_overlap_with_the_witness": {
+      "the_witness_removes": 0,
+      "the_gate_before_the_witness_removes": 2,
+      "both_remove": 0,
+      "the_gate_alone_and_not_the_witness": 2,
+      "what_it_answers": "F7 asks whether the gate buys anything the shipped witness does not. The overlap is that answer, and it is also the production question: a rule whose removals are a subset of the witness's is not a fourth stage, it is a second copy of the third."
+     },
+     "by_population": {
+      "phage_named": {
+       "asked": 35,
+       "shipped_route_calls": 35,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 35,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "phage_named_DNA_word": {
+       "asked": 33,
+       "shipped_route_calls": 33,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 33,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "DNA_word": {
+       "asked": 80,
+       "shipped_route_calls": 80,
+       "gate_removes": 1,
+       "percent_of_calls_removed": 1.25,
+       "distinct_genomes_called": 80,
+       "distinct_genomes_with_a_removal": 1,
+       "the_removals": [
+        "NC_038512.1"
+       ],
+       "exchange_rate_points_per_percent_lost": 2.42,
+       "beats_the_shipped_witness": true
+      },
+      "RNA_word": {
+       "asked": 80,
+       "shipped_route_calls": 80,
+       "gate_removes": 1,
+       "percent_of_calls_removed": 1.25,
+       "distinct_genomes_called": 80,
+       "distinct_genomes_with_a_removal": 1,
+       "the_removals": [
+        "NC_031326.1"
+       ],
+       "exchange_rate_points_per_percent_lost": 2.42,
+       "beats_the_shipped_witness": true
+      },
+      "all_160": {
+       "asked": 160,
+       "shipped_route_calls": 160,
+       "gate_removes": 2,
+       "percent_of_calls_removed": 1.25,
+       "distinct_genomes_called": 160,
+       "distinct_genomes_with_a_removal": 2,
+       "the_removals": [
+        "NC_031326.1",
+        "NC_038512.1"
+       ],
+       "exchange_rate_points_per_percent_lost": 2.42,
+       "beats_the_shipped_witness": true
+      }
+     },
+     "the_refusing_families": {
+      "not_a_partition": "a subject can carry several families, so these counts sum above the number of refusals",
+      "refusals_by_family": {
+       "Integrase_Zn": 1,
+       "IN_DBD_C": 1,
+       "Integrase_H2C2": 1,
+       "rve": 1
+      },
+      "refusals_by_family_on_the_phage_arm": {}
+     }
+    },
+    "panel_fragments": {
+     "whole_arm": {
+      "asked": 4569,
+      "protein_tier": 4552,
+      "contest_survivors": 4552,
+      "shipped_route": 4550
+     },
+     "C2_subjects_carrying_a_mobile_family": {
+      "mobile_core": 35,
+      "mobile_strict": 43,
+      "mobile_wide": 56,
+      "mobile_strict_unaudited": 50,
+      "mobile_strict_no_retro": 43
+     },
+     "C1_subjects_carrying_a_virion_family": 265,
+     "F7_overlap_with_the_witness": {
+      "the_witness_removes": 2,
+      "the_gate_before_the_witness_removes": 43,
+      "both_remove": 0,
+      "the_gate_alone_and_not_the_witness": 43,
+      "what_it_answers": "F7 asks whether the gate buys anything the shipped witness does not. The overlap is that answer, and it is also the production question: a rule whose removals are a subset of the witness's is not a fourth stage, it is a second copy of the third."
+     },
+     "by_population": {
+      "phage_named": {
+       "asked": 1388,
+       "shipped_route_calls": 1385,
+       "gate_removes": 13,
+       "percent_of_calls_removed": 0.939,
+       "distinct_genomes_called": 35,
+       "distinct_genomes_with_a_removal": 11,
+       "the_removals": [
+        "NC_002628.3|frag0002",
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0019",
+        "NC_019408.1|frag0078",
+        "NC_021792.1|frag0011",
+        "NC_021802.1|frag0005",
+        "NC_041930.1|frag0020",
+        "NC_062750.1|frag0019",
+        "NC_062750.1|frag0020",
+        "NC_070950.1|frag0160",
+        "NC_071029.1|frag0025",
+        "NC_079186.1|frag0023",
+        "NC_079186.1|frag0024"
+       ],
+       "exchange_rate_points_per_percent_lost": 3.22,
+       "beats_the_shipped_witness": true
+      },
+      "phage_named_DNA_word": {
+       "asked": 1384,
+       "shipped_route_calls": 1381,
+       "gate_removes": 13,
+       "percent_of_calls_removed": 0.941,
+       "distinct_genomes_called": 33,
+       "distinct_genomes_with_a_removal": 11,
+       "the_removals": [
+        "NC_002628.3|frag0002",
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0019",
+        "NC_019408.1|frag0078",
+        "NC_021792.1|frag0011",
+        "NC_021802.1|frag0005",
+        "NC_041930.1|frag0020",
+        "NC_062750.1|frag0019",
+        "NC_062750.1|frag0020",
+        "NC_070950.1|frag0160",
+        "NC_071029.1|frag0025",
+        "NC_079186.1|frag0023",
+        "NC_079186.1|frag0024"
+       ],
+       "exchange_rate_points_per_percent_lost": 3.21,
+       "beats_the_shipped_witness": true
+      },
+      "DNA_word": {
+       "asked": 4138,
+       "shipped_route_calls": 4120,
+       "gate_removes": 41,
+       "percent_of_calls_removed": 0.995,
+       "distinct_genomes_called": 79,
+       "distinct_genomes_with_a_removal": 27,
+       "the_removals": [
+        "NC_001447.1|frag0003",
+        "NC_001447.1|frag0004",
+        "NC_001978.3|frag0026",
+        "NC_001978.3|frag0027",
+        "NC_002628.3|frag0002",
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0019",
+        "NC_018874.1|frag0108",
+        "NC_019408.1|frag0078",
+        "NC_021319.1|frag0003",
+        "NC_021471.1|frag0021",
+        "NC_021792.1|frag0011",
+        "NC_021802.1|frag0005",
+        "NC_023848.1|frag0096",
+        "NC_028256.1|frag0009",
+        "NC_038512.1|frag0002",
+        "NC_038512.1|frag0003",
+        "NC_038512.1|frag0004",
+        "NC_041930.1|frag0020",
+        "NC_043129.1|frag0106",
+        "NC_062750.1|frag0019",
+        "NC_062750.1|frag0020",
+        "NC_062763.1|frag0024",
+        "NC_070950.1|frag0160",
+        "NC_071029.1|frag0025",
+        "NC_074641.1|frag0001",
+        "NC_075136.1|frag0103",
+        "NC_075136.1|frag0426",
+        "NC_075367.1|frag0012",
+        "NC_075367.1|frag0013",
+        "NC_075367.1|frag0127",
+        "NC_075367.1|frag0424",
+        "NC_075367.1|frag0805",
+        "NC_076111.1|frag0002",
+        "NC_076993.1|frag0005",
+        "NC_076993.1|frag0006",
+        "NC_079186.1|frag0023",
+        "NC_079186.1|frag0024",
+        "NC_135452.1|frag0001",
+        "NC_135452.1|frag0011",
+        "NC_135452.1|frag0012"
+       ],
+       "exchange_rate_points_per_percent_lost": 3.04,
+       "beats_the_shipped_witness": true
+      },
+      "RNA_word": {
+       "asked": 431,
+       "shipped_route_calls": 430,
+       "gate_removes": 2,
+       "percent_of_calls_removed": 0.465,
+       "distinct_genomes_called": 75,
+       "distinct_genomes_with_a_removal": 1,
+       "the_removals": [
+        "NC_031326.1|frag0003",
+        "NC_031326.1|frag0004"
+       ],
+       "exchange_rate_points_per_percent_lost": 6.49,
+       "beats_the_shipped_witness": true
+      },
+      "all_160": {
+       "asked": 4569,
+       "shipped_route_calls": 4550,
+       "gate_removes": 43,
+       "percent_of_calls_removed": 0.945,
+       "distinct_genomes_called": 154,
+       "distinct_genomes_with_a_removal": 28,
+       "the_removals": [
+        "NC_001447.1|frag0003",
+        "NC_001447.1|frag0004",
+        "NC_001978.3|frag0026",
+        "NC_001978.3|frag0027",
+        "NC_002628.3|frag0002",
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0019",
+        "NC_018874.1|frag0108",
+        "NC_019408.1|frag0078",
+        "NC_021319.1|frag0003",
+        "NC_021471.1|frag0021",
+        "NC_021792.1|frag0011",
+        "NC_021802.1|frag0005",
+        "NC_023848.1|frag0096",
+        "NC_028256.1|frag0009",
+        "NC_031326.1|frag0003",
+        "NC_031326.1|frag0004",
+        "NC_038512.1|frag0002",
+        "NC_038512.1|frag0003",
+        "NC_038512.1|frag0004",
+        "NC_041930.1|frag0020",
+        "NC_043129.1|frag0106",
+        "NC_062750.1|frag0019",
+        "NC_062750.1|frag0020",
+        "NC_062763.1|frag0024",
+        "NC_070950.1|frag0160",
+        "NC_071029.1|frag0025",
+        "NC_074641.1|frag0001",
+        "NC_075136.1|frag0103",
+        "NC_075136.1|frag0426",
+        "NC_075367.1|frag0012",
+        "NC_075367.1|frag0013",
+        "NC_075367.1|frag0127",
+        "NC_075367.1|frag0424",
+        "NC_075367.1|frag0805",
+        "NC_076111.1|frag0002",
+        "NC_076993.1|frag0005",
+        "NC_076993.1|frag0006",
+        "NC_079186.1|frag0023",
+        "NC_079186.1|frag0024",
+        "NC_135452.1|frag0001",
+        "NC_135452.1|frag0011",
+        "NC_135452.1|frag0012"
+       ],
+       "exchange_rate_points_per_percent_lost": 3.2,
+       "beats_the_shipped_witness": true
+      }
+     },
+     "the_refusing_families": {
+      "not_a_partition": "a subject can carry several families, so these counts sum above the number of refusals",
+      "refusals_by_family": {
+       "Phage_integrase": 10,
+       "YqaJ": 6,
+       "OrfB_IS605": 5,
+       "rve": 4,
+       "Resolvase": 3,
+       "ParB_N": 3,
+       "Integrase_H2C2": 3,
+       "Phage_int_SAM_4": 3,
+       "Phage_int_SAM_5": 2,
+       "Integrase_Zn": 2,
+       "IN_DBD_C": 2,
+       "TrwB_AAD_bind": 2,
+       "HTH_ParB": 1,
+       "Phage_int_M": 1,
+       "HTH_7": 1,
+       "Phage_integr_3": 1,
+       "Ydc2-catalyt": 1,
+       "Zn_ribbon_recom": 1,
+       "DDE_3": 1,
+       "DBD_Tnp_Hermes": 1,
+       "RuvC_2": 1
+      },
+      "refusals_by_family_on_the_phage_arm": {
+       "Phage_integrase": 6,
+       "YqaJ": 4,
+       "Phage_int_SAM_4": 2,
+       "HTH_ParB": 1,
+       "Phage_int_M": 1,
+       "Phage_int_SAM_5": 1,
+       "OrfB_IS605": 1,
+       "Zn_ribbon_recom": 1,
+       "Resolvase": 1
+      }
+     },
+     "detection_loss": {
+      "phage_named": {
+       "genomes_with_at_least_one_fragment_call": 35,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "phage_named_DNA_word": {
+       "genomes_with_at_least_one_fragment_call": 33,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "DNA_word": {
+       "genomes_with_at_least_one_fragment_call": 79,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "RNA_word": {
+       "genomes_with_at_least_one_fragment_call": 75,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "all_160": {
+       "genomes_with_at_least_one_fragment_call": 154,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      }
+     }
+    }
+   }
+  },
+  "self": {
+   "realised_identity": {
+    "phage_named": {
+     "genomes": 35,
+     "with_a_surviving_relative": 35,
+     "no_measurable_relative": 0,
+     "median": 87.52,
+     "min": 32.19,
+     "max": 98.75
+    },
+    "phage_named_DNA_word": {
+     "genomes": 33,
+     "with_a_surviving_relative": 33,
+     "no_measurable_relative": 0,
+     "median": 87.72,
+     "min": 32.19,
+     "max": 98.75
+    },
+    "DNA_word": {
+     "genomes": 80,
+     "with_a_surviving_relative": 80,
+     "no_measurable_relative": 0,
+     "median": 68.76,
+     "min": 27.83,
+     "max": 98.75
+    },
+    "RNA_word": {
+     "genomes": 80,
+     "with_a_surviving_relative": 76,
+     "no_measurable_relative": 4,
+     "median": 56.85,
+     "min": 20.3,
+     "max": 97.7
+    },
+    "all_160": {
+     "genomes": 160,
+     "with_a_surviving_relative": 156,
+     "no_measurable_relative": 4,
+     "median": 63.6,
+     "min": 20.3,
+     "max": 98.75
+    }
+   },
+   "units": {
+    "panel_genomes": {
+     "whole_arm": {
+      "asked": 160,
+      "protein_tier": 154,
+      "contest_survivors": 153,
+      "shipped_route": 152
+     },
+     "C2_subjects_carrying_a_mobile_family": {
+      "mobile_core": 3,
+      "mobile_strict": 4,
+      "mobile_wide": 5,
+      "mobile_strict_unaudited": 4,
+      "mobile_strict_no_retro": 4
+     },
+     "C1_subjects_carrying_a_virion_family": 15,
+     "F7_overlap_with_the_witness": {
+      "the_witness_removes": 1,
+      "the_gate_before_the_witness_removes": 3,
+      "both_remove": 0,
+      "the_gate_alone_and_not_the_witness": 3,
+      "what_it_answers": "F7 asks whether the gate buys anything the shipped witness does not. The overlap is that answer, and it is also the production question: a rule whose removals are a subset of the witness's is not a fourth stage, it is a second copy of the third."
+     },
+     "by_population": {
+      "phage_named": {
+       "asked": 35,
+       "shipped_route_calls": 35,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 35,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "phage_named_DNA_word": {
+       "asked": 33,
+       "shipped_route_calls": 33,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 33,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "DNA_word": {
+       "asked": 80,
+       "shipped_route_calls": 77,
+       "gate_removes": 2,
+       "percent_of_calls_removed": 2.597,
+       "distinct_genomes_called": 77,
+       "distinct_genomes_with_a_removal": 2,
+       "the_removals": [
+        "NC_038512.1",
+        "NC_076111.1"
+       ],
+       "exchange_rate_points_per_percent_lost": 1.16,
+       "beats_the_shipped_witness": false
+      },
+      "RNA_word": {
+       "asked": 80,
+       "shipped_route_calls": 75,
+       "gate_removes": 1,
+       "percent_of_calls_removed": 1.333,
+       "distinct_genomes_called": 75,
+       "distinct_genomes_with_a_removal": 1,
+       "the_removals": [
+        "NC_031326.1"
+       ],
+       "exchange_rate_points_per_percent_lost": 2.27,
+       "beats_the_shipped_witness": true
+      },
+      "all_160": {
+       "asked": 160,
+       "shipped_route_calls": 152,
+       "gate_removes": 3,
+       "percent_of_calls_removed": 1.974,
+       "distinct_genomes_called": 152,
+       "distinct_genomes_with_a_removal": 3,
+       "the_removals": [
+        "NC_031326.1",
+        "NC_038512.1",
+        "NC_076111.1"
+       ],
+       "exchange_rate_points_per_percent_lost": 1.53,
+       "beats_the_shipped_witness": false
+      }
+     },
+     "the_refusing_families": {
+      "not_a_partition": "a subject can carry several families, so these counts sum above the number of refusals",
+      "refusals_by_family": {
+       "rve": 2,
+       "Integrase_Zn": 1,
+       "IN_DBD_C": 1,
+       "Integrase_H2C2": 1
+      },
+      "refusals_by_family_on_the_phage_arm": {}
+     }
+    },
+    "panel_fragments": {
+     "whole_arm": {
+      "asked": 4569,
+      "protein_tier": 3804,
+      "contest_survivors": 3756,
+      "shipped_route": 3695
+     },
+     "C2_subjects_carrying_a_mobile_family": {
+      "mobile_core": 29,
+      "mobile_strict": 39,
+      "mobile_wide": 49,
+      "mobile_strict_unaudited": 48,
+      "mobile_strict_no_retro": 39
+     },
+     "C1_subjects_carrying_a_virion_family": 272,
+     "F7_overlap_with_the_witness": {
+      "the_witness_removes": 61,
+      "the_gate_before_the_witness_removes": 43,
+      "both_remove": 5,
+      "the_gate_alone_and_not_the_witness": 38,
+      "what_it_answers": "F7 asks whether the gate buys anything the shipped witness does not. The overlap is that answer, and it is also the production question: a rule whose removals are a subset of the witness's is not a fourth stage, it is a second copy of the third."
+     },
+     "by_population": {
+      "phage_named": {
+       "asked": 1388,
+       "shipped_route_calls": 1295,
+       "gate_removes": 12,
+       "percent_of_calls_removed": 0.927,
+       "distinct_genomes_called": 35,
+       "distinct_genomes_with_a_removal": 10,
+       "the_removals": [
+        "NC_002628.3|frag0002",
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0016",
+        "NC_009514.1|frag0019",
+        "NC_019408.1|frag0078",
+        "NC_021792.1|frag0010",
+        "NC_021792.1|frag0011",
+        "NC_021802.1|frag0005",
+        "NC_041930.1|frag0020",
+        "NC_070950.1|frag0160",
+        "NC_071029.1|frag0025",
+        "NC_079186.1|frag0024"
+       ],
+       "exchange_rate_points_per_percent_lost": 3.26,
+       "beats_the_shipped_witness": true
+      },
+      "phage_named_DNA_word": {
+       "asked": 1384,
+       "shipped_route_calls": 1291,
+       "gate_removes": 12,
+       "percent_of_calls_removed": 0.93,
+       "distinct_genomes_called": 33,
+       "distinct_genomes_with_a_removal": 10,
+       "the_removals": [
+        "NC_002628.3|frag0002",
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0016",
+        "NC_009514.1|frag0019",
+        "NC_019408.1|frag0078",
+        "NC_021792.1|frag0010",
+        "NC_021792.1|frag0011",
+        "NC_021802.1|frag0005",
+        "NC_041930.1|frag0020",
+        "NC_070950.1|frag0160",
+        "NC_071029.1|frag0025",
+        "NC_079186.1|frag0024"
+       ],
+       "exchange_rate_points_per_percent_lost": 3.25,
+       "beats_the_shipped_witness": true
+      },
+      "DNA_word": {
+       "asked": 4138,
+       "shipped_route_calls": 3345,
+       "gate_removes": 37,
+       "percent_of_calls_removed": 1.106,
+       "distinct_genomes_called": 75,
+       "distinct_genomes_with_a_removal": 22,
+       "the_removals": [
+        "NC_001978.3|frag0026",
+        "NC_001978.3|frag0027",
+        "NC_002628.3|frag0002",
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0016",
+        "NC_009514.1|frag0019",
+        "NC_018874.1|frag0108",
+        "NC_019408.1|frag0078",
+        "NC_021319.1|frag0003",
+        "NC_021319.1|frag0027",
+        "NC_021471.1|frag0021",
+        "NC_021792.1|frag0010",
+        "NC_021792.1|frag0011",
+        "NC_021802.1|frag0005",
+        "NC_028256.1|frag0009",
+        "NC_041930.1|frag0020",
+        "NC_043129.1|frag0106",
+        "NC_062763.1|frag0024",
+        "NC_070950.1|frag0160",
+        "NC_071029.1|frag0025",
+        "NC_075136.1|frag0098",
+        "NC_075136.1|frag0103",
+        "NC_075136.1|frag0426",
+        "NC_075367.1|frag0012",
+        "NC_075367.1|frag0013",
+        "NC_075367.1|frag0096",
+        "NC_075367.1|frag0127",
+        "NC_075367.1|frag0423",
+        "NC_075367.1|frag0424",
+        "NC_075367.1|frag0805",
+        "NC_076111.1|frag0002",
+        "NC_076993.1|frag0005",
+        "NC_076993.1|frag0006",
+        "NC_079186.1|frag0024",
+        "NC_135452.1|frag0001",
+        "NC_135452.1|frag0011",
+        "NC_135452.1|frag0012"
+       ],
+       "exchange_rate_points_per_percent_lost": 2.73,
+       "beats_the_shipped_witness": true
+      },
+      "RNA_word": {
+       "asked": 431,
+       "shipped_route_calls": 350,
+       "gate_removes": 1,
+       "percent_of_calls_removed": 0.286,
+       "distinct_genomes_called": 73,
+       "distinct_genomes_with_a_removal": 1,
+       "the_removals": [
+        "NC_031326.1|frag0004"
+       ],
+       "exchange_rate_points_per_percent_lost": 10.56,
+       "beats_the_shipped_witness": true
+      },
+      "all_160": {
+       "asked": 4569,
+       "shipped_route_calls": 3695,
+       "gate_removes": 38,
+       "percent_of_calls_removed": 1.028,
+       "distinct_genomes_called": 148,
+       "distinct_genomes_with_a_removal": 23,
+       "the_removals": [
+        "NC_001978.3|frag0026",
+        "NC_001978.3|frag0027",
+        "NC_002628.3|frag0002",
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0016",
+        "NC_009514.1|frag0019",
+        "NC_018874.1|frag0108",
+        "NC_019408.1|frag0078",
+        "NC_021319.1|frag0003",
+        "NC_021319.1|frag0027",
+        "NC_021471.1|frag0021",
+        "NC_021792.1|frag0010",
+        "NC_021792.1|frag0011",
+        "NC_021802.1|frag0005",
+        "NC_028256.1|frag0009",
+        "NC_031326.1|frag0004",
+        "NC_041930.1|frag0020",
+        "NC_043129.1|frag0106",
+        "NC_062763.1|frag0024",
+        "NC_070950.1|frag0160",
+        "NC_071029.1|frag0025",
+        "NC_075136.1|frag0098",
+        "NC_075136.1|frag0103",
+        "NC_075136.1|frag0426",
+        "NC_075367.1|frag0012",
+        "NC_075367.1|frag0013",
+        "NC_075367.1|frag0096",
+        "NC_075367.1|frag0127",
+        "NC_075367.1|frag0423",
+        "NC_075367.1|frag0424",
+        "NC_075367.1|frag0805",
+        "NC_076111.1|frag0002",
+        "NC_076993.1|frag0005",
+        "NC_076993.1|frag0006",
+        "NC_079186.1|frag0024",
+        "NC_135452.1|frag0001",
+        "NC_135452.1|frag0011",
+        "NC_135452.1|frag0012"
+       ],
+       "exchange_rate_points_per_percent_lost": 2.94,
+       "beats_the_shipped_witness": true
+      }
+     },
+     "the_refusing_families": {
+      "not_a_partition": "a subject can carry several families, so these counts sum above the number of refusals",
+      "refusals_by_family": {
+       "Phage_integrase": 7,
+       "YqaJ": 6,
+       "OrfB_IS605": 5,
+       "Resolvase": 3,
+       "ParB_N": 3,
+       "Phage_int_SAM_5": 3,
+       "rve": 2,
+       "Ydc2-catalyt": 2,
+       "DBD_Tnp_Hermes": 2,
+       "TrwB_AAD_bind": 2,
+       "HTH_ParB": 1,
+       "Phage_int_M": 1,
+       "Hjc": 1,
+       "Phage_integr_3": 1,
+       "Integrase_Zn": 1,
+       "Zn_ribbon_recom": 1,
+       "DDE_3": 1,
+       "RuvC_2": 1
+      },
+      "refusals_by_family_on_the_phage_arm": {
+       "Phage_integrase": 6,
+       "YqaJ": 3,
+       "Phage_int_SAM_5": 2,
+       "HTH_ParB": 1,
+       "Phage_int_M": 1,
+       "OrfB_IS605": 1,
+       "Resolvase": 1,
+       "Zn_ribbon_recom": 1
+      }
+     },
+     "detection_loss": {
+      "phage_named": {
+       "genomes_with_at_least_one_fragment_call": 35,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "phage_named_DNA_word": {
+       "genomes_with_at_least_one_fragment_call": 33,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "DNA_word": {
+       "genomes_with_at_least_one_fragment_call": 75,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "RNA_word": {
+       "genomes_with_at_least_one_fragment_call": 73,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "all_160": {
+       "genomes_with_at_least_one_fragment_call": 148,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      }
+     }
+    }
+   }
+  },
+  "id50": {
+   "realised_identity": {
+    "phage_named": {
+     "genomes": 35,
+     "with_a_surviving_relative": 35,
+     "no_measurable_relative": 0,
+     "median": 39.72,
+     "min": 30.15,
+     "max": 47.14
+    },
+    "phage_named_DNA_word": {
+     "genomes": 33,
+     "with_a_surviving_relative": 33,
+     "no_measurable_relative": 0,
+     "median": 39.25,
+     "min": 30.15,
+     "max": 47.14
+    },
+    "DNA_word": {
+     "genomes": 80,
+     "with_a_surviving_relative": 79,
+     "no_measurable_relative": 1,
+     "median": 37.6,
+     "min": 26.72,
+     "max": 49.9
+    },
+    "RNA_word": {
+     "genomes": 80,
+     "with_a_surviving_relative": 76,
+     "no_measurable_relative": 4,
+     "median": 39.9,
+     "min": 20.3,
+     "max": 49.5
+    },
+    "all_160": {
+     "genomes": 160,
+     "with_a_surviving_relative": 155,
+     "no_measurable_relative": 5,
+     "median": 38.69,
+     "min": 20.3,
+     "max": 49.9
+    }
+   },
+   "units": {
+    "panel_genomes": {
+     "whole_arm": {
+      "asked": 160,
+      "protein_tier": 151,
+      "contest_survivors": 150,
+      "shipped_route": 149
+     },
+     "C2_subjects_carrying_a_mobile_family": {
+      "mobile_core": 4,
+      "mobile_strict": 5,
+      "mobile_wide": 6,
+      "mobile_strict_unaudited": 5,
+      "mobile_strict_no_retro": 5
+     },
+     "C1_subjects_carrying_a_virion_family": 22,
+     "F7_overlap_with_the_witness": {
+      "the_witness_removes": 1,
+      "the_gate_before_the_witness_removes": 3,
+      "both_remove": 0,
+      "the_gate_alone_and_not_the_witness": 3,
+      "what_it_answers": "F7 asks whether the gate buys anything the shipped witness does not. The overlap is that answer, and it is also the production question: a rule whose removals are a subset of the witness's is not a fourth stage, it is a second copy of the third."
+     },
+     "by_population": {
+      "phage_named": {
+       "asked": 35,
+       "shipped_route_calls": 35,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 35,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "phage_named_DNA_word": {
+       "asked": 33,
+       "shipped_route_calls": 33,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 33,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "DNA_word": {
+       "asked": 80,
+       "shipped_route_calls": 74,
+       "gate_removes": 3,
+       "percent_of_calls_removed": 4.054,
+       "distinct_genomes_called": 74,
+       "distinct_genomes_with_a_removal": 3,
+       "the_removals": [
+        "NC_028256.1",
+        "NC_038512.1",
+        "NC_076111.1"
+       ],
+       "exchange_rate_points_per_percent_lost": 0.74,
+       "beats_the_shipped_witness": false
+      },
+      "RNA_word": {
+       "asked": 80,
+       "shipped_route_calls": 75,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 75,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "all_160": {
+       "asked": 160,
+       "shipped_route_calls": 149,
+       "gate_removes": 3,
+       "percent_of_calls_removed": 2.013,
+       "distinct_genomes_called": 149,
+       "distinct_genomes_with_a_removal": 3,
+       "the_removals": [
+        "NC_028256.1",
+        "NC_038512.1",
+        "NC_076111.1"
+       ],
+       "exchange_rate_points_per_percent_lost": 1.5,
+       "beats_the_shipped_witness": false
+      }
+     },
+     "the_refusing_families": {
+      "not_a_partition": "a subject can carry several families, so these counts sum above the number of refusals",
+      "refusals_by_family": {
+       "rve": 2,
+       "Phage_integr_3": 1,
+       "Integrase_H2C2": 1
+      },
+      "refusals_by_family_on_the_phage_arm": {}
+     }
+    },
+    "panel_fragments": {
+     "whole_arm": {
+      "asked": 4569,
+      "protein_tier": 3291,
+      "contest_survivors": 3180,
+      "shipped_route": 3069
+     },
+     "C2_subjects_carrying_a_mobile_family": {
+      "mobile_core": 21,
+      "mobile_strict": 32,
+      "mobile_wide": 42,
+      "mobile_strict_unaudited": 41,
+      "mobile_strict_no_retro": 32
+     },
+     "C1_subjects_carrying_a_virion_family": 257,
+     "F7_overlap_with_the_witness": {
+      "the_witness_removes": 111,
+      "the_gate_before_the_witness_removes": 36,
+      "both_remove": 4,
+      "the_gate_alone_and_not_the_witness": 32,
+      "what_it_answers": "F7 asks whether the gate buys anything the shipped witness does not. The overlap is that answer, and it is also the production question: a rule whose removals are a subset of the witness's is not a fourth stage, it is a second copy of the third."
+     },
+     "by_population": {
+      "phage_named": {
+       "asked": 1388,
+       "shipped_route_calls": 1125,
+       "gate_removes": 10,
+       "percent_of_calls_removed": 0.889,
+       "distinct_genomes_called": 35,
+       "distinct_genomes_with_a_removal": 8,
+       "the_removals": [
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0016",
+        "NC_009514.1|frag0019",
+        "NC_019408.1|frag0078",
+        "NC_021802.1|frag0005",
+        "NC_041930.1|frag0020",
+        "NC_070950.1|frag0160",
+        "NC_071029.1|frag0025",
+        "NC_079186.1|frag0023",
+        "NC_079186.1|frag0024"
+       ],
+       "exchange_rate_points_per_percent_lost": 3.4,
+       "beats_the_shipped_witness": true
+      },
+      "phage_named_DNA_word": {
+       "asked": 1384,
+       "shipped_route_calls": 1121,
+       "gate_removes": 10,
+       "percent_of_calls_removed": 0.892,
+       "distinct_genomes_called": 33,
+       "distinct_genomes_with_a_removal": 8,
+       "the_removals": [
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0016",
+        "NC_009514.1|frag0019",
+        "NC_019408.1|frag0078",
+        "NC_021802.1|frag0005",
+        "NC_041930.1|frag0020",
+        "NC_070950.1|frag0160",
+        "NC_071029.1|frag0025",
+        "NC_079186.1|frag0023",
+        "NC_079186.1|frag0024"
+       ],
+       "exchange_rate_points_per_percent_lost": 3.39,
+       "beats_the_shipped_witness": true
+      },
+      "DNA_word": {
+       "asked": 4138,
+       "shipped_route_calls": 2739,
+       "gate_removes": 32,
+       "percent_of_calls_removed": 1.168,
+       "distinct_genomes_called": 74,
+       "distinct_genomes_with_a_removal": 19,
+       "the_removals": [
+        "NC_001978.3|frag0026",
+        "NC_001978.3|frag0027",
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0016",
+        "NC_009514.1|frag0019",
+        "NC_018874.1|frag0108",
+        "NC_019408.1|frag0078",
+        "NC_021319.1|frag0027",
+        "NC_021471.1|frag0021",
+        "NC_021802.1|frag0005",
+        "NC_028256.1|frag0009",
+        "NC_041930.1|frag0020",
+        "NC_043129.1|frag0088",
+        "NC_062763.1|frag0024",
+        "NC_070950.1|frag0160",
+        "NC_071029.1|frag0025",
+        "NC_075136.1|frag0098",
+        "NC_075136.1|frag0103",
+        "NC_075136.1|frag0426",
+        "NC_075367.1|frag0012",
+        "NC_075367.1|frag0056",
+        "NC_075367.1|frag0093",
+        "NC_075367.1|frag0424",
+        "NC_075367.1|frag0523",
+        "NC_075367.1|frag0680",
+        "NC_075367.1|frag0805",
+        "NC_076111.1|frag0002",
+        "NC_079186.1|frag0023",
+        "NC_079186.1|frag0024",
+        "NC_135452.1|frag0001",
+        "NC_135452.1|frag0011",
+        "NC_135452.1|frag0012"
+       ],
+       "exchange_rate_points_per_percent_lost": 2.59,
+       "beats_the_shipped_witness": true
+      },
+      "RNA_word": {
+       "asked": 431,
+       "shipped_route_calls": 330,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 73,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "all_160": {
+       "asked": 4569,
+       "shipped_route_calls": 3069,
+       "gate_removes": 32,
+       "percent_of_calls_removed": 1.043,
+       "distinct_genomes_called": 147,
+       "distinct_genomes_with_a_removal": 19,
+       "the_removals": [
+        "NC_001978.3|frag0026",
+        "NC_001978.3|frag0027",
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0016",
+        "NC_009514.1|frag0019",
+        "NC_018874.1|frag0108",
+        "NC_019408.1|frag0078",
+        "NC_021319.1|frag0027",
+        "NC_021471.1|frag0021",
+        "NC_021802.1|frag0005",
+        "NC_028256.1|frag0009",
+        "NC_041930.1|frag0020",
+        "NC_043129.1|frag0088",
+        "NC_062763.1|frag0024",
+        "NC_070950.1|frag0160",
+        "NC_071029.1|frag0025",
+        "NC_075136.1|frag0098",
+        "NC_075136.1|frag0103",
+        "NC_075136.1|frag0426",
+        "NC_075367.1|frag0012",
+        "NC_075367.1|frag0056",
+        "NC_075367.1|frag0093",
+        "NC_075367.1|frag0424",
+        "NC_075367.1|frag0523",
+        "NC_075367.1|frag0680",
+        "NC_075367.1|frag0805",
+        "NC_076111.1|frag0002",
+        "NC_079186.1|frag0023",
+        "NC_079186.1|frag0024",
+        "NC_135452.1|frag0001",
+        "NC_135452.1|frag0011",
+        "NC_135452.1|frag0012"
+       ],
+       "exchange_rate_points_per_percent_lost": 2.9,
+       "beats_the_shipped_witness": true
+      }
+     },
+     "the_refusing_families": {
+      "not_a_partition": "a subject can carry several families, so these counts sum above the number of refusals",
+      "refusals_by_family": {
+       "YqaJ": 7,
+       "Phage_integrase": 4,
+       "OrfB_IS605": 4,
+       "Resolvase": 3,
+       "ParB_N": 2,
+       "Ydc2-catalyt": 2,
+       "DBD_Tnp_Hermes": 2,
+       "HTH_ParB": 1,
+       "Phage_int_M": 1,
+       "Hjc": 1,
+       "Phage_integr_3": 1,
+       "Zn_ribbon_recom": 1,
+       "DDE_3": 1,
+       "NTP_transf_3": 1,
+       "rve": 1,
+       "Phage_int_SAM_5": 1,
+       "RuvC_2": 1
+      },
+      "refusals_by_family_on_the_phage_arm": {
+       "YqaJ": 4,
+       "Phage_integrase": 3,
+       "HTH_ParB": 1,
+       "Phage_int_M": 1,
+       "OrfB_IS605": 1,
+       "Zn_ribbon_recom": 1,
+       "Resolvase": 1
+      }
+     },
+     "detection_loss": {
+      "phage_named": {
+       "genomes_with_at_least_one_fragment_call": 35,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "phage_named_DNA_word": {
+       "genomes_with_at_least_one_fragment_call": 33,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "DNA_word": {
+       "genomes_with_at_least_one_fragment_call": 74,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "RNA_word": {
+       "genomes_with_at_least_one_fragment_call": 73,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "all_160": {
+       "genomes_with_at_least_one_fragment_call": 147,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      }
+     }
+    }
+   }
+  },
+  "id35": {
+   "realised_identity": {
+    "phage_named": {
+     "genomes": 35,
+     "with_a_surviving_relative": 35,
+     "no_measurable_relative": 0,
+     "median": 31.0,
+     "min": 27.78,
+     "max": 34.8
+    },
+    "phage_named_DNA_word": {
+     "genomes": 33,
+     "with_a_surviving_relative": 33,
+     "no_measurable_relative": 0,
+     "median": 30.9,
+     "min": 27.78,
+     "max": 34.8
+    },
+    "DNA_word": {
+     "genomes": 80,
+     "with_a_surviving_relative": 79,
+     "no_measurable_relative": 1,
+     "median": 30.13,
+     "min": 24.0,
+     "max": 34.8
+    },
+    "RNA_word": {
+     "genomes": 80,
+     "with_a_surviving_relative": 75,
+     "no_measurable_relative": 5,
+     "median": 31.37,
+     "min": 20.3,
+     "max": 34.72
+    },
+    "all_160": {
+     "genomes": 160,
+     "with_a_surviving_relative": 154,
+     "no_measurable_relative": 6,
+     "median": 30.52,
+     "min": 20.3,
+     "max": 34.8
+    }
+   },
+   "units": {
+    "panel_genomes": {
+     "whole_arm": {
+      "asked": 160,
+      "protein_tier": 148,
+      "contest_survivors": 146,
+      "shipped_route": 145
+     },
+     "C2_subjects_carrying_a_mobile_family": {
+      "mobile_core": 1,
+      "mobile_strict": 1,
+      "mobile_wide": 2,
+      "mobile_strict_unaudited": 1,
+      "mobile_strict_no_retro": 1
+     },
+     "C1_subjects_carrying_a_virion_family": 17,
+     "F7_overlap_with_the_witness": {
+      "the_witness_removes": 1,
+      "the_gate_before_the_witness_removes": 1,
+      "both_remove": 0,
+      "the_gate_alone_and_not_the_witness": 1,
+      "what_it_answers": "F7 asks whether the gate buys anything the shipped witness does not. The overlap is that answer, and it is also the production question: a rule whose removals are a subset of the witness's is not a fourth stage, it is a second copy of the third."
+     },
+     "by_population": {
+      "phage_named": {
+       "asked": 35,
+       "shipped_route_calls": 35,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 35,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "phage_named_DNA_word": {
+       "asked": 33,
+       "shipped_route_calls": 33,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 33,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "DNA_word": {
+       "asked": 80,
+       "shipped_route_calls": 71,
+       "gate_removes": 1,
+       "percent_of_calls_removed": 1.408,
+       "distinct_genomes_called": 71,
+       "distinct_genomes_with_a_removal": 1,
+       "the_removals": [
+        "NC_028256.1"
+       ],
+       "exchange_rate_points_per_percent_lost": 2.14,
+       "beats_the_shipped_witness": true
+      },
+      "RNA_word": {
+       "asked": 80,
+       "shipped_route_calls": 74,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 74,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "all_160": {
+       "asked": 160,
+       "shipped_route_calls": 145,
+       "gate_removes": 1,
+       "percent_of_calls_removed": 0.69,
+       "distinct_genomes_called": 145,
+       "distinct_genomes_with_a_removal": 1,
+       "the_removals": [
+        "NC_028256.1"
+       ],
+       "exchange_rate_points_per_percent_lost": 4.38,
+       "beats_the_shipped_witness": true
+      }
+     },
+     "the_refusing_families": {
+      "not_a_partition": "a subject can carry several families, so these counts sum above the number of refusals",
+      "refusals_by_family": {
+       "Phage_integr_3": 1
+      },
+      "refusals_by_family_on_the_phage_arm": {}
+     }
+    },
+    "panel_fragments": {
+     "whole_arm": {
+      "asked": 4569,
+      "protein_tier": 2545,
+      "contest_survivors": 2329,
+      "shipped_route": 2220
+     },
+     "C2_subjects_carrying_a_mobile_family": {
+      "mobile_core": 17,
+      "mobile_strict": 24,
+      "mobile_wide": 32,
+      "mobile_strict_unaudited": 31,
+      "mobile_strict_no_retro": 24
+     },
+     "C1_subjects_carrying_a_virion_family": 223,
+     "F7_overlap_with_the_witness": {
+      "the_witness_removes": 109,
+      "the_gate_before_the_witness_removes": 29,
+      "both_remove": 5,
+      "the_gate_alone_and_not_the_witness": 24,
+      "what_it_answers": "F7 asks whether the gate buys anything the shipped witness does not. The overlap is that answer, and it is also the production question: a rule whose removals are a subset of the witness's is not a fourth stage, it is a second copy of the third."
+     },
+     "by_population": {
+      "phage_named": {
+       "asked": 1388,
+       "shipped_route_calls": 881,
+       "gate_removes": 7,
+       "percent_of_calls_removed": 0.795,
+       "distinct_genomes_called": 35,
+       "distinct_genomes_with_a_removal": 6,
+       "the_removals": [
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0019",
+        "NC_021802.1|frag0005",
+        "NC_041930.1|frag0020",
+        "NC_041930.1|frag0030",
+        "NC_071029.1|frag0025",
+        "NC_139445.1|frag0003"
+       ],
+       "exchange_rate_points_per_percent_lost": 3.8,
+       "beats_the_shipped_witness": true
+      },
+      "phage_named_DNA_word": {
+       "asked": 1384,
+       "shipped_route_calls": 877,
+       "gate_removes": 7,
+       "percent_of_calls_removed": 0.798,
+       "distinct_genomes_called": 33,
+       "distinct_genomes_with_a_removal": 6,
+       "the_removals": [
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0019",
+        "NC_021802.1|frag0005",
+        "NC_041930.1|frag0020",
+        "NC_041930.1|frag0030",
+        "NC_071029.1|frag0025",
+        "NC_139445.1|frag0003"
+       ],
+       "exchange_rate_points_per_percent_lost": 3.78,
+       "beats_the_shipped_witness": true
+      },
+      "DNA_word": {
+       "asked": 4138,
+       "shipped_route_calls": 1919,
+       "gate_removes": 24,
+       "percent_of_calls_removed": 1.251,
+       "distinct_genomes_called": 72,
+       "distinct_genomes_with_a_removal": 14,
+       "the_removals": [
+        "NC_001978.3|frag0026",
+        "NC_001978.3|frag0027",
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0019",
+        "NC_018874.1|frag0108",
+        "NC_021802.1|frag0005",
+        "NC_028256.1|frag0009",
+        "NC_041930.1|frag0020",
+        "NC_041930.1|frag0030",
+        "NC_043129.1|frag0028",
+        "NC_043129.1|frag0106",
+        "NC_062763.1|frag0024",
+        "NC_071029.1|frag0025",
+        "NC_075136.1|frag0098",
+        "NC_075136.1|frag0103",
+        "NC_075136.1|frag0426",
+        "NC_075367.1|frag0012",
+        "NC_075367.1|frag0093",
+        "NC_075367.1|frag0424",
+        "NC_075367.1|frag0751",
+        "NC_075367.1|frag0805",
+        "NC_075367.1|frag0806",
+        "NC_135452.1|frag0001",
+        "NC_139445.1|frag0003"
+       ],
+       "exchange_rate_points_per_percent_lost": 2.41,
+       "beats_the_shipped_witness": true
+      },
+      "RNA_word": {
+       "asked": 431,
+       "shipped_route_calls": 301,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 72,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "all_160": {
+       "asked": 4569,
+       "shipped_route_calls": 2220,
+       "gate_removes": 24,
+       "percent_of_calls_removed": 1.081,
+       "distinct_genomes_called": 144,
+       "distinct_genomes_with_a_removal": 14,
+       "the_removals": [
+        "NC_001978.3|frag0026",
+        "NC_001978.3|frag0027",
+        "NC_003907.2|frag0013",
+        "NC_009514.1|frag0019",
+        "NC_018874.1|frag0108",
+        "NC_021802.1|frag0005",
+        "NC_028256.1|frag0009",
+        "NC_041930.1|frag0020",
+        "NC_041930.1|frag0030",
+        "NC_043129.1|frag0028",
+        "NC_043129.1|frag0106",
+        "NC_062763.1|frag0024",
+        "NC_071029.1|frag0025",
+        "NC_075136.1|frag0098",
+        "NC_075136.1|frag0103",
+        "NC_075136.1|frag0426",
+        "NC_075367.1|frag0012",
+        "NC_075367.1|frag0093",
+        "NC_075367.1|frag0424",
+        "NC_075367.1|frag0751",
+        "NC_075367.1|frag0805",
+        "NC_075367.1|frag0806",
+        "NC_135452.1|frag0001",
+        "NC_139445.1|frag0003"
+       ],
+       "exchange_rate_points_per_percent_lost": 2.79,
+       "beats_the_shipped_witness": true
+      }
+     },
+     "the_refusing_families": {
+      "not_a_partition": "a subject can carry several families, so these counts sum above the number of refusals",
+      "refusals_by_family": {
+       "YqaJ": 5,
+       "OrfB_IS605": 4,
+       "Resolvase": 3,
+       "Phage_integrase": 3,
+       "Recombinase": 2,
+       "Ydc2-catalyt": 2,
+       "DBD_Tnp_Hermes": 2,
+       "HTH_ParB": 1,
+       "Phage_integr_3": 1,
+       "ParB_N": 1,
+       "Zn_ribbon_recom": 1,
+       "DDE_3": 1,
+       "Phage_int_SAM_5": 1
+      },
+      "refusals_by_family_on_the_phage_arm": {
+       "Phage_integrase": 2,
+       "YqaJ": 2,
+       "HTH_ParB": 1,
+       "ParB_N": 1,
+       "Zn_ribbon_recom": 1,
+       "Resolvase": 1
+      }
+     },
+     "detection_loss": {
+      "phage_named": {
+       "genomes_with_at_least_one_fragment_call": 35,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "phage_named_DNA_word": {
+       "genomes_with_at_least_one_fragment_call": 33,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "DNA_word": {
+       "genomes_with_at_least_one_fragment_call": 72,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "RNA_word": {
+       "genomes_with_at_least_one_fragment_call": 72,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "all_160": {
+       "genomes_with_at_least_one_fragment_call": 144,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      }
+     }
+    }
+   }
+  },
+  "id25": {
+   "realised_identity": {
+    "phage_named": {
+     "genomes": 35,
+     "with_a_surviving_relative": 33,
+     "no_measurable_relative": 2,
+     "median": 23.79,
+     "min": 22.38,
+     "max": 24.6
+    },
+    "phage_named_DNA_word": {
+     "genomes": 33,
+     "with_a_surviving_relative": 31,
+     "no_measurable_relative": 2,
+     "median": 23.76,
+     "min": 22.38,
+     "max": 24.24
+    },
+    "DNA_word": {
+     "genomes": 80,
+     "with_a_surviving_relative": 73,
+     "no_measurable_relative": 7,
+     "median": 23.69,
+     "min": 20.8,
+     "max": 24.75
+    },
+    "RNA_word": {
+     "genomes": 80,
+     "with_a_surviving_relative": 66,
+     "no_measurable_relative": 14,
+     "median": 24.09,
+     "min": 20.3,
+     "max": 24.9
+    },
+    "all_160": {
+     "genomes": 160,
+     "with_a_surviving_relative": 139,
+     "no_measurable_relative": 21,
+     "median": 23.75,
+     "min": 20.3,
+     "max": 24.9
+    }
+   },
+   "units": {
+    "panel_genomes": {
+     "whole_arm": {
+      "asked": 160,
+      "protein_tier": 122,
+      "contest_survivors": 118,
+      "shipped_route": 116
+     },
+     "C2_subjects_carrying_a_mobile_family": {
+      "mobile_core": 1,
+      "mobile_strict": 1,
+      "mobile_wide": 1,
+      "mobile_strict_unaudited": 1,
+      "mobile_strict_no_retro": 1
+     },
+     "C1_subjects_carrying_a_virion_family": 19,
+     "F7_overlap_with_the_witness": {
+      "the_witness_removes": 2,
+      "the_gate_before_the_witness_removes": 1,
+      "both_remove": 0,
+      "the_gate_alone_and_not_the_witness": 1,
+      "what_it_answers": "F7 asks whether the gate buys anything the shipped witness does not. The overlap is that answer, and it is also the production question: a rule whose removals are a subset of the witness's is not a fourth stage, it is a second copy of the third."
+     },
+     "by_population": {
+      "phage_named": {
+       "asked": 35,
+       "shipped_route_calls": 33,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 33,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "phage_named_DNA_word": {
+       "asked": 33,
+       "shipped_route_calls": 31,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 31,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "DNA_word": {
+       "asked": 80,
+       "shipped_route_calls": 62,
+       "gate_removes": 1,
+       "percent_of_calls_removed": 1.613,
+       "distinct_genomes_called": 62,
+       "distinct_genomes_with_a_removal": 1,
+       "the_removals": [
+        "NC_028256.1"
+       ],
+       "exchange_rate_points_per_percent_lost": 1.87,
+       "beats_the_shipped_witness": true
+      },
+      "RNA_word": {
+       "asked": 80,
+       "shipped_route_calls": 54,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 54,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "all_160": {
+       "asked": 160,
+       "shipped_route_calls": 116,
+       "gate_removes": 1,
+       "percent_of_calls_removed": 0.862,
+       "distinct_genomes_called": 116,
+       "distinct_genomes_with_a_removal": 1,
+       "the_removals": [
+        "NC_028256.1"
+       ],
+       "exchange_rate_points_per_percent_lost": 3.5,
+       "beats_the_shipped_witness": true
+      }
+     },
+     "the_refusing_families": {
+      "not_a_partition": "a subject can carry several families, so these counts sum above the number of refusals",
+      "refusals_by_family": {
+       "Phage_integr_3": 1
+      },
+      "refusals_by_family_on_the_phage_arm": {}
+     }
+    },
+    "panel_fragments": {
+     "whole_arm": {
+      "asked": 4569,
+      "protein_tier": 771,
+      "contest_survivors": 618,
+      "shipped_route": 590
+     },
+     "C2_subjects_carrying_a_mobile_family": {
+      "mobile_core": 7,
+      "mobile_strict": 7,
+      "mobile_wide": 7,
+      "mobile_strict_unaudited": 9,
+      "mobile_strict_no_retro": 7
+     },
+     "C1_subjects_carrying_a_virion_family": 78,
+     "F7_overlap_with_the_witness": {
+      "the_witness_removes": 28,
+      "the_gate_before_the_witness_removes": 9,
+      "both_remove": 2,
+      "the_gate_alone_and_not_the_witness": 7,
+      "what_it_answers": "F7 asks whether the gate buys anything the shipped witness does not. The overlap is that answer, and it is also the production question: a rule whose removals are a subset of the witness's is not a fourth stage, it is a second copy of the third."
+     },
+     "by_population": {
+      "phage_named": {
+       "asked": 1388,
+       "shipped_route_calls": 293,
+       "gate_removes": 2,
+       "percent_of_calls_removed": 0.683,
+       "distinct_genomes_called": 32,
+       "distinct_genomes_with_a_removal": 2,
+       "the_removals": [
+        "NC_003907.2|frag0013",
+        "NC_071029.1|frag0025"
+       ],
+       "exchange_rate_points_per_percent_lost": 4.42,
+       "beats_the_shipped_witness": true
+      },
+      "phage_named_DNA_word": {
+       "asked": 1384,
+       "shipped_route_calls": 291,
+       "gate_removes": 2,
+       "percent_of_calls_removed": 0.687,
+       "distinct_genomes_called": 30,
+       "distinct_genomes_with_a_removal": 2,
+       "the_removals": [
+        "NC_003907.2|frag0013",
+        "NC_071029.1|frag0025"
+       ],
+       "exchange_rate_points_per_percent_lost": 4.4,
+       "beats_the_shipped_witness": true
+      },
+      "DNA_word": {
+       "asked": 4138,
+       "shipped_route_calls": 463,
+       "gate_removes": 7,
+       "percent_of_calls_removed": 1.512,
+       "distinct_genomes_called": 59,
+       "distinct_genomes_with_a_removal": 6,
+       "the_removals": [
+        "NC_003907.2|frag0013",
+        "NC_018874.1|frag0108",
+        "NC_028256.1|frag0009",
+        "NC_071029.1|frag0025",
+        "NC_075136.1|frag0426",
+        "NC_075367.1|frag0012",
+        "NC_075367.1|frag0806"
+       ],
+       "exchange_rate_points_per_percent_lost": 2.0,
+       "beats_the_shipped_witness": true
+      },
+      "RNA_word": {
+       "asked": 431,
+       "shipped_route_calls": 127,
+       "gate_removes": 0,
+       "percent_of_calls_removed": 0.0,
+       "distinct_genomes_called": 56,
+       "distinct_genomes_with_a_removal": 0,
+       "the_removals": [],
+       "exchange_rate_points_per_percent_lost": null,
+       "beats_the_shipped_witness": null
+      },
+      "all_160": {
+       "asked": 4569,
+       "shipped_route_calls": 590,
+       "gate_removes": 7,
+       "percent_of_calls_removed": 1.186,
+       "distinct_genomes_called": 115,
+       "distinct_genomes_with_a_removal": 6,
+       "the_removals": [
+        "NC_003907.2|frag0013",
+        "NC_018874.1|frag0108",
+        "NC_028256.1|frag0009",
+        "NC_071029.1|frag0025",
+        "NC_075136.1|frag0426",
+        "NC_075367.1|frag0012",
+        "NC_075367.1|frag0806"
+       ],
+       "exchange_rate_points_per_percent_lost": 2.55,
+       "beats_the_shipped_witness": true
+      }
+     },
+     "the_refusing_families": {
+      "not_a_partition": "a subject can carry several families, so these counts sum above the number of refusals",
+      "refusals_by_family": {
+       "OrfB_IS605": 3,
+       "HTH_ParB": 1,
+       "Phage_integr_3": 1,
+       "Resolvase": 1,
+       "Zn_ribbon_recom": 1,
+       "DDE_3": 1
+      },
+      "refusals_by_family_on_the_phage_arm": {
+       "HTH_ParB": 1,
+       "Resolvase": 1,
+       "Zn_ribbon_recom": 1
+      }
+     },
+     "detection_loss": {
+      "phage_named": {
+       "genomes_with_at_least_one_fragment_call": 32,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "phage_named_DNA_word": {
+       "genomes_with_at_least_one_fragment_call": 30,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "DNA_word": {
+       "genomes_with_at_least_one_fragment_call": 59,
+       "genomes_whose_every_fragment_call_is_refused": 1,
+       "the_genomes": [
+        "NC_028256.1"
+       ]
+      },
+      "RNA_word": {
+       "genomes_with_at_least_one_fragment_call": 56,
+       "genomes_whose_every_fragment_call_is_refused": 0,
+       "the_genomes": []
+      },
+      "all_160": {
+       "genomes_with_at_least_one_fragment_call": 115,
+       "genomes_whose_every_fragment_call_is_refused": 1,
+       "the_genomes": [
+        "NC_028256.1"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "nulls": {
+  "none": {
+   "shuffled_s1": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s2": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s3": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s4": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s5": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   }
+  },
+  "self": {
+   "shuffled_s1": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s2": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s3": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s4": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s5": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   }
+  },
+  "id50": {
+   "shuffled_s1": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s2": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s3": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s4": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s5": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   }
+  },
+  "id35": {
+   "shuffled_s1": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s2": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s3": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s4": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s5": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   }
+  },
+  "id25": {
+   "shuffled_s1": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s2": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s3": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s4": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   },
+   "shuffled_s5": {
+    "asked": 160,
+    "protein_tier": 0,
+    "shipped_route_calls": 0,
+    "gate_removes": 0
+   }
+  }
+ },
+ "controls": {
+  "C6_random_gate_across_the_arms": {
+   "id35:panel_genomes": {
+    "calls_negative": 137,
+    "calls_positive": 35,
+    "removed_negative": 30,
+    "removed_positive": 0,
+    "total_removed": 30,
+    "expected_on_the_positive_arm": 6.1,
+    "random_draws_on_the_positive_arm": [
+     6,
+     6,
+     5,
+     10,
+     8,
+     1,
+     6,
+     6,
+     8,
+     7,
+     8,
+     10,
+     6,
+     5,
+     11,
+     8,
+     8,
+     5,
+     6,
+     7,
+     6,
+     5,
+     5,
+     5,
+     7,
+     3,
+     6,
+     6,
+     13,
+     3,
+     7,
+     4,
+     5,
+     4,
+     5,
+     9,
+     6,
+     3,
+     6,
+     5,
+     6,
+     5,
+     7,
+     2,
+     7,
+     8,
+     9,
+     7,
+     6,
+     5,
+     8,
+     8,
+     9,
+     13,
+     6,
+     8,
+     4,
+     7,
+     9,
+     10,
+     9,
+     6,
+     4,
+     7,
+     10,
+     5,
+     4,
+     6,
+     5,
+     5,
+     6,
+     3,
+     6,
+     4,
+     6,
+     2,
+     6,
+     5,
+     10,
+     7,
+     7,
+     3,
+     6,
+     7,
+     11,
+     5,
+     7,
+     5,
+     1,
+     5,
+     7,
+     10,
+     4,
+     6,
+     9,
+     8,
+     8,
+     4,
+     7,
+     10,
+     7,
+     8,
+     5,
+     7,
+     8,
+     7,
+     7,
+     4,
+     6,
+     5,
+     6,
+     3,
+     6,
+     8,
+     5,
+     6,
+     4,
+     5,
+     8,
+     9,
+     7,
+     6,
+     5,
+     4,
+     8,
+     6,
+     6,
+     3,
+     4,
+     3,
+     7,
+     7,
+     6,
+     6,
+     3,
+     4,
+     7,
+     9,
+     7,
+     4,
+     5,
+     7,
+     3,
+     6,
+     3,
+     3,
+     8,
+     5,
+     3,
+     6,
+     7,
+     7,
+     4,
+     5,
+     5,
+     4,
+     9,
+     6,
+     6,
+     6,
+     7,
+     3,
+     5,
+     8,
+     4,
+     2,
+     7,
+     5,
+     4,
+     4,
+     6,
+     9,
+     4,
+     4,
+     6,
+     5,
+     7,
+     6,
+     5,
+     4,
+     6,
+     5,
+     7,
+     5,
+     1,
+     10,
+     4,
+     8,
+     1,
+     5,
+     6,
+     6,
+     5,
+     7,
+     6,
+     6,
+     6,
+     10,
+     5,
+     8
+    ],
+    "draws_at_or_below_the_measured_cost": 0,
+    "draws": 200,
+    "what_a_pass_means": "the measured cost on the positive arm is far below what removing this many calls at random from the two arms pooled would cost; a measured cost inside the draws means the gate is a random cut of its own size"
+   },
+   "id35:panel_fragments": {
+    "calls_negative": 137,
+    "calls_positive": 881,
+    "removed_negative": 30,
+    "removed_positive": 7,
+    "total_removed": 37,
+    "expected_on_the_positive_arm": 32.02,
+    "random_draws_on_the_positive_arm": [
+     31,
+     32,
+     34,
+     33,
+     35,
+     33,
+     29,
+     33,
+     32,
+     31,
+     32,
+     32,
+     31,
+     28,
+     31,
+     33,
+     31,
+     30,
+     34,
+     31,
+     34,
+     35,
+     33,
+     33,
+     31,
+     33,
+     33,
+     35,
+     34,
+     32,
+     31,
+     36,
+     35,
+     30,
+     30,
+     32,
+     28,
+     33,
+     27,
+     29,
+     33,
+     31,
+     34,
+     29,
+     35,
+     32,
+     34,
+     32,
+     34,
+     28,
+     32,
+     35,
+     32,
+     36,
+     31,
+     31,
+     28,
+     31,
+     32,
+     34,
+     28,
+     32,
+     35,
+     34,
+     31,
+     33,
+     30,
+     33,
+     33,
+     31,
+     34,
+     31,
+     34,
+     30,
+     34,
+     32,
+     30,
+     33,
+     31,
+     30,
+     33,
+     30,
+     33,
+     36,
+     32,
+     31,
+     35,
+     33,
+     30,
+     28,
+     29,
+     29,
+     34,
+     33,
+     32,
+     34,
+     33,
+     31,
+     33,
+     32,
+     34,
+     32,
+     34,
+     33,
+     35,
+     32,
+     31,
+     34,
+     34,
+     34,
+     35,
+     33,
+     32,
+     32,
+     33,
+     30,
+     28,
+     32,
+     27,
+     36,
+     32,
+     30,
+     30,
+     32,
+     34,
+     31,
+     33,
+     32,
+     31,
+     30,
+     35,
+     30,
+     30,
+     31,
+     31,
+     30,
+     31,
+     34,
+     32,
+     30,
+     30,
+     32,
+     32,
+     37,
+     29,
+     32,
+     34,
+     34,
+     31,
+     32,
+     31,
+     35,
+     34,
+     26,
+     35,
+     29,
+     32,
+     33,
+     32,
+     32,
+     34,
+     33,
+     34,
+     32,
+     31,
+     32,
+     32,
+     29,
+     33,
+     35,
+     35,
+     32,
+     31,
+     31,
+     31,
+     34,
+     33,
+     32,
+     32,
+     31,
+     36,
+     31,
+     33,
+     30,
+     32,
+     31,
+     30,
+     32,
+     32,
+     33,
+     32,
+     32,
+     30,
+     30,
+     34,
+     33,
+     34,
+     35,
+     33,
+     31
+    ],
+    "draws_at_or_below_the_measured_cost": 0,
+    "draws": 200,
+    "what_a_pass_means": "the measured cost on the positive arm is far below what removing this many calls at random from the two arms pooled would cost; a measured cost inside the draws means the gate is a random cut of its own size"
+   },
+   "id25:panel_genomes": {
+    "calls_negative": 137,
+    "calls_positive": 33,
+    "removed_negative": 30,
+    "removed_positive": 0,
+    "total_removed": 30,
+    "expected_on_the_positive_arm": 5.82,
+    "random_draws_on_the_positive_arm": [
+     5,
+     5,
+     6,
+     8,
+     8,
+     0,
+     5,
+     6,
+     7,
+     7,
+     9,
+     9,
+     7,
+     4,
+     9,
+     6,
+     5,
+     4,
+     6,
+     8,
+     8,
+     4,
+     5,
+     6,
+     5,
+     5,
+     5,
+     5,
+     8,
+     5,
+     6,
+     6,
+     7,
+     5,
+     7,
+     10,
+     7,
+     3,
+     4,
+     6,
+     7,
+     7,
+     6,
+     4,
+     7,
+     8,
+     5,
+     9,
+     3,
+     6,
+     7,
+     8,
+     8,
+     7,
+     6,
+     7,
+     4,
+     8,
+     9,
+     7,
+     6,
+     6,
+     1,
+     9,
+     6,
+     6,
+     5,
+     5,
+     6,
+     6,
+     2,
+     8,
+     5,
+     4,
+     7,
+     8,
+     4,
+     7,
+     6,
+     8,
+     5,
+     8,
+     7,
+     8,
+     8,
+     6,
+     5,
+     2,
+     3,
+     6,
+     9,
+     5,
+     7,
+     8,
+     8,
+     8,
+     4,
+     6,
+     10,
+     8,
+     7,
+     5,
+     5,
+     9,
+     7,
+     7,
+     4,
+     5,
+     4,
+     6,
+     3,
+     6,
+     8,
+     5,
+     6,
+     6,
+     4,
+     8,
+     8,
+     8,
+     4,
+     5,
+     4,
+     7,
+     5,
+     8,
+     4,
+     4,
+     4,
+     7,
+     9,
+     4,
+     5,
+     4,
+     4,
+     9,
+     8,
+     3,
+     3,
+     7,
+     5,
+     5,
+     9,
+     4,
+     8,
+     5,
+     5,
+     4,
+     3,
+     8,
+     3,
+     4,
+     2,
+     7,
+     6,
+     8,
+     6,
+     5,
+     5,
+     4,
+     5,
+     8,
+     6,
+     3,
+     3,
+     7,
+     6,
+     5,
+     3,
+     6,
+     4,
+     3,
+     6,
+     2,
+     5,
+     7,
+     3,
+     7,
+     4,
+     5,
+     8,
+     2,
+     3,
+     6,
+     7,
+     9,
+     2,
+     6,
+     8,
+     7,
+     4,
+     6,
+     5,
+     5,
+     5,
+     9,
+     6,
+     6,
+     6,
+     6
+    ],
+    "draws_at_or_below_the_measured_cost": 1,
+    "draws": 200,
+    "what_a_pass_means": "the measured cost on the positive arm is far below what removing this many calls at random from the two arms pooled would cost; a measured cost inside the draws means the gate is a random cut of its own size"
+   },
+   "id25:panel_fragments": {
+    "calls_negative": 137,
+    "calls_positive": 293,
+    "removed_negative": 30,
+    "removed_positive": 2,
+    "total_removed": 32,
+    "expected_on_the_positive_arm": 21.8,
+    "random_draws_on_the_positive_arm": [
+     21,
+     21,
+     26,
+     23,
+     26,
+     23,
+     19,
+     19,
+     22,
+     21,
+     21,
+     21,
+     20,
+     19,
+     22,
+     20,
+     20,
+     22,
+     22,
+     23,
+     23,
+     20,
+     23,
+     21,
+     23,
+     27,
+     28,
+     24,
+     21,
+     24,
+     22,
+     18,
+     22,
+     19,
+     20,
+     23,
+     17,
+     20,
+     26,
+     25,
+     26,
+     15,
+     22,
+     25,
+     27,
+     25,
+     20,
+     20,
+     21,
+     24,
+     22,
+     20,
+     22,
+     18,
+     25,
+     20,
+     23,
+     26,
+     23,
+     25,
+     23,
+     22,
+     20,
+     21,
+     24,
+     19,
+     21,
+     22,
+     22,
+     22,
+     23,
+     20,
+     26,
+     24,
+     21,
+     21,
+     21,
+     17,
+     21,
+     30,
+     25,
+     21,
+     24,
+     23,
+     23,
+     16,
+     17,
+     15,
+     22,
+     23,
+     19,
+     23,
+     20,
+     17,
+     25,
+     20,
+     22,
+     26,
+     22,
+     23,
+     23,
+     22,
+     23,
+     23,
+     23,
+     26,
+     21,
+     20,
+     19,
+     23,
+     19,
+     22,
+     23,
+     19,
+     26,
+     23,
+     23,
+     18,
+     21,
+     20,
+     23,
+     23,
+     23,
+     23,
+     24,
+     15,
+     21,
+     15,
+     19,
+     23,
+     22,
+     17,
+     25,
+     24,
+     22,
+     20,
+     19,
+     27,
+     20,
+     20,
+     24,
+     21,
+     22,
+     24,
+     25,
+     26,
+     22,
+     16,
+     24,
+     23,
+     21,
+     20,
+     21,
+     25,
+     22,
+     23,
+     22,
+     21,
+     25,
+     20,
+     19,
+     22,
+     20,
+     21,
+     24,
+     21,
+     19,
+     18,
+     24,
+     23,
+     22,
+     21,
+     17,
+     24,
+     25,
+     21,
+     21,
+     18,
+     23,
+     20,
+     22,
+     22,
+     22,
+     18,
+     21,
+     20,
+     23,
+     22,
+     28,
+     19,
+     25,
+     22,
+     23,
+     21,
+     22,
+     22,
+     25,
+     21,
+     19,
+     21
+    ],
+    "draws_at_or_below_the_measured_cost": 0,
+    "draws": 200,
+    "what_a_pass_means": "the measured cost on the positive arm is far below what removing this many calls at random from the two arms pooled would cost; a measured cost inside the draws means the gate is a random cut of its own size"
+   }
+  },
+  "C7_the_mirror_is_C1_restated": {
+   "none": {
+    "panel_genomes": 14,
+    "panel_fragments": 265
+   },
+   "self": {
+    "panel_genomes": 15,
+    "panel_fragments": 272
+   },
+   "id50": {
+    "panel_genomes": 22,
+    "panel_fragments": 257
+   },
+   "id35": {
+    "panel_genomes": 17,
+    "panel_fragments": 223
+   },
+   "id25": {
+    "panel_genomes": 19,
+    "panel_fragments": 78
+   }
+  },
+  "F3_removal_by_identity_of_the_winning_hsp": {
+   "none": {
+    "panel_genomes": {
+     "0-30": {
+      "calls": 0,
+      "removed": 0
+     },
+     "30-50": {
+      "calls": 0,
+      "removed": 0
+     },
+     "50-70": {
+      "calls": 0,
+      "removed": 0
+     },
+     "70-90": {
+      "calls": 0,
+      "removed": 0
+     },
+     "90-101": {
+      "calls": 160,
+      "removed": 2
+     }
+    },
+    "panel_fragments": {
+     "0-30": {
+      "calls": 1,
+      "removed": 0
+     },
+     "30-50": {
+      "calls": 1,
+      "removed": 0
+     },
+     "50-70": {
+      "calls": 5,
+      "removed": 0
+     },
+     "70-90": {
+      "calls": 17,
+      "removed": 0
+     },
+     "90-101": {
+      "calls": 4526,
+      "removed": 43
+     }
+    }
+   },
+   "self": {
+    "panel_genomes": {
+     "0-30": {
+      "calls": 14,
+      "removed": 0
+     },
+     "30-50": {
+      "calls": 28,
+      "removed": 2
+     },
+     "50-70": {
+      "calls": 36,
+      "removed": 0
+     },
+     "70-90": {
+      "calls": 38,
+      "removed": 1
+     },
+     "90-101": {
+      "calls": 36,
+      "removed": 0
+     }
+    },
+    "panel_fragments": {
+     "0-30": {
+      "calls": 162,
+      "removed": 2
+     },
+     "30-50": {
+      "calls": 481,
+      "removed": 9
+     },
+     "50-70": {
+      "calls": 436,
+      "removed": 6
+     },
+     "70-90": {
+      "calls": 801,
+      "removed": 6
+     },
+     "90-101": {
+      "calls": 1815,
+      "removed": 15
+     }
+    }
+   },
+   "id50": {
+    "panel_genomes": {
+     "0-30": {
+      "calls": 17,
+      "removed": 1
+     },
+     "30-50": {
+      "calls": 132,
+      "removed": 2
+     },
+     "50-70": {
+      "calls": 0,
+      "removed": 0
+     },
+     "70-90": {
+      "calls": 0,
+      "removed": 0
+     },
+     "90-101": {
+      "calls": 0,
+      "removed": 0
+     }
+    },
+    "panel_fragments": {
+     "0-30": {
+      "calls": 312,
+      "removed": 3
+     },
+     "30-50": {
+      "calls": 2341,
+      "removed": 26
+     },
+     "50-70": {
+      "calls": 401,
+      "removed": 3
+     },
+     "70-90": {
+      "calls": 13,
+      "removed": 0
+     },
+     "90-101": {
+      "calls": 2,
+      "removed": 0
+     }
+    }
+   },
+   "id35": {
+    "panel_genomes": {
+     "0-30": {
+      "calls": 45,
+      "removed": 1
+     },
+     "30-50": {
+      "calls": 100,
+      "removed": 0
+     },
+     "50-70": {
+      "calls": 0,
+      "removed": 0
+     },
+     "70-90": {
+      "calls": 0,
+      "removed": 0
+     },
+     "90-101": {
+      "calls": 0,
+      "removed": 0
+     }
+    },
+    "panel_fragments": {
+     "0-30": {
+      "calls": 651,
+      "removed": 6
+     },
+     "30-50": {
+      "calls": 1536,
+      "removed": 18
+     },
+     "50-70": {
+      "calls": 33,
+      "removed": 0
+     },
+     "70-90": {
+      "calls": 0,
+      "removed": 0
+     },
+     "90-101": {
+      "calls": 0,
+      "removed": 0
+     }
+    }
+   },
+   "id25": {
+    "panel_genomes": {
+     "0-30": {
+      "calls": 116,
+      "removed": 1
+     },
+     "30-50": {
+      "calls": 0,
+      "removed": 0
+     },
+     "50-70": {
+      "calls": 0,
+      "removed": 0
+     },
+     "70-90": {
+      "calls": 0,
+      "removed": 0
+     },
+     "90-101": {
+      "calls": 0,
+      "removed": 0
+     }
+    },
+    "panel_fragments": {
+     "0-30": {
+      "calls": 516,
+      "removed": 6
+     },
+     "30-50": {
+      "calls": 72,
+      "removed": 1
+     },
+     "50-70": {
+      "calls": 2,
+      "removed": 0
+     },
+     "70-90": {
+      "calls": 0,
+      "removed": 0
+     },
+     "90-101": {
+      "calls": 0,
+      "removed": 0
+     }
+    }
+   }
+  }
+ },
+ "the_kill_conditions": {
+  "K1_ship_blocking": {
+   "statement": "at id35 or id25 the gate removes 1.69% or more of the shipped route's real phage FRAGMENT calls. 1.69% is not a round number chosen for comfort: the gate's measured benefit is 3.02 points of plasmid false-call rate (13.77% -> 10.75%), and 3.02 / 1.69 = 1.79, exactly the shipped subject witness's measured exchange rate. At or above that cost the gate buys less per phage call lost than a rule that already ships, which is the repo's own standard for this arm. If K1 fires the verdict is DO NOT SHIP and it is written up as that.",
+   "per_tier": {
+    "id35": {
+     "percent_of_phage_fragment_calls_removed": 0.795,
+     "threshold": 1.69,
+     "fires": false
+    },
+    "id25": {
+     "percent_of_phage_fragment_calls_removed": 0.683,
+     "threshold": 1.69,
+     "fires": false
+    }
+   },
+   "fires": false
+  },
+  "K2_no_content_at_distance": {
+   "statement": "the measured cost at id35/id25 sits inside the fixed random-gate null - pool the committed plasmid-arm calls with this arm's calls, remove the same TOTAL at random, 200 draws, count how many land on the positive arm. If the measured cost is not far below the draws, the gate is a random cut of its own size at this distance.",
+   "per_arm": {
+    "id35:panel_genomes": {
+     "removed_on_the_positive_arm": 0,
+     "expected_at_random": 6.1,
+     "draws_at_or_below_the_measured_cost": 0,
+     "draws": 200,
+     "fires": false
+    },
+    "id35:panel_fragments": {
+     "removed_on_the_positive_arm": 7,
+     "expected_at_random": 32.02,
+     "draws_at_or_below_the_measured_cost": 0,
+     "draws": 200,
+     "fires": false
+    },
+    "id25:panel_genomes": {
+     "removed_on_the_positive_arm": 0,
+     "expected_at_random": 5.82,
+     "draws_at_or_below_the_measured_cost": 1,
+     "draws": 200,
+     "fires": false
+    },
+    "id25:panel_fragments": {
+     "removed_on_the_positive_arm": 2,
+     "expected_at_random": 21.8,
+     "draws_at_or_below_the_measured_cost": 0,
+     "draws": 200,
+     "fires": false
+    }
+   },
+   "fires": false
+  },
+  "K4_staging": {
+   "statement": "if the baseline cascade does not reproduce results/distant_range/'s retention per tier within the declared tolerance, or verify_filter_equals_rebuild disagrees at id25, no gate number is read from this run at all.",
+   "committed_cascade": "results/distant_range/cascade.json",
+   "per_tier": "none committed 160/160, here 160/160; self committed 154/153, here 154/153; id50 committed 151/150, here 151/150; id35 committed 148/146, here 148/146; id25 committed 124/120, here 122/118",
+   "verify_filter_equals_rebuild": true,
+   "fires": false
+  },
+  "K3_could_not_fail": {
+   "statement": "if 0 of the distant phage calls have a winning subject carrying a mobile_strict family at all, the arm cannot refuse anything and the result is reported as `the gate could not fire on this population`, never as a pass. The C2 census is read BEFORE any removal count.",
+   "calls_whose_winning_subject_carries_a_mobile_family": {
+    "none": 43,
+    "self": 39,
+    "id50": 32,
+    "id35": 24,
+    "id25": 7
+   },
+   "fires": false
+  },
+  "K5_the_instrument_moved": {
+   "statement": "if the Pfam release's sha256 differs AND the mobile_strict or virion family set differs from the committed one, the run reports the instrument difference and does not issue a ship verdict.",
+   "pfam_sha256_matches_the_committed_release": true,
+   "fires": false
+  }
+ }
+}

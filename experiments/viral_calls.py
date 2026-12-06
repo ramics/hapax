@@ -65,6 +65,18 @@ def _witness_params() -> tuple[float, float]:
     return float(g["overlap"]), float(g["margin_bits"])
 
 
+def _row_key(row: dict) -> tuple:
+    """What identifies one surviving HSP row, for excluding the winner from its own condition.
+
+    Not object identity: the witness hands back `dict(call, ...)`, so the winning call is a
+    different object from the row it came from. Not the subject alone either - one index
+    protein can win over two regions of a contig, and keying on the subject would drop both
+    from the condition.
+    """
+    return (row.get("index"), row.get("subject"), row.get("qstart"), row.get("qend"),
+            row.get("sstart"), row.get("send"), row.get("bitscore"))
+
+
 def _subject_witnessed(call: dict, subject_cellular: dict) -> dict | None:
     """Does the matched part OF THE SUBJECT have a better cellular explanation?
 
@@ -162,7 +174,9 @@ def _region_contested(call: dict, rivals: list[dict]) -> dict | None:
 def calls_from_rows(rows, *, operating_bitscore: float,
                     region_contest: bool = True,
                     subject_cellular: dict | None = None,
-                    witness_fallback: bool = True) -> tuple[list[dict], dict]:
+                    witness_fallback: bool = True,
+                    mobile_families: dict | None = None,
+                    virion_families: dict | None = None) -> tuple[list[dict], dict]:
     """Every viral call in an evidence table, with the census that makes zero readable.
 
     `rows` are dicts with at least `contig`, `route`, `index`, `bitscore` and `pident`;
@@ -301,6 +315,51 @@ def calls_from_rows(rows, *, operating_bitscore: float,
             if refused:
                 witness_census["rows refused by the witness"] += refused
 
+    # ---- THE FOURTH STAGE: the mobile-gene gate (results/mobile_gene_gate/,
+    # results/mobile_gate_distant/, SPEC 4.5).
+    #
+    # `mobile_families` is None when the run did not stage the profile libraries, and that
+    # is a census line rather than a silent pass: a run that could not apply the rule and a
+    # run where the rule removed nothing produce the same call file, which is the defect
+    # the witness's own "not applied on this run" line exists for and which this repo has
+    # published once already.
+    #
+    # APPLIED AFTER THE WITNESS AND NOT INSTEAD OF IT, because that is the population it
+    # was measured on. results/mobile_gene_gate/ F7 reads 58 removals when the same rule is
+    # applied to the contest survivors against 30 after the witness, so the two are
+    # different arms and only the second has a cost measured against real phages.
+    gate_census = collections.Counter()
+    if mobile_families is None:
+        gate_census["not applied on this run: no profile library was staged"] = len(kept)
+    else:
+        virion_families = virion_families or {}
+        surviving_gate = []
+        for call in kept:
+            rows_ = by_contig_rows[call["contig"]]
+            if not mobile_families.get(call["subject"]):
+                gate_census["kept: no mobile family on the called evidence"] += 1
+                surviving_gate.append(call)
+                continue
+            # THE CONDITION READS THE OTHER SURVIVING ROWS, which is what makes the rule a
+            # statement about the CONTIG rather than about the one call. A contig whose
+            # other surviving evidence names a virion-carrying subject is kept: the viral
+            # claim then rests on something the mobile gene pool does not share.
+            #
+            # THE WINNING ROW IS EXCLUDED BY ITS FIELDS AND NOT BY OBJECT IDENTITY, because
+            # `_subject_witnessed` returns a COPY of the row it passed. `r is not call`
+            # therefore reads True for the winner too, which would let a subject carrying
+            # both a mobile and a virion family spare its own call - a condition that can
+            # only ever weaken the gate, and the kind of control-that-cannot-fail defect
+            # this repo has already published once. tests/test_viral_calls.py pins it.
+            key = _row_key(call)
+            others = [r for r in rows_ if _row_key(r) != key]
+            if any(virion_families.get(r["subject"]) for r in others):
+                gate_census["kept: a virion family elsewhere on the contig"] += 1
+                surviving_gate.append(call)
+                continue
+            gate_census["removed: the call rests on a shared mobile gene"] += 1
+        kept = surviving_gate
+
     viral_indexes = sorted(i for i, c in classes.items()
                            if c in reference_classes.VIRAL_CLASSES)
     bands = collections.Counter(c["band"] for c in kept)
@@ -345,6 +404,35 @@ def calls_from_rows(rows, *, operating_bitscore: float,
                           "ladder rung identical to the contest; a row with no recorded "
                           "subject span cannot be witnessed and stands, which is why that "
                           "count is reported",
+        },
+        "mobile_gene_gate": {
+            "applied": mobile_families is not None,
+            "params_from": "experiments/mobile_gene_gate.json, the production point "
+                           "S_mobile_strict_Hsubject",
+            "subjects_with_a_mobile_family": (len(mobile_families)
+                                              if mobile_families is not None else 0),
+            "subjects_with_a_virion_family": (len(virion_families or {})
+                                              if mobile_families is not None else 0),
+            "rows": dict(gate_census),
+            "what_it_is": "a surviving, witnessed viral call is refused where the winning "
+                          "HSP's viral SUBJECT carries a mobile-element Pfam family at the "
+                          "curators' own gathering cutoff and no other surviving row on "
+                          "the contig names a virion-carrying subject. It is an ABSTENTION "
+                          "about the CLASS OF EVIDENCE a call rests on, never a "
+                          "plasmid-versus-phage classifier: a plasmid's transposase and a "
+                          "phage's are the same Pfam family by construction",
+            "what_it_costs": "results/mobile_gene_gate/ measures 30 of 137 plasmid "
+                             "fragment calls removed (13.77% -> 10.75%, 10.94% -> 7.52% "
+                             "on the adjudicable tier) for 2 of 238 real dsDNA phage "
+                             "fragment calls and 1 of 910 whole genomes; "
+                             "results/mobile_gate_distant/ measures the same cost with "
+                             "relatives REMOVED at 0.795% of phage calls at id35 and "
+                             "0.683% at id25, 0 of 35 phage genomes at every tier",
+            "what_it_does_not_claim": "nothing about the archaeal arm: the one genome the "
+                                      "gate loses at distance is NC_028256.1 "
+                                      "Betaguttavirus kodakarajimaense, refused on "
+                                      "Phage_integr_3 at 23.4% identity "
+                                      "(results/mobile_gate_distant/ 4)",
         },
         "operating_bitscore": operating_bitscore,
         "contigs_identified": len(identified),
