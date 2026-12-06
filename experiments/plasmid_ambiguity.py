@@ -103,6 +103,7 @@ def gather(args, decl: dict) -> tuple[dict, dict]:
     words = decl["the_hallmark_words"]
     structural = [w.lower() for w in words["virion_structural"]]
     nonstructural = [w.lower() for w in words["phage_nonstructural"]]
+    excluded = [w.lower() for w in words["the_structural_exclusions"]]
 
     ev: dict[str, list[dict]] = collections.defaultdict(list)
     census: dict = {"channels": collections.Counter(), "inputs": {}}
@@ -119,11 +120,24 @@ def gather(args, decl: dict) -> tuple[dict, dict]:
         "cds": sum(len(v) for v in ann.values())}
     import re
     pat = {w: re.compile(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])")
-           for w in structural + nonstructural}
+           for w in structural + nonstructural + excluded}
+
+    def structural_words(name: str) -> list[str]:
+        """The virion words a product name carries, after the declared exclusions.
+
+        `type VI secretion system baseplate subunit TssF` is a bacterial secretion system
+        whose components are phage-tail homologues; 80 CDS of this negative set are those
+        subunits, and counting them as virion content would call a T6SS-bearing plasmid
+        ambiguous. Measured and excluded by name, before any rate was published.
+        """
+        low = name.lower()
+        if any(pat[w].search(low) for w in excluded):
+            return []
+        return [w for w in structural if pat[w].search(low)]
     for acc, cdss in ann.items():
         for cds in cdss:
             name = (cds.get("protein") or "").lower()
-            hit_s = [w for w in structural if pat[w].search(name)]
+            hit_s = structural_words(name)
             hit_n = [w for w in nonstructural if pat[w].search(name)]
             if hit_s:
                 ev[acc].append({"channel": "ncbi_structural", "what": cds["protein"],
@@ -168,9 +182,24 @@ def gather(args, decl: dict) -> tuple[dict, dict]:
         desc = row.get("annotation_description") or ""
         if row.get("virus_hallmark") == "1":
             gh += 1
-            ev[acc].append({"channel": "genomad_virus_hallmark",
-                            "what": f"{row.get('marker')} {desc[:60]}",
-                            "start": int(row["start"]), "end": int(row["end"])})
+            # GENOMAD'S `virus_hallmark` IS NOT A VIRION-STRUCTURE FLAG, AND READING IT AS
+            # ONE WAS CIRCULAR. 81 of the 718 hallmark genes in this negative set carry
+            # marker GENOMAD.169508.VP, whose own description is "Site-specific DNA
+            # recombinase related to the DNA invertase Pin" - a DNA invertase, which is
+            # exactly the class results/plasmid_calls/ identifies the surviving calls as.
+            # Counting it as evidence that the RECORD is viral would remove from the clean
+            # tier the very fragments hapax calls, for the same gene, and the clean-tier
+            # rate would fall because the tiering had assumed the answer. So the flag is
+            # split by the marker's own description against the same declared word list:
+            # a virion part is virion evidence, and everything else is the SHARED MOBILE
+            # GENE POOL, recorded, reported, and used only in a declared variant.
+            words_hit = structural_words(desc)
+            ev[acc].append({
+                "channel": "genomad_virion_hallmark" if words_hit
+                           else "genomad_shared_mobile_gene",
+                "what": f"{row.get('marker')} {desc[:60]}",
+                "words": words_hit,
+                "start": int(row["start"]), "end": int(row["end"])})
         elif row.get("plasmid_hallmark") == "1":
             gp += 1
             ev[acc].append({"channel": "genomad_plasmid_hallmark",
@@ -213,8 +242,11 @@ def gather(args, decl: dict) -> tuple[dict, dict]:
 # ------------------------------------------------------------------------- the declared rule
 
 
+STRUCTURAL_CHANNELS = ("pfam_hallmark", "ncbi_structural", "genomad_virion_hallmark")
+
+
 def tier_of(items: list[dict], pp_class: str | None, in_refseq_viral: bool,
-            record_len: int) -> tuple[str, list[str]]:
+            record_len: int, *, shared_genes_count: bool = False) -> tuple[str, list[str]]:
     """The rule of experiments/plasmid_ambiguity.json, applied to one fragment's evidence.
 
     `items` is the evidence this tiering is allowed to see - off-fragment only for the
@@ -222,10 +254,11 @@ def tier_of(items: list[dict], pp_class: str | None, in_refseq_viral: bool,
     because a tier with no audit trail is a label this repo cannot check.
     """
     why: list[str] = []
-    structural = [i for i in items if i["channel"] in
-                  ("pfam_hallmark", "ncbi_structural", "genomad_virus_hallmark")]
+    structural = [i for i in items if i["channel"] in STRUCTURAL_CHANNELS]
     prov = [i for i in items if i["channel"] == "genomad_provirus"]
-    other = [i for i in items if i["channel"] in ("ncbi_phage_other",)]
+    other_channels = ("ncbi_phage_other",) + (
+        ("genomad_shared_mobile_gene",) if shared_genes_count else ())
+    other = [i for i in items if i["channel"] in other_channels]
     vcall = [i for i in items if i["channel"] == "genomad_virus_call"]
     big_prov = [i for i in prov
                 if record_len and (i["end"] - i["start"] + 1) >= 0.5 * record_len]
@@ -306,9 +339,17 @@ def main() -> None:
     ap.add_argument("--genomad-fragments", type=Path, default=None)
     ap.add_argument("--genomad-fragment-prefix", default="neg_plasmid_b1500")
     ap.add_argument("--viral-catalog", type=Path, required=True)
+    ap.add_argument("--protein-tier-called", type=Path, default=None,
+                    help="calls_protein_tier_r222_neg_plasmid_b1500.txt, so the tier "
+                         "BEFORE the region contest can be stratified too")
     ap.add_argument("--phage-hallmarks", type=Path, default=None,
                     help="hallmarks_*.json for the real-phage positive control")
     ap.add_argument("--shuffled-hallmarks", type=Path, default=None)
+    ap.add_argument("--plasmid-prodigal-hallmarks", type=Path, default=None,
+                    help="the same scan on THESE records' pyrodigal-gv proteins, so the "
+                         "phage control and the plasmid set are compared through one gene "
+                         "caller rather than one through NCBI's CDS and one through a "
+                         "caller")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--frag-len", type=int, default=FRAG_LEN_DEFAULT)
     ap.add_argument("--seed", type=int, default=1)
@@ -355,12 +396,15 @@ def main() -> None:
         tier_on, why_on = tier_of(items, pp_class, in_viral, rec_len.get(acc, 0))
         tier_nl, _ = tier_of(without_lysis_words(off), pp_class, in_viral,
                              rec_len.get(acc, 0))
+        tier_shared, _ = tier_of(off, pp_class, in_viral, rec_len.get(acc, 0),
+                                 shared_genes_count=True)
         rows.append({
             "fragment": fid, "accession": acc, "record_len": rec_len.get(acc, 0),
             "frag_start": start, "pp_class": pp_class or "absent",
             "in_refseq_viral": in_viral, "tier": tier, "why": why,
             "tier_with_the_fragment": tier_on, "why_with_the_fragment": why_on,
             "tier_no_lysis_words": tier_nl,
+            "tier_including_shared_genes": tier_shared,
             "evidence_off_fragment": len(off), "evidence_on_fragment": len(on),
             "channels_off": sorted({i["channel"] for i in off}),
             "channels_on": sorted({i["channel"] for i in on}),
@@ -388,6 +432,33 @@ def main() -> None:
         return out
 
     baseline = set(survivors)
+    # The protein tier, before any rule. Its call set is one list away and is the top row of
+    # every table in results/plasmid_calls/, so it is stratified here too.
+    #
+    # THE TWO INSTRUMENTS DISAGREE BY TWO FRAGMENTS AND BOTH NUMBERS ARE PUBLISHED. This
+    # file lists 379; `plasmid_calls.py` reports 377 for the same arm from the same hits
+    # table, and results/public_bench/ prints both - 379 in its tools manifest, 37.89% =
+    # 377/995 in its prose. The cause: `public_bench_tools.protein_tier` calls a fragment on
+    # bitscore >= 50 alone, while everything downstream reads the table through
+    # `region_contest.read_hsps`, which first drops any HSP with an E-value above 1e-5
+    # (`region_contest.SIGNIFICANCE`). Exactly two plasmid fragments have a best hit over 50
+    # bits at 1.3e-05 and 1.87e-05, and two phage fragments likewise (262 against 260). The
+    # contest-side number is the one used here, because it is the population every later rule
+    # acts on; the other is recorded so the pair is not read as a reproduction failure.
+    protein_tier = None
+    if args.protein_tier_called:
+        listed = {l.strip() for l in args.protein_tier_called.read_text().splitlines()
+                  if l.strip()}
+        unknown = sorted(listed - set(frags))
+        if unknown:
+            raise SystemExit(f"{len(unknown)} protein-tier calls are not fragments of this "
+                             f"arm (e.g. {unknown[:2]}); the wrong arm's list was passed")
+        protein_tier = {
+            "listed_by_public_bench_tools": len(listed),
+            "reported_by_plasmid_calls": arm["called_before_the_contest"],
+            "why_they_differ": "bitscore>=50 alone against bitscore>=50 AND evalue<=1e-5 "
+                               "(region_contest.SIGNIFICANCE); the contest-side set is used",
+            "by_tier": rate_table(listed, "tier")}
     phage = calls["arms"]["nonrefseq_dsDNAphage_b1500"]
     phage_base = phage["contest_baseline_called"]
     arms: dict[str, dict] = {}
@@ -404,7 +475,9 @@ def main() -> None:
             "phage_of_asked": phage_base,
             "by_tier": rate_table(called, "tier"),
             "by_tier_with_the_fragment": rate_table(called, "tier_with_the_fragment"),
-            "by_tier_no_lysis_words": rate_table(called, "tier_no_lysis_words")}
+            "by_tier_no_lysis_words": rate_table(called, "tier_no_lysis_words"),
+            "by_tier_including_shared_genes": rate_table(
+                called, "tier_including_shared_genes")}
 
     # --- geNomad's own calls on the same fragments, with the circularity named ------
     genomad = None
@@ -424,17 +497,29 @@ def main() -> None:
 
     # --- the controls ---------------------------------------------------------------
     def hallmark_share(path: Path | None) -> dict | None:
+        """One scan's census, at the PROTEIN and at the RECORD level.
+
+        The record level is what C1 compares, so the control has to report it: `1,990 of
+        29,681 phage proteins` and `how many of the 400 phage records carry at least one`
+        are different claims and only the second says whether a record-level instrument
+        can see a phage. Proteins are named `<record>__g<n>` by the gene caller, so the
+        record is the part before the separator.
+        """
         if not path or not path.exists():
             return None
         d = json.loads(path.read_text())
-        return {k: v for k, v in d.items() if k != "hits"}
+        recs = collections.Counter()
+        for q in d.get("hits", {}):
+            recs[q.split("__g")[0] if "__g" in q else q.split("__cds")[0]] += 1
+        out = {k: v for k, v in d.items() if k != "hits"}
+        out["records_with_a_hallmark"] = len(recs)
+        return out
 
     pp_in_set = collections.Counter(r["pp_class"] for r in rows)
     def hallmark_rate(pred) -> dict:
         sel = [r for r in rows if pred(r)]
         with_h = [r for r in sel if any(
-            c in ("pfam_hallmark", "ncbi_structural", "genomad_virus_hallmark")
-            for c in r["channels_off"] + r["channels_on"])]
+            c in STRUCTURAL_CHANNELS for c in r["channels_off"] + r["channels_on"])]
         return {"records": len(sel), "with_a_virion_hallmark": len(with_h),
                 "share": round(len(with_h) / len(sel), 4) if sel else None}
 
@@ -451,6 +536,8 @@ def main() -> None:
                                    "not measuring virion content and the tiering rests on "
                                    "the catalogue alone."},
         "C2_the_positive_control_real_phages": hallmark_share(args.phage_hallmarks),
+        "C2b_the_same_scan_on_these_plasmid_records_same_gene_caller":
+            hallmark_share(args.plasmid_prodigal_hallmarks),
         "C3_the_shuffled_null": hallmark_share(args.shuffled_hallmarks),
         "C4_the_reproduction_check": {
             "published_survivors": len(survivors), "found_in_the_regenerated_draw":
@@ -471,6 +558,26 @@ def main() -> None:
               "ratio": round(share(dirty_rows) / share(clean_rows), 3)
               if clean_rows and dirty_rows and share(clean_rows) else None}
 
+    # --- what the survivors ARE, per tier: does the diagnosis survive de-ambiguation? ---
+    classes_by_tier: dict = collections.defaultdict(collections.Counter)
+    for fid, v in survivors.items():
+        classes_by_tier[by_fid[fid]["tier"]][v.get("class") or "unclassified"] += 1
+    shipped_called = baseline - set(arm["arms"]["witness_fallback"]["lost"])
+    shipped_classes_by_tier: dict = collections.defaultdict(collections.Counter)
+    for fid in shipped_called:
+        shipped_classes_by_tier[by_fid[fid]["tier"]][
+            survivors[fid].get("class") or "unclassified"] += 1
+    # --- the published phage-plasmid class, read directly --------------------------
+    pp_rows = [r for r in rows if r["pp_class"] == "P-P"]
+    pp_called = {
+        "fragments_from_a_published_phage_plasmid": len(pp_rows),
+        "called_by_the_contest": sum(1 for r in pp_rows if r["called_by_the_contest"]),
+        "called_by_the_shipped_route": sum(1 for r in pp_rows
+                                           if r["fragment"] in shipped_called),
+        "what_it_means": "a call on a fragment of a published phage-plasmid is not "
+                         "obviously an error, and this is the share of the arm where that "
+                         "sentence applies with a citation behind it."}
+
     man = {
         "seed": args.seed,
         "declaration": {"path": provenance.rel(args.declaration),
@@ -487,15 +594,22 @@ def main() -> None:
             collections.Counter(r["tier_with_the_fragment"] for r in rows)),
         "tier_census_no_lysis_words": dict(
             collections.Counter(r["tier_no_lysis_words"] for r in rows)),
+        "tier_census_including_shared_genes": dict(
+            collections.Counter(r["tier_including_shared_genes"] for r in rows)),
         "channel_census_off_fragment": dict(collections.Counter(
             c for r in rows for c in r["channels_off"])),
         "channel_census_on_fragment": dict(collections.Counter(
             c for r in rows for c in r["channels_on"])),
         "arms": arms,
         "genomad": genomad,
+        "protein_tier_before_any_rule": protein_tier,
         "controls": controls,
         "P3_virion_gene_survivors_by_tier": dict(p3),
         "P4_enrichment": enrich,
+        "survivor_classes_by_tier": {k: dict(v) for k, v in classes_by_tier.items()},
+        "shipped_route_survivor_classes_by_tier": {
+            k: dict(v) for k, v in shipped_classes_by_tier.items()},
+        "the_published_phage_plasmid_stratum": pp_called,
     }
     if args.fresh_calls:
         fresh = json.loads(args.fresh_calls.read_text())["arms"]["neg_plasmid_b1500"]
@@ -518,12 +632,14 @@ def main() -> None:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
         w.writerow(["fragment", "accession", "record_len", "frag_start", "pp_class",
                     "in_refseq_viral", "tier", "tier_with_the_fragment",
+                    "tier_no_lysis_words", "tier_including_shared_genes",
                     "channels_off_fragment", "channels_on_fragment",
                     "called_by_the_contest", "survivor_class", "winning_product", "why"])
         for r in rows:
             w.writerow([r["fragment"], r["accession"], r["record_len"], r["frag_start"],
                         r["pp_class"], int(r["in_refseq_viral"]), r["tier"],
-                        r["tier_with_the_fragment"], ",".join(r["channels_off"]),
+                        r["tier_with_the_fragment"], r["tier_no_lysis_words"],
+                        r["tier_including_shared_genes"], ",".join(r["channels_off"]),
                         ",".join(r["channels_on"]), int(r["called_by_the_contest"]),
                         r["survivor_class"] or "", (r["winning_product"] or "")[:60],
                         " | ".join(r["why"])[:300]])

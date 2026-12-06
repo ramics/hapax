@@ -100,7 +100,11 @@
     "the_basis": "the hallmark list is the virion-morphogenesis vocabulary geNomad, VirSorter2 and the phage-plasmid literature all use to mean 'this element builds a particle'; a plasmid does not need any of it. The non-structural list is phage machinery a plasmid CAN carry without being a virus, which is why it grades to ambiguous and never to likely-viral.",
     "the_known_defect": "`holin`, `endolysin` and `lysis` also name bacterial autolysins and colicin-release proteins, so the structural list over-calls on some chromosomal content. Direction: over-calls ambiguity, shrinking the clean tier and RAISING hapax's rate on it.",
     "the_matching_rule": "word-boundary match over the family's name (underscores normalised to spaces) and its description. A plain substring test was written first and selected 498 Pfam families including Choline_kinase, Carn_acyltransf and BCCT - `choline` contains `holin` - and Tetraspanin, which contains `spanin`. Four bacterial metabolic families would have been virion hallmarks. Tightened to word boundaries on 2026-12-06 BEFORE any tier was assigned or any rate recomputed; the selection is 465 families and both counts are recorded here so the change is visible rather than tidied away.",
-    "the_declared_robustness_variant": "`no_lysis_words`: the whole tiering recomputed with every evidence item dropped whose ONLY matched word is holin, endolysin, spanin or lysis - the four the known_defect above names as also labelling bacterial autolysins and colicin-release proteins, which plasmids carry. If the ambiguity census moves materially between the two, the census rests on a lysis cassette rather than on a particle, and the report says so."
+    "the_declared_robustness_variant": "`no_lysis_words`: the whole tiering recomputed with every evidence item dropped whose ONLY matched word is holin, endolysin, spanin or lysis - the four the known_defect above names as also labelling bacterial autolysins and colicin-release proteins, which plasmids carry. If the ambiguity census moves materially between the two, the census rests on a lysis cassette rather than on a particle, and the report says so.",
+    "the_structural_exclusions": [
+      "secretion system",
+      "injection system"
+    ]
   },
   "the_tiering_rule": {
     "_declared_before_any_tier_was_assigned": true,
@@ -133,5 +137,13 @@
     "A geNomad comparison on the clean tier. The tier is defined partly with geNomad's own annotation, so that number is circular in geNomad's favour and is reported with the circularity named.",
     "A multi-seed result. Seed 1, the same single draw results/plasmid_calls/ used, because the point is to re-read THOSE numbers.",
     "Anything about plasmids outside RefSeq, or about the 5,642 records of the deposit that were not sampled."
-  ]
+  ],
+  "the_amendment_2026_12_06": {
+    "when": "after the first tier census existed and BEFORE any false-call rate was published from it. Both censuses are in the report; the amendment is stated, not tidied.",
+    "what_was_wrong_1": "geNomad's `virus_hallmark` column was read as a virion-structure flag. It is not one. 81 of the 718 hallmark genes it sets in this negative set carry marker GENOMAD.169508.VP, whose own description is 'Site-specific DNA recombinase related to the DNA invertase Pin', and 12 more carry GENOMAD.195594.VP, 'Transposase'. Those are exactly the classes results/plasmid_calls/ identifies the 188 surviving calls as. Counting them as evidence that the RECORD is viral removes from the clean tier the very fragments hapax calls, for the same gene - the serve-the-baseline trap arriving through a channel declared as independent, and circular in hapax's favour.",
+    "the_fix_1": "the flag is split by the marker's own description against the same declared word list. A virion part counts as virion evidence (`genomad_virion_hallmark`); everything else is `genomad_shared_mobile_gene`, which is counted, reported as its own census, and used ONLY in the declared variant `tier_including_shared_genes`, because using it in the primary tiering would assume the answer for the stratum in dispute.",
+    "what_was_wrong_2": "`baseplate` matched 80 CDS named `type VI secretion system baseplate subunit Tss[EFGK]` and `PAAR domain-containing contractile injection system baseplate`. Those are bacterial secretion systems built from phage-tail homologues, not virions.",
+    "the_fix_2": "the two exclusion phrases above, applied to the product name before the structural word test.",
+    "the_direction_both_fixes_move_the_answer": "both SHRINK the viral evidence and GROW the clean tier, which raises hapax's measured rate on it. They move the result against the hypothesis this experiment is testing, which is why they are safe to apply after seeing the reasons."
+  }
 }
