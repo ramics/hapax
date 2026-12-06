@@ -34,6 +34,9 @@ pyrodigal==3.7.1
 # residue_report.py, divergent_contig_workup.py, profile_reach.py, novelty_blocks.py,
 # residue_contig_annotation.py. Not the same thing as the HMMER 3.4 binary in TOOLS.md.
 pyhmmer>=0.12.3
+# profile_arms.py: the training alignment behind every profile this repo builds. The
+# version a run used is in its manifest; this is the floor that the import needs.
+pyfamsa>=0.7.0
 # residue_report.py (`import RNA`): secondary-structure fields.
 ViennaRNA>=2.8.0
 # mate_friends.py, residue_structure_analyse.py

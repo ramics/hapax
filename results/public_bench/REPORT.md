@@ -201,7 +201,11 @@ looked and found nothing and a tool that refused to look are different facts.
    the same day and cuts that residue another 3.4-fold with a subject-witness arm, at zero
    measured sensitivity cost. The 18.9% here is the region contest alone, so it is an upper
    bound on the shipped route's rate on plasmid sequence — unmeasured, because the subject
-   witness has not been run on this arm.
+   witness has not been run on this arm. **Measured since, in
+   `results/plasmid_calls/`: the shipped route reads 13.77% on these same 995 fragments**,
+   and the witness costs 7 of 245 external dsDNA phage fragments, which is its first
+   measured sensitivity cost anywhere. The 18.9% in this directory stands as what the
+   region contest alone does; it is not the number to quote for the cascade.
 8. **Not a multi-seed result.** Seed 1 only. The fragment draw is seeded and the tools are
    deterministic, so a second seed would test the draw and nothing else — but it has not been
    run, so no spread is reported and none should be quoted.

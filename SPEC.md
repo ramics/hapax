@@ -807,6 +807,8 @@ Load-bearing numbers and where each comes from. Nothing else in this document is
 | On real post-snapshot divergence hapax calls **97.5%** of 934 genomes (RNA 93.8, DNA 100.0) with its index truncated to the same date, and **93.0%** (RNA 85.6) with all 76 of the query set's ICTV families removed, shuffled flat at 0.0% at every index date. A time split is **not** a divergence split: 26.3% of that query set still has a ≥95% identity hit at the leak-free date, and only the family holdout reaches this project's 47.8% operating point (median 44.8) | `results/public_bench/` |
 | geNomad's **shuffled null is not zero** — 3.2% of 934 shuffled genomes, 6.6% at the 3 kb band — where hapax's is 0.0% on every arm at every index date. Any geNomad sensitivity number is read beside it | `results/public_bench/` |
 | The region contest reproduces on a negative set `results/region_contest/` never used: **189 of 377** plasmid false calls removed at **0 of 911** whole-genome sensitivity cost, 38.1% → **18.9%**. geNomad's **0.6%** on the same arm still beats it ~30x | `results/public_bench/` |
+| That 18.9% is the contest alone. **The shipped route — contest plus subject witness — reads 13.77%** on the same 995 fragments, so the gap to geNomad is **23x**, and the witness's first measured sensitivity cost is 7 of 245 external dsDNA phage fragments | `results/plasmid_calls/`, completing claim 7 of `results/public_bench/` |
+| The surviving plasmid calls are the mobile gene pool: 45 of 188 name a transposase, 8 a ParA-like partition protein, 6 an integrase, 6 an invertase; **77 of 188 have no cellular hit at all**, and 15 name virion genes and are phage-plasmid content | `results/plasmid_calls/` |
 | The two withdrawals agree on the conclusion and disagree about the cause, which bounds both. `results/dna_arm/` attributes 40 of the missing points to geNomad's reduced marker set (44% → 84% on the full one at r20). `results/public_bench/` ran the **reduced** set and still read **88.1%** on real post-snapshot RNA deposits — so on real divergence the marker set cannot be most of it, and the substitution ladder was the larger artefact of the two | `results/public_bench/`, `results/dna_arm/` |
 | **hapax loses on specificity, worst to geNomad: 17.53% against 0.16%** on the 7,046 Kraken2-named contigs, and no point on a declared 6x10 grid reaches any competitor's rate on that arm, so six of eight matched comparisons are refused | `results/bench_matched/` |
 | Jaeger at its defaults scores **126 of 7,046** contigs on that arm, shortest 2,000 nt, so it answers for 0 of the 6,777 under 1,500 nt and its published 3.48% describes 1.8% of the arm; relaxed it reaches 2,797 and still declines everything under 500 nt. geNomad scores all 7,046 down to 200 nt | `results/bench_matched/` |
@@ -1052,7 +1054,53 @@ section exists to prevent.
     of false-call rate, with UniRef50 at 41M entries measuring worse on both axes. The
     archaeal gap is a VIRAL-index gap and `results/archaeal_gap/` closes the reachable part
     of it for 2.4 MB.
-30. **"The residue is short junk the gene caller cannot read."** The intuitive account of the
+30. **A structural placement as viral evidence, in any form** — "an unplaceable contig whose
+    gene places in a SCOPe superfamily is more likely to be viral". Measured on 160 real
+    published genomes with every findable atlas relative removed, against the whole
+    >=1,500 nt non-viral stratum of `background_taxonomic` under the identical removal and
+    at one threshold: length-matched, the >400 aa band reads **panel 27.7% against background
+    23.7%**, and the two middle bands favour the **background**. The route reaches far below
+    the pairwise floor (98 of 160 genomes where sequence reaches 0, §12.12) and what it
+    reaches there is a FOLD. Also dead with it: reading a raw 3Di bit score as evidence of
+    the superfamily label, because at equal stringency a permuted atlas - random families of
+    the same sizes - places 93 genes against the real atlas's 150, and only a matched
+    false-positive rate separates them (11 against 150). `results/structure_range/`.
+
+31. **A plasmid-protein index as a rival in the region contest, in either of its two
+    places.** The plasmid false calls ARE a content gap - 45 of 188 survivors name a
+    transposase, 8 a ParA-like partition protein, 6 an integrase, 6 an invertase, and 77 of
+    188 have no cellular hit at all - and filling it is measured, priced and refused. Giving
+    the contest the RefSeq plasmid release's 3,828,295 distinct proteins as a rival takes
+    the rate on 995 real plasmid fragments from 18.89% to **5.93%** and removes **96 of 245
+    real dsDNA phage detections, 39%**. Asking the same question of the viral SUBJECT
+    instead removes **130 of 245, 53%**, because 11,235 of 17,853 implicated viral subjects
+    have some plasmid homologue - phages and plasmids are one mobile gene pool, so "has a
+    better plasmid explanation" is not a selective property of an index entry. The
+    near-exact form - the viral record and a plasmid record hold the **same gene**, >= 95%
+    identity over >= 50 aa - is the best of the three and still costs 8 of 245. Across a
+    five-point margin grid the exchange rate never exceeds **1.97 points of false-call rate
+    per percent of phage retention**, against **1.79** for the subject witness that already
+    ships: the same trade bought again, with no knee in the curve
+    (`results/plasmid_calls/`). This is not §11.25 - that killed WIDTH on the cellular side,
+    and this content is correct and shared.
+32. **Drawing the cellular comparator's viral boundary by taxonomy instead of by the four
+    description words.** The name filter is wrong in both directions and now measured: 588
+    Swiss-Prot entries are excluded from the cellular comparator although they are cellular
+    by NCBI lineage (abortive phage resistance, anti-bacteriophage proteins, SPbeta
+    prophage-derived *Bacillus* proteins) and 18 viral entries are kept in it. Fixing both
+    removes **0 of 188** plasmid calls and costs **0** positives, while its can-fail
+    control - Swiss-Prot as shipped - costs 45 of 874, so the axis fires and the zero is
+    real. 606 entries of 576,073 is not where a 23-fold gap lives. Dead as a lever; the
+    measurement stands as the correctness note `results/false_call_cut/` had only in prose
+    (`results/plasmid_calls/`).
+33. **Dominance - the viral share of a contig's protein-explained span - at any f.**
+    `results/false_call_cut/` left f = 0.75 unshipped for want of a declared threshold, with
+    "no ladder cost and no positive-set loss" beside it. Declared in advance and run on
+    whole genomes it removes **227 of 911**, a quarter of the headline positive set, 186 of
+    them DNA. On 1,500 nt fragments it costs 4 of 245, for the reason it looked free before:
+    a fragment carrying one gene has a viral share of 1 by construction. An arm measured
+    only on fragments cannot see what this one does (`results/plasmid_calls/`).
+34. **"The residue is short junk the gene caller cannot read."** The intuitive account of the
     unidentified pile, and it is arithmetically false: a 60-residue gene needs 183 nt, the
     assembler's own floor is 200 nt, so **not one** of the 11,491 residue contigs is too
     short to carry the gene the family sort asks for, and the 2,802 with no gene called are
@@ -1221,7 +1269,7 @@ being inherited: in the 20-35% band the gate is worth **at most 1.6 points** of 
 (96.9% against 95.3% at 20-30%, identical at 30-35%), so it changes nothing qualitative
 there and the choice is still open.
 
-### 12.12 Below 20% identity there is nothing for the protein route to find
+### 12.12 Below 20% identity there is nothing for the protein route to find, and a structural route finds folds there
 
 Not an open question any more on the sensitivity side, and a sharper open one on the other.
 `results/distant_range/` populates 20-35% with 160 real unmutated published genomes by
@@ -1237,13 +1285,33 @@ set restricted to members with no relative above 30% identity would, for its sub
 measure whether this cascade can fail to fire, which it must by construction. **The far
 regime is not a threshold problem for the protein route; it is out of its range.**
 
-**The experiment that is left** is therefore not a positive set for the protein tier. It is
-whether a profile or structural route reaches into 10-20% on real queries:
-`results/structure_sort/` already reports a calibrated 3Di profile reading 65 of the 322
-genes the cascade cannot reach, at 0 of 176 nulls, and that stage has never been run against
-a removal-defined identity band. Running it on this panel's `id15` tier - where the protein
-route reads 0 of 160 - is the one arm that could put a number on the band this tool is
-pointed at.
+**That experiment has now been run, and it answers in two halves** (`results/structure_range/`,
+hapax PR for this thread). It could not be run on the `id15` tier, because that tier is the
+pairwise floor itself; it was run instead by applying the same removal to the index the
+structural route actually consults - SCOPe ASTRAL-40, every superfamily a translated search
+of the atlas reaches taken away, which is the tier `found_e3`, where the pairwise arm reads
+**0 of 160 by construction**.
+
+1. **The route does reach below the floor.** At a matched false-positive rate of one null
+   query in 1,019 (**172.74 bits**, fitted on this run's own two nulls, per query), the
+   calibrated 3Di profile places a gene for **98 of 160 genomes** and **118 of 571 genes**
+   over 31 superfamilies, against **19 of 160** for a served amino-acid profile at its own
+   matched threshold (17.68 bits). It reaches 49 of the 81 genomes whose relative was
+   removed and 49 of the 79 that never had one, while the amino-acid arm reaches 16 of 81
+   against 3 of 79 - so the baseline's placements below the floor are concentrated on
+   genomes that had a close relative, and the structural arm's are not. **So the 20% floor
+   is a property of the alphabet, not of the panel.**
+2. **A placement there is not a viral call, and that is measured rather than hedged.**
+   Against the whole >=1,500 nt non-viral stratum of `background_taxonomic` under the
+   identical removal, length-matched, the >400 aa band reads **panel 27.7% against
+   background 23.7%** - indistinguishable - and the two middle bands favour the background.
+   Any rule of the form "an unplaceable contig that places structurally is viral evidence"
+   is dead (§11.23).
+
+The reach is also an **RNA** reach: 57 of 80 RNA genomes against 41 of 80 DNA at
+`found_e3`, and 45.9% against 19.2% of long genes, where the amino-acid arm is flat in the
+same band. The declared prediction that the split would be gene length is refused in both
+halves.
 
 ### 12.13 The competitors' own decision rules cannot be ablated from outside
 
@@ -1314,6 +1382,26 @@ alignment and a shared assembly is not a relative. **The experiment that would s
 is a removal keyed on the SOURCE library rather than on identity — drop every UViG from any
 run sharing a sample with the query — and whether that is even expressible against IMG/VR's
 metadata is the first thing to check, before any download is requested.
+
+### 12.16 The plasmid gap needs an adjudicable negative set, not another index
+
+`results/plasmid_calls/` closes the question of whether an index closes it: no. Every arm
+answers *is there a better explanation* by searching, and none can tell a plasmid's
+transposase from a phage's, because it is the same gene. Two of the 188 survivors name
+proteins of SSU5 and 15 name virion genes, which is phage-plasmid and prophage content a
+rate cannot be charged for. **What is missing is a negative set whose phage-plasmid and
+prophage regions are annotated**, so that a removed call can be adjudicated rather than
+counted - then the residue splits into error and correct-call-on-a-mobile-element, and the
+exchange rate in §11.31 becomes a rate against *error*, which is the number the comparison
+with geNomad's 0.6% actually needs. The alternative is a plasmid-versus-phage marker set of
+the kind geNomad trains, which is a classifier over genes, which is the mechanism §11.22
+records as the reason geNomad is weak on RNA. The first is a data problem and cheap; the
+second buys the competitor's weakness along with it.
+
+Also open from the same run, and smaller: the shipped subject witness costs **7 of 245**
+dsDNA phage fragments at 1,500 nt - the first measured sensitivity cost for that rule, on a
+population `results/false_call_cut/` did not have. Whether those 7 are error is the same
+adjudication question.
 
 ---
 

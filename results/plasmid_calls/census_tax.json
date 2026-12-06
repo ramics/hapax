@@ -1,0 +1,23 @@
+{
+  "disagreements_with_the_name_filter": {
+    "name_calls_cellular_taxonomy_calls_viral": 18,
+    "name_calls_viral_taxonomy_calls_cellular": 588
+  },
+  "dropped": 17541,
+  "fasta": "/home/user/stage/cmp/sprot_tax.fasta",
+  "filter": "taxonomy",
+  "headers_without_OX": 0,
+  "kept": 558532,
+  "provenance": {
+    "code_sha256": "c5a6dd9d26aa7324",
+    "git_sha": "43b74bce6e642a205484cce7ba15ec22a2236f29",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/provenance.py": "392798d6f6b2b2f4"
+    },
+    "script_sha256": "ede737d8bbf69626",
+    "tree_dirty": false
+  },
+  "source": "/home/user/stage/uniprot_sprot.fasta.gz",
+  "what_this_is_not": "a claim that the remainder contains no viral protein"
+}

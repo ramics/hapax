@@ -1,0 +1,6214 @@
+{
+  "arms": {
+    "timesplit_whole": {
+      "arms": {
+        "C_dominance_f0.75": {
+          "called_after": 684,
+          "called_after_by_class": {
+            "DNA": 306,
+            "RNA": 346,
+            "RT": 4,
+            "unlabelled": 28
+          },
+          "lost": [
+            "NC_092455",
+            "NC_092456",
+            "NC_092457",
+            "NC_092586",
+            "NC_092681",
+            "NC_092682",
+            "NC_092683",
+            "NC_092684",
+            "NC_092900",
+            "NC_094493",
+            "NC_095802",
+            "NC_096890",
+            "NC_100129",
+            "NC_100327",
+            "NC_100331",
+            "NC_100371",
+            "NC_100372",
+            "NC_100567",
+            "NC_100732",
+            "NC_100739",
+            "NC_100756",
+            "NC_100761",
+            "NC_101270",
+            "NC_101820",
+            "NC_101837",
+            "NC_101838",
+            "NC_101840",
+            "NC_101842",
+            "NC_102106",
+            "NC_102108",
+            "NC_102109",
+            "NC_102110",
+            "NC_102113",
+            "NC_102114",
+            "NC_102116",
+            "NC_102127",
+            "NC_102531",
+            "NC_102605",
+            "NC_102779",
+            "NC_103089",
+            "NC_103120",
+            "NC_103145",
+            "NC_103192",
+            "NC_103212",
+            "NC_103213",
+            "NC_103215",
+            "NC_103216",
+            "NC_103219",
+            "NC_103220",
+            "NC_103329",
+            "NC_103481",
+            "NC_103484",
+            "NC_103563",
+            "NC_103567",
+            "NC_103643",
+            "NC_103859",
+            "NC_104190",
+            "NC_104194",
+            "NC_104259",
+            "NC_104266",
+            "NC_104395",
+            "NC_104613",
+            "NC_104627",
+            "NC_104628",
+            "NC_104629",
+            "NC_104630",
+            "NC_104631",
+            "NC_104632",
+            "NC_104633",
+            "NC_104637",
+            "NC_104726",
+            "NC_104808",
+            "NC_104812",
+            "NC_105100",
+            "NC_105101",
+            "NC_105102",
+            "NC_105104",
+            "NC_105105",
+            "NC_105106",
+            "NC_105113",
+            "NC_105114",
+            "NC_105115",
+            "NC_105116",
+            "NC_105117",
+            "NC_105118",
+            "NC_105119",
+            "NC_105135",
+            "NC_105136",
+            "NC_105137",
+            "NC_105138",
+            "NC_105140",
+            "NC_105143",
+            "NC_105154",
+            "NC_105155",
+            "NC_105416",
+            "NC_105433",
+            "NC_105436",
+            "NC_105446",
+            "NC_105482",
+            "NC_105492",
+            "NC_105494",
+            "NC_105496",
+            "NC_105503",
+            "NC_105505",
+            "NC_105507",
+            "NC_105512",
+            "NC_105513",
+            "NC_105514",
+            "NC_105587",
+            "NC_105611",
+            "NC_105617",
+            "NC_105618",
+            "NC_105619",
+            "NC_105638",
+            "NC_105640",
+            "NC_105644",
+            "NC_105721",
+            "NC_105724",
+            "NC_105760",
+            "NC_105788",
+            "NC_105792",
+            "NC_105825",
+            "NC_105858",
+            "NC_106229",
+            "NC_106494",
+            "NC_106513",
+            "NC_106514",
+            "NC_106517",
+            "NC_106518",
+            "NC_106557",
+            "NC_106597",
+            "NC_106721",
+            "NC_106733",
+            "NC_106924",
+            "NC_107033",
+            "NC_107481",
+            "NC_107631",
+            "NC_107938",
+            "NC_107939",
+            "NC_107940",
+            "NC_107952",
+            "NC_107953",
+            "NC_108329",
+            "NC_109292",
+            "NC_109358",
+            "NC_109368",
+            "NC_109729",
+            "NC_109808",
+            "NC_109869",
+            "NC_110358",
+            "NC_110359",
+            "NC_110914",
+            "NC_110934",
+            "NC_111353",
+            "NC_111398",
+            "NC_111480",
+            "NC_111484",
+            "NC_111487",
+            "NC_111488",
+            "NC_111505",
+            "NC_111513",
+            "NC_111671",
+            "NC_111672",
+            "NC_111749",
+            "NC_111751",
+            "NC_111760",
+            "NC_112025",
+            "NC_121511",
+            "NC_128954",
+            "NC_129764",
+            "NC_129888",
+            "NC_129898",
+            "NC_129902",
+            "NC_129956",
+            "NC_129957",
+            "NC_130051",
+            "NC_130053",
+            "NC_130088",
+            "NC_130273",
+            "NC_130765",
+            "NC_130781",
+            "NC_130827",
+            "NC_130866",
+            "NC_133119",
+            "NC_133254",
+            "NC_133255",
+            "NC_133303",
+            "NC_133304",
+            "NC_134205",
+            "NC_134262",
+            "NC_134263",
+            "NC_134264",
+            "NC_134744",
+            "NC_134821",
+            "NC_134822",
+            "NC_134823",
+            "NC_134824",
+            "NC_135452",
+            "NC_135728",
+            "NC_135729",
+            "NC_135730",
+            "NC_135731",
+            "NC_135732",
+            "NC_135733",
+            "NC_136441",
+            "NC_136442",
+            "NC_138482",
+            "NC_138483",
+            "NC_138484",
+            "NC_138485",
+            "NC_138486",
+            "NC_138487",
+            "NC_138488",
+            "NC_138489",
+            "NC_138490",
+            "NC_138491",
+            "NC_138492",
+            "NC_138493",
+            "NC_138494",
+            "NC_138495",
+            "NC_138496",
+            "NC_139123",
+            "NC_139124",
+            "NC_139441",
+            "NC_139442",
+            "NC_141871",
+            "NC_141872"
+          ],
+          "note": "viral share of the protein-explained span, at the f declared in experiments/false_call_cut.json arm D",
+          "rate_after": 0.732334,
+          "removed": 227,
+          "removed_by_class": {
+            "DNA": 186,
+            "unlabelled": 41
+          },
+          "share_census": {
+            "under_0.5": 90,
+            "under_0.75": 137,
+            "under_1.01": 684
+          }
+        },
+        "D_mobile_element_name": {
+          "called_after": 910,
+          "called_after_by_class": {
+            "DNA": 491,
+            "RNA": 346,
+            "RT": 4,
+            "unlabelled": 69
+          },
+          "lost": [
+            "NC_111529"
+          ],
+          "note": "NOT SHIPPABLE, declared with no production point: a name test on the subject's description, here to bound the size of the class arm A is aimed at",
+          "rate_after": 0.974304,
+          "removed": 1,
+          "removed_by_class": {
+            "DNA": 1
+          },
+          "vocabulary": [
+            "transposase",
+            "is element",
+            "integrase",
+            "invertase",
+            "recombinase",
+            "resolvase",
+            "partition",
+            "para",
+            "parb",
+            "relaxase",
+            "mobilisation"
+          ]
+        },
+        "E_control_margin50": {
+          "called_after": 906,
+          "called_after_by_class": {
+            "DNA": 489,
+            "RNA": 346,
+            "RT": 4,
+            "unlabelled": 67
+          },
+          "lost": [
+            "NC_092586",
+            "NC_103327",
+            "NC_133254",
+            "NC_133304",
+            "NC_134205"
+          ],
+          "note": "arm E's can-fail control at margin 50.0 bits",
+          "rate_after": 0.970021,
+          "removed": 5,
+          "removed_by_class": {
+            "DNA": 3,
+            "unlabelled": 2
+          }
+        },
+        "E_subject_plasmid_witness_argmax": {
+          "called_after": 889,
+          "called_after_by_class": {
+            "DNA": 479,
+            "RNA": 346,
+            "RT": 4,
+            "unlabelled": 60
+          },
+          "census": {
+            "kept": 889,
+            "refused: every surviving row's subject has a better cellular explanation": 22
+          },
+          "lost": [
+            "NC_092586",
+            "NC_093432",
+            "NC_096890",
+            "NC_103327",
+            "NC_103785",
+            "NC_104264",
+            "NC_104266",
+            "NC_104952",
+            "NC_104953",
+            "NC_105334",
+            "NC_107026",
+            "NC_107481",
+            "NC_108342",
+            "NC_110914",
+            "NC_111749",
+            "NC_112204",
+            "NC_130866",
+            "NC_133254",
+            "NC_133304",
+            "NC_134205",
+            "NC_141871",
+            "NC_141872"
+          ],
+          "note": "arm E: the viral SUBJECT the call names is better explained as a plasmid protein over the span the contig matched, best row only",
+          "rate_after": 0.95182,
+          "removed": 22,
+          "removed_by_class": {
+            "DNA": 13,
+            "unlabelled": 9
+          }
+        },
+        "E_subject_plasmid_witness_fallback": {
+          "called_after": 902,
+          "called_after_by_class": {
+            "DNA": 485,
+            "RNA": 346,
+            "RT": 4,
+            "unlabelled": 67
+          },
+          "census": {
+            "kept": 902,
+            "refused: every surviving row's subject has a better cellular explanation": 9
+          },
+          "lost": [
+            "NC_092586",
+            "NC_103327",
+            "NC_105334",
+            "NC_111749",
+            "NC_133254",
+            "NC_133304",
+            "NC_134205",
+            "NC_141871",
+            "NC_141872"
+          ],
+          "note": "arm E: the viral SUBJECT the call names is better explained as a plasmid protein over the span the contig matched, row-level fallback as the shipped witness uses",
+          "rate_after": 0.965739,
+          "removed": 9,
+          "removed_by_class": {
+            "DNA": 7,
+            "unlabelled": 2
+          }
+        },
+        "F_plasmid_gene_in_a_viral_record_argmax": {
+          "called_after": 900,
+          "called_after_by_class": {
+            "DNA": 484,
+            "RNA": 346,
+            "RT": 4,
+            "unlabelled": 66
+          },
+          "census": {
+            "kept": 900,
+            "refused: every surviving row's subject has a better cellular explanation": 11
+          },
+          "lost": [
+            "NC_103327",
+            "NC_103785",
+            "NC_104952",
+            "NC_104953",
+            "NC_105334",
+            "NC_107026",
+            "NC_107481",
+            "NC_108342",
+            "NC_111749",
+            "NC_112204",
+            "NC_130866"
+          ],
+          "note": "arm F: the viral subject holds the SAME GENE as a plasmid record >= 95.0% identity over >= 50 aa, best row only",
+          "rate_after": 0.963597,
+          "removed": 11,
+          "removed_by_class": {
+            "DNA": 8,
+            "unlabelled": 3
+          }
+        },
+        "F_plasmid_gene_in_a_viral_record_fallback": {
+          "called_after": 910,
+          "called_after_by_class": {
+            "DNA": 491,
+            "RNA": 346,
+            "RT": 4,
+            "unlabelled": 69
+          },
+          "census": {
+            "kept": 910,
+            "refused: every surviving row's subject has a better cellular explanation": 1
+          },
+          "lost": [
+            "NC_111749"
+          ],
+          "note": "arm F: the viral subject holds the SAME GENE as a plasmid record >= 95.0% identity over >= 50 aa, row-level fallback as the shipped witness uses",
+          "rate_after": 0.974304,
+          "removed": 1,
+          "removed_by_class": {
+            "DNA": 1
+          }
+        },
+        "witness_argmax": {
+          "called_after": 910,
+          "called_after_by_class": {
+            "DNA": 491,
+            "RNA": 346,
+            "RT": 4,
+            "unlabelled": 69
+          },
+          "census": {
+            "kept": 910,
+            "refused: every surviving row's subject has a better cellular explanation": 1
+          },
+          "lost": [
+            "NC_139445"
+          ],
+          "note": "the subject witness of results/false_call_cut/, as that report measured it (best row only)",
+          "rate_after": 0.974304,
+          "removed": 1,
+          "removed_by_class": {
+            "DNA": 1
+          }
+        },
+        "witness_fallback": {
+          "called_after": 910,
+          "called_after_by_class": {
+            "DNA": 491,
+            "RNA": 346,
+            "RT": 4,
+            "unlabelled": 69
+          },
+          "census": {
+            "kept": 910,
+            "refused: every surviving row's subject has a better cellular explanation": 1
+          },
+          "lost": [
+            "NC_139445"
+          ],
+          "note": "the subject witness of results/false_call_cut/, as it ships (row-level fallback)",
+          "rate_after": 0.974304,
+          "removed": 1,
+          "removed_by_class": {
+            "DNA": 1
+          }
+        },
+        "witness_fallback+F_plasmid_gene_in_a_viral_record_fallback": {
+          "called_after": 909,
+          "called_after_by_class": {
+            "DNA": 490,
+            "RNA": 346,
+            "RT": 4,
+            "unlabelled": 69
+          },
+          "lost": [
+            "NC_111749",
+            "NC_139445"
+          ],
+          "note": "the conjunction, measured as one rule rather than inferred from the parts",
+          "rate_after": 0.973233,
+          "removed": 2,
+          "removed_by_class": {
+            "DNA": 2
+          }
+        }
+      },
+      "arms_note_F": {
+        "floor": {
+          "margin_bits": 0,
+          "min_aln_aa": 50,
+          "min_pident": 95.0,
+          "overlap": 0.5
+        },
+        "subjects_with_a_near_exact_plasmid_hit": 1737,
+        "subjects_with_any_plasmid_hit": 11235
+      },
+      "asked": 934,
+      "asked_by_class": {
+        "DNA": 492,
+        "RNA": 369,
+        "RT": 4,
+        "unlabelled": 69
+      },
+      "called_before_the_contest": 911,
+      "contest_baseline_called": 911,
+      "contest_baseline_called_by_class": {
+        "DNA": 492,
+        "RNA": 346,
+        "RT": 4,
+        "unlabelled": 69
+      },
+      "contest_baseline_rate": 0.975375,
+      "strata_of_the_contest_survivors": {
+        "classes": {
+          "hypothetical": 18,
+          "mobile_element": 1,
+          "other": 621,
+          "virion_gene": 271
+        },
+        "per_contig": {
+          "NC_054889": {
+            "bits": 1636.0,
+            "class": "virion_gene",
+            "product": "distal tail protein Dit",
+            "subject": "YP_009200906.1"
+          },
+          "NC_075191": {
+            "bits": 991.0,
+            "class": "other",
+            "product": "replication protein E1",
+            "subject": "NP_041327.2"
+          },
+          "NC_075233": {
+            "bits": 842.0,
+            "class": "virion_gene",
+            "product": "major capsid protein L1",
+            "subject": "NP_041332.2"
+          },
+          "NC_075235": {
+            "bits": 1184.0,
+            "class": "other",
+            "product": "E1",
+            "subject": "NP_040298.1"
+          },
+          "NC_075251": {
+            "bits": 877.0,
+            "class": "other",
+            "product": "late protein",
+            "subject": "NP_041866.1"
+          },
+          "NC_075267": {
+            "bits": 968.0,
+            "class": "other",
+            "product": "replication protein E1",
+            "subject": "NP_041327.2"
+          },
+          "NC_075269": {
+            "bits": 1126.0,
+            "class": "other",
+            "product": "E1 protein",
+            "subject": "NP_040312.1"
+          },
+          "NC_075270": {
+            "bits": 837.0,
+            "class": "virion_gene",
+            "product": "major capsid protein L1",
+            "subject": "NP_041332.2"
+          },
+          "NC_083851": {
+            "bits": 2151.0,
+            "class": "other",
+            "product": "putative RNA-dependent RNA polymerase",
+            "subject": "YP_010797758.1"
+          },
+          "NC_086346": {
+            "bits": 449.0,
+            "class": "virion_gene",
+            "product": "nucleocapsid",
+            "subject": "YP_010086198.1"
+          },
+          "NC_086347": {
+            "bits": 1932.0,
+            "class": "other",
+            "product": "glycoprotein precursor",
+            "subject": "YP_010086196.1"
+          },
+          "NC_086348": {
+            "bits": 3327.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010086195.1"
+          },
+          "NC_091964": {
+            "bits": 1098.0,
+            "class": "other",
+            "product": "RNA polymerase beta subunit",
+            "subject": "YP_009849272.1"
+          },
+          "NC_091965": {
+            "bits": 3359.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein M1M52_gp38",
+            "subject": "YP_010359546.1"
+          },
+          "NC_092455": {
+            "bits": 2493.0,
+            "class": "virion_gene",
+            "product": "internal virion protein with endolysin domain",
+            "subject": "YP_009966372.1"
+          },
+          "NC_092456": {
+            "bits": 2499.0,
+            "class": "virion_gene",
+            "product": "internal virion protein with endolysin domain",
+            "subject": "YP_009788593.1"
+          },
+          "NC_092457": {
+            "bits": 2498.0,
+            "class": "virion_gene",
+            "product": "internal virion protein with endolysin domain",
+            "subject": "YP_009788593.1"
+          },
+          "NC_092586": {
+            "bits": 229.0,
+            "class": "other",
+            "product": "Reverse transcriptase",
+            "subject": "YP_010509722.1"
+          },
+          "NC_092681": {
+            "bits": 2192.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009819007.1"
+          },
+          "NC_092682": {
+            "bits": 2182.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009824372.1"
+          },
+          "NC_092683": {
+            "bits": 2227.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009804971.1"
+          },
+          "NC_092684": {
+            "bits": 2165.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009858249.1"
+          },
+          "NC_092900": {
+            "bits": 2243.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009858577.1"
+          },
+          "NC_093432": {
+            "bits": 630.0,
+            "class": "other",
+            "product": "DNA polymerase A",
+            "subject": "YP_010720001.1"
+          },
+          "NC_093711": {
+            "bits": 1674.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009597360.1"
+          },
+          "NC_093712": {
+            "bits": 2002.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009168811.1"
+          },
+          "NC_093713": {
+            "bits": 1991.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009168811.1"
+          },
+          "NC_094196": {
+            "bits": 258.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126890.1"
+          },
+          "NC_094493": {
+            "bits": 3720.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_002003529.1"
+          },
+          "NC_095599": {
+            "bits": 1978.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_001468402.1"
+          },
+          "NC_095800": {
+            "bits": 776.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009814833.1"
+          },
+          "NC_095802": {
+            "bits": 2584.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_008530285.1"
+          },
+          "NC_096034": {
+            "bits": 371.0,
+            "class": "other",
+            "product": "Rep-like protein",
+            "subject": "NP_955176.1"
+          },
+          "NC_096645": {
+            "bits": 454.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009117061.1"
+          },
+          "NC_096653": {
+            "bits": 327.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237549.1"
+          },
+          "NC_096708": {
+            "bits": 266.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009551677.1"
+          },
+          "NC_096726": {
+            "bits": 270.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009021245.1"
+          },
+          "NC_096798": {
+            "bits": 225.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009021245.1"
+          },
+          "NC_096890": {
+            "bits": 590.0,
+            "class": "virion_gene",
+            "product": "terminase large subunit",
+            "subject": "YP_010655446.1"
+          },
+          "NC_096909": {
+            "bits": 613.0,
+            "class": "other",
+            "product": "phosphodiesterase",
+            "subject": "YP_010649948.1"
+          },
+          "NC_096934": {
+            "bits": 259.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_010800611.1"
+          },
+          "NC_096936": {
+            "bits": 594.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009551326.1"
+          },
+          "NC_096938": {
+            "bits": 117.0,
+            "class": "other",
+            "product": "putative Rep protein",
+            "subject": "YP_003084293.1"
+          },
+          "NC_096940": {
+            "bits": 188.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009109685.1"
+          },
+          "NC_096949": {
+            "bits": 703.0,
+            "class": "other",
+            "product": "rep protein",
+            "subject": "YP_009021875.1"
+          },
+          "NC_097170": {
+            "bits": 287.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126877.1"
+          },
+          "NC_097182": {
+            "bits": 454.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009117061.1"
+          },
+          "NC_097183": {
+            "bits": 379.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009117061.1"
+          },
+          "NC_097184": {
+            "bits": 339.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237549.1"
+          },
+          "NC_097188": {
+            "bits": 311.0,
+            "class": "other",
+            "product": "rep",
+            "subject": "YP_009109615.1"
+          },
+          "NC_097195": {
+            "bits": 272.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009021888.1"
+          },
+          "NC_097196": {
+            "bits": 241.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009001742.1"
+          },
+          "NC_097199": {
+            "bits": 199.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009553349.1"
+          },
+          "NC_097205": {
+            "bits": 179.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009553657.1"
+          },
+          "NC_098658": {
+            "bits": 266.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126890.1"
+          },
+          "NC_098669": {
+            "bits": 291.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163913.1"
+          },
+          "NC_098679": {
+            "bits": 216.0,
+            "class": "other",
+            "product": "replication-associated protein, partial",
+            "subject": "YP_009126938.1"
+          },
+          "NC_098687": {
+            "bits": 359.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009116902.1"
+          },
+          "NC_098694": {
+            "bits": 267.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126890.1"
+          },
+          "NC_099061": {
+            "bits": 291.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009121932.1"
+          },
+          "NC_099376": {
+            "bits": 229.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009121932.1"
+          },
+          "NC_099378": {
+            "bits": 209.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009121932.1"
+          },
+          "NC_099379": {
+            "bits": 414.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009252337.1"
+          },
+          "NC_099383": {
+            "bits": 380.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009001739.1"
+          },
+          "NC_099384": {
+            "bits": 269.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163922.1"
+          },
+          "NC_100129": {
+            "bits": 2019.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009901037.1"
+          },
+          "NC_100200": {
+            "bits": 229.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009252327.1"
+          },
+          "NC_100201": {
+            "bits": 390.0,
+            "class": "other",
+            "product": "putative replicase",
+            "subject": "YP_009508826.1"
+          },
+          "NC_100327": {
+            "bits": 3844.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009177474.1"
+          },
+          "NC_100331": {
+            "bits": 2163.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009202109.1"
+          },
+          "NC_100371": {
+            "bits": 3759.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009593870.1"
+          },
+          "NC_100372": {
+            "bits": 3797.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009593870.1"
+          },
+          "NC_100383": {
+            "bits": 4107.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009814832.1"
+          },
+          "NC_100567": {
+            "bits": 2181.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009805134.1"
+          },
+          "NC_100732": {
+            "bits": 3799.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009030935.1"
+          },
+          "NC_100739": {
+            "bits": 2030.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009812292.1"
+          },
+          "NC_100756": {
+            "bits": 2098.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009902753.1"
+          },
+          "NC_100761": {
+            "bits": 2122.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009902492.1"
+          },
+          "NC_101270": {
+            "bits": 2160.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009848598.1"
+          },
+          "NC_101653": {
+            "bits": 1358.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009042664.1"
+          },
+          "NC_101774": {
+            "bits": 3474.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009147083.1"
+          },
+          "NC_101820": {
+            "bits": 2168.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009901037.1"
+          },
+          "NC_101835": {
+            "bits": 3806.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009177474.1"
+          },
+          "NC_101837": {
+            "bits": 3864.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009030935.1"
+          },
+          "NC_101838": {
+            "bits": 3755.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009030935.1"
+          },
+          "NC_101840": {
+            "bits": 2173.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009824221.1"
+          },
+          "NC_101842": {
+            "bits": 3907.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009593870.1"
+          },
+          "NC_102106": {
+            "bits": 2160.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009858249.1"
+          },
+          "NC_102108": {
+            "bits": 2129.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009858249.1"
+          },
+          "NC_102109": {
+            "bits": 2209.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009794971.1"
+          },
+          "NC_102110": {
+            "bits": 2208.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009804804.1"
+          },
+          "NC_102113": {
+            "bits": 2181.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009824372.1"
+          },
+          "NC_102114": {
+            "bits": 2380.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_009802269.1"
+          },
+          "NC_102116": {
+            "bits": 2215.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009804804.1"
+          },
+          "NC_102127": {
+            "bits": 1299.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein PBC1_gp39",
+            "subject": "YP_006383492.1"
+          },
+          "NC_102382": {
+            "bits": 2047.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_008770599.1"
+          },
+          "NC_102531": {
+            "bits": 3839.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009593870.1"
+          },
+          "NC_102605": {
+            "bits": 2295.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009812471.1"
+          },
+          "NC_102606": {
+            "bits": 2044.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_007517586.1"
+          },
+          "NC_102779": {
+            "bits": 3519.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009218338.2"
+          },
+          "NC_102781": {
+            "bits": 4109.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009814832.1"
+          },
+          "NC_103008": {
+            "bits": 918.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_001285795.1"
+          },
+          "NC_103089": {
+            "bits": 1759.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009808800.1"
+          },
+          "NC_103120": {
+            "bits": 1832.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009902580.1"
+          },
+          "NC_103145": {
+            "bits": 2131.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009666204.1"
+          },
+          "NC_103192": {
+            "bits": 3756.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009593870.1"
+          },
+          "NC_103212": {
+            "bits": 2163.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009848598.1"
+          },
+          "NC_103213": {
+            "bits": 2227.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_006961.1"
+          },
+          "NC_103215": {
+            "bits": 2163.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009848598.1"
+          },
+          "NC_103216": {
+            "bits": 2192.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009819007.1"
+          },
+          "NC_103219": {
+            "bits": 2092.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009794596.1"
+          },
+          "NC_103220": {
+            "bits": 2152.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009283413.1"
+          },
+          "NC_103327": {
+            "bits": 338.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein If1p10",
+            "subject": "NP_047361.1"
+          },
+          "NC_103329": {
+            "bits": 2120.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009902492.1"
+          },
+          "NC_103481": {
+            "bits": 2209.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009794971.1"
+          },
+          "NC_103484": {
+            "bits": 2222.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009804971.1"
+          },
+          "NC_103563": {
+            "bits": 2155.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009805596.1"
+          },
+          "NC_103567": {
+            "bits": 2321.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009790207.1"
+          },
+          "NC_103643": {
+            "bits": 2160.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_010678586.1"
+          },
+          "NC_103756": {
+            "bits": 1530.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_009833177.1"
+          },
+          "NC_103776": {
+            "bits": 2663.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009788384.1"
+          },
+          "NC_103785": {
+            "bits": 934.0,
+            "class": "other",
+            "product": "Vpf461",
+            "subject": "NP_059547.1"
+          },
+          "NC_103859": {
+            "bits": 2275.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903482.1"
+          },
+          "NC_104190": {
+            "bits": 2162.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_006382441.1"
+          },
+          "NC_104194": {
+            "bits": 2205.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009819417.1"
+          },
+          "NC_104259": {
+            "bits": 2147.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009202109.1"
+          },
+          "NC_104261": {
+            "bits": 754.0,
+            "class": "virion_gene",
+            "product": "terminase large subunit",
+            "subject": "NP_076613.1"
+          },
+          "NC_104262": {
+            "bits": 759.0,
+            "class": "virion_gene",
+            "product": "terminase large subunit",
+            "subject": "NP_076613.1"
+          },
+          "NC_104263": {
+            "bits": 759.0,
+            "class": "virion_gene",
+            "product": "terminase large subunit",
+            "subject": "NP_076613.1"
+          },
+          "NC_104264": {
+            "bits": 746.0,
+            "class": "virion_gene",
+            "product": "terminase large subunit",
+            "subject": "NP_076613.1"
+          },
+          "NC_104265": {
+            "bits": 764.0,
+            "class": "virion_gene",
+            "product": "terminase large subunit",
+            "subject": "NP_076613.1"
+          },
+          "NC_104266": {
+            "bits": 743.0,
+            "class": "virion_gene",
+            "product": "terminase large subunit",
+            "subject": "NP_076613.1"
+          },
+          "NC_104395": {
+            "bits": 1916.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009666204.1"
+          },
+          "NC_104495": {
+            "bits": 4120.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009814832.1"
+          },
+          "NC_104613": {
+            "bits": 807.0,
+            "class": "virion_gene",
+            "product": "terminase large subunit",
+            "subject": "YP_009268872.1"
+          },
+          "NC_104627": {
+            "bits": 2110.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009808805.1"
+          },
+          "NC_104628": {
+            "bits": 2170.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009796912.1"
+          },
+          "NC_104629": {
+            "bits": 2171.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009807417.1"
+          },
+          "NC_104630": {
+            "bits": 2094.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009902753.1"
+          },
+          "NC_104631": {
+            "bits": 1782.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009796917.1"
+          },
+          "NC_104632": {
+            "bits": 2171.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009902988.1"
+          },
+          "NC_104633": {
+            "bits": 2295.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903482.1"
+          },
+          "NC_104637": {
+            "bits": 914.0,
+            "class": "other",
+            "product": "DNA primase",
+            "subject": "YP_001293443.1"
+          },
+          "NC_104726": {
+            "bits": 3797.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009030935.1"
+          },
+          "NC_104808": {
+            "bits": 2109.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009904863.1"
+          },
+          "NC_104811": {
+            "bits": 3479.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009147083.1"
+          },
+          "NC_104812": {
+            "bits": 2292.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009820106.1"
+          },
+          "NC_104876": {
+            "bits": 1981.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009168811.1"
+          },
+          "NC_104949": {
+            "bits": 936.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein QII14_gp05",
+            "subject": "YP_010768650.1"
+          },
+          "NC_104950": {
+            "bits": 937.0,
+            "class": "other",
+            "product": "Vpf461",
+            "subject": "NP_059547.1"
+          },
+          "NC_104951": {
+            "bits": 931.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein QII14_gp05",
+            "subject": "YP_010768650.1"
+          },
+          "NC_104952": {
+            "bits": 934.0,
+            "class": "other",
+            "product": "Vpf461",
+            "subject": "NP_059547.1"
+          },
+          "NC_104953": {
+            "bits": 934.0,
+            "class": "other",
+            "product": "Vpf461",
+            "subject": "NP_059547.1"
+          },
+          "NC_105100": {
+            "bits": 2133.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009904946.1"
+          },
+          "NC_105101": {
+            "bits": 2115.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009901494.1"
+          },
+          "NC_105102": {
+            "bits": 2327.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009796017.1"
+          },
+          "NC_105104": {
+            "bits": 2042.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_010064801.1"
+          },
+          "NC_105105": {
+            "bits": 2083.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009615412.1"
+          },
+          "NC_105106": {
+            "bits": 2080.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009800821.1"
+          },
+          "NC_105113": {
+            "bits": 2198.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009819417.1"
+          },
+          "NC_105114": {
+            "bits": 2044.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_010678586.1"
+          },
+          "NC_105115": {
+            "bits": 2150.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009814987.1"
+          },
+          "NC_105116": {
+            "bits": 2116.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009816801.1"
+          },
+          "NC_105117": {
+            "bits": 2164.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009824372.1"
+          },
+          "NC_105118": {
+            "bits": 2138.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009856535.1"
+          },
+          "NC_105119": {
+            "bits": 2040.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009280192.1"
+          },
+          "NC_105135": {
+            "bits": 3794.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009177474.1"
+          },
+          "NC_105136": {
+            "bits": 3590.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_002003529.1"
+          },
+          "NC_105137": {
+            "bits": 3757.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009030935.1"
+          },
+          "NC_105138": {
+            "bits": 3762.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_002003529.1"
+          },
+          "NC_105140": {
+            "bits": 3703.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009177474.1"
+          },
+          "NC_105143": {
+            "bits": 3754.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009177474.1"
+          },
+          "NC_105154": {
+            "bits": 2377.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009790376.1"
+          },
+          "NC_105155": {
+            "bits": 2377.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903566.1"
+          },
+          "NC_105334": {
+            "bits": 694.0,
+            "class": "other",
+            "product": "RstA-like putative replication initiator",
+            "subject": "YP_010768643.1"
+          },
+          "NC_105416": {
+            "bits": 2305.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_010115728.1"
+          },
+          "NC_105433": {
+            "bits": 2154.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009818111.1"
+          },
+          "NC_105436": {
+            "bits": 2150.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009818111.1"
+          },
+          "NC_105446": {
+            "bits": 2162.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009807417.1"
+          },
+          "NC_105482": {
+            "bits": 2331.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009148728.1"
+          },
+          "NC_105492": {
+            "bits": 2320.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009790207.1"
+          },
+          "NC_105494": {
+            "bits": 2167.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903155.1"
+          },
+          "NC_105496": {
+            "bits": 2122.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009902580.1"
+          },
+          "NC_105503": {
+            "bits": 2329.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009812471.1"
+          },
+          "NC_105505": {
+            "bits": 2324.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009280756.1"
+          },
+          "NC_105507": {
+            "bits": 2175.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009900960.1"
+          },
+          "NC_105512": {
+            "bits": 1882.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009856533.1"
+          },
+          "NC_105513": {
+            "bits": 2157.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009904946.1"
+          },
+          "NC_105514": {
+            "bits": 2148.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009843459.1"
+          },
+          "NC_105524": {
+            "bits": 2728.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009666847.1"
+          },
+          "NC_105587": {
+            "bits": 2142.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009856535.1"
+          },
+          "NC_105611": {
+            "bits": 2354.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903187.1"
+          },
+          "NC_105617": {
+            "bits": 2048.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009804093.1"
+          },
+          "NC_105618": {
+            "bits": 2072.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009609269.1"
+          },
+          "NC_105619": {
+            "bits": 2113.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009902377.1"
+          },
+          "NC_105638": {
+            "bits": 2172.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903155.1"
+          },
+          "NC_105640": {
+            "bits": 2125.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009902580.1"
+          },
+          "NC_105644": {
+            "bits": 2126.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009902580.1"
+          },
+          "NC_105696": {
+            "bits": 2012.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_001468402.1"
+          },
+          "NC_105721": {
+            "bits": 2175.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903155.1"
+          },
+          "NC_105724": {
+            "bits": 2328.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009284925.1"
+          },
+          "NC_105760": {
+            "bits": 1540.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_008059804.1"
+          },
+          "NC_105787": {
+            "bits": 1675.0,
+            "class": "other",
+            "product": "pol",
+            "subject": "AP_000410.1"
+          },
+          "NC_105788": {
+            "bits": 2079.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009800821.1"
+          },
+          "NC_105792": {
+            "bits": 2377.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009790376.1"
+          },
+          "NC_105825": {
+            "bits": 2144.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009785278.1"
+          },
+          "NC_105837": {
+            "bits": 227.0,
+            "class": "virion_gene",
+            "product": "MAG: putative major capsid protein",
+            "subject": "YP_009177819.1"
+          },
+          "NC_105858": {
+            "bits": 3155.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009788384.1"
+          },
+          "NC_105863": {
+            "bits": 1996.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009168811.1"
+          },
+          "NC_106229": {
+            "bits": 2333.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009284925.1"
+          },
+          "NC_106230": {
+            "bits": 1833.0,
+            "class": "other",
+            "product": "DNA primase",
+            "subject": "YP_010109817.1"
+          },
+          "NC_106231": {
+            "bits": 1843.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_004306429.1"
+          },
+          "NC_106232": {
+            "bits": 1835.0,
+            "class": "other",
+            "product": "DNA primase",
+            "subject": "YP_009785140.1"
+          },
+          "NC_106233": {
+            "bits": 1845.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_004306429.1"
+          },
+          "NC_106272": {
+            "bits": 266.0,
+            "class": "other",
+            "product": "Rep-A",
+            "subject": "YP_009553620.1"
+          },
+          "NC_106275": {
+            "bits": 392.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163922.1"
+          },
+          "NC_106276": {
+            "bits": 285.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163915.1"
+          },
+          "NC_106277": {
+            "bits": 295.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163915.1"
+          },
+          "NC_106287": {
+            "bits": 322.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009389456.1"
+          },
+          "NC_106494": {
+            "bits": 2294.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903482.1"
+          },
+          "NC_106513": {
+            "bits": 2120.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009283413.1"
+          },
+          "NC_106514": {
+            "bits": 2106.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009791007.1"
+          },
+          "NC_106517": {
+            "bits": 2260.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903404.1"
+          },
+          "NC_106518": {
+            "bits": 2288.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009820106.1"
+          },
+          "NC_106554": {
+            "bits": 3469.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_001504140.1"
+          },
+          "NC_106555": {
+            "bits": 3420.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009219864.2"
+          },
+          "NC_106557": {
+            "bits": 4382.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009788384.1"
+          },
+          "NC_106597": {
+            "bits": 2145.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009202109.1"
+          },
+          "NC_106721": {
+            "bits": 2157.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_006382441.1"
+          },
+          "NC_106733": {
+            "bits": 2207.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009852054.1"
+          },
+          "NC_106835": {
+            "bits": 2182.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_001468402.1"
+          },
+          "NC_106924": {
+            "bits": 3830.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009030935.1"
+          },
+          "NC_107013": {
+            "bits": 2007.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009168811.1"
+          },
+          "NC_107026": {
+            "bits": 1806.0,
+            "class": "other",
+            "product": "DNA primase",
+            "subject": "YP_004306368.1"
+          },
+          "NC_107033": {
+            "bits": 2192.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009819007.1"
+          },
+          "NC_107196": {
+            "bits": 1809.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein; host specificity",
+            "subject": "YP_762661.1"
+          },
+          "NC_107481": {
+            "bits": 1541.0,
+            "class": "virion_gene",
+            "product": "minor head protein",
+            "subject": "YP_009218150.1"
+          },
+          "NC_107482": {
+            "bits": 1964.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009200907.1"
+          },
+          "NC_107625": {
+            "bits": 1532.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_009833177.1"
+          },
+          "NC_107631": {
+            "bits": 2081.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009902267.1"
+          },
+          "NC_107938": {
+            "bits": 2343.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009817805.1"
+          },
+          "NC_107939": {
+            "bits": 2268.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903404.1"
+          },
+          "NC_107940": {
+            "bits": 2302.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009820106.1"
+          },
+          "NC_107952": {
+            "bits": 2358.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009787657.1"
+          },
+          "NC_107953": {
+            "bits": 2303.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009226010.1"
+          },
+          "NC_107959": {
+            "bits": 1810.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein; host specificity",
+            "subject": "YP_762661.1"
+          },
+          "NC_108329": {
+            "bits": 2152.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009283413.1"
+          },
+          "NC_108342": {
+            "bits": 1100.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_009910694.1"
+          },
+          "NC_108347": {
+            "bits": 1436.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_009838549.1"
+          },
+          "NC_108349": {
+            "bits": 1680.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009799790.1"
+          },
+          "NC_108593": {
+            "bits": 1156.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "NP_073692.1"
+          },
+          "NC_109279": {
+            "bits": 3906.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009218338.2"
+          },
+          "NC_109280": {
+            "bits": 4146.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009218338.2"
+          },
+          "NC_109292": {
+            "bits": 2141.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009814987.1"
+          },
+          "NC_109358": {
+            "bits": 2066.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009800821.1"
+          },
+          "NC_109362": {
+            "bits": 1343.0,
+            "class": "other",
+            "product": "nicking at origin of replication",
+            "subject": "YP_001285636.1"
+          },
+          "NC_109368": {
+            "bits": 1011.0,
+            "class": "other",
+            "product": "DNA helicase",
+            "subject": "YP_009790397.1"
+          },
+          "NC_109586": {
+            "bits": 2009.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_762665.1"
+          },
+          "NC_109729": {
+            "bits": 2258.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009787657.1"
+          },
+          "NC_109808": {
+            "bits": 1613.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009847190.1"
+          },
+          "NC_109830": {
+            "bits": 795.0,
+            "class": "other",
+            "product": "Vpf491",
+            "subject": "YP_031690.1"
+          },
+          "NC_109869": {
+            "bits": 1520.0,
+            "class": "other",
+            "product": "nicking at origin of replication",
+            "subject": "YP_010107811.1"
+          },
+          "NC_110339": {
+            "bits": 1443.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_009838549.1"
+          },
+          "NC_110358": {
+            "bits": 2381.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903187.1"
+          },
+          "NC_110359": {
+            "bits": 2311.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903482.1"
+          },
+          "NC_110374": {
+            "bits": 1508.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_006383589.1"
+          },
+          "NC_110375": {
+            "bits": 1518.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_006383589.1"
+          },
+          "NC_110914": {
+            "bits": 1357.0,
+            "class": "other",
+            "product": "nicking at origin of replication",
+            "subject": "YP_009790872.1"
+          },
+          "NC_110934": {
+            "bits": 2121.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009785278.1"
+          },
+          "NC_111353": {
+            "bits": 2167.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009848598.1"
+          },
+          "NC_111368": {
+            "bits": 1134.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_009910222.1"
+          },
+          "NC_111369": {
+            "bits": 1554.0,
+            "class": "virion_gene",
+            "product": "virion structural protein",
+            "subject": "YP_009837335.1"
+          },
+          "NC_111375": {
+            "bits": 1500.0,
+            "class": "virion_gene",
+            "product": "tail spike protein",
+            "subject": "YP_009910432.1"
+          },
+          "NC_111398": {
+            "bits": 2135.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009806069.1"
+          },
+          "NC_111478": {
+            "bits": 3489.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_001504140.1"
+          },
+          "NC_111480": {
+            "bits": 2177.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009792114.1"
+          },
+          "NC_111484": {
+            "bits": 2320.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009812471.1"
+          },
+          "NC_111487": {
+            "bits": 2161.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009848598.1"
+          },
+          "NC_111488": {
+            "bits": 2182.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009845360.1"
+          },
+          "NC_111505": {
+            "bits": 2952.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_002003529.1"
+          },
+          "NC_111513": {
+            "bits": 2094.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009112960.1"
+          },
+          "NC_111528": {
+            "bits": 1819.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein; host specificity",
+            "subject": "YP_762661.1"
+          },
+          "NC_111529": {
+            "bits": 2754.0,
+            "class": "mobile_element",
+            "product": "ParB-like partition nuclease",
+            "subject": "YP_001285791.1"
+          },
+          "NC_111671": {
+            "bits": 2495.0,
+            "class": "virion_gene",
+            "product": "internal virion protein with endolysin domain",
+            "subject": "YP_009788593.1"
+          },
+          "NC_111672": {
+            "bits": 2491.0,
+            "class": "virion_gene",
+            "product": "internal virion protein with endolysin domain",
+            "subject": "YP_009215497.1"
+          },
+          "NC_111749": {
+            "bits": 1505.0,
+            "class": "other",
+            "product": "nicking at origin of replication",
+            "subject": "YP_010107811.1"
+          },
+          "NC_111751": {
+            "bits": 2157.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009824372.1"
+          },
+          "NC_111760": {
+            "bits": 2087.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein proximal subunit",
+            "subject": "YP_010068151.1"
+          },
+          "NC_112015": {
+            "bits": 1533.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_009842130.1"
+          },
+          "NC_112025": {
+            "bits": 2342.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009799785.1"
+          },
+          "NC_112203": {
+            "bits": 780.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009218339.1"
+          },
+          "NC_112204": {
+            "bits": 1367.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_006383075.1"
+          },
+          "NC_112206": {
+            "bits": 2073.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_001468402.1"
+          },
+          "NC_112270": {
+            "bits": 1273.0,
+            "class": "virion_gene",
+            "product": "virion structural protein",
+            "subject": "YP_006383471.1"
+          },
+          "NC_115144": {
+            "bits": 248.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237516.1"
+          },
+          "NC_115156": {
+            "bits": 604.0,
+            "class": "other",
+            "product": "putative Rep protein",
+            "subject": "YP_009259745.1"
+          },
+          "NC_115371": {
+            "bits": 844.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase P1-P2 fusion protein",
+            "subject": "NP_840022.3"
+          },
+          "NC_115422": {
+            "bits": 734.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "NP_056748.3"
+          },
+          "NC_115477": {
+            "bits": 928.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase fusion protein",
+            "subject": "NP_620485.2"
+          },
+          "NC_115480": {
+            "bits": 450.0,
+            "class": "other",
+            "product": "putative replicase protein",
+            "subject": "YP_006331067.1"
+          },
+          "NC_115481": {
+            "bits": 1005.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein 1",
+            "subject": "YP_009336731.1"
+          },
+          "NC_115506": {
+            "bits": 286.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009552275.1"
+          },
+          "NC_115511": {
+            "bits": 985.0,
+            "class": "other",
+            "product": "P1-P2 fusion protein",
+            "subject": "YP_009352252.1"
+          },
+          "NC_115547": {
+            "bits": 1156.0,
+            "class": "other",
+            "product": "P1",
+            "subject": "YP_010084332.1"
+          },
+          "NC_115607": {
+            "bits": 349.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237514.1"
+          },
+          "NC_115608": {
+            "bits": 296.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237598.1"
+          },
+          "NC_115621": {
+            "bits": 298.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009117076.1"
+          },
+          "NC_115630": {
+            "bits": 244.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237549.1"
+          },
+          "NC_115643": {
+            "bits": 395.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009389456.1"
+          },
+          "NC_115646": {
+            "bits": 347.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009001739.1"
+          },
+          "NC_115647": {
+            "bits": 177.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009116647.1"
+          },
+          "NC_115650": {
+            "bits": 355.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237512.1"
+          },
+          "NC_115651": {
+            "bits": 436.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009252337.1"
+          },
+          "NC_115652": {
+            "bits": 399.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009252337.1"
+          },
+          "NC_115653": {
+            "bits": 252.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126936.1"
+          },
+          "NC_115668": {
+            "bits": 687.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "NP_056748.3"
+          },
+          "NC_115690": {
+            "bits": 805.0,
+            "class": "other",
+            "product": "P1-2 fusion protein",
+            "subject": "YP_004869991.1"
+          },
+          "NC_115699": {
+            "bits": 778.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009553633.1"
+          },
+          "NC_115720": {
+            "bits": 268.0,
+            "class": "other",
+            "product": "polyprotein P2ab",
+            "subject": "YP_002158813.2"
+          },
+          "NC_115726": {
+            "bits": 1528.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009305112.1"
+          },
+          "NC_115733": {
+            "bits": 709.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_077186.1"
+          },
+          "NC_115754": {
+            "bits": 358.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009116902.1"
+          },
+          "NC_115778": {
+            "bits": 3576.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_010799241.1"
+          },
+          "NC_115780": {
+            "bits": 667.0,
+            "class": "other",
+            "product": "RNA dependent RNA polymerase",
+            "subject": "YP_009182188.1"
+          },
+          "NC_115781": {
+            "bits": 681.0,
+            "class": "other",
+            "product": "RNA dependent RNA polymerase",
+            "subject": "YP_009182188.1"
+          },
+          "NC_115782": {
+            "bits": 610.0,
+            "class": "other",
+            "product": "RNA dependent RNA polymerase",
+            "subject": "YP_009182188.1"
+          },
+          "NC_115783": {
+            "bits": 874.0,
+            "class": "other",
+            "product": "CP-RdRp fusion protein",
+            "subject": "YP_009259484.2"
+          },
+          "NC_115838": {
+            "bits": 306.0,
+            "class": "other",
+            "product": "putative Rep protein",
+            "subject": "YP_009259732.1"
+          },
+          "NC_115871": {
+            "bits": 682.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase, partial",
+            "subject": "YP_003800001.1"
+          },
+          "NC_115876": {
+            "bits": 2256.0,
+            "class": "other",
+            "product": "serine-threonine kinase",
+            "subject": "YP_009329013.1"
+          },
+          "NC_115886": {
+            "bits": 401.0,
+            "class": "other",
+            "product": "Cap protein",
+            "subject": "YP_009054990.1"
+          },
+          "NC_115887": {
+            "bits": 290.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_010800183.1"
+          },
+          "NC_115889": {
+            "bits": 406.0,
+            "class": "other",
+            "product": "putative replicase protein",
+            "subject": "YP_006331067.1"
+          },
+          "NC_115912": {
+            "bits": 1552.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010798551.1"
+          },
+          "NC_115918": {
+            "bits": 880.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase, partial",
+            "subject": "YP_009507831.1"
+          },
+          "NC_115926": {
+            "bits": 4068.0,
+            "class": "other",
+            "product": "large polymerase subunit",
+            "subject": "YP_009179212.1"
+          },
+          "NC_115946": {
+            "bits": 265.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009552275.1"
+          },
+          "NC_116026": {
+            "bits": 491.0,
+            "class": "other",
+            "product": "P1-P2 fusion protein",
+            "subject": "YP_009352245.1"
+          },
+          "NC_116084": {
+            "bits": 276.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237549.1"
+          },
+          "NC_116093": {
+            "bits": 1034.0,
+            "class": "other",
+            "product": "putative coat protein",
+            "subject": "YP_392466.1"
+          },
+          "NC_116094": {
+            "bits": 1102.0,
+            "class": "other",
+            "product": "RNA dependent RNA polymerase",
+            "subject": "NP_047560.1"
+          },
+          "NC_116288": {
+            "bits": 1120.0,
+            "class": "other",
+            "product": "RNA dependent RNA polymerase",
+            "subject": "YP_009212848.1"
+          },
+          "NC_116297": {
+            "bits": 3086.0,
+            "class": "other",
+            "product": "polyprotein",
+            "subject": "YP_009165498.1"
+          },
+          "NC_116313": {
+            "bits": 741.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "NP_056748.3"
+          },
+          "NC_116337": {
+            "bits": 474.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein 2",
+            "subject": "YP_009336859.1"
+          },
+          "NC_116338": {
+            "bits": 533.0,
+            "class": "other",
+            "product": "RdRp",
+            "subject": "YP_009417301.1"
+          },
+          "NC_116395": {
+            "bits": 375.0,
+            "class": "virion_gene",
+            "product": "putative capsid protein",
+            "subject": "YP_009142777.1"
+          },
+          "NC_116419": {
+            "bits": 289.0,
+            "class": "virion_gene",
+            "product": "putative capsid protein",
+            "subject": "YP_009142777.1"
+          },
+          "NC_116474": {
+            "bits": 214.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126890.1"
+          },
+          "NC_116488": {
+            "bits": 330.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009551352.1"
+          },
+          "NC_116497": {
+            "bits": 894.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase, partial",
+            "subject": "YP_009507831.1"
+          },
+          "NC_116500": {
+            "bits": 158.0,
+            "class": "other",
+            "product": "small delta antigen",
+            "subject": "YP_010229231.1"
+          },
+          "NC_116528": {
+            "bits": 914.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase, partial",
+            "subject": "NP_050007.4"
+          },
+          "NC_116530": {
+            "bits": 130.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009552725.1"
+          },
+          "NC_116531": {
+            "bits": 325.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009253997.1"
+          },
+          "NC_116558": {
+            "bits": 790.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009507835.1"
+          },
+          "NC_116560": {
+            "bits": 3137.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_009094466.1"
+          },
+          "NC_116567": {
+            "bits": 2314.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_699983.1"
+          },
+          "NC_116571": {
+            "bits": 2098.0,
+            "class": "other",
+            "product": "replicase",
+            "subject": "YP_001165301.1"
+          },
+          "NC_116580": {
+            "bits": 523.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010790432.1"
+          },
+          "NC_116587": {
+            "bits": 1182.0,
+            "class": "other",
+            "product": "readthrough protein",
+            "subject": "YP_001931932.1"
+          },
+          "NC_116595": {
+            "bits": 3487.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_009094096.1"
+          },
+          "NC_116599": {
+            "bits": 2965.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_009362266.1"
+          },
+          "NC_116608": {
+            "bits": 1133.0,
+            "class": "other",
+            "product": "gag-pol fusion protein",
+            "subject": "YP_009328931.1"
+          },
+          "NC_116609": {
+            "bits": 655.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_077186.1"
+          },
+          "NC_116632": {
+            "bits": 229.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009001756.1"
+          },
+          "NC_116642": {
+            "bits": 327.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009552275.1"
+          },
+          "NC_116651": {
+            "bits": 309.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009552275.1"
+          },
+          "NC_116668": {
+            "bits": 514.0,
+            "class": "other",
+            "product": "cap",
+            "subject": "YP_010784549.1"
+          },
+          "NC_116669": {
+            "bits": 441.0,
+            "class": "other",
+            "product": "Rep protein",
+            "subject": "YP_009054993.1"
+          },
+          "NC_116670": {
+            "bits": 401.0,
+            "class": "other",
+            "product": "putative replicase protein",
+            "subject": "YP_006331067.1"
+          },
+          "NC_116671": {
+            "bits": 431.0,
+            "class": "other",
+            "product": "cap protein",
+            "subject": "YP_009118271.1"
+          },
+          "NC_116676": {
+            "bits": 282.0,
+            "class": "other",
+            "product": "rep",
+            "subject": "YP_009109615.1"
+          },
+          "NC_116679": {
+            "bits": 1036.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein 2",
+            "subject": "YP_009342434.1"
+          },
+          "NC_116680": {
+            "bits": 660.0,
+            "class": "other",
+            "product": "ORF1-ORF2 fusion protein",
+            "subject": "YP_009170670.1"
+          },
+          "NC_116689": {
+            "bits": 515.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009272909.1"
+          },
+          "NC_116725": {
+            "bits": 426.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase, partial",
+            "subject": "YP_003800003.1"
+          },
+          "NC_116726": {
+            "bits": 546.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase, partial",
+            "subject": "YP_009025166.1"
+          },
+          "NC_116732": {
+            "bits": 1046.0,
+            "class": "other",
+            "product": "NS1",
+            "subject": "YP_010796335.1"
+          },
+          "NC_116736": {
+            "bits": 3435.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_009177604.1"
+          },
+          "NC_116742": {
+            "bits": 3394.0,
+            "class": "other",
+            "product": "large polymerase protein L",
+            "subject": "NP_047207.1"
+          },
+          "NC_116743": {
+            "bits": 1707.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_008719852.1"
+          },
+          "NC_116749": {
+            "bits": 672.0,
+            "class": "virion_gene",
+            "product": "capsid protein",
+            "subject": "YP_009021878.1"
+          },
+          "NC_116760": {
+            "bits": 488.0,
+            "class": "other",
+            "product": "nonstructural protein",
+            "subject": "YP_009229915.1"
+          },
+          "NC_116799": {
+            "bits": 784.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase fusion protein",
+            "subject": "NP_620485.2"
+          },
+          "NC_116839": {
+            "bits": 587.0,
+            "class": "other",
+            "product": "rep",
+            "subject": "YP_009109623.1"
+          },
+          "NC_116849": {
+            "bits": 3561.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_512254.1"
+          },
+          "NC_116850": {
+            "bits": 3601.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_512254.1"
+          },
+          "NC_116851": {
+            "bits": 2798.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010801062.1"
+          },
+          "NC_116853": {
+            "bits": 3986.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_512254.1"
+          },
+          "NC_116854": {
+            "bits": 3603.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_010799324.1"
+          },
+          "NC_116856": {
+            "bits": 3794.0,
+            "class": "other",
+            "product": "RNA polymerase",
+            "subject": "YP_009094120.1"
+          },
+          "NC_116857": {
+            "bits": 2439.0,
+            "class": "other",
+            "product": "large polymerase protein L",
+            "subject": "NP_047207.1"
+          },
+          "NC_116858": {
+            "bits": 2478.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_009177604.1"
+          },
+          "NC_116861": {
+            "bits": 3844.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_009094096.1"
+          },
+          "NC_116862": {
+            "bits": 3232.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_008378665.1"
+          },
+          "NC_116874": {
+            "bits": 738.0,
+            "class": "other",
+            "product": "putative structural/gag protein",
+            "subject": "YP_009342054.1"
+          },
+          "NC_116875": {
+            "bits": 1042.0,
+            "class": "other",
+            "product": "RNA dependent RNA polymerase",
+            "subject": "NP_047558.1"
+          },
+          "NC_116885": {
+            "bits": 736.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_009045995.1"
+          },
+          "NC_116888": {
+            "bits": 892.0,
+            "class": "other",
+            "product": "P1-2 fusion protein",
+            "subject": "YP_004869991.1"
+          },
+          "NC_116889": {
+            "bits": 687.0,
+            "class": "other",
+            "product": "Fusion protein",
+            "subject": "NP_620479.2"
+          },
+          "NC_116890": {
+            "bits": 931.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_077186.1"
+          },
+          "NC_116891": {
+            "bits": 612.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010790432.1"
+          },
+          "NC_116894": {
+            "bits": 802.0,
+            "class": "other",
+            "product": "putative structural/gag protein",
+            "subject": "YP_009342054.1"
+          },
+          "NC_116928": {
+            "bits": 600.0,
+            "class": "other",
+            "product": "large T antigen",
+            "subject": "YP_009115503.1"
+          },
+          "NC_116970": {
+            "bits": 948.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase P1-P2 protein",
+            "subject": "YP_003915148.1"
+          },
+          "NC_116971": {
+            "bits": 939.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase P1-P2 protein",
+            "subject": "YP_003915148.1"
+          },
+          "NC_116972": {
+            "bits": 3083.0,
+            "class": "other",
+            "product": "polyprotein",
+            "subject": "YP_006792624.1"
+          },
+          "NC_116974": {
+            "bits": 2430.0,
+            "class": "other",
+            "product": "putative L protein",
+            "subject": "YP_010798025.1"
+          },
+          "NC_116975": {
+            "bits": 755.0,
+            "class": "other",
+            "product": "L",
+            "subject": "YP_010802268.1"
+          },
+          "NC_117001": {
+            "bits": 379.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009001739.1"
+          },
+          "NC_117020": {
+            "bits": 942.0,
+            "class": "other",
+            "product": "structural protein",
+            "subject": "YP_009325418.3"
+          },
+          "NC_117028": {
+            "bits": 986.0,
+            "class": "other",
+            "product": "putative P1-P2 fusion protein",
+            "subject": "YP_010790425.1"
+          },
+          "NC_117050": {
+            "bits": 729.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "NP_056748.3"
+          },
+          "NC_117053": {
+            "bits": 850.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009249823.2"
+          },
+          "NC_117060": {
+            "bits": 397.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_010802661.1"
+          },
+          "NC_117061": {
+            "bits": 299.0,
+            "class": "other",
+            "product": "replicase",
+            "subject": "YP_010087774.1"
+          },
+          "NC_117067": {
+            "bits": 419.0,
+            "class": "other",
+            "product": "VP1",
+            "subject": "YP_005454312.1"
+          },
+          "NC_117090": {
+            "bits": 697.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_009045995.1"
+          },
+          "NC_117091": {
+            "bits": 2818.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_009094096.1"
+          },
+          "NC_117093": {
+            "bits": 3071.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_009094096.1"
+          },
+          "NC_117099": {
+            "bits": 2848.0,
+            "class": "other",
+            "product": "polymerase, partial",
+            "subject": "YP_010799183.1"
+          },
+          "NC_117100": {
+            "bits": 2872.0,
+            "class": "other",
+            "product": "polymerase, partial",
+            "subject": "YP_010799183.1"
+          },
+          "NC_117101": {
+            "bits": 3063.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_010796325.1"
+          },
+          "NC_117102": {
+            "bits": 3079.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_010799324.1"
+          },
+          "NC_117103": {
+            "bits": 3551.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_010799241.1"
+          },
+          "NC_117104": {
+            "bits": 2924.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010801062.1"
+          },
+          "NC_117105": {
+            "bits": 2809.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009666847.1"
+          },
+          "NC_117106": {
+            "bits": 3502.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_010085024.1"
+          },
+          "NC_117164": {
+            "bits": 2444.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_009177604.1"
+          },
+          "NC_117165": {
+            "bits": 3846.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009666847.1"
+          },
+          "NC_117166": {
+            "bits": 3324.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009666855.1"
+          },
+          "NC_117167": {
+            "bits": 3587.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_010085024.1"
+          },
+          "NC_117168": {
+            "bits": 3567.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010085015.1"
+          },
+          "NC_117169": {
+            "bits": 3618.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010085015.1"
+          },
+          "NC_117170": {
+            "bits": 3538.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_009094096.1"
+          },
+          "NC_117171": {
+            "bits": 3264.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "NP_958055.1"
+          },
+          "NC_117172": {
+            "bits": 3536.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_009094096.1"
+          },
+          "NC_117173": {
+            "bits": 2931.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010801062.1"
+          },
+          "NC_117182": {
+            "bits": 3056.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010796976.1"
+          },
+          "NC_117229": {
+            "bits": 3817.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009094383.1"
+          },
+          "NC_117233": {
+            "bits": 4882.0,
+            "class": "other",
+            "product": "polyprotein",
+            "subject": "NP_659391.1"
+          },
+          "NC_117242": {
+            "bits": 1280.0,
+            "class": "virion_gene",
+            "product": "capsid protein 1",
+            "subject": "YP_010804529.1"
+          },
+          "NC_117243": {
+            "bits": 3747.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009288322.1"
+          },
+          "NC_117245": {
+            "bits": 1016.0,
+            "class": "other",
+            "product": "P1-P2 fusion protein",
+            "subject": "YP_009352252.1"
+          },
+          "NC_117252": {
+            "bits": 2406.0,
+            "class": "other",
+            "product": "putative L protein",
+            "subject": "YP_010797749.1"
+          },
+          "NC_117253": {
+            "bits": 2451.0,
+            "class": "other",
+            "product": "L",
+            "subject": "YP_052849.1"
+          },
+          "NC_117258": {
+            "bits": 3133.0,
+            "class": "other",
+            "product": "polyprotein",
+            "subject": "NP_612579.1"
+          },
+          "NC_117268": {
+            "bits": 4209.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_009094096.1"
+          },
+          "NC_117269": {
+            "bits": 2399.0,
+            "class": "other",
+            "product": "L",
+            "subject": "YP_010802303.1"
+          },
+          "NC_117303": {
+            "bits": 404.0,
+            "class": "other",
+            "product": "NS1",
+            "subject": "YP_009058894.1"
+          },
+          "NC_117310": {
+            "bits": 681.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_077186.1"
+          },
+          "NC_117321": {
+            "bits": 3210.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009352236.1"
+          },
+          "NC_117364": {
+            "bits": 2174.0,
+            "class": "other",
+            "product": "replicase",
+            "subject": "YP_001552317.1"
+          },
+          "NC_117365": {
+            "bits": 1587.0,
+            "class": "other",
+            "product": "replicase",
+            "subject": "YP_003324581.1"
+          },
+          "NC_117366": {
+            "bits": 2112.0,
+            "class": "other",
+            "product": "replicase",
+            "subject": "YP_009022064.1"
+          },
+          "NC_117368": {
+            "bits": 2156.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009304331.1"
+          },
+          "NC_117394": {
+            "bits": 2445.0,
+            "class": "other",
+            "product": "putative L protein",
+            "subject": "YP_010798025.1"
+          },
+          "NC_117410": {
+            "bits": 2424.0,
+            "class": "other",
+            "product": "L",
+            "subject": "YP_010802250.1"
+          },
+          "NC_117424": {
+            "bits": 544.0,
+            "class": "other",
+            "product": "polyprotein P2ab",
+            "subject": "YP_007438858.2"
+          },
+          "NC_117428": {
+            "bits": 725.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_077186.1"
+          },
+          "NC_117431": {
+            "bits": 1023.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase P1-P2 fusion protein",
+            "subject": "NP_840022.3"
+          },
+          "NC_117432": {
+            "bits": 3566.0,
+            "class": "other",
+            "product": "polyprotein",
+            "subject": "YP_010086751.1"
+          },
+          "NC_118823": {
+            "bits": 2195.0,
+            "class": "other",
+            "product": "envelope glycoprotein precursor",
+            "subject": "YP_009506355.1"
+          },
+          "NC_118824": {
+            "bits": 816.0,
+            "class": "virion_gene",
+            "product": "nucleocapsid protein",
+            "subject": "YP_009506354.1"
+          },
+          "NC_119202": {
+            "bits": 281.0,
+            "class": "virion_gene",
+            "product": "capsid protein",
+            "subject": "YP_008997802.1"
+          },
+          "NC_119203": {
+            "bits": 303.0,
+            "class": "other",
+            "product": "nuclear shuttle protein",
+            "subject": "YP_008997799.1"
+          },
+          "NC_119204": {
+            "bits": 535.0,
+            "class": "other",
+            "product": "master replication initiator protein",
+            "subject": "YP_003104737.1"
+          },
+          "NC_119205": {
+            "bits": 186.0,
+            "class": "other",
+            "product": "U1 protein",
+            "subject": "YP_008997804.1"
+          },
+          "NC_119206": {
+            "bits": 121.0,
+            "class": "other",
+            "product": "U4 protein",
+            "subject": "YP_003104744.1"
+          },
+          "NC_119207": {
+            "bits": 206.0,
+            "class": "other",
+            "product": "cell cycle link protein",
+            "subject": "YP_008997798.1"
+          },
+          "NC_119208": {
+            "bits": 158.0,
+            "class": "other",
+            "product": "movement protein",
+            "subject": "YP_008997803.1"
+          },
+          "NC_119209": {
+            "bits": 188.0,
+            "class": "other",
+            "product": "U2 protein",
+            "subject": "YP_009508218.1"
+          },
+          "NC_121511": {
+            "bits": 1560.0,
+            "class": "virion_gene",
+            "product": "P2 gpT-like tail protein",
+            "subject": "YP_001718720.1"
+          },
+          "NC_128954": {
+            "bits": 952.0,
+            "class": "other",
+            "product": "DNA primase/helicase",
+            "subject": "YP_010597785.1"
+          },
+          "NC_129154": {
+            "bits": 219.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237516.1"
+          },
+          "NC_129179": {
+            "bits": 399.0,
+            "class": "other",
+            "product": "rep",
+            "subject": "YP_010784550.1"
+          },
+          "NC_129209": {
+            "bits": 538.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009408604.1"
+          },
+          "NC_129370": {
+            "bits": 354.0,
+            "class": "other",
+            "product": "putative Rep protein",
+            "subject": "YP_009259732.1"
+          },
+          "NC_129410": {
+            "bits": 3872.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009218338.2"
+          },
+          "NC_129432": {
+            "bits": 247.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009121932.1"
+          },
+          "NC_129433": {
+            "bits": 404.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009001739.1"
+          },
+          "NC_129518": {
+            "bits": 380.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009252320.1"
+          },
+          "NC_129615": {
+            "bits": 4103.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009814832.1"
+          },
+          "NC_129764": {
+            "bits": 2040.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_004414866.1"
+          },
+          "NC_129838": {
+            "bits": 4145.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009218338.2"
+          },
+          "NC_129888": {
+            "bits": 2125.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009902580.1"
+          },
+          "NC_129898": {
+            "bits": 3719.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009593870.1"
+          },
+          "NC_129902": {
+            "bits": 1522.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009902068.1"
+          },
+          "NC_129956": {
+            "bits": 2314.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009226010.1"
+          },
+          "NC_129957": {
+            "bits": 2316.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009195382.1"
+          },
+          "NC_129999": {
+            "bits": 2723.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009036391.1"
+          },
+          "NC_130051": {
+            "bits": 2063.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_010064801.1"
+          },
+          "NC_130053": {
+            "bits": 2000.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_006968.1"
+          },
+          "NC_130088": {
+            "bits": 2300.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009280756.1"
+          },
+          "NC_130177": {
+            "bits": 215.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163924.1"
+          },
+          "NC_130243": {
+            "bits": 3473.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009219864.2"
+          },
+          "NC_130273": {
+            "bits": 2151.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009792114.1"
+          },
+          "NC_130602": {
+            "bits": 1631.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_010107752.1"
+          },
+          "NC_130755": {
+            "bits": 1424.0,
+            "class": "other",
+            "product": "nicking at origin of replication",
+            "subject": "YP_654723.1"
+          },
+          "NC_130765": {
+            "bits": 2258.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903404.1"
+          },
+          "NC_130781": {
+            "bits": 2322.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009799785.1"
+          },
+          "NC_130827": {
+            "bits": 1469.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein QE323_gp018",
+            "subject": "YP_010762284.1"
+          },
+          "NC_130866": {
+            "bits": 1149.0,
+            "class": "other",
+            "product": "ribonucleotide reductase large subunit",
+            "subject": "YP_009188920.1"
+          },
+          "NC_131212": {
+            "bits": 657.0,
+            "class": "virion_gene",
+            "product": "capsid protein",
+            "subject": "YP_010797455.1"
+          },
+          "NC_131242": {
+            "bits": 378.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237514.1"
+          },
+          "NC_131255": {
+            "bits": 446.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009252327.1"
+          },
+          "NC_131267": {
+            "bits": 290.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009551326.1"
+          },
+          "NC_131270": {
+            "bits": 613.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein 2",
+            "subject": "YP_009336493.1"
+          },
+          "NC_131356": {
+            "bits": 593.0,
+            "class": "virion_gene",
+            "product": "capsid protein",
+            "subject": "YP_009021878.1"
+          },
+          "NC_131357": {
+            "bits": 821.0,
+            "class": "other",
+            "product": "nonstructural protein",
+            "subject": "YP_009229915.1"
+          },
+          "NC_131367": {
+            "bits": 2810.0,
+            "class": "other",
+            "product": "polymerase, partial",
+            "subject": "YP_010799183.1"
+          },
+          "NC_131370": {
+            "bits": 1068.0,
+            "class": "other",
+            "product": "P1-P2 fusion",
+            "subject": "YP_008083739.1"
+          },
+          "NC_131399": {
+            "bits": 3357.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009666855.1"
+          },
+          "NC_131414": {
+            "bits": 2056.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010799739.1"
+          },
+          "NC_131521": {
+            "bits": 3850.0,
+            "class": "other",
+            "product": "viral RNA polymerase (L protein)",
+            "subject": "YP_010839203.1"
+          },
+          "NC_133119": {
+            "bits": 2159.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009814987.1"
+          },
+          "NC_133254": {
+            "bits": 198.0,
+            "class": "virion_gene",
+            "product": "terminase large subunit",
+            "subject": "YP_006546303.1"
+          },
+          "NC_133255": {
+            "bits": 2117.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009858577.1"
+          },
+          "NC_133303": {
+            "bits": 2165.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009824372.1"
+          },
+          "NC_133304": {
+            "bits": 260.0,
+            "class": "virion_gene",
+            "product": "terminase large subunit",
+            "subject": "NP_071818.1"
+          },
+          "NC_133305": {
+            "bits": 350.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein M1M16_gp11",
+            "subject": "YP_010355854.1"
+          },
+          "NC_134205": {
+            "bits": 333.0,
+            "class": "virion_gene",
+            "product": "terminase large subunit",
+            "subject": "YP_009206301.1"
+          },
+          "NC_134262": {
+            "bits": 2095.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009283413.1"
+          },
+          "NC_134263": {
+            "bits": 2159.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009853067.1"
+          },
+          "NC_134264": {
+            "bits": 2138.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_006382441.1"
+          },
+          "NC_134744": {
+            "bits": 300.0,
+            "class": "virion_gene",
+            "product": "tail length tape-measure protein",
+            "subject": "YP_010080351.1"
+          },
+          "NC_134821": {
+            "bits": 300.0,
+            "class": "virion_gene",
+            "product": "tail length tape-measure protein",
+            "subject": "YP_010080351.1"
+          },
+          "NC_134822": {
+            "bits": 292.0,
+            "class": "virion_gene",
+            "product": "tail length tape-measure protein",
+            "subject": "YP_010080351.1"
+          },
+          "NC_134823": {
+            "bits": 295.0,
+            "class": "virion_gene",
+            "product": "tail length tape-measure protein",
+            "subject": "YP_010080351.1"
+          },
+          "NC_134824": {
+            "bits": 301.0,
+            "class": "virion_gene",
+            "product": "tail length tape-measure protein",
+            "subject": "YP_010080351.1"
+          },
+          "NC_135148": {
+            "bits": 3482.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009147083.1"
+          },
+          "NC_135189": {
+            "bits": 3478.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009147083.1"
+          },
+          "NC_135190": {
+            "bits": 3478.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009147083.1"
+          },
+          "NC_135191": {
+            "bits": 3913.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009218338.2"
+          },
+          "NC_135192": {
+            "bits": 4127.0,
+            "class": "virion_gene",
+            "product": "tail fiber protein",
+            "subject": "YP_009218338.2"
+          },
+          "NC_135368": {
+            "bits": 1264.0,
+            "class": "virion_gene",
+            "product": "tail length tape measure protein",
+            "subject": "YP_009042664.1"
+          },
+          "NC_135452": {
+            "bits": 427.0,
+            "class": "virion_gene",
+            "product": "terminase large subunit",
+            "subject": "YP_009209673.1"
+          },
+          "NC_135453": {
+            "bits": 419.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163915.1"
+          },
+          "NC_135454": {
+            "bits": 405.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_010805172.1"
+          },
+          "NC_135455": {
+            "bits": 1378.0,
+            "class": "other",
+            "product": "NS1",
+            "subject": "YP_010796335.1"
+          },
+          "NC_135456": {
+            "bits": 1113.0,
+            "class": "other",
+            "product": "VP1",
+            "subject": "YP_009507344.1"
+          },
+          "NC_135457": {
+            "bits": 518.0,
+            "class": "other",
+            "product": "rolling circle replication initiator protein",
+            "subject": "YP_009104366.1"
+          },
+          "NC_135458": {
+            "bits": 2559.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_010106424.1"
+          },
+          "NC_135459": {
+            "bits": 2559.0,
+            "class": "other",
+            "product": "DNA polymerase",
+            "subject": "YP_010106424.1"
+          },
+          "NC_135460": {
+            "bits": 510.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_010805794.1"
+          },
+          "NC_135461": {
+            "bits": 493.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_010805766.1"
+          },
+          "NC_135462": {
+            "bits": 635.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009408604.1"
+          },
+          "NC_135463": {
+            "bits": 861.0,
+            "class": "virion_gene",
+            "product": "capsid protein",
+            "subject": "YP_009552824.1"
+          },
+          "NC_135464": {
+            "bits": 435.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009116896.1"
+          },
+          "NC_135465": {
+            "bits": 361.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009116896.1"
+          },
+          "NC_135466": {
+            "bits": 1232.0,
+            "class": "other",
+            "product": "structural protein VP1",
+            "subject": "YP_392464.1"
+          },
+          "NC_135467": {
+            "bits": 1130.0,
+            "class": "other",
+            "product": "structural protein 2",
+            "subject": "YP_392489.1"
+          },
+          "NC_135468": {
+            "bits": 583.0,
+            "class": "other",
+            "product": "guanylyltransferase",
+            "subject": "YP_392516.1"
+          },
+          "NC_135469": {
+            "bits": 352.0,
+            "class": "virion_gene",
+            "product": "outer capsid spike protein",
+            "subject": "YP_392514.1"
+          },
+          "NC_135470": {
+            "bits": 104.0,
+            "class": "other",
+            "product": "nonstructural protein 1",
+            "subject": "YP_392487.1"
+          },
+          "NC_135471": {
+            "bits": 428.0,
+            "class": "virion_gene",
+            "product": "major inner capsid protein",
+            "subject": "YP_392512.1"
+          },
+          "NC_135472": {
+            "bits": 366.0,
+            "class": "other",
+            "product": "nonstructural protein 3",
+            "subject": "YP_392486.1"
+          },
+          "NC_135473": {
+            "bits": 290.0,
+            "class": "other",
+            "product": "nonstructural protein 2",
+            "subject": "YP_392488.1"
+          },
+          "NC_135474": {
+            "bits": 251.0,
+            "class": "virion_gene",
+            "product": "outer capsid protein",
+            "subject": "YP_392513.1"
+          },
+          "NC_135476": {
+            "bits": 64.7,
+            "class": "other",
+            "product": "nonstructural protein",
+            "subject": "YP_392511.1"
+          },
+          "NC_135495": {
+            "bits": 1846.0,
+            "class": "virion_gene",
+            "product": "distal tail protein Dit",
+            "subject": "YP_009042665.1"
+          },
+          "NC_135496": {
+            "bits": 1846.0,
+            "class": "virion_gene",
+            "product": "distal tail protein Dit",
+            "subject": "YP_009042665.1"
+          },
+          "NC_135600": {
+            "bits": 1421.0,
+            "class": "other",
+            "product": "VP1",
+            "subject": "YP_010086029.1"
+          },
+          "NC_135601": {
+            "bits": 1160.0,
+            "class": "other",
+            "product": "VP2",
+            "subject": "YP_010086026.1"
+          },
+          "NC_135602": {
+            "bits": 424.0,
+            "class": "other",
+            "product": "VP4",
+            "subject": "YP_010086025.1"
+          },
+          "NC_135603": {
+            "bits": 684.0,
+            "class": "other",
+            "product": "VP3",
+            "subject": "YP_392493.1"
+          },
+          "NC_135604": {
+            "bits": 142.0,
+            "class": "other",
+            "product": "NSP3",
+            "subject": "YP_010086034.1"
+          },
+          "NC_135605": {
+            "bits": 337.0,
+            "class": "other",
+            "product": "VP6",
+            "subject": "YP_392495.1"
+          },
+          "NC_135606": {
+            "bits": 73.2,
+            "class": "other",
+            "product": "NSP1",
+            "subject": "YP_392494.1"
+          },
+          "NC_135607": {
+            "bits": 295.0,
+            "class": "other",
+            "product": "NSP2",
+            "subject": "YP_010086027.1"
+          },
+          "NC_135608": {
+            "bits": 155.0,
+            "class": "other",
+            "product": "VP7",
+            "subject": "YP_010086028.1"
+          },
+          "NC_135610": {
+            "bits": 78.2,
+            "class": "other",
+            "product": "NSP5",
+            "subject": "YP_010086035.1"
+          },
+          "NC_135651": {
+            "bits": 405.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237514.1"
+          },
+          "NC_135652": {
+            "bits": 332.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009116896.1"
+          },
+          "NC_135653": {
+            "bits": 341.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009116896.1"
+          },
+          "NC_135654": {
+            "bits": 317.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237514.1"
+          },
+          "NC_135675": {
+            "bits": 280.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009551390.1"
+          },
+          "NC_135676": {
+            "bits": 289.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009551390.1"
+          },
+          "NC_135677": {
+            "bits": 265.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009551356.1"
+          },
+          "NC_135678": {
+            "bits": 531.0,
+            "class": "other",
+            "product": "REP",
+            "subject": "YP_010784561.1"
+          },
+          "NC_135679": {
+            "bits": 309.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009252390.1"
+          },
+          "NC_135680": {
+            "bits": 445.0,
+            "class": "other",
+            "product": "MAG: helicase",
+            "subject": "YP_010790263.1"
+          },
+          "NC_135681": {
+            "bits": 586.0,
+            "class": "other",
+            "product": "MAG: helicase",
+            "subject": "YP_010790263.1"
+          },
+          "NC_135682": {
+            "bits": 508.0,
+            "class": "other",
+            "product": "MAG: helicase",
+            "subject": "YP_010790263.1"
+          },
+          "NC_135683": {
+            "bits": 463.0,
+            "class": "other",
+            "product": "MAG: helicase",
+            "subject": "YP_010790263.1"
+          },
+          "NC_135684": {
+            "bits": 293.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009116896.1"
+          },
+          "NC_135685": {
+            "bits": 313.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009116896.1"
+          },
+          "NC_135686": {
+            "bits": 308.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237514.1"
+          },
+          "NC_135687": {
+            "bits": 280.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237512.1"
+          },
+          "NC_135728": {
+            "bits": 3819.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_002003529.1"
+          },
+          "NC_135729": {
+            "bits": 3723.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_002003529.1"
+          },
+          "NC_135730": {
+            "bits": 3803.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009177474.1"
+          },
+          "NC_135731": {
+            "bits": 3793.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009030935.1"
+          },
+          "NC_135732": {
+            "bits": 3907.0,
+            "class": "other",
+            "product": "Ig-like domain-containing protein",
+            "subject": "YP_009593870.1"
+          },
+          "NC_135733": {
+            "bits": 2042.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_010064801.1"
+          },
+          "NC_136092": {
+            "bits": 378.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009551390.1"
+          },
+          "NC_136435": {
+            "bits": 230.0,
+            "class": "other",
+            "product": "rep protein",
+            "subject": "YP_009021875.1"
+          },
+          "NC_136436": {
+            "bits": 201.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_010800183.1"
+          },
+          "NC_136437": {
+            "bits": 220.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_010800183.1"
+          },
+          "NC_136438": {
+            "bits": 233.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_010800183.1"
+          },
+          "NC_136439": {
+            "bits": 280.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_010800183.1"
+          },
+          "NC_136440": {
+            "bits": 222.0,
+            "class": "other",
+            "product": "putative replication-associated protein",
+            "subject": "YP_009389529.1"
+          },
+          "NC_136441": {
+            "bits": 2332.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009790207.1"
+          },
+          "NC_136442": {
+            "bits": 2117.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_010064922.1"
+          },
+          "NC_136443": {
+            "bits": 3310.0,
+            "class": "other",
+            "product": "replicase",
+            "subject": "YP_009215374.1"
+          },
+          "NC_137319": {
+            "bits": 512.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010769566.1"
+          },
+          "NC_137320": {
+            "bits": 626.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010769990.1"
+          },
+          "NC_137321": {
+            "bits": 673.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010769987.1"
+          },
+          "NC_137322": {
+            "bits": 777.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770042.1"
+          },
+          "NC_137323": {
+            "bits": 660.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770039.1"
+          },
+          "NC_137410": {
+            "bits": 328.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009116894.1"
+          },
+          "NC_137411": {
+            "bits": 315.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237594.1"
+          },
+          "NC_137412": {
+            "bits": 298.0,
+            "class": "other",
+            "product": "putative Rep protein",
+            "subject": "YP_009259718.1"
+          },
+          "NC_137413": {
+            "bits": 315.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237594.1"
+          },
+          "NC_137414": {
+            "bits": 342.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein",
+            "subject": "YP_009259675.1"
+          },
+          "NC_137415": {
+            "bits": 321.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009001739.1"
+          },
+          "NC_137416": {
+            "bits": 360.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009001739.1"
+          },
+          "NC_137417": {
+            "bits": 347.0,
+            "class": "other",
+            "product": "putative Rep protein",
+            "subject": "YP_003084291.1"
+          },
+          "NC_137418": {
+            "bits": 311.0,
+            "class": "other",
+            "product": "putative Rep protein",
+            "subject": "YP_009259718.1"
+          },
+          "NC_137419": {
+            "bits": 352.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237565.1"
+          },
+          "NC_137420": {
+            "bits": 375.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009001739.1"
+          },
+          "NC_137421": {
+            "bits": 384.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009001739.1"
+          },
+          "NC_137444": {
+            "bits": 208.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126879.1"
+          },
+          "NC_137445": {
+            "bits": 326.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009116894.1"
+          },
+          "NC_137446": {
+            "bits": 360.0,
+            "class": "other",
+            "product": "putative Rep protein",
+            "subject": "YP_009259732.1"
+          },
+          "NC_137447": {
+            "bits": 310.0,
+            "class": "other",
+            "product": "putative Rep protein",
+            "subject": "YP_009259732.1"
+          },
+          "NC_137448": {
+            "bits": 182.0,
+            "class": "other",
+            "product": "putative Rep protein",
+            "subject": "YP_009259682.1"
+          },
+          "NC_137449": {
+            "bits": 289.0,
+            "class": "other",
+            "product": "putative Rep protein",
+            "subject": "YP_009259682.1"
+          },
+          "NC_137450": {
+            "bits": 326.0,
+            "class": "other",
+            "product": "putative Rep protein",
+            "subject": "YP_009259682.1"
+          },
+          "NC_137451": {
+            "bits": 417.0,
+            "class": "other",
+            "product": "putative Rep protein",
+            "subject": "YP_009259718.1"
+          },
+          "NC_137452": {
+            "bits": 280.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237549.1"
+          },
+          "NC_137453": {
+            "bits": 325.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009001739.1"
+          },
+          "NC_137523": {
+            "bits": 278.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126879.1"
+          },
+          "NC_137524": {
+            "bits": 216.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009117076.1"
+          },
+          "NC_137525": {
+            "bits": 443.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009252337.1"
+          },
+          "NC_137526": {
+            "bits": 514.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237512.1"
+          },
+          "NC_137529": {
+            "bits": 322.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010769881.1"
+          },
+          "NC_137530": {
+            "bits": 507.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase, partial",
+            "subject": "YP_010769478.1"
+          },
+          "NC_137531": {
+            "bits": 635.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010769217.1"
+          },
+          "NC_137532": {
+            "bits": 703.0,
+            "class": "other",
+            "product": "replicase",
+            "subject": "YP_007237129.1"
+          },
+          "NC_137533": {
+            "bits": 779.0,
+            "class": "other",
+            "product": "replicase",
+            "subject": "YP_007237129.1"
+          },
+          "NC_137534": {
+            "bits": 624.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010769294.1"
+          },
+          "NC_137535": {
+            "bits": 407.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010769860.1"
+          },
+          "NC_137536": {
+            "bits": 326.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase, partial",
+            "subject": "YP_010769327.1"
+          },
+          "NC_137537": {
+            "bits": 285.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237567.1"
+          },
+          "NC_137538": {
+            "bits": 280.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237567.1"
+          },
+          "NC_137539": {
+            "bits": 263.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237567.1"
+          },
+          "NC_137861": {
+            "bits": 455.0,
+            "class": "other",
+            "product": "cap protein",
+            "subject": "YP_009163760.1"
+          },
+          "NC_137886": {
+            "bits": 409.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_010798400.1"
+          },
+          "NC_137887": {
+            "bits": 222.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237567.1"
+          },
+          "NC_137951": {
+            "bits": 249.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163915.1"
+          },
+          "NC_138098": {
+            "bits": 275.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126936.1"
+          },
+          "NC_138099": {
+            "bits": 303.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163915.1"
+          },
+          "NC_138100": {
+            "bits": 276.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009226563.1"
+          },
+          "NC_138286": {
+            "bits": 1837.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009288322.1"
+          },
+          "NC_138287": {
+            "bits": 2112.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009304331.1"
+          },
+          "NC_138288": {
+            "bits": 2943.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010798625.1"
+          },
+          "NC_138289": {
+            "bits": 3273.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009304331.1"
+          },
+          "NC_138290": {
+            "bits": 3222.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009304331.1"
+          },
+          "NC_138320": {
+            "bits": 281.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163913.1"
+          },
+          "NC_138321": {
+            "bits": 329.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009389442.1"
+          },
+          "NC_138322": {
+            "bits": 291.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163915.1"
+          },
+          "NC_138323": {
+            "bits": 300.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163915.1"
+          },
+          "NC_138324": {
+            "bits": 365.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163924.1"
+          },
+          "NC_138325": {
+            "bits": 273.0,
+            "class": "other",
+            "product": "putative replication initiation protein, partial",
+            "subject": "YP_009163899.1"
+          },
+          "NC_138326": {
+            "bits": 479.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163909.1"
+          },
+          "NC_138327": {
+            "bits": 289.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126936.1"
+          },
+          "NC_138328": {
+            "bits": 288.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009389442.1"
+          },
+          "NC_138329": {
+            "bits": 260.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163915.1"
+          },
+          "NC_138330": {
+            "bits": 258.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009226563.1"
+          },
+          "NC_138331": {
+            "bits": 231.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163915.1"
+          },
+          "NC_138332": {
+            "bits": 590.0,
+            "class": "other",
+            "product": "Rep-A",
+            "subject": "YP_009553620.1"
+          },
+          "NC_138333": {
+            "bits": 274.0,
+            "class": "other",
+            "product": "putative replication initiation protein, partial",
+            "subject": "YP_009163899.1"
+          },
+          "NC_138334": {
+            "bits": 310.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237549.1"
+          },
+          "NC_138335": {
+            "bits": 924.0,
+            "class": "virion_gene",
+            "product": "putative capsid protein",
+            "subject": "YP_009237584.1"
+          },
+          "NC_138336": {
+            "bits": 893.0,
+            "class": "virion_gene",
+            "product": "putative capsid protein",
+            "subject": "YP_009126876.1"
+          },
+          "NC_138337": {
+            "bits": 909.0,
+            "class": "other",
+            "product": "coat protein",
+            "subject": "YP_009237494.1"
+          },
+          "NC_138338": {
+            "bits": 775.0,
+            "class": "virion_gene",
+            "product": "putative capsid protein",
+            "subject": "YP_009237548.1"
+          },
+          "NC_138359": {
+            "bits": 543.0,
+            "class": "other",
+            "product": "putative RNA replicase",
+            "subject": "YP_010084020.1"
+          },
+          "NC_138360": {
+            "bits": 561.0,
+            "class": "other",
+            "product": "putative RNA replicase",
+            "subject": "YP_010084020.1"
+          },
+          "NC_138361": {
+            "bits": 551.0,
+            "class": "other",
+            "product": "putative RNA replicase",
+            "subject": "YP_010084020.1"
+          },
+          "NC_138362": {
+            "bits": 530.0,
+            "class": "other",
+            "product": "putative RNA replicase",
+            "subject": "YP_010084020.1"
+          },
+          "NC_138363": {
+            "bits": 525.0,
+            "class": "other",
+            "product": "putative RNA replicase",
+            "subject": "YP_010084020.1"
+          },
+          "NC_138364": {
+            "bits": 855.0,
+            "class": "other",
+            "product": "replicase",
+            "subject": "YP_717671.1"
+          },
+          "NC_138365": {
+            "bits": 537.0,
+            "class": "other",
+            "product": "replicase",
+            "subject": "YP_717671.1"
+          },
+          "NC_138366": {
+            "bits": 708.0,
+            "class": "other",
+            "product": "replicase",
+            "subject": "YP_717671.1"
+          },
+          "NC_138367": {
+            "bits": 820.0,
+            "class": "other",
+            "product": "RNA replicase beta subunit",
+            "subject": "NP_046752.1"
+          },
+          "NC_138368": {
+            "bits": 602.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010769674.1"
+          },
+          "NC_138386": {
+            "bits": 283.0,
+            "class": "other",
+            "product": "putative replication initiation protein",
+            "subject": "YP_009163915.1"
+          },
+          "NC_138387": {
+            "bits": 288.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126936.1"
+          },
+          "NC_138388": {
+            "bits": 294.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009226563.1"
+          },
+          "NC_138389": {
+            "bits": 571.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237530.1"
+          },
+          "NC_138390": {
+            "bits": 546.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126882.1"
+          },
+          "NC_138391": {
+            "bits": 228.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009121932.1"
+          },
+          "NC_138392": {
+            "bits": 244.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009121932.1"
+          },
+          "NC_138393": {
+            "bits": 221.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126890.1"
+          },
+          "NC_138394": {
+            "bits": 234.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009121932.1"
+          },
+          "NC_138395": {
+            "bits": 217.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009121932.1"
+          },
+          "NC_138396": {
+            "bits": 276.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126890.1"
+          },
+          "NC_138397": {
+            "bits": 222.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009021245.1"
+          },
+          "NC_138398": {
+            "bits": 251.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126890.1"
+          },
+          "NC_138399": {
+            "bits": 287.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126890.1"
+          },
+          "NC_138400": {
+            "bits": 582.0,
+            "class": "other",
+            "product": "replication-associated protein, partial",
+            "subject": "YP_009126938.1"
+          },
+          "NC_138401": {
+            "bits": 615.0,
+            "class": "virion_gene",
+            "product": "putative capsid protein",
+            "subject": "YP_009126891.1"
+          },
+          "NC_138402": {
+            "bits": 376.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126890.1"
+          },
+          "NC_138403": {
+            "bits": 227.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237516.1"
+          },
+          "NC_138404": {
+            "bits": 379.0,
+            "class": "virion_gene",
+            "product": "putative capsid protein",
+            "subject": "YP_009142777.1"
+          },
+          "NC_138405": {
+            "bits": 168.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126890.1"
+          },
+          "NC_138406": {
+            "bits": 211.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009551677.1"
+          },
+          "NC_138407": {
+            "bits": 272.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126890.1"
+          },
+          "NC_138408": {
+            "bits": 278.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126890.1"
+          },
+          "NC_138409": {
+            "bits": 605.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009551677.1"
+          },
+          "NC_138410": {
+            "bits": 181.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009001756.1"
+          },
+          "NC_138411": {
+            "bits": 715.0,
+            "class": "other",
+            "product": "replicase",
+            "subject": "NP_085473.1"
+          },
+          "NC_138412": {
+            "bits": 277.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010769020.1"
+          },
+          "NC_138413": {
+            "bits": 216.0,
+            "class": "other",
+            "product": "replicase",
+            "subject": "NP_085473.1"
+          },
+          "NC_138414": {
+            "bits": 218.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase, partial",
+            "subject": "YP_010769014.1"
+          },
+          "NC_138415": {
+            "bits": 362.0,
+            "class": "other",
+            "product": "replicase",
+            "subject": "NP_085473.1"
+          },
+          "NC_138416": {
+            "bits": 399.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010769023.1"
+          },
+          "NC_138419": {
+            "bits": 904.0,
+            "class": "virion_gene",
+            "product": "putative capsid protein",
+            "subject": "YP_009553347.1"
+          },
+          "NC_138420": {
+            "bits": 677.0,
+            "class": "virion_gene",
+            "product": "putative capsid protein",
+            "subject": "YP_009126940.1"
+          },
+          "NC_138421": {
+            "bits": 293.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009126941.1"
+          },
+          "NC_138438": {
+            "bits": 328.0,
+            "class": "virion_gene",
+            "product": "putative capsid protein",
+            "subject": "YP_009117062.1"
+          },
+          "NC_138439": {
+            "bits": 832.0,
+            "class": "virion_gene",
+            "product": "capsid protein",
+            "subject": "YP_009116644.1"
+          },
+          "NC_138440": {
+            "bits": 243.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009553657.1"
+          },
+          "NC_138441": {
+            "bits": 433.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237598.1"
+          },
+          "NC_138460": {
+            "bits": 220.0,
+            "class": "other",
+            "product": "putative Rep protein",
+            "subject": "YP_009259705.1"
+          },
+          "NC_138461": {
+            "bits": 172.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009117064.1"
+          },
+          "NC_138462": {
+            "bits": 197.0,
+            "class": "other",
+            "product": "replication-associated protein",
+            "subject": "YP_009116647.1"
+          },
+          "NC_138463": {
+            "bits": 300.0,
+            "class": "other",
+            "product": "replication associated protein",
+            "subject": "YP_009237598.1"
+          },
+          "NC_138482": {
+            "bits": 2297.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009820106.1"
+          },
+          "NC_138483": {
+            "bits": 2308.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_010115728.1"
+          },
+          "NC_138484": {
+            "bits": 2308.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_010115728.1"
+          },
+          "NC_138485": {
+            "bits": 2332.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009195382.1"
+          },
+          "NC_138486": {
+            "bits": 2307.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903566.1"
+          },
+          "NC_138487": {
+            "bits": 2259.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903404.1"
+          },
+          "NC_138488": {
+            "bits": 2274.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_010115728.1"
+          },
+          "NC_138489": {
+            "bits": 2177.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009807417.1"
+          },
+          "NC_138490": {
+            "bits": 2089.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009807417.1"
+          },
+          "NC_138491": {
+            "bits": 2144.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009807417.1"
+          },
+          "NC_138492": {
+            "bits": 2131.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903053.1"
+          },
+          "NC_138493": {
+            "bits": 2161.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009807417.1"
+          },
+          "NC_138494": {
+            "bits": 2167.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009796912.1"
+          },
+          "NC_138495": {
+            "bits": 2177.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009903155.1"
+          },
+          "NC_138496": {
+            "bits": 2100.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009818765.1"
+          },
+          "NC_139123": {
+            "bits": 2286.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009820106.1"
+          },
+          "NC_139124": {
+            "bits": 2168.0,
+            "class": "virion_gene",
+            "product": "tail protein",
+            "subject": "YP_009196673.1"
+          },
+          "NC_139125": {
+            "bits": 550.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010769547.1"
+          },
+          "NC_139126": {
+            "bits": 649.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010769547.1"
+          },
+          "NC_139127": {
+            "bits": 562.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010769547.1"
+          },
+          "NC_139128": {
+            "bits": 628.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010769525.1"
+          },
+          "NC_139129": {
+            "bits": 2115.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009304331.1"
+          },
+          "NC_139130": {
+            "bits": 900.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770272.1"
+          },
+          "NC_139131": {
+            "bits": 811.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770278.1"
+          },
+          "NC_139132": {
+            "bits": 657.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770296.1"
+          },
+          "NC_139133": {
+            "bits": 574.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770284.1"
+          },
+          "NC_139134": {
+            "bits": 790.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009342055.1"
+          },
+          "NC_139135": {
+            "bits": 778.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009553633.1"
+          },
+          "NC_139136": {
+            "bits": 931.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770272.1"
+          },
+          "NC_139137": {
+            "bits": 949.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009553633.1"
+          },
+          "NC_139138": {
+            "bits": 486.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009253997.1"
+          },
+          "NC_139139": {
+            "bits": 2374.0,
+            "class": "other",
+            "product": "putative structural protein",
+            "subject": "YP_009179229.1"
+          },
+          "NC_139140": {
+            "bits": 815.0,
+            "class": "other",
+            "product": "putative structural/gag protein",
+            "subject": "YP_009342054.1"
+          },
+          "NC_139141": {
+            "bits": 919.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009448194.1"
+          },
+          "NC_139174": {
+            "bits": 880.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009507835.1"
+          },
+          "NC_139175": {
+            "bits": 892.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein 2",
+            "subject": "YP_009342428.1"
+          },
+          "NC_139176": {
+            "bits": 644.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770347.1"
+          },
+          "NC_139177": {
+            "bits": 615.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase, partial",
+            "subject": "YP_010770275.1"
+          },
+          "NC_139178": {
+            "bits": 672.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770344.1"
+          },
+          "NC_139179": {
+            "bits": 1025.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770290.1"
+          },
+          "NC_139180": {
+            "bits": 814.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770278.1"
+          },
+          "NC_139181": {
+            "bits": 623.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770272.1"
+          },
+          "NC_139182": {
+            "bits": 924.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770278.1"
+          },
+          "NC_139183": {
+            "bits": 872.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_007697651.1"
+          },
+          "NC_139184": {
+            "bits": 501.0,
+            "class": "other",
+            "product": "putative RNA-dependent RNA polymerase",
+            "subject": "YP_003541123.1"
+          },
+          "NC_139185": {
+            "bits": 566.0,
+            "class": "other",
+            "product": "putative RNA-dependent RNA polymerase",
+            "subject": "YP_003541123.1"
+          },
+          "NC_139186": {
+            "bits": 853.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009551684.1"
+          },
+          "NC_139187": {
+            "bits": 563.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770284.1"
+          },
+          "NC_139188": {
+            "bits": 616.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770284.1"
+          },
+          "NC_139189": {
+            "bits": 917.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770269.1"
+          },
+          "NC_139190": {
+            "bits": 929.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770269.1"
+          },
+          "NC_139191": {
+            "bits": 571.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770284.1"
+          },
+          "NC_139192": {
+            "bits": 684.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase, partial",
+            "subject": "YP_010771456.1"
+          },
+          "NC_139193": {
+            "bits": 589.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770278.1"
+          },
+          "NC_139194": {
+            "bits": 870.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase, partial",
+            "subject": "YP_010770275.1"
+          },
+          "NC_139195": {
+            "bits": 925.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770296.1"
+          },
+          "NC_139196": {
+            "bits": 639.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase, partial",
+            "subject": "YP_010770275.1"
+          },
+          "NC_139197": {
+            "bits": 590.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770278.1"
+          },
+          "NC_139198": {
+            "bits": 992.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770293.1"
+          },
+          "NC_139199": {
+            "bits": 620.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_010770272.1"
+          },
+          "NC_139200": {
+            "bits": 574.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "NP_624323.2"
+          },
+          "NC_139201": {
+            "bits": 995.0,
+            "class": "other",
+            "product": "coat protein",
+            "subject": "NP_047557.1"
+          },
+          "NC_139202": {
+            "bits": 1033.0,
+            "class": "other",
+            "product": "RNA dependent RNA polymerase",
+            "subject": "NP_047560.1"
+          },
+          "NC_139203": {
+            "bits": 599.0,
+            "class": "other",
+            "product": "putative RNA dependent RNA polymerase",
+            "subject": "YP_122352.1"
+          },
+          "NC_139204": {
+            "bits": 1415.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_001109580.1"
+          },
+          "NC_139205": {
+            "bits": 670.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase, partial",
+            "subject": "YP_003800003.1"
+          },
+          "NC_139206": {
+            "bits": 666.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase, partial",
+            "subject": "YP_003800003.1"
+          },
+          "NC_139207": {
+            "bits": 984.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein 2",
+            "subject": "YP_009336493.1"
+          },
+          "NC_139208": {
+            "bits": 888.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein 2",
+            "subject": "YP_009336493.1"
+          },
+          "NC_139209": {
+            "bits": 474.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein 2",
+            "subject": "YP_009336825.1"
+          },
+          "NC_139210": {
+            "bits": 3245.0,
+            "class": "virion_gene",
+            "product": "capsid protein",
+            "subject": "YP_005454250.1"
+          },
+          "NC_139211": {
+            "bits": 365.0,
+            "class": "other",
+            "product": "RdRp",
+            "subject": "YP_009417301.1"
+          },
+          "NC_139212": {
+            "bits": 1099.0,
+            "class": "virion_gene",
+            "product": "capsid",
+            "subject": "YP_009417300.1"
+          },
+          "NC_139213": {
+            "bits": 365.0,
+            "class": "other",
+            "product": "RdRp",
+            "subject": "YP_009417301.1"
+          },
+          "NC_139214": {
+            "bits": 2353.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "NP_945030.1"
+          },
+          "NC_139215": {
+            "bits": 1972.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009288322.1"
+          },
+          "NC_139216": {
+            "bits": 1822.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009304479.1"
+          },
+          "NC_139259": {
+            "bits": 682.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009072448.1"
+          },
+          "NC_139260": {
+            "bits": 120.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein 3",
+            "subject": "YP_009336917.1"
+          },
+          "NC_139261": {
+            "bits": 3778.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009094403.1"
+          },
+          "NC_139262": {
+            "bits": 3782.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010805249.1"
+          },
+          "NC_139263": {
+            "bits": 3298.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_010797959.1"
+          },
+          "NC_139264": {
+            "bits": 4073.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_009094331.1"
+          },
+          "NC_139265": {
+            "bits": 1557.0,
+            "class": "other",
+            "product": "putative RNA-dependent RNA polymerase",
+            "subject": "YP_010784573.1"
+          },
+          "NC_139266": {
+            "bits": 1600.0,
+            "class": "other",
+            "product": "polymerase-associated protein",
+            "subject": "YP_010086786.1"
+          },
+          "NC_139267": {
+            "bits": 1596.0,
+            "class": "other",
+            "product": "polymerase-associated protein",
+            "subject": "YP_010086786.1"
+          },
+          "NC_139268": {
+            "bits": 3474.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_010800413.1"
+          },
+          "NC_139269": {
+            "bits": 1917.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009300669.1"
+          },
+          "NC_139270": {
+            "bits": 1565.0,
+            "class": "other",
+            "product": "polyprotein",
+            "subject": "YP_010800936.1"
+          },
+          "NC_139271": {
+            "bits": 724.0,
+            "class": "other",
+            "product": "replicase polyprotein",
+            "subject": "YP_009465710.1"
+          },
+          "NC_139272": {
+            "bits": 598.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010790432.1"
+          },
+          "NC_139273": {
+            "bits": 627.0,
+            "class": "other",
+            "product": "replicase polyprotein",
+            "subject": "YP_008130302.1"
+          },
+          "NC_139274": {
+            "bits": 412.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010790432.1"
+          },
+          "NC_139275": {
+            "bits": 1031.0,
+            "class": "hypothetical",
+            "product": "hypothetical protein",
+            "subject": "YP_009249824.1"
+          },
+          "NC_139276": {
+            "bits": 1176.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase P1-P2 fusion protein",
+            "subject": "NP_840097.3"
+          },
+          "NC_139277": {
+            "bits": 721.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_667838.2"
+          },
+          "NC_139278": {
+            "bits": 1021.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010086855.1"
+          },
+          "NC_139279": {
+            "bits": 672.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "NP_056748.3"
+          },
+          "NC_139280": {
+            "bits": 263.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009552275.1"
+          },
+          "NC_139281": {
+            "bits": 313.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009552275.1"
+          },
+          "NC_139282": {
+            "bits": 698.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_077186.1"
+          },
+          "NC_139283": {
+            "bits": 697.0,
+            "class": "other",
+            "product": "P1-2 fusion protein",
+            "subject": "YP_004869991.1"
+          },
+          "NC_139284": {
+            "bits": 687.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_077186.1"
+          },
+          "NC_139355": {
+            "bits": 966.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_077186.1"
+          },
+          "NC_139356": {
+            "bits": 1170.0,
+            "class": "other",
+            "product": "ORF1",
+            "subject": "YP_009352888.1"
+          },
+          "NC_139357": {
+            "bits": 666.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "NP_942020.1"
+          },
+          "NC_139358": {
+            "bits": 667.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "NP_942020.1"
+          },
+          "NC_139359": {
+            "bits": 3281.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010805244.1"
+          },
+          "NC_139360": {
+            "bits": 3170.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010805244.1"
+          },
+          "NC_139361": {
+            "bits": 1909.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009094346.1"
+          },
+          "NC_139362": {
+            "bits": 2128.0,
+            "class": "other",
+            "product": "L",
+            "subject": "YP_010802313.1"
+          },
+          "NC_139363": {
+            "bits": 1801.0,
+            "class": "other",
+            "product": "L",
+            "subject": "YP_010802313.1"
+          },
+          "NC_139364": {
+            "bits": 1933.0,
+            "class": "other",
+            "product": "L",
+            "subject": "YP_010802313.1"
+          },
+          "NC_139365": {
+            "bits": 1997.0,
+            "class": "other",
+            "product": "L",
+            "subject": "YP_010802313.1"
+          },
+          "NC_139366": {
+            "bits": 2801.0,
+            "class": "other",
+            "product": "L",
+            "subject": "YP_010802313.1"
+          },
+          "NC_139367": {
+            "bits": 1768.0,
+            "class": "other",
+            "product": "L",
+            "subject": "YP_010802313.1"
+          },
+          "NC_139368": {
+            "bits": 3496.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_009094358.1"
+          },
+          "NC_139369": {
+            "bits": 1618.0,
+            "class": "other",
+            "product": "RNA-directed RNA polymerase",
+            "subject": "YP_009094358.1"
+          },
+          "NC_139370": {
+            "bits": 1003.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_002308576.1"
+          },
+          "NC_139371": {
+            "bits": 1956.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010798894.1"
+          },
+          "NC_139372": {
+            "bits": 2008.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009176977.1"
+          },
+          "NC_139373": {
+            "bits": 1688.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010796369.1"
+          },
+          "NC_139374": {
+            "bits": 1841.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "NP_042286.1"
+          },
+          "NC_139375": {
+            "bits": 3009.0,
+            "class": "other",
+            "product": "L",
+            "subject": "YP_010802280.1"
+          },
+          "NC_139376": {
+            "bits": 2349.0,
+            "class": "other",
+            "product": "polymerase protein",
+            "subject": "YP_010800900.1"
+          },
+          "NC_139377": {
+            "bits": 2244.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010805017.1"
+          },
+          "NC_139378": {
+            "bits": 1162.0,
+            "class": "other",
+            "product": "polymerase protein",
+            "subject": "YP_009506261.1"
+          },
+          "NC_139379": {
+            "bits": 747.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010796432.1"
+          },
+          "NC_139403": {
+            "bits": 132.0,
+            "class": "other",
+            "product": "HDAg-like protein",
+            "subject": "YP_010798314.1"
+          },
+          "NC_139440": {
+            "bits": 202.0,
+            "class": "other",
+            "product": "delta antigen",
+            "subject": "YP_010798258.1"
+          },
+          "NC_139441": {
+            "bits": 1738.0,
+            "class": "other",
+            "product": "putative very early transcription factor VETF",
+            "subject": "YP_010803245.1"
+          },
+          "NC_139442": {
+            "bits": 429.0,
+            "class": "other",
+            "product": "UPF0061 protein",
+            "subject": "YP_010804297.1"
+          },
+          "NC_139443": {
+            "bits": 2576.0,
+            "class": "other",
+            "product": "serine-threonine kinase",
+            "subject": "YP_009329205.1"
+          },
+          "NC_139444": {
+            "bits": 2899.0,
+            "class": "other",
+            "product": "serine-threonine kinase",
+            "subject": "YP_009329205.1"
+          },
+          "NC_139445": {
+            "bits": 415.0,
+            "class": "other",
+            "product": "ribonucleoside-diphosphate reductase small subunit",
+            "subject": "YP_009173500.1"
+          },
+          "NC_139446": {
+            "bits": 1690.0,
+            "class": "other",
+            "product": "pol",
+            "subject": "AP_000410.1"
+          },
+          "NC_139456": {
+            "bits": 4430.0,
+            "class": "other",
+            "product": "polyprotein",
+            "subject": "YP_009666817.1"
+          },
+          "NC_139457": {
+            "bits": 3422.0,
+            "class": "other",
+            "product": "polyprotein",
+            "subject": "YP_009553508.1"
+          },
+          "NC_139477": {
+            "bits": 733.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_010796419.1"
+          },
+          "NC_139478": {
+            "bits": 813.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_010796419.1"
+          },
+          "NC_139531": {
+            "bits": 150.0,
+            "class": "other",
+            "product": "delta antigen",
+            "subject": "YP_009553278.1"
+          },
+          "NC_139532": {
+            "bits": 154.0,
+            "class": "other",
+            "product": "small delta antigen",
+            "subject": "YP_010229231.1"
+          },
+          "NC_139533": {
+            "bits": 155.0,
+            "class": "other",
+            "product": "delta antigen",
+            "subject": "YP_009553278.1"
+          },
+          "NC_140548": {
+            "bits": 3712.0,
+            "class": "other",
+            "product": "RNA polymerase",
+            "subject": "YP_009094450.1"
+          },
+          "NC_140549": {
+            "bits": 1420.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009666847.1"
+          },
+          "NC_140550": {
+            "bits": 2160.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "NP_958055.1"
+          },
+          "NC_140551": {
+            "bits": 2352.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_009094096.1"
+          },
+          "NC_140552": {
+            "bits": 3593.0,
+            "class": "other",
+            "product": "RNA polymerase",
+            "subject": "YP_009094120.1"
+          },
+          "NC_140553": {
+            "bits": 3508.0,
+            "class": "other",
+            "product": "RNA polymerase",
+            "subject": "YP_009094120.1"
+          },
+          "NC_140554": {
+            "bits": 4086.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_010799241.1"
+          },
+          "NC_140555": {
+            "bits": 2533.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010801062.1"
+          },
+          "NC_140556": {
+            "bits": 3414.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_010085024.1"
+          },
+          "NC_140757": {
+            "bits": 3592.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_010085024.1"
+          },
+          "NC_140758": {
+            "bits": 3388.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_009177604.1"
+          },
+          "NC_140759": {
+            "bits": 3187.0,
+            "class": "other",
+            "product": "polymerase, partial",
+            "subject": "YP_010799183.1"
+          },
+          "NC_140760": {
+            "bits": 2813.0,
+            "class": "other",
+            "product": "polymerase, partial",
+            "subject": "YP_010799183.1"
+          },
+          "NC_140761": {
+            "bits": 3001.0,
+            "class": "other",
+            "product": "polymerase",
+            "subject": "YP_009094096.1"
+          },
+          "NC_140762": {
+            "bits": 2580.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009666847.1"
+          },
+          "NC_140763": {
+            "bits": 2563.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009666847.1"
+          },
+          "NC_140764": {
+            "bits": 2584.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009666847.1"
+          },
+          "NC_140765": {
+            "bits": 2469.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009666847.1"
+          },
+          "NC_140766": {
+            "bits": 3174.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_010799324.1"
+          },
+          "NC_140767": {
+            "bits": 3130.0,
+            "class": "other",
+            "product": "large protein",
+            "subject": "YP_010796325.1"
+          },
+          "NC_141871": {
+            "bits": 308.0,
+            "class": "other",
+            "product": "DNA methyltransferase",
+            "subject": "YP_009845504.1"
+          },
+          "NC_141872": {
+            "bits": 313.0,
+            "class": "other",
+            "product": "SbcC-like subunit of palindrome specific endonuclease",
+            "subject": "YP_009831926.1"
+          },
+          "NC_143370": {
+            "bits": 1300.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_010797586.1"
+          },
+          "NC_143371": {
+            "bits": 2065.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010798551.1"
+          },
+          "NC_143372": {
+            "bits": 2597.0,
+            "class": "other",
+            "product": "RdRp",
+            "subject": "YP_010798608.1"
+          },
+          "NC_143373": {
+            "bits": 1385.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009259650.1"
+          },
+          "NC_143374": {
+            "bits": 1414.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009259650.1"
+          },
+          "NC_143375": {
+            "bits": 2850.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009304476.1"
+          },
+          "NC_143376": {
+            "bits": 1522.0,
+            "class": "other",
+            "product": "RdRp",
+            "subject": "YP_010800952.1"
+          },
+          "NC_143377": {
+            "bits": 1544.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_010798551.1"
+          },
+          "NC_143378": {
+            "bits": 2451.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009305112.1"
+          },
+          "NC_143379": {
+            "bits": 2460.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009305112.1"
+          },
+          "NC_143380": {
+            "bits": 3450.0,
+            "class": "other",
+            "product": "RNA-dependent RNA polymerase",
+            "subject": "YP_009305112.1"
+          },
+          "NC_143381": {
+            "bits": 1500.0,
+            "class": "other",
+            "product": "polymerase protein",
+            "subject": "NP_050585.1"
+          },
+          "NC_143382": {
+            "bits": 635.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009204560.1"
+          },
+          "NC_143383": {
+            "bits": 644.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_009204560.1"
+          },
+          "NC_143477": {
+            "bits": 3957.0,
+            "class": "other",
+            "product": "L protein",
+            "subject": "YP_001285392.1"
+          }
+        },
+        "products": {
+          "CP-RdRp fusion protein": 1,
+          "Cap protein": 1,
+          "DNA helicase": 1,
+          "DNA methyltransferase": 1,
+          "DNA polymerase": 16,
+          "DNA polymerase A": 1,
+          "DNA primase": 4,
+          "DNA primase/helicase": 1,
+          "E1": 1,
+          "E1 protein": 1,
+          "Fusion protein": 1,
+          "HDAg-like protein": 1,
+          "Ig-like domain-containing protein": 26,
+          "L": 11,
+          "L protein": 22,
+          "MAG: helicase": 4,
+          "MAG: putative major capsid protein": 1,
+          "NS1": 3,
+          "NSP1": 1,
+          "NSP2": 1,
+          "NSP3": 1,
+          "NSP5": 1,
+          "ORF1": 1,
+          "ORF1-ORF2 fusion protein": 1,
+          "P1": 1,
+          "P1-2 fusion protein": 3,
+          "P1-P2 fusion": 1,
+          "P1-P2 fusion protein": 3,
+          "P2 gpT-like tail protein": 1,
+          "ParB-like partition nuclease": 1,
+          "REP": 1,
+          "RNA dependent RNA polymerase": 7,
+          "RNA polymerase": 4,
+          "RNA polymerase beta subunit": 1,
+          "RNA replicase beta subunit": 1,
+          "RNA-dependent RNA polymerase": 84,
+          "RNA-dependent RNA polymerase P1-P2 fusion protein": 3,
+          "RNA-dependent RNA polymerase P1-P2 protein": 2,
+          "RNA-dependent RNA polymerase fusion protein": 2,
+          "RNA-dependent RNA polymerase, partial": 4,
+          "RNA-directed RNA polymerase": 39,
+          "RNA-directed RNA polymerase, partial": 11,
+          "RdRp": 5,
+          "Rep protein": 1,
+          "Rep-A": 2,
+          "Rep-like protein": 1,
+          "Reverse transcriptase": 1,
+          "RstA-like putative replication initiator": 1,
+          "SbcC-like subunit of palindrome specific endonuclease": 1,
+          "U1 protein": 1,
+          "U2 protein": 1,
+          "U4 protein": 1,
+          "UPF0061 protein": 1,
+          "VP1": 3,
+          "VP2": 1,
+          "VP3": 1,
+          "VP4": 1,
+          "VP6": 1,
+          "VP7": 1,
+          "Vpf461": 4,
+          "Vpf491": 1,
+          "cap": 1,
+          "cap protein": 2,
+          "capsid": 1,
+          "capsid protein": 7,
+          "capsid protein 1": 1,
+          "cell cycle link protein": 1,
+          "coat protein": 2,
+          "delta antigen": 3,
+          "distal tail protein Dit": 3,
+          "envelope glycoprotein precursor": 1,
+          "gag-pol fusion protein": 1,
+          "glycoprotein precursor": 1,
+          "guanylyltransferase": 1,
+          "hypothetical protein": 2,
+          "hypothetical protein 1": 1,
+          "hypothetical protein 2": 7,
+          "hypothetical protein 3": 1,
+          "hypothetical protein If1p10": 1,
+          "hypothetical protein M1M16_gp11": 1,
+          "hypothetical protein M1M52_gp38": 1,
+          "hypothetical protein PBC1_gp39": 1,
+          "hypothetical protein QE323_gp018": 1,
+          "hypothetical protein QII14_gp05": 2,
+          "internal virion protein with endolysin domain": 5,
+          "large T antigen": 1,
+          "large polymerase protein L": 2,
+          "large polymerase subunit": 1,
+          "large protein": 19,
+          "late protein": 1,
+          "major capsid protein L1": 2,
+          "major inner capsid protein": 1,
+          "master replication initiator protein": 1,
+          "minor head protein": 1,
+          "movement protein": 1,
+          "nicking at origin of replication": 5,
+          "nonstructural protein": 3,
+          "nonstructural protein 1": 1,
+          "nonstructural protein 2": 1,
+          "nonstructural protein 3": 1,
+          "nuclear shuttle protein": 1,
+          "nucleocapsid": 1,
+          "nucleocapsid protein": 1,
+          "outer capsid protein": 1,
+          "outer capsid spike protein": 1,
+          "phosphodiesterase": 1,
+          "pol": 2,
+          "polymerase": 19,
+          "polymerase protein": 3,
+          "polymerase, partial": 5,
+          "polymerase-associated protein": 2,
+          "polyprotein": 8,
+          "polyprotein P2ab": 2,
+          "putative L protein": 3,
+          "putative P1-P2 fusion protein": 1,
+          "putative RNA dependent RNA polymerase": 1,
+          "putative RNA replicase": 5,
+          "putative RNA-dependent RNA polymerase": 4,
+          "putative Rep protein": 14,
+          "putative capsid protein": 10,
+          "putative coat protein": 1,
+          "putative replicase": 1,
+          "putative replicase protein": 3,
+          "putative replication initiation protein": 17,
+          "putative replication initiation protein, partial": 2,
+          "putative replication-associated protein": 1,
+          "putative structural protein": 1,
+          "putative structural/gag protein": 3,
+          "putative very early transcription factor VETF": 1,
+          "readthrough protein": 1,
+          "rep": 4,
+          "rep protein": 2,
+          "replicase": 14,
+          "replicase polyprotein": 2,
+          "replication associated protein": 57,
+          "replication protein E1": 2,
+          "replication-associated protein": 76,
+          "replication-associated protein, partial": 2,
+          "ribonucleoside-diphosphate reductase small subunit": 1,
+          "ribonucleotide reductase large subunit": 1,
+          "rolling circle replication initiator protein": 1,
+          "serine-threonine kinase": 3,
+          "small delta antigen": 2,
+          "structural protein": 1,
+          "structural protein 2": 1,
+          "structural protein VP1": 1,
+          "tail fiber protein": 26,
+          "tail fiber protein proximal subunit": 1,
+          "tail fiber protein; host specificity": 3,
+          "tail length tape measure protein": 70,
+          "tail length tape-measure protein": 5,
+          "tail protein": 114,
+          "tail spike protein": 1,
+          "terminase large subunit": 12,
+          "viral RNA polymerase (L protein)": 1,
+          "virion structural protein": 2
+        }
+      }
+    }
+  },
+  "comparators": {
+    "cellular_name": "/home/user/stage/cmp/sprot_name"
+  },
+  "conjunctions": [
+    [
+      "witness_fallback",
+      "F_plasmid_gene_in_a_viral_record_fallback"
+    ]
+  ],
+  "control_margin_bits": 50.0,
+  "declaration": {
+    "path": "plasmid_calls.json",
+    "sha256": "3993451a982cdfc119e57c8b186d7ee54d269383ed7edfc3ec9006e5f22ff76c"
+  },
+  "index": "r222",
+  "labels": "/home/user/stage/pb",
+  "operating_bitscore": 50.0,
+  "production_point": {
+    "margin_bits": 0.0,
+    "overlap": 0.5
+  },
+  "provenance": {
+    "code_sha256": "fcd18ccfa00b483b",
+    "git_sha": "690a8449d6849d5b0c23630f34af2cd6bcd040c7",
+    "git_sha_source": "repo",
+    "modules_sha256": {
+      "experiments/false_call_cut.py": "0776f56faec90e39",
+      "experiments/loud.py": "f4092b57016034c2",
+      "experiments/provenance.py": "392798d6f6b2b2f4",
+      "experiments/reference_classes.py": "703ce8eaee3ad9ad",
+      "experiments/region_contest.py": "34e7bbb1e683e68a",
+      "experiments/search_hits.py": "bf8df74ed64dbe91"
+    },
+    "script_sha256": "d034f7973ce32551",
+    "tree_dirty": false
+  },
+  "rule": "A viral call is reported for a contig region only where the best viral HSP over that region has a strictly higher bitscore than the best CELLULAR HSP overlapping at least `overlap` of it, by at least `margin` bits. Where no cellular HSP overlaps, the viral hit stands. The per-contig call is then the best surviving viral HSP, as before.",
+  "searches": {
+    "cellular_name/timesplit_whole": 0.0
+  },
+  "seed": 1,
+  "subject_cellular": {
+    "path": "/home/user/stage/work_protein/witness_vs_sprot.tsv",
+    "subjects_with_a_cellular_hit": 4981
+  },
+  "subject_plasmid": {
+    "path": "/home/user/stage/work_protein/witness_vs_plasmid.tsv",
+    "subjects_with_a_plasmid_hit": 11235
+  }
+}

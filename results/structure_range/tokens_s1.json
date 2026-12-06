@@ -1,0 +1,115 @@
+{
+ "sets": {
+  "harness": {
+   "genes": 322,
+   "contigs": 253,
+   "table": "results/structure_sort/structure_calls_s1.tsv",
+   "assembly": "results/prod_SRR34217566/sample_contigs.fa.gz",
+   "fasta": "/home/user/wk/sr/harness.faa",
+   "queries": 322,
+   "residues": 105211
+  },
+  "real": {
+   "genomes": 160,
+   "queries": 571,
+   "residues": 518369,
+   "top_orfs_per_genome": 5,
+   "min_aa": 60,
+   "genomes_with_no_query": [],
+   "the_cap_is_a_lower_bound": "a genome whose sixth ORF would have placed is counted as unreached",
+   "fasta": "/home/user/wk/sr/real.faa"
+  },
+  "null": {
+   "asked": 160,
+   "shuffled": 160,
+   "refused": 0,
+   "dropped_identical": 0,
+   "examples": [],
+   "reading": "a contig absent from the null is either one the dinucleotide walk refused or one whose shuffle came back as itself; the null is over `shuffled` and not over `asked`.",
+   "matched": 448,
+   "real_queries_with_no_match": 123,
+   "unmatched_examples": [
+    "NC_007647.1__orf1",
+    "NC_076915.1__orf5",
+    "NC_046960.1__orf3",
+    "NC_078359.1__orf1",
+    "NC_030884.1__orf31"
+   ],
+   "matching_rule": "per real query, an unused shuffled ORF from the same genome with the closest length; ties by id",
+   "fasta": "/home/user/wk/sr/null.faa",
+   "queries": 448,
+   "residues": 67562
+  },
+  "background": {
+   "arm": "background_taxonomic",
+   "members": 7046,
+   "stratum_min_nt": 1500,
+   "contigs_in_stratum": 269,
+   "orfs": 626,
+   "whole_stratum_not_a_sample": true,
+   "what_it_cannot_say": "a contig Kraken2 placed outside Viruses is not established as non-viral, and a bacterial contig carrying a prophage is genuinely both, so the rate it yields is an upper bound in both directions (results/viral_calls/).",
+   "evidence": "results/prod_SRR34217566/run_s1/removal_evidence.tsv",
+   "fasta": "/home/user/wk/sr/background.faa",
+   "queries": 626,
+   "residues": 171309
+  }
+ },
+ "prostt5": {
+  "harness": {
+   "proteins": 322,
+   "residues_translated": 105211,
+   "seconds": 1715.9,
+   "ms_per_residue": 16.309,
+   "threads": 4,
+   "from_cache": 0,
+   "translated": 322
+  },
+  "real": {
+   "proteins": 571,
+   "residues_translated": 518369,
+   "seconds": 12000.9,
+   "ms_per_residue": 23.151,
+   "threads": 4,
+   "from_cache": 0,
+   "translated": 571
+  },
+  "null": {
+   "proteins": 448,
+   "residues_translated": 67562,
+   "seconds": 977.9,
+   "ms_per_residue": 14.474,
+   "threads": 4,
+   "from_cache": 0,
+   "translated": 448
+  },
+  "background": {
+   "proteins": 626,
+   "residues_translated": 171309,
+   "seconds": 2688.3,
+   "ms_per_residue": 15.693,
+   "threads": 4,
+   "from_cache": 0,
+   "translated": 626
+  }
+ },
+ "token_cache": "/home/user/wk/sr/tokens.json",
+ "declaration_sha256": "73a765a54ab61757",
+ "seed": 1,
+ "threads": 4,
+ "git_sha": "06705c8c140ed7d78add8f6fca482aefa72ebffb",
+ "tree_dirty": false,
+ "git_sha_source": "repo",
+ "script_sha256": "ca61cab58d6c1bb9",
+ "modules_sha256": {
+  "experiments/provenance.py": "392798d6f6b2b2f4",
+  "experiments/reference_classes.py": "703ce8eaee3ad9ad",
+  "experiments/search_hits.py": "bf8df74ed64dbe91",
+  "experiments/shuffle_control.py": "1185d0c48296a803",
+  "experiments/structure_alphabet.py": "6f75b083bf0ca2b8",
+  "experiments/structure_sort.py": "0990937d55867e7c",
+  "experiments/token_profile.py": "11fbcc37950f9eb4",
+  "experiments/viral_call_arms.py": "218fcf23e4717b64"
+ },
+ "code_sha256": "b75c9bbab5523261",
+ "seconds": 17403.2
+}

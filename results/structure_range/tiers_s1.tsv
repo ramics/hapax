@@ -1,0 +1,14 @@
+arm	tier	threshold	genes_placed	genes_asked	genomes_reached	genomes_asked	distinct_superfamilies
+tdi	none	172.736	150	571	109	160	37
+tdi	id50	172.736	143	571	105	160	37
+tdi	id35	172.736	139	571	105	160	38
+tdi	id25	172.736	122	571	99	160	33
+tdi	found_e3	172.736	118	571	98	160	31
+tdi	found_e10	172.736	102	571	86	160	30
+aa	none	17.677	65	571	48	160	41
+aa	id50	17.677	40	571	35	160	28
+aa	id35	17.677	31	571	29	160	22
+aa	id25	17.677	20	571	20	160	17
+aa	found_e3	17.677	19	571	19	160	16
+aa	found_e10	17.677	14	571	14	160	11
+tdi_permuted	none	383.406	11	571	6	160	9

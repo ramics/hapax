@@ -1,0 +1,47 @@
+{
+ "stage": "score",
+ "sets": "protnull",
+ "library": {
+  "superfamilies": 1245,
+  "domains_in_corpus": 15176,
+  "min_members": 2,
+  "member_cap": 40,
+  "permuted": false,
+  "members_total": 10842,
+  "library_rng": "dedicated",
+  "rng_replay_census": null
+ },
+ "search": {
+  "arm": "tdi",
+  "rows": 707722,
+  "queries": 571,
+  "superfamilies": 1245,
+  "superfamilies_failed": 0,
+  "failures": {},
+  "filters": false,
+  "filters_why": "HMMER's heuristic cascade is amino-acid calibrated; cognate measured it costing the 3Di arms nothing and an amino-acid profile 0.095 of its recall, which made it a comparison the baseline could not win. Off for both arms, always.",
+  "mat3di_reconstruction_mass": 1.00374,
+  "seconds": 1188.4,
+  "threads": 4,
+  "table": "/home/user/wk/sr/scores_tdi_b.tsv.gz"
+ },
+ "tag": "_b",
+ "imported_threshold": 94.85364532470705,
+ "imported_threshold_from": "ramics/cognate runs/deep_families/report_sprof_nofilt/operating_points.csv, fpr=1e-3, filters off, commit 630d8519b8",
+ "declaration_sha256": "73a765a54ab61757",
+ "seed": 1,
+ "git_sha": "1d7751f0d02ed0e1d7d2a5f5324f5ad034b55e86",
+ "tree_dirty": false,
+ "git_sha_source": "repo",
+ "script_sha256": "0473e1c0d6ba8c2e",
+ "modules_sha256": {
+  "experiments/profile_arms.py": "ffce583da5bbe7e7",
+  "experiments/provenance.py": "392798d6f6b2b2f4",
+  "experiments/shuffle_control.py": "1185d0c48296a803",
+  "experiments/structure_alphabet.py": "6f75b083bf0ca2b8",
+  "experiments/structure_sort.py": "0990937d55867e7c",
+  "experiments/token_profile.py": "11fbcc37950f9eb4"
+ },
+ "code_sha256": "fdcccb9159fd2f3e",
+ "seconds": 1188.5
+}
