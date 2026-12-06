@@ -384,7 +384,8 @@ def best_per_query(scores: dict[str, dict[str, float]], queries: list[str],
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--stage", required=True, choices=("removal", "score", "report"))
+    ap.add_argument("--stage", required=True,
+                    choices=("removal", "removal_set", "score", "report"))
     ap.add_argument("--arm", choices=("tdi", "aa", "tdi_permuted"))
     ap.add_argument("--astral", type=Path, required=True,
                     help="the ASTRAL-40 FASTA: sequences for the amino-acid arm and the "
@@ -392,6 +393,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--scop-tokens", type=Path,
                     help="the observed 3Di corpus cognate's scripts/scop_tokens.py writes")
     ap.add_argument("--panel-genomes", type=Path)
+    ap.add_argument("--set-name", help="for --stage removal_set: which query set this is")
+    ap.add_argument("--set-faa", type=Path,
+                    help="for --stage removal_set: that set's protein queries")
+    ap.add_argument("--set-contigs", type=Path,
+                    help="for --stage removal_set: the nucleotide records they came from")
     ap.add_argument("--panel-cds", type=Path)
     ap.add_argument("--calls", type=Path,
                     default=Path("results/structure_sort/structure_calls_s1.tsv"),
@@ -476,6 +482,49 @@ def main(argv: list[str] | None = None) -> int:
         }
         args.out.write_text(json.dumps(summary, indent=1))
         print(json.dumps({k: summary[k] for k in ("census", "pairwise_arm")}, indent=1))
+        return 0
+
+    if args.stage == "removal_set":
+        # WHY THIS EXISTS, and it is a correction rather than an extra. The panel is scored
+        # with its own findable relatives removed from the atlas; the real non-viral
+        # background was not, so its genes were placing against an atlas that still held
+        # their own close homologues -- and SCOPe is overwhelmingly cellular, so that is a
+        # large advantage. A control scored under easier conditions than the test is the
+        # defect this repository keeps finding in its own work: the control has to move
+        # with the test (CLAUDE.md, and `cognate-3di-run-traps`' subset-control trap). So
+        # the background gets the identical treatment, keyed by its own contigs.
+        sccs = read_sccs_all(args.astral)
+        db = args.work / "astral40"
+        if not db.with_suffix(".dmnd").exists():
+            subprocess.run([str(args.diamond), "makedb", "--in", str(args.astral),
+                            "-d", str(db), "--quiet"], check=True)
+        searches, files = [], []
+        for kind, query, tag in (
+            ("blastp", args.set_faa, f"{args.set_name}_orfs"),
+            ("blastx", args.set_contigs, f"{args.set_name}_nt"),
+        ):
+            out = args.work / f"hits_{tag}.tsv"
+            searches.append(diamond_search(args.diamond, db, Path(query), out,
+                                           kind=kind, threads=args.threads))
+            files.append(out)
+        records = sorted(SS.read_fasta(args.set_contigs))
+        removed, census = removal_sets(files, sccs, records)
+        pairwise = pairwise_calls(files, sccs, removed, records)
+        path = args.work / f"removed_{args.set_name}.json"
+        path.write_text(json.dumps(
+            {t: {g: sorted(v) for g, v in d.items()} for t, d in removed.items()}))
+        summary = {
+            "stage": "removal_set", "set": args.set_name,
+            "records": len(records), "routes": searches, "census": census,
+            "pairwise_arm": pairwise, "removed": provenance.rel(path),
+            "why": "the background is scored under the same removal as the panel, because "
+                   "a control given an easier atlas than the test is not a control",
+            "declaration_sha256": declaration, "seed": args.seed,
+            **provenance.provenance(__file__),
+            "seconds": round(time.time() - started, 1),
+        }
+        args.out.write_text(json.dumps(summary, indent=1))
+        print(json.dumps({"census": census, "pairwise_arm": pairwise}, indent=1))
         return 0
 
     if args.stage == "score":
