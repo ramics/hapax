@@ -1,0 +1,68 @@
+{
+  "question": "Imo, 2026-12-07: 'I believe shrinking this tool to *just* RNA viruses is still hugely valuable.' Price that scope. At an RNA-only operating point, what plasmid and DNA false-call rate, what RNA recall, and what divergent-panel retention at id35 and id25 does the cascade get, against geNomad on the same RNA positives?",
+  "declared": "2026-12-07, before any label table was built or any arm was run. Written after results/plasmid_below_one/ and citing it as an input.",
+  "why_now": [
+    "results/plasmid_below_one/ established that every plasmid false call this cascade has trouble with is DNA-shaped - the survivors are the plasmid/phage shared mobile gene pool - and that no per-gene plasmid annotation separates that pool (SPEC 11.35). An RNA-only scope does not solve that problem; it declines to be in it. That is a legitimate move and it has a price, which is what this run measures.",
+    "The RNA arm is where the measured lead over geNomad was (results/rna_margin/), and results/dna_gap/ found the DNA deficit to be this cascade's own false-call gates rather than its search. Both point the same way, which is a reason to price the scope rather than to assume it."
+  ],
+  "what_is_already_known_and_is_not_re-derived_here": {
+    "committed_inputs_read_by_hash": [
+      "results/plasmid_calls/plasmid_calls_s1.json - the plasmid and phage call sets",
+      "results/plasmid_below_one/plasmid_below_one_s1.json - the reference ROC curve and the shipped operating point",
+      "results/public_bench/tools_cmp_s1.json - geNomad's committed arm results",
+      "results/rna_margin/rule.json - the divergent-panel bitscore grid",
+      "experiments/distant_panel.json - the 160-genome panel and its committed type labels"
+    ],
+    "genomad_on_the_rna_positives_is_already_committed": "365 of 365 on nonrefseq_RNA full length and 333 of 365 on nonrefseq_RNA_b1500 (91.23%), at 6 of 995 (0.60%) on the plasmid fragments, reduced marker set. So geNomad's side of the RNA comparison needs no new run; only its operating point has to be matched.",
+    "hapax_has_never_been_run_on_the_rna_fragment_unit": "results/public_bench/ measured the protein tier on nonrefseq_RNA at FULL LENGTH only (365 of 365). The 1,500 nt RNA arm is staged but was never searched, so the matched-unit RNA recall - the only number that can be set beside geNomad's 91.23% and beside the plasmid negatives' own unit - does not exist. It is the headline unknown of this run.",
+    "the_rna_positive_set_is_leaky": "88.77% of the nonrefseq_RNA records have a protein at 95% identity or better in the r222 index (results/public_bench/ leak census). Every RNA recall here is therefore an upper bound, and the non-leaky subset is reported beside it."
+  },
+  "the_label_table": {
+    "what_it_is": "Each of the 15,037 distinct viral subject proteins named by any surviving row of any committed arm is labelled RNA-virus or not, by the NCBI taxonomy lineage of its source organism.",
+    "how_it_is_established": "The r222 subject accession carries a taxid directly in the release catalogue staged as work/viral_r222.tsv (accession, taxid, organism, length; sha256 recorded in the manifest), so no name matching is needed and all 15,037 subjects resolve. The lineage comes from the staged NCBI taxdump nodes.dmp/names.dmp, also hashed in the manifest.",
+    "the_boundary_and_why_it_is_not_Riboviria": "The RNA-virus class is Orthornavirae (taxid 2732396), not Riboviria (2559587). Riboviria holds two kingdoms: Orthornavirae, the RNA viruses that encode an RdRp, and Pararnavirae, the reverse-transcribing viruses, whose members include DNA-genome viruses such as the hepadnaviruses. A scope described as 'just RNA viruses' is Orthornavirae. Riboviria is reported as a declared variant so the choice is visible rather than buried.",
+    "unresolved_is_refused_not_defaulted": "A subject whose taxid is absent from the taxdump, or whose lineage cannot be walked, is labelled unresolved and treated as NOT RNA evidence, which is the conservative direction for a scope rule - it refuses the call. The count is reported. The rule raises if the resolved fraction of the table falls below 99%, because a mostly-unresolved table would refuse nearly everything and read as perfect specificity. Same rule as the shuffle and the library facts: the fallback is the bug."
+  },
+  "arms": {
+    "A_reference": "The shipped four-stage cascade unchanged, on the plasmid negatives (995 at 1,500 nt), the dsDNA phage fragments (400), the RNA positives at BOTH units (365 full length, 365 at 1,500 nt - the second is new), and the 934 whole genomes. Nothing is scored against anything until this reproduces the committed columns under --expect.",
+    "N_scope_lineage": "Keep a surviving call only if at least one surviving row's subject is Orthornavirae. This is the scope rule.",
+    "N_strict_winning_row": "Keep a call only if the WINNING row - the row the call actually rests on, after the witness - is Orthornavirae. Different rule from N, not a restatement: N can be satisfied by a weaker row.",
+    "N_riboviria": "N with Riboviria in place of Orthornavirae. Declared so the kingdom boundary is a reported choice.",
+    "D_refuse_dna_only": "DECLARED AND REPORTED AS A TAUTOLOGY, NOT AS AN INDEPENDENT ARM. 'Refuse a call whose every surviving row's subject is a DNA virus' is the exact negation of N over the same rows, so it is N restated and will read identically. It is written here because the brief names it separately, and because results/mobile_gene_gate/ shipped a control (C7) declared independent that was its own test mirrored. Reported once, with that fact.",
+    "R_rdrp_evidence": "Keep a call only if a surviving row's subject product names an RNA-dependent RNA polymerase or replicase. The word list is in this declaration with its basis and is matched on word boundaries, because a plain substring test already selected Choline_kinase for 'holin' and Tetraspanin for 'spanin' in results/plasmid_ambiguity/. This is a strictly stronger requirement than N and is expected to cost RNA recall; it is here to say how much.",
+    "G_genomad_matched": "geNomad's committed results on the same arms, placed at a matched operating point rather than at its own default - the defect results/plasmid_below_one/ found in every previous comparison on this project."
+  },
+  "rdrp_word_list": {
+    "basis": "RefSeq product descriptions for the Orthornavirae replicase. Matched on word boundaries over the subject's product string from the r238 protein FASTA header, case-folded.",
+    "phrases": ["rna-dependent rna polymerase", "rna dependent rna polymerase", "rdrp", "replicase", "polyprotein", "nonstructural polyprotein", "ns5", "nsp12", "1ab", "orf1ab", "l protein", "large polymerase", "pb1", "pb2"],
+    "known_defect_declared_in_advance": "This list is wider than RdRp: 'polyprotein' and 'orf1ab' name a precursor that CONTAINS the polymerase, and 'l protein' and 'pb1' are segment names. It is declared wide on purpose because a narrow list would read a low RNA recall that is an artefact of RefSeq's naming rather than of the rule. Both a narrow list (the first three phrases only) and this wide one are reported, and the difference between them is the measurement of how much of arm R is naming."
+  },
+  "controls": {
+    "C1_shuffled": "All three shuffled arms must read 0 calls, from searches that return rows. Imported from experiments/shuffle_control.py, never reimplemented.",
+    "C2_the_dna_arm_must_lose": "THE DECIDING CONTROL. Under arm N the 400 dsDNA phage fragments must collapse to near zero. If restricting to RNA costs nothing on dsDNA phage, the label table or the rule is broken and no other number in this run is readable. This control can fail and it fails loudly.",
+    "C3_two_instruments_on_the_same_records": "The lineage label is compared with the LOCUS molecule word, which is how experiments/distant_panel.json's committed DNA/RNA split was made and which results/ already records as wrong for 4 of 160 genomes. The disagreement is a census, chased before any result is read, per CLAUDE.md: when two instruments disagree about a control, chase that first.",
+    "C4_label_table_census": "The resolved fraction and the per-class counts of the 15,037-subject table, plus the per-class counts of the subjects named by the plasmid false calls and by the real phage calls separately. results/plasmid_below_one/ nearly shipped an oracle arm that read zero for every gene and looked like a clean ceiling; this is the same census that caught it.",
+    "C5_fixed_total_random_null": "Imported from mobile_gene_gate.random_gate: pool the plasmid and RNA calls, remove the same TOTAL at random, count how many land on the RNA arm. Says whether the rule spares RNA better than a cut of its own size. Must be able to fail.",
+    "C6_leak_stratified_recall": "Every RNA recall is reported on the full set and on the non-leaky subset (no index protein at 95% identity or better), because 88.77% of the set is near-exact and the pooled number is an upper bound.",
+    "C7_scope_census_on_the_production_sample": "What share of the discriminating library's own identified viral contigs falls inside an RNA-only scope, read from results/contig_fates/ and the shipped run's committed call rows. An RNA-only scope is a claim about what the tool refuses to answer, and the Berlin library is mostly DNA, so this number belongs beside the decision. If the committed files cannot answer it, that is recorded as unmeasured rather than estimated."
+  },
+  "distance": {
+    "what_is_run": "The cost arm of results/distant_range/ at id35 and id25, restricted to the panel's RNA half, with arm N applied. Re-stageable for $0 from experiments/distant_panel.json per results/mobile_gate_distant/, which established that the panel rebuilds byte-identically from RefSeq release 238 while the background and specificity arms cannot be re-staged in a container.",
+    "what_is_NOT_run": "No specificity at any tier, for the reason results/mobile_gate_distant/ gives: the background arms are Berlin assembly contigs and data/ is gitignored. Any plasmid rate quoted at a tier would be the near-reference arm's, and is not quoted."
+  },
+  "kill_conditions": {
+    "K1": "If arm N does not take the plasmid false-call rate below 1%, the scope does not buy specificity and the idea fails on its own terms. Reported as such.",
+    "K2": "If arm N costs more than 5 points of RNA recall on the matched 1,500 nt unit, the gate is not free within its own scope and the scope is not the clean subtraction it looks like.",
+    "K3": "If geNomad, at a plasmid rate matched to arm N's, reads an RNA recall at or above arm N's on the same positives at the same unit, there is no RNA lead for the scope to protect and the premise of the proposal is wrong. This is the condition that would make the whole direction a negative result, and it is the one most likely to fire: geNomad already reads 91.23% on this exact arm.",
+    "K4": "If C2 does not fire, stop and fix the instrument before reading anything."
+  },
+  "predictions": {
+    "P1": "Arm N takes the plasmid rate below 1%, because the survivors' subjects are phage mobile proteins and phages are DNA viruses.",
+    "P2": "hapax's RNA recall at 1,500 nt is well below its full-length 100%, for the single-hit reason results/rna_margin/ and results/plasmid_below_one/ both found: the advantage is on queries offering one piece of alignable protein, and the fragment unit removes most of them.",
+    "P3": "Arm N costs close to zero RNA recall within scope, because an RNA call's winning subject is an RNA-virus protein by construction. If this is wrong it is the most interesting result in the run.",
+    "P4": "Arm N does not charge divergence at id35 or id25, because a taxonomic label does not decay with identity - the same reason the mobile-gene gate turned out not to charge it (SPEC 12.16). The risk in the other direction is a divergent RNA genome whose only surviving call rests on a DNA-virus subject, and that is what the tier arms would show.",
+    "P5": "K3 fires at the fragment unit and does not fire at full length. If so, the honest statement of the scope's value is about full-length or near-full-length RNA sequence, not about short contigs, and that is a statement about which samples the tool is for."
+  },
+  "spend": {"budget": "$0", "compute": "CPU only, one container", "note": "Two DIAMOND blastx passes over 365 fragments against a staged index, one Swiss-Prot contest pass, and the tier arms of the committed panel. No GPU, no paid API, no new download beyond what is already staged except the panel rebuild if the staged release is gone."},
+  "nothing_is_wired": "This is a measurement. No arm here is proposed for src/. An RNA-only scope is a decision about what the tool is for, and that decision is Imo's."
+}
