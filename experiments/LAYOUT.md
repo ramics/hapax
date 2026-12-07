@@ -11,9 +11,9 @@ scripts landed, so they had drifted by 64 files; the table is the census's outpu
 
 | class | files | rule |
 |---|---|---|
-| `product` | 44 | `hapax run` starts it, or a started script imports it. Breaking one breaks the tool. |
-| `package` | 11 | `src/hapax/` or `hapax.py` names it by path. Moving one breaks an install. |
-| `provenance` | 200 | a committed result names it and pins its hash. Removing one breaks the record. |
+| `product` | 50 | `hapax run` starts it, or a started script imports it. Breaking one breaks the tool. |
+| `package` | 12 | `src/hapax/` or `hapax.py` names it by path. Moving one breaks an install. |
+| `provenance` | 196 | a committed result names it and pins its hash. Removing one breaks the record. |
 | `test-pinned` | 8 | only a test names it, the figure generators among them, held to their committed output. |
 | `support` | 12 | called only by another script in this directory. |
 | `unreferenced` | 0 | nothing names it and no committed output is recorded for it. |
