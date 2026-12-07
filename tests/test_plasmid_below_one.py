@@ -235,3 +235,51 @@ def test_name_derived_features_are_named_and_droppable():
     assert set(pbo.NAME_DERIVED) <= set(f)
     clean = pbo.features(row, product="hypothetical protein", has_rival=True)
     assert clean["is_hypothetical_product"] == 1.0 and clean["has_cellular_rival"] == 1.0
+
+
+# ------------------------------------------------------- the NaN that nearly shipped
+
+def test_a_nan_score_is_refused_by_every_ranking_function():
+    nan = float("nan")
+    with pytest.raises(ValueError):
+        pbo.auroc([1.0, nan], 2, [0.0], 1)
+    with pytest.raises(ValueError):
+        pbo.auroc([1.0], 1, [nan], 1)
+    with pytest.raises(ValueError):
+        pbo.operating_point({"p": {"s": nan}}, 1, {"n": {"s": 0.0}}, 1, "s", below=0.5)
+    with pytest.raises(ValueError):
+        pbo.roc({"p": {"s": 1.0}}, 1, {"n": {"s": nan}}, 1, "s")
+
+
+def test_vs2_table_scores_a_nan_row_at_infinity_and_counts_it(tmp_path):
+    """VirSorter2 writes `max_score = nan` into its own call table.
+
+    Every comparison against a NaN is False, so a sorted list holding one is not sorted
+    and `bisect` returns arbitrary positions: before this was caught the tool read 11.25%
+    recall at 0.30% plasmid, a headline built on three NaNs. A NaN row is scored at +inf
+    because the tool wrote it into the table it calls from, and the count is returned so
+    the choice is visible rather than buried.
+    """
+    d = tmp_path / "vs2"
+    d.mkdir()
+    (d / "final-viral-score.tsv").write_text(
+        "seqname\tmax_score\tlength\n"
+        "a\t0.9\t1500\n"
+        "b\tnan\t1500\n"
+        "c||full\t0.5\t1500\n"
+        "c||1_partial\t0.8\t1500\n")
+    tbl, census = pbo.vs2_table(d)
+    assert census["rows_with_a_nan_max_score"] == 1
+    assert census["names"] == ["b"]
+    assert tbl["b"] == math.inf
+    # the duplicated sequence takes the better of its two rows, not the last seen
+    assert tbl["c"] == pytest.approx(0.8)
+    assert set(tbl) == {"a", "b", "c"}
+
+
+def test_vs2_table_refuses_a_table_with_no_score_column(tmp_path):
+    d = tmp_path / "vs2"
+    d.mkdir()
+    (d / "final-viral-score.tsv").write_text("seqname\tlength\na\t1500\n")
+    with pytest.raises(pbo.Disagrees):
+        pbo.vs2_table(d)

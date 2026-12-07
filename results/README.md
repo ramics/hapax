@@ -264,3 +264,40 @@ declared split rule did not catch because the virion vocabulary has no `phage` i
 they belong in the mobile set is a judgement this run reports and does not settle. Five
 shuffled seeds per tier read 0 calls and 0 refusals from searches that did return rows. One
 seed, CPU, $0.
+
+## `plasmid_below_one/` — below 1% is reachable three ways, and the per-gene route is not one
+
+[`plasmid_below_one/`](plasmid_below_one/REPORT.md) answers Imo's "get below 1% without
+sacrificing AUROC" by serving the baseline first: every rule on this arm had been reported
+as a point, and the shipped cascade already has a free parameter that reaches 1% on its own,
+so the **curve** is computed before anything is scored against it. Best score is the region
+contest's own margin, AUROC **0.7488** [0.7232–0.7767]; a floor on it reads 0.90% plasmid at
+**9.00%** dsDNA phage fragment recall against the shipped point's 10.75% at 59.00%.
+
+**The matched-recall column nobody had measured.** Neither comparator had been run on the
+400 dsDNA phage fragments, so "23x worse specificity" had no recall beside it. geNomad
+reproduces at 0.60% and reads **17.25%** there; VirSorter2 reproduces at 11.56% and reads
+58.00%, landing almost exactly on the shipped point (10.75% / 59.00%). But geNomad's curve
+is above this one everywhere — AUROC **0.9398** against 0.7488, 79–85% recall at this
+cascade's own plasmid rate, and both of its ablatable halves beat it individually — so the
+declared kill condition **does not fire**: the gap is discrimination, not an operating point.
+This cascade's ceiling on the unit is **65.00%**, the protein tier's own single-hit reach.
+
+**The oracle closes the obvious route.** With geNomad's own curated per-marker specificity
+standing in for a perfect plasmid annotation, the best of eight declared aggregation rules
+reaches **7.14%**, not 1% — because the commonest resolved marker class on the survivors is
+*shared* virus-plasmid, 83 of 166 against 23 plasmid-specific. SPEC §11.35. One rule costs
+20 of 910 whole genomes for 3 of 236 fragment calls, §11.33's defect in miniature.
+
+**What does move the corner** is a trained re-ranking of the per-call evidence, grouped by
+source record: 1% at **17.00%** recall, not degenerate, AUROC +0.007 and inside its own
+bootstrap range — both true at once, because the corner is a sliver of the plane. Its
+distance cost is unmeasured and that is what stands between it and any decision (§12.19).
+
+Read the price before quoting the threshold route: 40.2% retention of the 152-genome
+divergent panel against the shipped cascade's 88.8%, and **42 points of RNA retention** —
+the near-exact RNA arm reads 98–100% at the same cut, which is why it looked free (§11.36).
+Controls that failed as they should: the fixed-total random null clears seven of eight oracle
+rules and **cannot distinguish the eighth** from a random cut of its own size, and
+VirSorter2's `max_score = nan` rows had produced a false headline before they were caught.
+One seed, CPU, $0.

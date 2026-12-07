@@ -135,6 +135,11 @@ def auroc(pos: list[float], npos: int, neg: list[float], nneg: int) -> float:
     therefore padded in at a score of -inf, not omitted - which is the `asked` versus
     `answered` distinction `experiments/public_bench_tools.py` exists to keep.
     """
+    if any(x != x for x in pos) or any(x != x for x in neg):
+        raise ValueError(
+            "a NaN was passed to auroc. Every comparison against a NaN is False, so a "
+            "sorted list holding one is not sorted and every threshold count downstream "
+            "is arbitrary. Decide what the NaN means at the parser, not here.")
     if npos < len(pos) or nneg < len(neg):
         raise ValueError(f"more scores ({len(pos)}/{len(neg)}) than queries asked "
                          f"({npos}/{nneg}); a denominator smaller than its own numerator "
@@ -178,6 +183,8 @@ def roc(pos: dict, npos: int, neg: dict, nneg: int, key: str) -> list[dict]:
     """The full curve: one point per distinct score among the negatives, plus the extremes."""
     ps = sorted((v[key] for v in pos.values()), reverse=True)
     ns = sorted((v[key] for v in neg.values()), reverse=True)
+    if any(x != x for x in ps + ns):
+        raise ValueError(f"a NaN reached roc on key {key!r}; see auroc")
     import bisect
     thresholds = sorted({*ns, *ps}, reverse=True)
     out = [{"threshold": None, "neg_rate": 0.0, "pos_recall": 0.0}]
@@ -203,6 +210,8 @@ def operating_point(pos: dict, npos: int, neg: dict, nneg: int, key: str, *,
     import bisect
     na = sorted(v[key] for v in neg.values())
     pa = sorted(v[key] for v in pos.values())
+    if any(x != x for x in na + pa):
+        raise ValueError(f"a NaN reached operating_point on key {key!r}; see auroc")
     best = None
     # A threshold above every score is a candidate: "call nothing" satisfies any
     # constraint, at zero recall. Without it a tool that cannot reach the constraint with
@@ -388,23 +397,46 @@ def _f(x) -> float:
         return 0.0
 
 
-def vs2_table(outdir: Path) -> dict:
-    """VirSorter2's per-sequence `max_score`, for its own curve."""
+def vs2_table(outdir: Path) -> tuple[dict, dict]:
+    """VirSorter2's per-sequence `max_score`, for its own curve, plus a NaN census.
+
+    THE NaN IS NOT COSMETIC AND IT IS WHY THIS RETURNS A CENSUS. VirSorter2 writes
+    `max_score = nan` for some rows of its own call table - 3 of 115 on the plasmid arm
+    here. Every comparison against a NaN is False, so a sorted list holding one is not
+    sorted, `bisect` returns arbitrary positions, and every threshold count for that tool
+    is quietly wrong. Before this was caught, that produced "VirSorter2 reads 11.25% recall
+    at 0.30% plasmid" - a headline that the tool beats hapax in the low-false-call corner,
+    built on three NaNs.
+
+    A NaN row is scored at +inf, not dropped and not zeroed. The tool WROTE it into the
+    table it calls from, so it is a call at that tool's own preset; dropping it would rank
+    it below every scored query and flatter the tool on the negative arm, and zeroing it
+    would put it at the bottom of its own call list. The count is returned so the choice
+    is visible in the manifest rather than buried in a parser.
+    """
     hits = list(outdir.rglob("final-viral-score.tsv"))
     if len(hits) != 1:
         raise Disagrees(f"{outdir}: expected one final-viral-score.tsv, found {len(hits)}")
-    out = {}
+    out, nan_rows = {}, []
     with hits[0].open() as fh:
         hdr = fh.readline().rstrip("\n").split("\t")
+        if "max_score" not in hdr:
+            raise Disagrees(f"{hits[0]} has no max_score column; its header is {hdr}")
         for line in fh:
             r = dict(zip(hdr, line.rstrip("\n").split("\t")))
             name = r["seqname"].split("||")[0]
-            s = _f(r.get("max_score"))
+            raw = r.get("max_score", "")
+            s = _f(raw)
+            if s != s:  # NaN
+                nan_rows.append(name)
+                s = math.inf
             # One sequence can appear twice - a full-length row and a provirus row. The
             # tool's own call is the better of them, so the curve takes the max rather than
             # the last seen, which would depend on file order.
-            out[name] = max(s, out.get(name, 0.0))
-    return out
+            out[name] = max(s, out.get(name, -math.inf))
+    return out, {"rows_with_a_nan_max_score": len(nan_rows),
+                 "names": sorted(nan_rows)[:20],
+                 "scored_at": "+inf, because the tool wrote them into its own call table"}
 
 
 # --------------------------------------------------------------------------------------
@@ -775,6 +807,7 @@ def main() -> None:
         tools["genomad_full_markers"] = {a: genomad_table(d) for a, d in gm.items()}
     if gm_red:
         tools["genomad_reduced_markers"] = {a: genomad_table(d) for a, d in gm_red.items()}
+    vs_nan = {}
     if vs:
         # VirSorter2's `final-viral-score.tsv` holds the sequences that PASSED
         # `--min-score 0.5`, not every sequence it scored, so its curve exists only ABOVE
@@ -783,9 +816,12 @@ def main() -> None:
         # list are padded in at -inf, which is right for a thresholded score and wrong for
         # a tool that would have ranked them. SPEC 12.18 already records that its scored
         # set is not recoverable from its committed output; this is the same limit.
-        tools["virsorter2"] = {a: {"scored": {k: {"max_score": v}
-                                              for k, v in vs2_table(d).items()}}
-                               for a, d in vs.items()}
+        tools["virsorter2"] = {}
+        for a, d in vs.items():
+            tbl, census = vs2_table(d)
+            vs_nan[a] = census
+            tools["virsorter2"][a] = {"scored": {k: {"max_score": v}
+                                                 for k, v in tbl.items()}}
     armT = {"virsorter2_note": "VirSorter2's score table is its CALL table, so its curve "
                                "exists only above its own --min-score 0.5 preset and its "
                                "AUROC here is a lower bound. SPEC 12.18 records the same "
@@ -885,7 +921,7 @@ def main() -> None:
                 "rate": round(n / asked, 6) if asked else None,
                 "answered": len(byarm[a]["scored"])}
     for a, d in vs.items():
-        t = vs2_table(d)
+        t, _ = vs2_table(d)
         called = sum(1 for v in t.values() if v >= 0.5)
         asked = len(cascade[a]["names"]) if a in cascade else None
         # TWO counts, because the published number is the first and this run's curve uses
@@ -900,6 +936,8 @@ def main() -> None:
             "rate": round(len(t) / asked, 6) if asked else None,
             "rate_at_max_score_>=0.5": round(called / asked, 6) if asked else None,
             "answered": len(t)}
+    if vs_nan:
+        armT["virsorter2_nan_census"] = vs_nan
     man["arm_T_the_comparator_plane"] = armT
 
     # ---- arm O: the oracle ceiling over geNomad's own per-gene marker classes ----------
@@ -942,7 +980,11 @@ def main() -> None:
             for rule in AGG_RULES:
                 key = f"{rule}{'_excluding_the_called_gene' if excl else ''}"
                 row = {}
-                for a in (NEGATIVE, POSITIVE_DSDNA, POSITIVE_RNA):
+                # The whole-genome arm is in this loop and not only the fragment arms,
+                # because results/plasmid_calls/ killed the dominance rule exactly here:
+                # it had been withheld as free on a fragment-only positive set and deletes
+                # 227 of 911 whole genomes. A prophage-shaped rule is invisible at 1,500 nt.
+                for a in (NEGATIVE, POSITIVE_DSDNA, POSITIVE_RNA, POSITIVE_WHOLE):
                     if a not in g or a not in cascade:
                         continue
                     removed = []

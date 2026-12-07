@@ -342,3 +342,27 @@ on their own output across runs — each row says `reused` where they were — s
 clean run re-executed the code and the report, and re-ran VirSorter2's two new arms, but did
 not re-execute the cached geNomad and Jaeger searches. Seed 1 only, so nothing here is a
 spread.
+
+## 11. `results/plasmid_below_one/` reads four merged runs as inputs, by hash, and re-derives none
+
+Every committed number this run consumes is read through `provenance._sha` and recorded in
+the manifest beside the value: `results/plasmid_calls/plasmid_calls_s1.json` for the call
+sets, `results/mobile_gene_gate/mobile_gene_gate_plasmid_s1.json` and `family_set.json` for
+the shipped gate's operating point, `results/plasmid_ambiguity/tiers.tsv` for the adjudicable
+stratum, and `results/rna_margin/rule.json` for the divergent-panel retention grid. None is
+recomputed. That is deliberate and it is a limit: the four PRs those files came from are the
+provenance for them, and if one is later corrected this directory does not notice — the
+hashes say *which* version was read, not that it was right.
+
+The one quantity re-derived rather than read is the cascade itself, asserted by
+`--expect ARM:BEFORE/CONTEST/SHIPPED/GATED` before any new number is computed: 995/377/188/
+137/107 on the plasmid arm, 400/260/245/238/236 on the dsDNA phage arm, 910 of 934 whole
+genomes. The assertion exists because `results/plasmid_calls/` was produced against a
+still-streaming release catalogue once and gave a complete-looking manifest for 34 query
+genomes.
+
+**The retention figures in §7 of the report are an upper bound on the damage, not a
+measurement of this cascade.** `results/rna_margin/rule.json`'s grid prices a *bare best-hit
+bitscore floor* on the divergent panel; the shipped cascade is strictly stricter, so its
+retention at the same floor is at most that and probably less. The report says so and the
+number is not labelled as the cascade's.

@@ -101,6 +101,19 @@ def main() -> None:
     if T:
         w("## 3. Arm T — every tool on one plane, and geNomad's rule ablated")
         w("")
+        if "virsorter2_note" in T:
+            w(T["virsorter2_note"])
+            w("")
+        nanc = T.get("virsorter2_nan_census")
+        if nanc:
+            w("VirSorter2 also writes `max_score = nan` into its own call table: "
+              + ", ".join(f"{v['rows_with_a_nan_max_score']} of its rows on `{a}`"
+                          for a, v in nanc.items())
+              + ". They are scored at +inf because the tool wrote them into the table it "
+                "calls from, which means its `at <1%` row below is **the unscored rows "
+                "themselves and not a threshold anyone can set**. Read it as: VirSorter2 "
+                "cannot be placed below 1% on this unit.")
+            w("")
         w("| tool | arm | asked | answered | AUROC | clean tier | at <1% recall | "
           "at <0.6% recall |")
         w("|---|---|---:|---:|---:|---:|---:|---:|")
@@ -158,14 +171,17 @@ def main() -> None:
         w("")
         w(O["what_it_is"])
         w("")
-        w("| rule | plasmid after | clean tier after | removed | phage calls lost | "
-          "RNA calls lost |")
-        w("|---|---:|---:|---:|---:|---:|")
+        w("| rule | plasmid after | clean tier after | removed | phage fragment calls "
+          "lost | RNA calls lost | whole-genome calls lost |")
+        w("|---|---:|---:|---:|---:|---:|---:|")
         for k, v in O["by_rule"].items():
             n, p, r = v.get(NEG), v.get(DSDNA), v.get(RNA)
+            wg = v.get(WHOLE)
             w(f"| `{k}` | {pct(n['rate_after'])} | {pct(n['clean_rate_after'])} | "
               f"{n['removed']} | {p['removed']} of {p['removed'] + p['called_after']} | "
-              f"{r['removed'] if r else '—'} |")
+              f"{r['removed'] if r else '—'} | "
+              + (f"{wg['removed']} of {wg['removed'] + wg['called_after']}" if wg else "—")
+              + " |")
         w("")
         w("### C4, the positive census: what the oracle actually read")
         w("")
