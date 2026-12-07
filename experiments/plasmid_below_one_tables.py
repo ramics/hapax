@@ -115,11 +115,13 @@ def main() -> None:
         w("")
         w("### The tools' own calls, at their own presets")
         w("")
-        w("| tool / arm | asked | answered | called | rate |")
-        w("|---|---:|---:|---:|---:|")
+        w("| tool / arm | asked | answered | called | rate | called at score ≥0.5 | "
+          "rate there |")
+        w("|---|---:|---:|---:|---:|---:|---:|")
         for k, v in T["own_calls_at_their_own_preset"].items():
             w(f"| `{k}` | {v['asked']} | {v['answered']} | {v['called']} | "
-              f"{pct(v['rate'])} |")
+              f"{pct(v['rate'])} | {v.get('called_at_max_score_>=0.5', '—')} | "
+              f"{pct(v.get('rate_at_max_score_>=0.5'))} |")
         w("")
         # the ROC plane, read at one set of false-call rates
         w("### The plane, read at one column of false-call rates")

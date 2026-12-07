@@ -204,7 +204,12 @@ def operating_point(pos: dict, npos: int, neg: dict, nneg: int, key: str, *,
     na = sorted(v[key] for v in neg.values())
     pa = sorted(v[key] for v in pos.values())
     best = None
-    for t in sorted({*na, *pa}):
+    # A threshold above every score is a candidate: "call nothing" satisfies any
+    # constraint, at zero recall. Without it a tool that cannot reach the constraint with
+    # any positive call reads `unreachable`, which conflates "no threshold satisfies this"
+    # with "satisfying it costs every call" - and those are different answers about a tool.
+    ceiling = max([*na, *pa], default=0.0) + 1.0
+    for t in sorted({*na, *pa, ceiling}):
         nn = len(na) - bisect.bisect_left(na, t)
         if nn / nneg < below:
             np_ = len(pa) - bisect.bisect_left(pa, t)
@@ -419,6 +424,18 @@ def aggregation_grid(genes: list[dict], *, called_span: tuple[int, int] | None,
     reasoning `results/plasmid_ambiguity/` used to tier on OFF-fragment evidence only.
     """
     gs = list(genes)
+    # REFUSE a gene list that has not been through `with_marker_scores`. The gene table
+    # carries no per-class score of its own, so reading `pscore` off a raw row with `.get`
+    # would score every gene zero: the grid would run, the manifest would fill, and the
+    # oracle ceiling would read "no rule removes anything" for a reason with nothing to do
+    # with plasmids. The fallback is the bug - the shuffle rule, one level down.
+    for g in gs:
+        if "pscore" not in g:
+            raise Disagrees(
+                "aggregation_grid was handed a raw gene row with no marker specificity "
+                "attached. Pass it through with_marker_scores first; a gene whose marker "
+                "was never looked up scores zero on every class and refuses nothing while "
+                "reading as a measurement.")
     if exclude_called_gene and called_span:
         qs, qe = called_span
         gs = [g for g in gs if not _gene_overlaps(g, qs, qe)]
@@ -871,9 +888,18 @@ def main() -> None:
         t = vs2_table(d)
         called = sum(1 for v in t.values() if v >= 0.5)
         asked = len(cascade[a]["names"]) if a in cascade else None
+        # TWO counts, because the published number is the first and this run's curve uses
+        # the second, and they differ. `opensource_bench_report.PARSERS["virsorter2"]`
+        # counts a ROW in final-viral-score.tsv; the score column in a few of those rows is
+        # below the --min-score the run was given, because the table also carries provirus
+        # rows. "A tool's calls need not be a subset of its scored census" is already
+        # recorded as a trap for this tool; both are reported rather than reconciled.
         armT["own_calls_at_their_own_preset"][f"virsorter2/{a}"] = {
-            "called": called, "asked": asked,
-            "rate": round(called / asked, 6) if asked else None, "answered": len(t)}
+            "called": len(t), "called_by_the_row_rule_the_published_rate_uses": len(t),
+            "called_at_max_score_>=0.5": called, "asked": asked,
+            "rate": round(len(t) / asked, 6) if asked else None,
+            "rate_at_max_score_>=0.5": round(called / asked, 6) if asked else None,
+            "answered": len(t)}
     man["arm_T_the_comparator_plane"] = armT
 
     # ---- arm O: the oracle ceiling over geNomad's own per-gene marker classes ----------
