@@ -1,0 +1,105 @@
+{
+  "status": "a PRE-DECLARED question, population, unit, score, arms, controls, predictions and KILL conditions, written BEFORE anything was staged, any sequence fetched, any search run or any new rate computed. The only numbers that existed when this was written are the three recomputed from COMMITTED call sets and recorded verbatim under `what_was_already_known`, because a declaration that hides its own starting point cannot be read.",
+  "declared": "2026-12-07",
+  "declared_after": "results/plasmid_calls/ (#87), results/plasmid_ambiguity/ (#89), results/mobile_gene_gate/ (#90) and results/mobile_gate_distant/ (#93, which shipped the gate). SPEC 12.16 is answered and closed; this is a new question about the same arm.",
+  "declared_before": "micromamba, DIAMOND, geNomad, VirSorter2, any RefSeq release, any Zenodo deposit, any Pfam release or any fragment had been fetched into this container.",
+
+  "the_question": {
+    "asked_by": "Imo, 2026-12-07, in the project thread: 'i think we really need to get below 1% here without sacrificing our AUROC'.",
+    "the_quantity": "the shipped four-stage cascade's false-call rate on 1,500 nt fragments of VirSorter2's own plasmid negative set, which main at 3a97179 reads as 10.75% of 995 as labelled and 7.52% of the 731 adjudicable (clean-tier) fragments.",
+    "the_target": "below 1% of the same denominators, at a dsDNA-phage fragment recall that is NOT worse than what hapax's own evidence score already delivers at the same rate.",
+    "what_the_answer_has_to_be_able_to_be": "that no rule beats a threshold - that the whole plasmid gap is an operating-point choice on a curve nothing lifts, so the 1% target is bought with dsDNA phage recall and nothing else. That is the outcome the arms below are built to be able to return, and the reference curve is declared first precisely so a new rule is scored against it rather than against the shipped point."
+  },
+
+  "what_was_already_known_when_this_was_declared": {
+    "source": "recomputed here from results/plasmid_calls/plasmid_calls_s1.json and results/mobile_gene_gate/mobile_gene_gate_plasmid_s1.json, both committed. No search was run.",
+    "the_shipped_point": "plasmid 10.75% (107/995), clean tier 7.52%, dsDNA phage fragments 59.00% (236/400), RNA fragments 100.0% (365/365).",
+    "a_threshold_already_reaches_the_target": "ranking fragments by the winning surviving HSP's bitscore and cutting at 395 reads plasmid 0.90% (9/995), clean tier 0.14% (1/731), dsDNA phage 7.25% (29/400), RNA 98.36%.",
+    "the_AUROC_of_that_score": "dsDNA phage vs plasmid 0.7475 as labelled and 0.7665 on the clean tier; RNA vs plasmid 0.9997; all viral vs plasmid 0.8678.",
+    "so_the_gap_is_a_dsDNA_discrimination_gap": "and 'below 1% without sacrificing AUROC' is a statement about lifting a 0.75 curve, not about moving along it.",
+    "and_one_of_the_three_proposed_ideas_is_largely_already_dead": "plasmid-specific marker sets. results/mobile_gene_gate/'s `mobile_wide` set of 483 Pfam families already carries the replication initiators (RepA/RepB/RepL/IncFII_repA/Rep_trans), the relaxase and MOB families (Relaxase, Mob_relaxase, MobA_MobL, MobC, TrwC), the conjugation machinery (VirB3/4/7/8, TrbC/I/L, TraG/TraD/TraI/TraS), partition (ParA/ParB) and the toxin-antitoxin and antirestriction classes. Its query-side arm `Q_mobile_wide_Hnone` removes 34 of 137 for 2.94% of phage calls, and the whole 62-cell grid lies between 9.65% and 11.16%. A fresh hand-built plasmid marker list is therefore NOT an arm here; what is untried is AGGREGATION over genes and a BETTER PER-GENE ANNOTATION than Pfam names, which is what arms G and O are."
+  },
+
+  "the_population_and_the_unit": {
+    "negative": "neg_plasmid_b1500, 995 fragments, rebuilt by the identical `public_bench_sets.py --seed 1` invocation of experiments/plasmid_calls_run.sh with NO --bands (the bands list is consumed by the shared RNG; restricting it draws 997). Reported on BOTH denominators every time: 995 as labelled and the 731 clean-tier fragments of results/plasmid_ambiguity/tiers.tsv.",
+    "positive_fragments": "nonrefseq_dsDNAphage_b1500, 400 fragments of VirSorter2's own non-RefSeq dsDNA phage deposit, and nonrefseq_RNA, 365 whole records.",
+    "positive_whole_genomes": "timesplit_whole, 934 post-cutoff RefSeq viral records. REQUIRED, not optional: results/plasmid_calls/ killed the dominance arm because it had been withheld as free on a fragment-only positive set and deletes 227 of 911 whole genomes. Any arm that reaches 1% on fragments is re-read here before it is called cheap.",
+    "nulls": "the shuffled twin of every arm, from experiments/shuffle_control.py, imported, never reimplemented.",
+    "the_unit_of_a_rate": "one fragment. A whole-genome arm additionally reports genomes losing EVERY call they had, which is the only cost that is a miss (amendment 1 of experiments/mobile_gate_distant.json)."
+  },
+
+  "arm_R_the_reference_curve_which_every_other_arm_is_scored_against": {
+    "why_it_comes_first": "a rule that removes calls is one point. A point is only better or worse than a CURVE, and this arm's whole purpose is that the baseline is served before anything is proposed against it - the failure mode cognate's [[cognate-serve-the-baseline]] records, where an under-served baseline flattered the hypothesis three times running.",
+    "the_scores": [
+      "R1 bitscore of the winning surviving HSP after the shipped cascade; no call scores 0. This is the score the three numbers above were computed with.",
+      "R2 percent identity of that HSP.",
+      "R3 bits per aligned residue of that HSP.",
+      "R4 the viral HSP's bitscore minus the best overlapping cellular rival's, i.e. the region contest's own margin, which the contest thresholds at 0 and never reports as a continuous quantity."
+    ],
+    "what_is_reported": "for each score: the full ROC over the matched arms, its AUROC with a bootstrap range, the operating point where the plasmid rate first falls below 1%, and the same at 0.6%, each with the dsDNA phage recall, the RNA recall and the clean-tier rate there.",
+    "the_pre_registered_reading": "R1 is published above. R2, R3 and R4 are unmeasured and any of them may be a better score; R4 is the one with a mechanism behind it, because a plasmid gene that beats its cellular rival by 2 bits is a different claim from one that beats it by 200."
+  },
+
+  "arm_T_the_comparator_plane": {
+    "the_hole_this_fills": "geNomad's 0.6% and VirSorter2's 11.6% were measured on the plasmid fragments ONLY. Neither tool has ever been run on nonrefseq_dsDNAphage_b1500, so the '23x worse' comparison this project quotes at itself has never been at a matched recall - and results/rna_margin/ measured geNomad at 16.4% on 500 nt fragments against 86.4% on whole genomes, so a strict operating point at 1,500 nt is the ordinary expectation rather than a special pleading.",
+    "what_is_run": "geNomad 1.9.0 (reduced marker set, as every other number in this repo for it) and VirSorter2 2.2.2 on the 400 dsDNA phage fragments and their shuffled twins, through experiments/public_bench_tools.py so the harness is the one the published rates came from. geNomad is also re-run on the 995 plasmid fragments, because its 0.6% must reproduce before its recall means anything.",
+    "and_they_get_curves_not_points": "both emit a continuous score (geNomad `virus_score`, VirSorter2 `max_score`), so each gets its own ROC and AUROC on the same two arms, which is the only comparison that is not an operating-point artefact.",
+    "the_known_asymmetry_restated": "the query sets postdate hapax's r222 index and may not postdate the comparators' training data. That flatters hapax on recall and is stated wherever a recall is compared, exactly as results/public_bench/ states it."
+  },
+
+  "arm_G_gene_level_evidence_combined_over_the_fragment": {
+    "the_rule": "call ORFs on the query with pyrodigal, score each against the viral index and against the plasmid-marker library, and refuse a viral call where the fragment's genes, taken together, lean plasmid - over a declared grid of aggregation rules: any-plasmid-gene, plasmid genes outnumber viral genes, summed plasmid bits exceed summed viral bits, and the same three with the called region's own gene excluded.",
+    "why_it_is_not_PR_90_again": "#90 asked whether ONE gene carries a mobile family, on the subject or on the query, and never aggregated. geNomad's whole mechanism is aggregation over genes, and results/rna_margin/ established that the difference between the two tools IS aggregation - so this is that mechanism in hapax's vocabulary, and it is the one place the 0.75 curve could plausibly be lifted.",
+    "what_is_expected_to_be_wrong_with_it": "a 1,500 nt fragment holds one or two genes, so there is almost nothing to aggregate, and the arm should be nearly inert on the fragment unit and only bite on whole genomes. If it reads a large removal on fragments, suspect the ORF caller before believing it."
+  },
+
+  "arm_O_the_oracle_ceiling_never_a_shippable_rule": {
+    "the_rule": "arm G's aggregation grid, with geNomad's OWN per-gene marker classes (virus / plasmid / chromosome, from its `*_genes.tsv`) in place of the Pfam-name proxy.",
+    "what_it_answers": "whether <1% is reachable by ANY per-gene plasmid-evidence rule, independent of how good our annotation is. It is an upper bound on arm G and on every future plasmid-marker proposal.",
+    "why_it_is_declared_unshippable": "it makes hapax's specificity a function of the comparator it is benchmarked against, which is circular in both directions. It is a ceiling, labelled a ceiling, and the report refuses to quote it as a rate hapax achieves.",
+    "it_gates_arm_G": "arm O runs FIRST, because it is an upper bound and it comes free from arm T's geNomad run. If arm O cannot reach 1% at a dsDNA phage recall above arm R's curve, arm G's Pfam channel cannot either and is reported as foreclosed rather than run - with that reasoning stated as a declared conditional, not decided afterwards."
+  },
+
+  "arm_S_the_supervised_classifier_on_grouped_splits": {
+    "the_rule": "logistic regression and a small gradient-boosted tree over per-call evidence features - the four R scores, aligned length, the number of surviving regions and distinct subjects, the subject's product class and its mobile/virion family flags, the presence and margin of a cellular rival, query ORF count and GC - trained plasmid-vs-phage and evaluated with GroupKFold on the SOURCE RECORD accession, so no record contributes to both sides of a split.",
+    "the_two_traps_it_is_built_against": "(1) a near-constant model reads at the ceiling and looks like a result ([[cognate-degenerate-model-trap]]); the census of predicted-positive rate per fold is reported. (2) a feature that encodes the label by construction - the subject product class is a free text field of the index and `plasmid` appears in it, so the feature set is reported family by family and the arm is re-run with every name-derived feature dropped.",
+    "what_it_is_reported_as": "a held-out ROC against arm R's curve, and nothing else. It is NOT a proposal to ship a classifier; it answers whether the per-call feature space holds discrimination the rules are leaving on the table."
+  },
+
+  "arm_D_distance_and_the_real_library": {
+    "when_it_runs": "only for an arm that reaches the target above arm R's curve.",
+    "what_it_is": "the cost arm of results/distant_range/ at id50/id35/id25, re-staged the way results/mobile_gate_distant/ established it can be (the 160-genome committed panel out of RefSeq release 238; the SPECIFICITY arms remain unstageable and no distant false-call rate is claimed), plus the committed wastewater library contigs.",
+    "the_threshold_it_is_judged_against": "1.69% of real phage fragment calls, the figure that would put a rule below the shipped subject witness's exchange rate."
+  },
+
+  "controls_every_one_of_which_can_fail": [
+    "C1 the shuffled twin of every arm, through experiments/shuffle_control.py. A new instrument reading above zero on shuffled sequence is the instrument, not the sequence.",
+    "C2 reproduction before anything new: 995/377/188 asserted by `plasmid_calls.py --expect` and the shipped 137, the post-gate 107 and the 400-arm 238 reproduced fragment by fragment against the committed lists. A disagreement stops the run.",
+    "C3 geNomad's 0.6% on the plasmid fragments must reproduce before its recall on the positive arm is quoted.",
+    "C4 a POSITIVE census for every new instrument: how many fragments it read any evidence on at all. An empty table and a search that never ran are the same zero, and this project has shipped that confusion twice.",
+    "C5 the fixed-total random null of results/mobile_gene_gate/: pool both arms' calls, remove the same TOTAL at random, count how many land on the positive arm. A rule's cost is only cheap against that distribution. Reused by import, not rewritten - the earlier version drew n from one arm and counted n, and so could not fail.",
+    "C6 both denominators, always: 995 as labelled and 731 clean-tier.",
+    "C7 the whole-genome positive arm for any arm that reaches the target on fragments.",
+    "C8 the RNA arm must not move. It is at 100% and 0.9997 AUROC and it is what this tool is for."
+  ],
+
+  "kill_conditions": {
+    "K1": "if geNomad's dsDNA-phage fragment recall at its own 0.6% plasmid rate is at or below hapax's recall at a matched 0.6% rate on arm R's best score, then geNomad does not dominate on this unit, the 23x comparison is an operating-point artefact, and the deliverable is a REPORTING change - the two tools' curves - rather than a new rule. This is a pass for the tool and a kill for the premise of the target, and it is written down before the number exists.",
+    "K2": "if no arm reaches a plasmid rate below 1% at a dsDNA-phage recall above arm R's curve at the same rate, then <1% is not reachable by a better rule on this unit, and the target is a threshold decision with a recall price - which is reported with the price, not as a failure to find a rule.",
+    "K3": "an arm that reaches the target above the curve but costs more than 1.69% of real phage fragment calls at id35 or id25 is measured and not shippable, the same bar results/mobile_gate_distant/ held the gate to.",
+    "K4": "if arm S beats the rule arms but its predicted-positive rate per fold is within a few points of constant, the arm is a degenerate model and is reported as one rather than as discrimination."
+  },
+
+  "predictions_recorded_so_they_can_be_wrong": {
+    "P1": "K1 fires: geNomad's recall on 1,500 nt dsDNA phage fragments is well below its 86.4% whole-genome figure and plausibly below 40%, and its 0.6% is a strict operating point rather than a better curve.",
+    "P2": "K2 also fires: no arm lifts the curve enough to reach 1% at a recall above it, because the residue is the mobile gene pool and three runs have now priced every way of naming it.",
+    "P3": "arm G is nearly inert on 1,500 nt and bites only on whole genomes, where it will look expensive for the reason dominance did.",
+    "P4": "arm O does NOT reach 1% at a useful recall either - i.e. even a perfect per-gene plasmid annotation does not separate a plasmid's mobilisation gene from a phage's, which is the same statement results/plasmid_calls/ made about indexes, one level up. If P4 is wrong, the gap is content and the route is a better per-gene annotation, and that is the most useful thing this run could return.",
+    "P5": "R4, the contest margin, is a better score than R1 and lifts the AUROC, because a bare bitscore confounds evidence strength with alignment length."
+  },
+
+  "spend": {
+    "authorised": "CPU only, $0, one container. [[cognate-cloud-spend-rule]] allows up to $20 with a cost report first; nothing here needs it.",
+    "what_the_environment_cannot_reach": "to be recorded in the report as it is found, not asserted here."
+  }
+}
