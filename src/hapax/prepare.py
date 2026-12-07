@@ -334,6 +334,38 @@ def _gate_args(cfg: Config) -> list:
     return ["--mobile-gate-dir", gate.parent if gate.name == "sets.json" else gate]
 
 
+def _scope_args(cfg: Config) -> list:
+    """The RNA scope's label table, or nothing at all.
+
+    WHAT IT ADDS. A SECOND call file, `viral_calls_rna.tsv`, holding the calls whose
+    winning subject is an Orthornavirae virus by NCBI lineage. The primary call set is
+    written identically either way, which is the whole design and is asserted by
+    `tests/test_rna_scope_output.py` rather than assumed: the scope keeps 34.64% of this
+    sample's shipped calls (`results/rna_only_scope/`), so a version of this that filtered
+    the one output would delete two thirds of a run's results for anyone who turned it on,
+    and the dsDNA phage calls it drops are correct calls rather than errors.
+
+    WHY IT IS WORTH HAVING. On that scope the plasmid false-call rate goes 10.75% -> 0.00%
+    (0 of 995 fragments) at no measured RNA cost - 365 of 365 at 1,500 nt - and AUROC
+    against the plasmid negative reads 0.9964 where the same cascade on dsDNA phage reads
+    0.7488. `results/rna_all/` then prices a LOOSER floor inside the scope: at E = 1e-3 and
+    35 bits this library yields 30 more in-scope calls with zero false calls on either
+    control. Neither of those is wired here - this key writes the scoped file at the
+    shipped operating point and nothing else - because the looser point's own report says
+    what about it is still unmeasured.
+
+    NO REFUSAL AND NO PARTNER KEY. Unlike `mobile_gate`, the scope needs nothing else
+    declared: it reads a lineage for subjects the calls already name. Absent, the stage
+    records the output as not written with its reason, so a run without the directory and
+    a run whose RNA output was empty are distinguishable - the defect
+    [[hapax-witness-stage-wiring]] records, where one missing key disabled a rule silently.
+    """
+    scope = cfg.databases.get("rna_scope")
+    if not scope:
+        return []
+    return ["--rna-scope-dir", Path(scope)]
+
+
 def split(cfg: Config, contigs: Path, work: Path, out: Path, repo: Path) -> dict:
     """Identify the contigs, and split them by that and never by assembly.
 
@@ -377,7 +409,7 @@ def split(cfg: Config, contigs: Path, work: Path, out: Path, repo: Path) -> dict
               # one container written where a parameter goes. See hapax.tools.
               "--classify-bin", tools.resolve(cfg, "classify"),
               "--diamond-bin", tools.resolve(cfg, "diamond"),
-              *_witness_args(cfg), *_gate_args(cfg)],
+              *_witness_args(cfg), *_gate_args(cfg), *_scope_args(cfg)],
              "identifying the contigs", out)
 
     asm_dir = contigs.parent

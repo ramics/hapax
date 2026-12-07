@@ -342,3 +342,57 @@ on their own output across runs — each row says `reused` where they were — s
 clean run re-executed the code and the report, and re-ran VirSorter2's two new arms, but did
 not re-execute the cached geNomad and Jaeger searches. Seed 1 only, so nothing here is a
 spread.
+
+## 11. `results/plasmid_below_one/` reads four merged runs as inputs, by hash, and re-derives none
+
+Every committed number this run consumes is read through `provenance._sha` and recorded in
+the manifest beside the value: `results/plasmid_calls/plasmid_calls_s1.json` for the call
+sets, `results/mobile_gene_gate/mobile_gene_gate_plasmid_s1.json` and `family_set.json` for
+the shipped gate's operating point, `results/plasmid_ambiguity/tiers.tsv` for the adjudicable
+stratum, and `results/rna_margin/rule.json` for the divergent-panel retention grid. None is
+recomputed. That is deliberate and it is a limit: the four PRs those files came from are the
+provenance for them, and if one is later corrected this directory does not notice — the
+hashes say *which* version was read, not that it was right.
+
+The one quantity re-derived rather than read is the cascade itself, asserted by
+`--expect ARM:BEFORE/CONTEST/SHIPPED/GATED` before any new number is computed: 995/377/188/
+137/107 on the plasmid arm, 400/260/245/238/236 on the dsDNA phage arm, 910 of 934 whole
+genomes. The assertion exists because `results/plasmid_calls/` was produced against a
+still-streaming release catalogue once and gave a complete-looking manifest for 34 query
+genomes.
+
+**The retention figures in §7 of the report are an upper bound on the damage, not a
+measurement of this cascade.** `results/rna_margin/rule.json`'s grid prices a *bare best-hit
+bitscore floor* on the divergent panel; the shipped cascade is strictly stricter, so its
+retention at the same floor is at most that and probably less. The report says so and the
+number is not labelled as the cascade's.
+
+## 12. `results/rna_all/` carries two post-hoc amendments and does not edit its declaration
+
+Both corrections this run made are in the manifest as `amendment_2_*` and `amendment_3_*`
+rather than in `experiments/rna_all.json`, which is unchanged: every manifest pins the
+declaration by `declaration_sha256`, so editing a pre-registration breaks the link to the
+runs that cite it. The same convention `results/rna_only_scope/`'s amendment 1 and
+`results/mobile_gate_distant/`'s amendment 2 follow.
+
+Amendment 2 is the one that reaches other directories. The declared axis — the operating
+bitscore — is not the binding floor, because `region_contest.read_hsps` filters at
+E ≤ 1e-5 before any bitscore applies. **That filter is an operating point no manifest in
+this repository records**, including the ones that quote a bitscore as though it were the
+threshold that decided. The fix is additive: `read_hsps` takes `significance=` with the
+module constant as its default, so every committed number stands and the 26 existing tests
+pass unchanged. Nothing has been re-run to add the field retrospectively, and until
+something is, a "bitscore 50" elsewhere in `results/` should be read as "bitscore 50 at
+E ≤ 1e-5" (SPEC §11.38).
+
+Amendment 3 is local but worth the entry because of how it was found: running the grid twice
+with different arm sets gave different answers from identical hit tables, which is the
+`chase a disagreement about a control before any result` rule paying for itself a second
+time. The label table is now built from every subject in every hit file at any E-value, and
+the grid raises on a subject it cannot find rather than labelling it `unresolved`.
+
+The committed inputs this run reads by hash and does not re-derive:
+`results/contig_fates/contig_fates_s1.tsv` for the fate partition and the named-cellular
+negative, and the two release catalogues. The cascade itself is re-derived and asserted with
+`--expect` and `--expect-tier` before any new number is read, including
+`results/mobile_gate_distant/`'s per-tier column (160/152/149/145/116).

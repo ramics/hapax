@@ -273,6 +273,17 @@ NOT_FETCHABLE = {
                         "tests/fixtures/genomes/background_ecoli.fa, which is what the "
                         "example configuration names; a run over water with a different "
                         "background should say so and point this somewhere else.",
+    "rna_scope": "the RNA scope's label table: an accession -> taxid catalogue for the "
+                 "release the protein index was built from, plus the NCBI taxonomy dump. "
+                 "The taxdump has a stable URL and the catalogue does not: NCBI's "
+                 "release-catalog directory carries the CURRENT release only, and a "
+                 "catalogue from any other release labels the subjects it does not hold "
+                 "'unresolved', which the scope rule reads as not-RNA and which shrinks "
+                 "the scoped output in silence. The release number therefore has to come "
+                 "from whoever built the protein index, which is the one thing a fixed URL "
+                 "here cannot know. `experiments/rna_only_scope_run.sh` holds both "
+                 "commands: the taxdump fetch, and the streamed one-liner that filters a "
+                 "release catalogue to its viral directory.",
     "nucleotide": "a study-specific nucleotide pile. There is no general release to "
                   "fetch, and a wrong one here is a changed operating point for the "
                   "tier that reports named relatives.",

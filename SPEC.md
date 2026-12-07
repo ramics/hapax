@@ -1120,6 +1120,76 @@ section exists to prevent.
     claim. Any proposal that begins by discarding the short end of the residue is
     discarding the part where 10 of the 12 surviving viral-role calls were found
     (`results/family_floor/`). Measured: `results/contig_fates/`.
+35. **A better per-gene plasmid annotation as the route below 1%.** The idea is that the
+    plasmid false calls survive because the comparator cannot recognise a relaxase or a
+    partition ATPase, so a plasmid-specific marker set would remove them. Priced with
+    geNomad's **own** curated per-marker specificity (SPM_C/SPM_P/SPM_V over 227,897
+    markers) standing in for that annotation, which is an upper bound on any per-gene
+    plasmid-evidence rule and better than anything this repo would build: the best of eight
+    declared aggregation rules takes the plasmid arm from **10.75% to 7.14%** (clean tier
+    7.52% to 4.10%), the same exchange rate every rule on this arm has bought at for three
+    runs, and nowhere near 1%. The reason is in the oracle's own census: on the 107
+    surviving plasmid calls the commonest resolved marker class is **shared virus-plasmid
+    (83 of 166 resolved genes)** against 23 genuinely plasmid-specific, and the shared class
+    appears 152 times on the real phage calls. The discriminating class exists and is small;
+    the shared class is the stratum. This also **forecloses the Pfam-name channel** by the
+    conditional declared before the run, and `results/mobile_gene_gate/` had already
+    measured that a profile reaches 1 call a RefSeq description misses and misses 11 it
+    catches. One of the eight rules also costs **20 of 910 whole genomes** for 3 of 236
+    fragment calls - the dominance defect of item 33 in miniature
+    (`results/plasmid_below_one/`).
+36. **A score floor on the shipped cascade as the way to below 1%, taken without its
+    retention number.** It *works*: a 341-bit floor on the region contest's own margin reads
+    0.90% on the plasmid arm. It costs **50 points of dsDNA phage fragment recall** (59.00%
+    to 9.00%) and, read against the 152-genome divergent panel through
+    `results/rna_margin/`'s committed grid, leaves **40.2% retention where the shipped
+    cascade retains 88.8%** - an upper bound on the damage, because the cascade is strictly
+    stricter than the bare rule the grid priced. Not dead as an *option* - it is one of the
+    three routes §12.19 lays out - but dead as a free one, and dead as a thing to report
+    without the panel number beside it. The arm that made this a trap: on the near-exact
+    `nonrefseq_RNA` set the same floor leaves RNA at 98-100%, which reads as "RNA is
+    untouched", and on the divergent panel it costs **42 points of RNA retention**
+    (`results/plasmid_below_one/`).
+37. **A word test on the subject's product description as a way to restrict scope to RNA
+    viruses.** Declared as arm R of `experiments/rna_only_scope.json` and dead twice over.
+    It is fragile: the declared list said `rna-dependent rna polymerase`, RefSeq writes
+    **`RNA-directed RNA polymerase`**, and that one word took the arm from most of the RNA
+    set to **0 of 365** - on a set where 217 of the 365 winning subjects are called exactly
+    that. And corrected it is still strictly worse than the thing it was standing in for:
+    the amended list costs **24.7 points** of RNA recall at 1,500 nt (275 of 365) where a
+    taxonomy lineage lookup on the same subject costs **nothing**, because a third of those
+    fragments carry the maturation or coat protein rather than the polymerase. The wide
+    variant is not an RNA test at all - it keeps 397 of 934 mixed whole genomes against the
+    lineage rule's 340, i.e. it selects DNA-virus proteins. Note the direction, which runs
+    against this project's usual finding: here the curated route wins and the name loses,
+    the reverse of the plasmid gate, where a Pfam profile reached one call a RefSeq
+    description missed and missed eleven it caught (`results/mobile_gene_gate/`). Do not re-propose a product-name channel for a taxonomic
+    question (`results/rna_only_scope/`).
+38. **A bitscore sweep as the way to loosen this cascade.** The operating bitscore below
+    about 40 is not an axis at all: `region_contest.read_hsps` drops every HSP above
+    **E = 1e-5 before any bitscore applies**, so the protein tier reads 5,442 rows at 50
+    bits and 5,758 at 40, 35, 30 and 25 alike, and a dinucleotide-shuffled library reads
+    **exactly 0** at every one of them although its hit table holds 1.48 MB of rows
+    (`results/rna_all/`, amendment 2). The lever is the E-value. **The wider consequence is
+    a reporting defect, not a design one: every "operating bitscore 50" this project has
+    published is conditional on a significance filter that no table, report or manifest
+    carries**, which is this repo's own rule about operating points broken in the one place
+    nobody was looking. `read_hsps` now takes `significance=` as a keyword, defaulting to
+    the module constant so no published number moves. Do not propose a bitscore floor or
+    ceiling as a way to move this cascade's sensitivity without stating the E-value beside
+    it.
+39. **Building a subject label table from search output read at the operating point.** The
+    table that says which subjects are in scope has to be built from **every** subject in
+    **every** hit file at **any** E-value. Built at the shipped significance instead, a
+    subject reachable only at a looser point is absent, labels `unresolved`, and the scope
+    rule reads that as not-RNA - so the looser points silently refuse exactly the calls they
+    exist to admit, and by how much depends on which other arms happened to be in the same
+    invocation: 343 in scope at E = 1e-3 with four arms and 351 with eight, from identical
+    tables, against 353 once the table is complete (`results/rna_all/`, amendment 3). It was found by a control that was not aimed
+    at it. A lookup table shares the operating point of whatever produced its keys, and the
+    general rule is the one `library_facts` already states: the fallback is the bug. The
+    scope lookup now raises on a subject reachable at the point being read but absent from
+    the table, and `absent` is kept distinct from the declared `unresolved` class.
 
 
 
@@ -1325,7 +1395,7 @@ The reach is also an **RNA** reach: 57 of 80 RNA genomes against 41 of 80 DNA at
 same band. The declared prediction that the split would be gene length is refused in both
 halves.
 
-### 12.13 The competitors' own decision rules cannot be ablated from outside
+### 12.13 The competitors' own decision rules cannot be ablated from outside — except geNomad's, which can
 
 `results/rna_margin/` establishes by ablation that hapax's advantage is its single-hit rule
 and not its index: the rule is moved on hapax's own calls against a fixed index, and
@@ -1349,6 +1419,18 @@ Two experiments would settle it, both cheap and neither run:
    call would have been under a one-marker rule. That is the matching ablation to hapax's,
    on the other tool, and it is the only way to turn the inference above into a
    measurement.
+
+**Amendment, `results/plasmid_below_one/`: for geNomad this is false, and the ablation has
+been done.** `marker-classification` and `nn-classification` each write their own scored
+table, so the gene-level marker aggregation and the nucleotide neural network have separate
+ROC curves and the shipped score is a blend of two things that can be read apart. On the
+995-fragment plasmid arm against the 400-fragment dsDNA phage arm: marker aggregation alone
+**0.9115**, the network alone **0.8456**, both as shipped **0.9398**, against hapax's best
+score at **0.7488**. Marker aggregation carries most of it and **both halves individually
+beat this cascade**, which is the part that matters for what to do next - the advantage is
+not one mechanism to copy, and the half that is a composition model is the one §11.3 has
+ruled out for this project five times. The section stands for VirSorter2 and Jaeger, where
+the score table *is* the call table (§12.18).
 
 ### 12.14 Two DNA genomes lose the region contest on every region, and nothing here reaches them
 
@@ -1510,6 +1592,24 @@ it is aimed at; the test for that class is in `tests/test_viral_calls.py`.
 
 ---
 
+**ANSWERED, in part, by `results/plasmid_below_one/`, and the part that is answered is the
+part that was being assumed.** Below 1% is reachable and it is reachable three ways, none
+free; a better per-gene plasmid annotation is **not** one of them (§11.35) and a bare score
+floor costs the divergent panel (§11.36). Two things this section had left implicit are now
+measured. First, the comparison to geNomad was never at a matched recall: neither geNomad
+nor VirSorter2 had been run on the 400 dsDNA phage fragments, so "23x worse specificity"
+had no recall column. Both reproduce (0.60% and 11.56% on the plasmid arm), and on the
+phage fragments geNomad reads **17.25%** against this cascade's 59.00%, so the trade is far
+less lopsided than the specificity ratio alone reads - but geNomad's curve is **above** this
+one at every false-call rate (AUROC 0.9398 against 0.7488, and 79-85% recall at this
+cascade's own 10.75% plasmid rate), so the gap is a discrimination gap and not an operating
+point. Second, **this cascade's ceiling on that unit is 65.00%**: the protein tier finds any
+viral HSP at the operating bitscore on 260 of 400 fragments and the cascade only removes,
+while geNomad reaches 99.75% because it can call a fragment carrying no recognisable gene.
+That is `results/rna_margin/`'s mechanism arriving from the specificity side, and the
+production unit is in the same regime - 96.2% of the discriminating library's named
+background is under 1,500 nt.
+
 ### 12.17 The 733 pile contigs the other tools call and this one cannot
 
 `results/tool_adjudication/` measures it: on the 11,491 redefined unidentified contigs
@@ -1538,6 +1638,105 @@ contig it did not call, membership of its scored set is unestablished. Every thr
 its classifier. It is 1,147 s for 1,416 contigs, so this is cheap; it was not done here
 because nothing else in this run needed the tool re-run, and an inferred scored set would
 have been a second unestablished denominator rather than a fix for the first.
+
+### 12.19 The one route to below 1% that is not dead has no distance number
+
+`results/plasmid_below_one/` arm S: a logistic regression over the evidence the cascade
+already holds for each call - the four candidate scores, aligned length, log E-value,
+surviving regions and distinct subjects, whether a cellular rival exists at all, the subject
+span - trained plasmid-against-phage with whole source records held out by `GroupKFold`. It
+reaches **1% plasmid at 17.00% dsDNA phage fragment recall** against the reference curve's
+9.00%, with name-derived features dropped, and it is not the degenerate near-constant model
+(per-fold predicted probabilities span 0.55 to 0.76). Its AUROC moves +0.007, inside its own
+bootstrap range, so the honest statement is **not** "it discriminates better" but "it is
+roughly twice as good in the 1% corner, which is a sliver of the plane AUROC averages over".
+
+**The experiment, and it is the same one §12.16 held the mobile-gene gate behind:** price it
+on `results/distant_range/` at `id35` and `id25`. Nothing here measures what it costs a
+divergent genome, and a rule trained on near-reference plasmid-against-phage separation is
+exactly the shape that could charge divergence - the gate was expected to and did not
+(§12.16), which is a reason to measure rather than to assume either way. Its cost arms are
+re-stageable for $0 from `experiments/distant_panel.json`; its background arms are not.
+
+Two secondary things hold it back even if that run is clean. Its 0.6% column is unstable -
+6.00% with the name features and 14.75% without, two thresholds landing either side of a
+cluster of nine negatives - and it is a **trained model** in a tool whose whole design is
+rules with stated operating points, which is a question about what this tool is rather than
+about what the numbers say.
+
+### 12.20 An RNA-only scope costs nothing in RNA and 65% of the calls, and its own false-call rate is unmeasured
+
+`results/rna_only_scope/` prices Imo's proposal to shrink the tool to RNA viruses. Inside
+that scope there is no specificity/recall trade left: one lineage lookup on the subject the
+call already rests on takes the plasmid false-call rate from **10.75% to 0.00%** (0 of 995,
+0 of the 731 adjudicable) while RNA recall stays at **100%**, on the full-length unit and on
+the 1,500 nt unit alike. AUROC on RNA positives against the plasmid negatives is **0.9964**
+at the fragment unit against this cascade's 0.7488 on dsDNA phage. All 107 surviving plasmid
+false calls rest on a DNA-virus subject, which is why the rate is zero rather than small:
+the stratum §11.35 could not separate is a *phage* stratum.
+
+**The number that did not exist before that run is the one the decision turns on.** Every
+RNA figure this project had quoted was on 365 full-length genomes; the 1,500 nt RNA arm was
+staged and never searched. It reads **365 of 365**, against 260 of 400 for dsDNA phage at the
+same length, because an RNA virus genome is almost entirely coding. That is
+`results/rna_margin/`'s mechanism and §12.16's ceiling meeting in one place, and it says the
+RNA lead survives being put on the production regime's own unit, which it had never been.
+
+**What is open is not the rule, it is the negative set.** The 0.00% is against a DNA negative
+set, and for an RNA-only tool the false calls that matter are host transcripts, rRNA and
+cellular mRNA. The experiment is the scope rule on this library's own 2,000 taxonomically
+named background contigs, where `results/rna_margin/` measured the bare best-hit rule at
+16.95%; it is a re-staging problem (Berlin contigs, `data/` gitignored, SRA unreachable) and
+not a method problem, the same shape as §12.19's gap. The only thing provable from here is a
+bound: the scope rule only removes, so its background rate is at most the shipped cascade's.
+**No reading of that run supports "an RNA-only tool would have no false calls."**
+
+Three secondary facts belong with the decision. The scope keeps **340 of 934** post-snapshot
+viruses and **34.64% of the 742 calls the shipped production run reports**, so it gives up
+about two thirds of the tool's current output - while the existing false-call gates are
+already an RNA filter nobody designed as one, keeping 93% of RNA-subject rows against 7% of
+DNA-subject rows. The rule does not charge divergence at `id35` and charges **5.3% at
+`id25`** on the fragment unit (3 of 57 RNA genomes whose only surviving relative is out of
+kingdom), while the whole-genome unit reads 100% at every tier - a fragment-level loss a
+genome-level reading cannot see, the inverse of §11.33. And the boundary is **Orthornavirae,
+not Riboviria**: 4 of the panel's 160 records are molecule-word RNA and
+lineage reverse-transcribing, so the realm would quietly include DNA-genome viruses.
+
+### 12.21 A looser floor inside the RNA scope buys real RNA — the output is wired, the looser point is not
+
+`results/rna_all/` answers §12.20's closing question: an RNA-scoped output **can** afford a
+looser floor than the shipped one. On the real library the clean point is **E ≤ 1e-3 at 35
+bits**, which puts **353 contigs in scope against the shipped point's 321 — 32 more RNA
+calls** at **0 of 45,180 shuffled contigs, 0 of 14,934 named-cellular contigs, 0 of 995
+plasmid fragments and 0 of 400 dsDNA phage fragments** in scope, and with *more* divergent
+panel retention rather than less (fragments 216 → 226 at `id35` and 53 → 59 at `id25`,
+genomes 57 → 59 at `id25`). The committed invocation was run twice from clean and every
+point of every arm is identical. So the kill condition does not fire: the gain has ground truth
+behind it and is not an artefact of one library.
+
+**What makes it affordable is the scope gate, not the floor.** At E = 1 and 25 bits the
+library's raw calls go 752 → 2,350 and the shuffled twin's 0 → 1,554 — indefensible on the
+primary output — and the Orthornavirae boundary then removes **86.2% of the shuffled arm's
+calls and 99.1% of the plasmid arm's** against 76.6% of the real library's. Noise and mobile
+elements arrive carrying DNA-virus subjects. That asymmetry is the finding, and it is why a
+looser point is readable inside the scope and nowhere else.
+
+**Two numbers that must travel with it.** The plasmid **0.00% is an operating-point property
+and not a property of the scope** — 1 of 995 at E = 0.1, 2 of 995 at E = 1 — and the
+**named-cellular 0 of 14,934 is a partition rate, not a false-positive rate**: that partition
+is a second instrument whose bias runs in both directions (§12.20), and the one real
+measurement of this quantity is `results/rna_margin/`'s 16.95% for a different rule at a
+different point.
+
+**What is wired is the output, at the shipped operating point.** `[databases] rna_scope`
+writes `viral_calls_rna.tsv` beside `viral_calls.tsv` — the calls whose winning subject is
+Orthornavirae by lineage — and changes nothing in the primary call set, which
+`tests/test_rna_scope_output.py` asserts byte for byte rather than assuming. **The looser
+point is measured and not wired**: turning it on is a decision about what an output is for,
+and what it would still be taking on trust is the unmeasured RNA-only background rate above.
+The experiment that would settle *that* is unchanged from §12.20 and is a re-staging problem.
+
+---
 
 ## 13. Interface
 

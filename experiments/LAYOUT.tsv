@@ -7,7 +7,7 @@ experiments/archaeal_gap.py	provenance	6	5	named by results/README.md, also pinn
 experiments/archaeal_gap_tables.py	provenance	3	3	named by results/archaeal_gap/REPORT.md
 experiments/architecture_call.py	product	21	13	started by the package
 experiments/bench_matched_tables.py	provenance	4	3	named by results/bench_matched/REPORT.md
-experiments/berlin_io.py	product	92	77	imported by subtract_known.py
+experiments/berlin_io.py	product	96	81	imported by subtract_known.py
 experiments/berlin_quality_profile.py	provenance	3	2	named by results/berlin_quality/manifest.json
 experiments/bigindex_bootstrap.sh	support	7	0	used by experiments/ec2_bigindex.py
 experiments/bigindex_harvest.py	provenance	1	1	named by results/divergent_contigs/REPORT.md
@@ -17,10 +17,10 @@ experiments/bigindex_search.py	provenance	5	1	named by results/subtract_known/RE
 experiments/bigindex_userdata.sh	support	3	0	used by experiments/divergent_contig_queries.py
 experiments/block_dispersion.py	package	24	23	named by src/hapax/driver.py
 experiments/block_position_bias.py	provenance	1	1	named by results/block_position_bias/REPORT.md
-experiments/classify_contigs.py	product	92	55	started by the package
-experiments/comparators.py	provenance	7	1	named by results/plasmid_calls/REPORT.md, also pinned by tests/test_plasmid_calls.py
+experiments/classify_contigs.py	product	97	55	started by the package
+experiments/comparators.py	provenance	8	1	named by results/plasmid_calls/REPORT.md, also pinned by tests/test_plasmid_calls.py
 experiments/concern_ranking.py	product	18	11	started by the package
-experiments/conserved_positions.py	product	28	26	imported by family_sort.py
+experiments/conserved_positions.py	product	29	27	imported by family_sort.py
 experiments/contig_fates.py	provenance	6	4	named by results/contig_fates/REPORT.md, also pinned by tests/test_contig_fates.py
 experiments/contig_fates_tables.py	provenance	3	3	named by results/contig_fates/REPORT.md
 experiments/contig_pile_names.py	provenance	0	0	wrote the comparator arms of results/known_positive/ -- its --out files are the work/arms/*.jsonl that known_positive_s1.json and identified/family_sort_s1.json name
@@ -40,15 +40,15 @@ experiments/crossplant_stage.py	product	29	21	started by the package
 experiments/crossplant_userdata.sh	support	3	0	used by experiments/ec2_crossplant.py
 experiments/depth_rarefaction.py	provenance	9	6	named by results/depth_rarefaction/REPORT.md
 experiments/diamond_scaling.py	provenance	3	3	named by results/diamond_scaling/manifest_s1.json
-experiments/distant_range.py	provenance	44	32	named by results/README.md, also pinned by tests/test_archaeal_gap.py
+experiments/distant_range.py	product	51	36	imported by classify_contigs.py
 experiments/distant_range_panel.py	provenance	17	10	named by results/archaeal_gap/addition_manifest.json
 experiments/distant_range_run.sh	provenance	1	1	named by results/distant_range/REPORT.md
 experiments/distant_range_tables.py	provenance	3	2	named by results/distant_range/REPORT.md
 experiments/divergence_calibration.py	provenance	2	2	named by results/divergence_calibration/REPORT.md
 experiments/divergent_contig_queries.py	provenance	0	0	wrote the query set behind results/divergent_contigs/ (core_nt_block_001.jsonl, core_nt_s1.json); the launcher it feeds was reused unchanged, which is why nothing names this builder
-experiments/divergent_contig_workup.py	product	49	37	started by the package
+experiments/divergent_contig_workup.py	product	50	38	started by the package
 experiments/divergent_known.py	product	27	16	started by the package
-experiments/dna_arm.py	provenance	35	28	named by results/archaeal_gap/build_manifest.json, also pinned by tests/test_dna_arm.py
+experiments/dna_arm.py	product	39	32	imported by classify_contigs.py
 experiments/dna_arm_report.sh	provenance	3	1	named by results/dna_arm/REPORT.md, also pinned by tests/test_dna_arm.py
 experiments/dna_arm_run.sh	provenance	2	1	named by results/dna_arm/REPORT.md
 experiments/dna_arm_tables.py	provenance	4	2	named by results/dna_arm/REPORT.md, also pinned by tests/test_dna_arm.py
@@ -66,11 +66,11 @@ experiments/ec2_reach.py	provenance	5	1	named by results/opensource_bench/REPORT
 experiments/ec2_recurrence.py	provenance	3	1	named by results/recurrence/REPORT.md
 experiments/ec2_unknown_fold.py	provenance	0	0	wrote results/unknown_fold/launch_i-*.json -- three committed launch records, written by this launcher
 experiments/fail_loudly_audit.py	provenance	1	1	named by results/fail_loudly_audit/audit.json
-experiments/false_call_cut.py	product	63	48	imported by viral_calls.py
+experiments/false_call_cut.py	product	69	53	imported by viral_calls.py
 experiments/false_call_cut_run.sh	provenance	3	1	named by results/false_call_cut/REPORT.md, also pinned by tests/test_sprot_nonviral.py
 experiments/false_call_cut_tables.py	provenance	2	1	named by results/false_call_cut/TABLES.md
 experiments/family_floor_report.py	provenance	2	2	named by results/family_floor/REPORT.md
-experiments/family_sort.py	product	38	24	started by the package
+experiments/family_sort.py	product	39	25	started by the package
 experiments/fetch_pfam_api.py	provenance	3	1	named by results/known_positive/REPORT.md
 experiments/fetch_run.py	provenance	1	1	named by results/prod_SRR34217566/fetch_manifest_local.json
 experiments/field_independence.py	provenance	2	2	named by results/residue_structure/REPORT.md
@@ -88,38 +88,38 @@ experiments/known_positive_arm.py	provenance	2	2	named by results/known_positive
 experiments/known_strain_divergence.py	product	19	12	started by the package
 experiments/labeller_audit.py	provenance	5	2	named by results/labeller_audit/README.md
 experiments/layout_census.py	support	2	0	used by PLAN.md
-experiments/library_facts.py	product	171	115	imported by subtract_known.py
+experiments/library_facts.py	product	176	120	imported by subtract_known.py
 experiments/library_label_classes.py	provenance	3	1	named by results/residue_census/REPORT.md
 experiments/library_labels.py	provenance	4	1	named by results/residue_census/REPORT.md
 experiments/linkage_census.py	product	41	36	started by the package
-experiments/loud.py	product	152	132	imported by subtract_known.py
+experiments/loud.py	product	157	137	imported by subtract_known.py
 experiments/make_infographic.py	support	1	0	used by SPEC.md
 experiments/make_outputs_figure.py	test-pinned	1	0	named by tests/test_outputs_figure.py
 experiments/make_overview_figure.py	test-pinned	3	0	named by tests/test_outputs_figure.py
 experiments/make_web.py	product	29	12	started by the package
-experiments/matched_specificity.py	product	41	35	imported by viral_calls.py
+experiments/matched_specificity.py	product	45	39	imported by viral_calls.py
 experiments/mate_friends.py	product	41	36	started by the package
 experiments/mate_rho.py	provenance	15	12	named by results/mate_rho/manifest_s1.json
 experiments/mate_separation.py	provenance	9	6	named by results/mate_separation/manifest_s1.json
 experiments/measure_library.py	package	25	16	named by src/hapax/driver.py
 experiments/measure_shuffle_fallbacks.py	provenance	0	0	wrote the measured fallback rates in experiments/SHARED.md section 1; it reports to stdout, so the table is its only record
 experiments/megahit_rename.py	package	8	2	named by src/hapax/assembly_input.py
-experiments/mobile_gate_distant.py	provenance	6	4	named by results/README.md, also pinned by tests/test_mobile_gate_distant.py
-experiments/mobile_gate_distant_run.sh	provenance	1	1	named by results/mobile_gate_distant/REPORT.md
+experiments/mobile_gate_distant.py	provenance	8	4	named by results/README.md, also pinned by tests/test_mobile_gate_distant.py
+experiments/mobile_gate_distant_run.sh	provenance	2	1	named by results/mobile_gate_distant/REPORT.md
 experiments/mobile_gate_distant_tables.py	provenance	1	1	named by results/mobile_gate_distant/TABLES.md
-experiments/mobile_gene_gate.py	provenance	10	4	named by results/README.md, also pinned by tests/test_mobile_gene_gate.py
+experiments/mobile_gene_gate.py	product	15	5	imported by classify_contigs.py
 experiments/mobile_gene_gate_plasmid_arm.py	provenance	4	1	named by results/mobile_gene_gate/REPORT.md
 experiments/mobile_gene_gate_run.sh	provenance	1	1	named by results/mobile_gene_gate/REPORT.md
 experiments/mobile_gene_gate_tables.py	provenance	3	2	named by results/mobile_gene_gate/REPORT.md
 experiments/nontemplate_prefix_map.py	package	90	76	named by src/hapax/measure.py
 experiments/novelty_blocks.py	provenance	23	21	named by results/mate_width/REPORT.md
 experiments/nucleotide_ladder.py	provenance	9	7	named by results/nucleotide_ladder/manifest_s1.json
-experiments/opensource_bench.py	product	54	44	imported by viral_calls.py
+experiments/opensource_bench.py	product	58	48	imported by viral_calls.py
 experiments/opensource_bench_genomad.sh	provenance	1	1	named by results/opensource_bench/REPORT.md
 experiments/opensource_bench_jaeger.sh	provenance	3	2	named by results/bench_matched/REPORT.md
-experiments/opensource_bench_protein_tier.py	provenance	38	30	named by results/archaeal_gap/build_manifest.json
-experiments/opensource_bench_report.py	product	55	45	imported by viral_calls.py
-experiments/opensource_bench_report.sh	provenance	55	45	named by results/archaeal_gap/build_manifest.json, also pinned by tests/test_dna_arm.py
+experiments/opensource_bench_protein_tier.py	product	42	34	imported by classify_contigs.py
+experiments/opensource_bench_report.py	product	59	49	imported by viral_calls.py
+experiments/opensource_bench_report.sh	provenance	59	49	named by results/archaeal_gap/build_manifest.json, also pinned by tests/test_dna_arm.py
 experiments/opensource_bench_timings.py	provenance	2	1	named by results/opensource_bench/REPORT.md, also pinned by tests/test_opensource_bench.py
 experiments/opensource_bench_userdata.sh	provenance	2	1	named by results/opensource_bench/REPORT.md
 experiments/opensource_bench_virsorter2.sh	provenance	1	1	named by results/opensource_bench/REPORT.md
@@ -140,27 +140,30 @@ experiments/pile_definition_effect.py	provenance	3	2	named by results/redefine_p
 experiments/plasmid_ambiguity.py	test-pinned	4	0	named by tests/test_plasmid_ambiguity.py
 experiments/plasmid_ambiguity_run.sh	provenance	2	1	named by results/plasmid_ambiguity/REPORT.md
 experiments/plasmid_ambiguity_tables.py	provenance	3	2	named by results/plasmid_ambiguity/REPORT.md
-experiments/plasmid_calls.py	provenance	17	10	named by results/mobile_gate_distant/family_set_reproduced.json, also pinned by tests/test_plasmid_calls.py
-experiments/plasmid_calls_run.sh	provenance	2	1	named by results/plasmid_calls/REPORT.md
+experiments/plasmid_below_one.py	product	9	4	imported by classify_contigs.py
+experiments/plasmid_below_one_run.sh	provenance	2	1	named by results/plasmid_below_one/REPORT.md
+experiments/plasmid_below_one_tables.py	provenance	3	2	named by results/plasmid_below_one/REPORT.md
+experiments/plasmid_calls.py	product	28	15	imported by classify_contigs.py
+experiments/plasmid_calls_run.sh	provenance	4	1	named by results/plasmid_calls/REPORT.md
 experiments/plasmid_calls_tables.py	provenance	3	2	named by results/plasmid_calls/REPORT.md
-experiments/plasmid_evidence.py	provenance	13	9	named by results/mobile_gate_distant/family_set_reproduced.json, also pinned by tests/test_plasmid_ambiguity.py
+experiments/plasmid_evidence.py	product	15	10	imported by classify_contigs.py
 experiments/plasmid_prodigal.py	support	2	0	used by experiments/plasmid_ambiguity_run.sh
 experiments/plasmid_proteins.py	provenance	4	1	named by results/plasmid_calls/REPORT.md, also pinned by tests/test_plasmid_calls.py
 experiments/prod_oneshot.sh	package	5	1	named by hapax.py
-experiments/prod_run.sh	package	9	2	named by src/hapax/prepare.py
+experiments/prod_run.sh	package	10	2	named by src/hapax/prepare.py
 experiments/prod_userdata.sh	package	9	0	named by src/hapax/fetchdb.py
 experiments/prodigal_on_rrna.py	provenance	9	6	named by results/rrna_content/REPORT.md
 experiments/profile_arms.py	provenance	15	11	named by results/structure_range/removal_background_s1.json, also pinned by tests/test_profile_arms.py
 experiments/profile_reach.py	provenance	9	3	named by results/profile_reach/REPORT.md, also pinned by tests/test_search_hits.py
 experiments/protein_family_map.py	provenance	3	3	named by results/README.md
-experiments/provenance.py	product	293	203	imported by subtract_known.py
+experiments/provenance.py	product	302	208	imported by subtract_known.py
 experiments/public_bench_contest.py	test-pinned	5	0	named by tests/test_public_bench.py
 experiments/public_bench_family.py	test-pinned	3	0	named by tests/test_public_bench.py
-experiments/public_bench_labels.py	provenance	9	3	named by results/PROVENANCE.md, also pinned by tests/test_public_bench.py
+experiments/public_bench_labels.py	provenance	10	3	named by results/PROVENANCE.md, also pinned by tests/test_public_bench.py
 experiments/public_bench_report.py	provenance	5	2	named by results/public_bench/REPORT.md, also pinned by tests/test_public_bench.py
 experiments/public_bench_run.sh	provenance	4	2	named by results/PROVENANCE.md, also pinned by tests/test_public_bench.py
-experiments/public_bench_sets.py	provenance	14	2	named by results/plasmid_calls/REPORT.md, also pinned by tests/test_public_bench.py
-experiments/public_bench_tools.py	test-pinned	9	0	named by tests/test_public_bench.py
+experiments/public_bench_sets.py	provenance	21	2	named by results/plasmid_calls/REPORT.md, also pinned by tests/test_public_bench.py
+experiments/public_bench_tools.py	test-pinned	13	0	named by tests/test_public_bench.py
 experiments/public_benchmarks.py	provenance	8	3	named by results/public_bench/family_heldout_s1.json, also pinned by tests/test_public_bench.py
 experiments/public_health_profile.py	product	18	11	started by the package
 experiments/quality_profile.py	provenance	2	2	named by results/quality_profile/manifest.json
@@ -177,8 +180,8 @@ experiments/recurrence_report.py	provenance	3	3	named by results/recurrence/REPO
 experiments/recurrence_self_control.py	provenance	2	2	named by results/recurrence/REPORT.md
 experiments/recurrence_userdata.sh	provenance	3	1	named by results/recurrence/REPORT.md
 experiments/redefine_pile.py	provenance	4	2	named by results/redefine_pile/REPORT.md
-experiments/reference_classes.py	product	75	63	imported by viral_calls.py
-experiments/region_contest.py	product	77	54	imported by viral_calls.py
+experiments/reference_classes.py	product	80	68	imported by viral_calls.py
+experiments/region_contest.py	product	86	59	imported by viral_calls.py
 experiments/remote_blast_check.py	provenance	9	7	named by results/blast_check/manifest_s1.json
 experiments/removal_shortlist.py	product	37	31	started by the package
 experiments/report_blastcheck.py	provenance	1	1	named by results/subtract_known/REPORT.md
@@ -207,13 +210,19 @@ experiments/residue_contig_annotation.py	provenance	5	2	named by results/fail_lo
 experiments/residue_contig_mass.py	provenance	2	2	named by results/residue_census/CONTIGS.md
 experiments/residue_contig_overlap.py	provenance	8	7	named by results/residue_census/CONTIGS.md, also pinned by tests/test_shuffle_control.py
 experiments/residue_depth.py	provenance	6	6	named by results/residue_census/REPORT.md
-experiments/residue_report.py	product	98	81	started by the package
+experiments/residue_report.py	product	102	85	started by the package
 experiments/residue_structure.py	provenance	6	2	named by results/fail_loudly_audit/SHUFFLES.md, also pinned by tests/test_shuffle_control.py
 experiments/residue_structure_analyse.py	provenance	4	2	named by results/residue_structure/REPORT.md
 experiments/residue_structure_figure.py	provenance	2	1	named by results/residue_structure/REPORT.md
 experiments/residue_structure_points.py	provenance	2	2	named by results/residue_structure/REPORT.md
+experiments/rna_all.py	test-pinned	2	0	named by tests/test_rna_all.py
+experiments/rna_all_run.sh	provenance	1	1	named by results/rna_all/REPORT.md
+experiments/rna_all_tables.py	provenance	3	2	named by results/rna_all/REPORT.md
 experiments/rna_margin.py	provenance	6	5	named by results/README.md, also pinned by tests/test_rna_margin.py
 experiments/rna_margin_tables.py	provenance	2	2	named by results/rna_margin/REPORT.md
+experiments/rna_only_scope.py	product	8	3	imported by classify_contigs.py
+experiments/rna_only_scope_run.sh	package	4	1	named by src/hapax/fetchdb.py
+experiments/rna_only_scope_tables.py	provenance	3	2	named by results/rna_only_scope/REPORT.md
 experiments/rrna_content.py	provenance	8	5	named by results/rrna_content/manifest_s1.json
 experiments/rrna_contigs.py	provenance	6	2	named by results/PROVENANCE.md, also pinned by tests/test_library_facts.py
 experiments/rrna_control.py	provenance	4	2	named by results/rrna_content/REPORT.md
@@ -223,13 +232,13 @@ experiments/rrna_peptide_reach.py	provenance	8	6	named by results/rrna_content/R
 experiments/rrna_sampler_check.py	provenance	3	2	named by results/rrna_content/REPORT.md
 experiments/run_ledger.py	provenance	3	2	named by results/prod_SRR34217566/LEDGER.md, also pinned by tests/test_prod_run.py
 experiments/run_rows.py	product	15	10	imported by make_web.py
-experiments/search_hits.py	product	99	74	imported by viral_calls.py
+experiments/search_hits.py	product	105	79	imported by viral_calls.py
 experiments/seed_degeneracy_audit.py	provenance	3	3	named by results/README.md
 experiments/select_pairs.py	provenance	3	2	named by results/pair_ladder/REPORT.md
 experiments/shape_axis_ladder.py	provenance	2	2	named by results/shape_axis_ladder/manifest_s1.json
-experiments/shuffle_control.py	product	144	103	imported by residue_report.py
+experiments/shuffle_control.py	product	152	108	imported by residue_report.py
 experiments/shuffle_fallback_audit.py	provenance	7	6	named by results/fail_loudly_audit/SHUFFLES.md, also pinned by tests/test_shuffle_control.py
-experiments/spike_holdout.py	product	82	70	started by the package
+experiments/spike_holdout.py	product	86	74	started by the package
 experiments/sprot_nonviral.py	package	8	1	named by src/hapax/fetchdb.py
 experiments/stage_refs.py	product	37	25	imported by removal_shortlist.py
 experiments/structure_alphabet.py	product	19	15	imported by structure_sort.py
@@ -244,7 +253,7 @@ experiments/subject_names.py	product	13	10	started by the package
 experiments/subsample_fasta.py	provenance	0	0	wrote the subsampled protein indexes the absence and mate-correlation ladders are measured against (uniref50_1pct, uniref50_10pct in results/absence_curve/)
 experiments/subsample_uniref.py	provenance	5	2	named by results/mate_width/REPORT.md
 experiments/subsample_uniref_seeded.py	provenance	0	0	wrote results/subtract_known/ -- it was called experiments/subsample_uniref.py when the cascade ran it, so those manifests name it by the old path; the rename changed no bytes, so the script_sha256 beside that name still pins this code (see its docstring)
-experiments/subtract_known.py	product	216	139	started by the package
+experiments/subtract_known.py	product	220	143	started by the package
 experiments/survivor_census.py	provenance	14	10	named by results/false_call_cut/survivor_census_s1.json, also pinned by tests/test_false_call_cut.py
 experiments/token_profile.py	product	20	16	imported by structure_sort.py
 experiments/tool_adjudication.py	test-pinned	3	0	named by tests/test_tool_adjudication.py
@@ -260,11 +269,11 @@ experiments/unknown_census.py	provenance	3	2	named by results/PROVENANCE.md, als
 experiments/unknown_family_discordance.py	provenance	1	1	named by results/unknown_census/REPORT.md
 experiments/unknown_fold.py	support	3	0	used by experiments/ec2_unknown_fold.py
 experiments/unknown_fold_userdata.sh	support	1	0	used by experiments/ec2_unknown_fold.py
-experiments/viral_call_arms.py	provenance	51	40	named by results/archaeal_gap/build_manifest.json, also pinned by tests/test_matched_specificity.py
-experiments/viral_calls.py	product	16	5	started by the package
+experiments/viral_call_arms.py	product	55	44	imported by classify_contigs.py
+experiments/viral_calls.py	product	17	5	started by the package
 experiments/viral_calls_run.sh	provenance	10	2	named by results/bench_matched/REPORT.md, also pinned by tests/test_matched_specificity.py
 experiments/viral_positive_sets.py	provenance	4	2	named by results/false_call_cut/REPORT.md
 experiments/viral_share.py	provenance	6	2	named by results/bench_matched/REPORT.md, also pinned by tests/test_matched_specificity.py
 experiments/weak_hit_conversion.py	provenance	3	3	named by results/weak_hits/REPORT.md
 experiments/web_controls.py	product	15	12	imported by make_web.py
-experiments/witness_subjects.py	product	13	1	imported by classify_contigs.py
+experiments/witness_subjects.py	product	16	1	imported by classify_contigs.py

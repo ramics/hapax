@@ -77,16 +77,27 @@ def production_point() -> tuple[float, float]:
     return float(p["overlap"]), float(p["margin_bits"])
 
 
-def read_hsps(path: Path, *, program: str = "diamond_blastx") -> dict:
+def read_hsps(path: Path, *, program: str = "diamond_blastx",
+              significance: float = SIGNIFICANCE) -> dict:
     """Every significant HSP per query, with its query-coordinate span.
 
     Spans come from `qstart`/`qend` only. `length` is the alignment column count and includes
     gaps, so using it as a span overstates the region and would let a short gapped hit
     contest a long one - the same defect `viral_share.py` records.
+
+    `significance` DEFAULTS TO THE MODULE CONSTANT AND EXISTS BECAUSE THAT CONSTANT IS AN
+    OPERATING POINT NOBODY WAS REPORTING. `results/rna_all/` set out to sweep the operating
+    bitscore and found the sweep saturating below about 40 bits: this filter runs BEFORE any
+    bitscore floor, so on that library the E-value and not the bitscore was the binding floor,
+    and every "operating bitscore 50" in this repo is conditional on an E-value of 1e-5 that
+    no table carries. The parameter is here so a caller can sweep it rather than re-type this
+    parser - the convention that search-output parsing is imported, never copied. Every
+    existing caller passes nothing and gets exactly the previous behaviour; a caller that
+    passes a value must report it beside any number it produces.
     """
     out: dict[str, list[dict]] = collections.defaultdict(list)
     for row in search_hits.read_hits(path, program=program):
-        if float(row["evalue"]) > SIGNIFICANCE:
+        if float(row["evalue"]) > significance:
             continue
         qs, qe = int(row["qstart"]), int(row["qend"])
         ss, se = int(row["sstart"]), int(row["send"])

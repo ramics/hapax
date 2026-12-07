@@ -5,16 +5,16 @@ scripts that all look alike. They are not alike: three different things are mixe
 and they have opposite handling rules. This page says which is which, and the census that
 derives it is `experiments/layout_census.py`, whose output is `experiments/LAYOUT.tsv`.
 
-Counts as regenerated 2026-12-05 (`python3 experiments/layout_census.py --out experiments/LAYOUT.tsv`).
+Counts as regenerated 2026-12-07 (`python3 experiments/layout_census.py --out experiments/LAYOUT.tsv`).
 The counts this page first carried were typed on 2026-12-03 and were not regenerated as
 scripts landed, so they had drifted by 64 files; the table is the census's output, not prose:
 
 | class | files | rule |
 |---|---|---|
-| `product` | 41 | `hapax run` starts it, or a started script imports it. Breaking one breaks the tool. |
-| `package` | 11 | `src/hapax/` or `hapax.py` names it by path. Moving one breaks an install. |
-| `provenance` | 198 | a committed result names it and pins its hash. Removing one breaks the record. |
-| `test-pinned` | 7 | only a test names it, the figure generators among them, held to their committed output. |
+| `product` | 50 | `hapax run` starts it, or a started script imports it. Breaking one breaks the tool. |
+| `package` | 12 | `src/hapax/` or `hapax.py` names it by path. Moving one breaks an install. |
+| `provenance` | 196 | a committed result names it and pins its hash. Removing one breaks the record. |
+| `test-pinned` | 8 | only a test names it, the figure generators among them, held to their committed output. |
 | `support` | 12 | called only by another script in this directory. |
 | `unreferenced` | 0 | nothing names it and no committed output is recorded for it. |
 
@@ -36,6 +36,15 @@ tomorrow appears here without an edit.
 committed number to the `script_sha256` of the script that wrote it. A script whose only
 reference is a results manifest is the record of a published figure. Deleting it does not
 break a run; it breaks the record, silently, which is worse.
+
+**The product class grew by six on 2026-12-07, and five of those are a dependency chain
+rather than new code.** Wiring the RNA-scoped output made `classify_contigs.py` import
+`rna_only_scope.py`, which imports `plasmid_below_one.py`, `distant_range.py`, `dna_arm.py`
+and `opensource_bench_protein_tier.py` — all four were `provenance` the day before. The
+import is lazy and only fires when `[databases] rna_scope` is set, but the classification is
+right: a started script names them, so breaking one can break a run. That is the price of
+this repo's rule that a measured rule is imported and never re-typed, and it is cheaper than
+the two bugs the rule exists to prevent.
 
 **Only `unreferenced` is removable, and the set is empty.** This is the finding of this
 pass and it is the opposite of what the cleanup audit assumed.

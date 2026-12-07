@@ -1,0 +1,59 @@
+{
+  "question": "Imo, 2026-12-07: 'definitely, let's try do \"all the RNA\" as its own output.' Inside the RNA scope, can a LOOSER operating point find RNA virus sequence the shipped cascade currently misses, and at what RNA-specific false-call rate? Then: is a separate, additive RNA output clean enough to wire?",
+  "declared": "2026-12-07, after results/rna_only_scope/ and before any grid point was computed or any contig re-searched beyond the two staging searches. Cites results/rna_only_scope/ as its input.",
+  "why_this_is_the_right_next_experiment": [
+    "results/rna_only_scope/ measured what restricting to RNA COSTS - 0.00% plasmid false calls at zero RNA recall lost, against two thirds of the output given up. It did not ask the question that would make the scope valuable rather than merely cheap: if the tool only answers about RNA viruses, can it afford a looser operating point and find RNA it currently misses? That report named this as the obvious next experiment and this is it.",
+    "It also named the gap that blocks a ship decision: the 0.00% is against a DNA negative set, and the false calls that would matter for an RNA-only output are host transcripts, ribosomal RNA and cellular mRNA. That negative turns out to be reachable from committed files after all - see the negatives below - so this run closes a gap its own predecessor declared open."
+  ],
+  "the_output_being_proposed": {
+    "what_it_is": "An ADDITIVE second call set, `rna_all`: the contigs whose evidence puts them inside the RNA scope at a looser operating point than the shipped cascade's. The existing output is unchanged, byte for byte, and a test asserts that.",
+    "why_additive_and_not_a_replacement": "The shipped output answers 'what can this library be said to contain, at an operating point priced against DNA and RNA alike'. An RNA-scoped output at a looser point answers a different question with a different error profile, and merging the two would give one number two calibrations - the defect this project has had to withdraw claims over more than once.",
+    "nothing_ships_until": "the grid is priced and the kill conditions are read. Wiring is declared here as a shape, not as a foregone conclusion."
+  },
+  "the_grid": {
+    "operating_bitscore": [50, 40, 35, 30, 25],
+    "contest_margin_bits": [0, -25, -50],
+    "subject_witness": ["on", "off"],
+    "scope_gate": "always on (Orthornavirae), because the scope is what makes any loosening affordable: it is the only thing holding the DNA negative arms at zero.",
+    "the_shipped_point_is_in_the_grid": "bitscore 50, margin 0, witness on. It must reproduce the committed columns or nothing else is read.",
+    "why_a_grid_and_not_a_single_proposal": "every number in this repo ships with its operating point, and a single looser setting with a good number beside it is indistinguishable from the one setting out of fifteen that happened to look best."
+  },
+  "positives": {
+    "P_divergent_panel_RNA_half": "The cost arm of results/distant_range/ at id35 and id25, RNA half by lineage. This is where the headroom actually is: results/rna_only_scope/ measured the shipped route calling 73 of 79 RNA genomes at id35 and 55 of 79 at id25, so genomes recovered by a looser point are extra RNA found WITH GROUND TRUTH. Re-stageable at $0 - the panel rebuilt byte-identically in that run and its gbff hash matches experiments/distant_panel.json.",
+    "P_rna_b1500_and_full": "Already at 100% for the shipped cascade, so these are a ceiling check rather than a measurement: a looser point must not read BELOW them, which would mean the grid code is wrong.",
+    "P_rna_b500_NEW": "A 500 nt band cut from the same 365 nonrefseq RNA records with a declared seed. No RNA arm below 1,500 nt exists, and the production regime's own median named-background contig is 450 nt, so every RNA recall this project has quoted is at a length the tool rarely sees. Cut by this script, not by public_bench_sets.py, because --bands consumes that script's shared RNG and gives 997 plasmid fragments instead of the published 995."
+  },
+  "negatives": {
+    "N_plasmid_995": "The plasmid fragments. Must stay at 0.00% at every grid point considered; if they do not, the scope rule is not holding and the loosening is not what moved the number.",
+    "N_named_cellular_14934": "THE NEGATIVE THE LAST REPORT SAID WAS MISSING, and it is reachable. results/contig_fates/contig_fates_s1.tsv partitions the production library's 45,180 contigs, and 14,934 of them are 'named cellular, ribosomal or taxonomic background' - named by Kraken2 and SILVA, which are instruments independent of the protein route. results/prod_SRR34217566/sample_contigs.fa.gz carries the sequences. So an RNA-scoped protein call landing on that partition at a loose point is a false call BY A SECOND INSTRUMENT, on the real library, which is exactly the host-transcript and ribosomal background an RNA-only output would face.",
+    "the_direction_of_that_negative's_bias_and_the_control_that_does_not_exist_for_it": "It cuts both ways and neither direction can be removed here. A genuine RNA virus whose contig Kraken2 named taxonomically would be counted as a false call, so the rate is an OVER-count; and Kraken2 naming a contig cellular is not proof it carries no virus, so the partition is not clean truth either. What makes it usable is that it is a second instrument rather than the same one: the protein route never saw the taxonomic assignment. Reported with both directions stated and never as a false-positive rate full stop.",
+    "N_shuffled_45180": "The dinucleotide-shuffled twin of all 45,180 contigs, through distant_range.write_null_arm, which calls the shared shuffle_control and raises rather than falling back. Evaluated at EVERY grid point. This is the control that can fail and it is expected to: at a low enough bitscore floor a translated search against 683,081 proteins at --evalue 10 will produce hits on meaningless sequence, and the point of the arm is to say where."
+  },
+  "controls": {
+    "C1_the_shipped_point_reproduces": "bitscore 50 / margin 0 / witness on must reproduce 995/377/188/137/107 on the plasmid arm and 365/365 on the RNA arms, asserted before any looser point is read.",
+    "C2_the_shuffled_arm_at_every_grid_point": "not only at the shipped one. A null measured at the strict setting and quoted beside a loose setting's recall is the same error class as a control that cannot fail.",
+    "C3_the_scope_gate_still_collapses_the_DNA_arm": "the 400 dsDNA phage fragments must stay at 0 under the scope gate at every grid point. If a looser point lets DNA phage back in, the gate is being bypassed rather than loosened around.",
+    "C4_the_label_table_census": "resolved share and per-class counts, as results/rna_only_scope/ established, with the lookup raising below a 99% floor.",
+    "C5_the_extra_calls_are_nameable": "for the chosen point, the census of subject products behind the EXTRA calls on the production library and behind the extra calls on the named-cellular partition. A diffuse set of weak hits to many subjects and a concentrated set to a few are different findings, and a report that gives only a rate cannot tell them apart.",
+    "C6_the_primary_output_is_unchanged": "if anything is wired, a test asserts the existing call set is byte-identical with the new output enabled and disabled."
+  },
+  "kill_conditions": {
+    "K1": "If no grid point recovers a divergent-panel RNA genome the shipped point misses, the loosening buys nothing with ground truth behind it, and 'all the RNA' is the scoped output results/rna_only_scope/ already measured. Reported as a negative result and nothing is wired.",
+    "K2": "If the shuffled arm reads above 0.1% of 45,180 at the loosest point that recovers anything, the extra calls are not separable from chance at that point.",
+    "K3": "If the chosen point's rate on the named-cellular partition is more than twice the shipped cascade's rate on the same partition, the loosening is buying RNA at the price of host transcripts and that is a different trade from the one being proposed.",
+    "K4": "If the plasmid arm leaves 0.00% at a grid point under consideration, stop: the scope rule is not holding and no other number at that point is readable."
+  },
+  "predictions": {
+    "P1": "The bitscore floor is the lever that matters and the contest margin and witness are not, because on the production library only 18 of the 275 RNA-subject protein rows are refused by the gates at all - 257 of 275 already ship. The gates are not what hides RNA on this sample.",
+    "P2": "The shuffled arm stays at 0 down to about 35 bits and turns on below that. DIAMOND at --evalue 10 reports a great deal; the operating bitscore is what has been keeping the null empty, and nobody has measured where it stops doing so.",
+    "P3": "More divergent RNA is recovered at id35 than at id25, because at id25 the surviving relative is often out of kingdom - results/rna_only_scope/ measured 3 of 57 RNA genomes losing their only call to exactly that.",
+    "P4": "The false calls on the named-cellular partition will be CONCENTRATED in a few subjects rather than diffuse, and nameable - reverse-transcriptase-like and ribosomal-adjacent proteins. If instead they are diffuse, the loose point is reading noise and K2's threshold is too generous.",
+    "P5": "The 500 nt RNA band reads well below the 1,500 nt band's 100% at the shipped point, and the loosening helps it more than it helps any other positive arm, because short contigs are where a bitscore floor bites hardest. This is the arm most likely to make the case for the output."
+  },
+  "spend": {"budget": "$0", "compute": "CPU only, one container", "note": "Two blastx passes over 25.8 Mbp of committed contigs and two over their shuffled twin, against indexes already staged, plus the panel arms of results/rna_only_scope/ reused unchanged. No GPU, no paid API, no new download."},
+  "what_will_remain_unmeasured_whatever_the_result": [
+    "A true false-positive rate for an RNA-only output. The named-cellular partition is a second instrument, not truth, and its bias runs in both directions.",
+    "Whether the extra calls are real RNA viruses. Nothing here adjudicates a call; SPEC 11.18 and 11.19 forbid reading a viral call as a novelty claim or as a statement about what the thing infects, and that does not change because the call set is new.",
+    "Any multi-seed spread. The grid is deterministic given the committed inputs; only the shuffled arm and the 500 nt band carry a seed."
+  ]
+}
