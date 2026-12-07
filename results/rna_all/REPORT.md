@@ -162,6 +162,15 @@ operating point:
   a reverse-transcribing call the kingdom drops, and a missing catalogue or a truncated
   taxdump is refused rather than labelling everything unresolved.
 
+**One cost of the wiring, recorded because the census found it.** Importing the measured
+rule rather than re-typing it means the contig stage now reaches `rna_only_scope.py`, and
+through it `plasmid_below_one.py`, `distant_range.py`, `dna_arm.py` and
+`opensource_bench_protein_tier.py` — four scripts `experiments/LAYOUT.md` classified as
+`provenance` and now classifies as `product`, because a started script imports them. The
+import is lazy and only happens when the key is set, so a run without `rna_scope` loads
+none of it. It is still a real widening of the product graph, and the alternative was a
+second copy of the lineage lookup, which this repo has twice paid for.
+
 **The looser operating point is NOT wired.** It is measured and reported here; turning it on
 is a decision, not a measurement, and §8 says what a decision would still be taking on
 trust.

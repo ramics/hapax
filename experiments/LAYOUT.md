@@ -37,6 +37,15 @@ committed number to the `script_sha256` of the script that wrote it. A script wh
 reference is a results manifest is the record of a published figure. Deleting it does not
 break a run; it breaks the record, silently, which is worse.
 
+**The product class grew by six on 2026-12-07, and five of those are a dependency chain
+rather than new code.** Wiring the RNA-scoped output made `classify_contigs.py` import
+`rna_only_scope.py`, which imports `plasmid_below_one.py`, `distant_range.py`, `dna_arm.py`
+and `opensource_bench_protein_tier.py` — all four were `provenance` the day before. The
+import is lazy and only fires when `[databases] rna_scope` is set, but the classification is
+right: a started script names them, so breaking one can break a run. That is the price of
+this repo's rule that a measured rule is imported and never re-typed, and it is cheaper than
+the two bugs the rule exists to prevent.
+
 **Only `unreferenced` is removable, and the set is empty.** This is the finding of this
 pass and it is the opposite of what the cleanup audit assumed.
 
