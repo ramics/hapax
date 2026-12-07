@@ -301,6 +301,26 @@ def main() -> None:
                          "as `hapax fetch-db --only mobile_gate` builds it. Given, the "
                          "mobile-gene gate runs as a fourth stage after the subject "
                          "witness; omitted, it does not and viral_calls' census says so")
+    # THE ADDITIVE RNA-SCOPED OUTPUT. A SECOND FILE, never a filter on the first: the
+    # primary call set is written byte-identically whether this is given or not, and
+    # `tests/test_rna_scope_output.py` asserts that rather than trusting it. The rule and
+    # its label table are `experiments/rna_only_scope.py`'s, imported, because the label
+    # table IS the operating point and a second lineage walk would be a second instrument.
+    ap.add_argument("--rna-scope-dir", type=Path, default=None,
+                    help="a directory holding catalog.tsv (accession->taxid for the "
+                         "release the protein index was built from) and nodes.dmp. Given, "
+                         "the run writes viral_calls_rna.tsv beside viral_calls.tsv: the "
+                         "calls whose winning subject is an Orthornavirae virus by NCBI "
+                         "lineage. results/rna_only_scope/ prices that scope (plasmid "
+                         "false calls 10.75%% -> 0.00%%, RNA 365 of 365 at 1,500 nt, and "
+                         "34.64%% of this sample's shipped calls kept); omitted, the file "
+                         "is not written and the census says so")
+    ap.add_argument("--rna-scope-variant", default="orthornavirae",
+                    choices=("orthornavirae", "riboviria"),
+                    help="the kingdom boundary. Orthornavirae is the declared one; "
+                         "Riboviria is the REALM and also holds the reverse-transcribing "
+                         "viruses, 4 of the divergent panel's 160 records among them, so "
+                         "it is a different scope and not a looser spelling of this one")
     ap.add_argument("--no-witness-fallback", action="store_true",
                     help="ask the subject witness about the best surviving region ALONE, "
                          "which is what results/false_call_cut/ and "
@@ -777,6 +797,32 @@ def main() -> None:
     viral_calls.write_calls(vc_path, viral_rows)
     viral_contigs = {r["contig"] for r in viral_rows}
 
+    # ---- the RNA-scoped output: a SECOND call set, on the same calls ------------------
+    #
+    # WHY ADDITIVE AND NOT A MODE. The scope keeps 34.64% of this sample's shipped calls
+    # (`results/rna_only_scope/` C7), so running it as a setting would silently delete two
+    # thirds of a run's output for anyone who turned it on, and the DNA calls it drops are
+    # not errors - 236 of 400 real dsDNA phage fragment calls go with them by design. Two
+    # files answer two questions: what the cascade found, and what of it is RNA.
+    #
+    # WHY THE WINNING SUBJECT AND NOT ANY SURVIVING ROW. Both rules were measured. This is
+    # arm N-strict, the one the production census was taken with, and it is the only one
+    # a per-call file can carry: a row kept because some OTHER row on the contig named an
+    # RNA virus would be a call the reader cannot check against the subject in front of it.
+    if args.rna_scope_dir is None:
+        rna_scope_census = {"state": "--rna-scope-dir was not passed, so no RNA-scoped "
+                                     "call set was written. results/rna_only_scope/ and "
+                                     "results/rna_all/ price that output; nothing about "
+                                     "this run's primary call set changes either way"}
+    else:
+        import rna_only_scope
+        rna_rows, rna_scope_census = rna_only_scope.scoped_call_set(
+            viral_rows, args.rna_scope_dir, args.rna_scope_variant)
+        rna_path = args.out / "viral_calls_rna.tsv"
+        viral_calls.write_calls(rna_path, rna_rows)
+        rna_scope_census["file"] = str(rna_path)
+    print(f"rna scope: {json.dumps(rna_scope_census, sort_keys=True)[:400]}", flush=True)
+
     result = {
         "contigs_file": str(args.contigs),
         "contigs": len(contigs),
@@ -800,6 +846,7 @@ def main() -> None:
         # hit-only denominator read 0.707 where the asked-for denominator read 0.097.
         "subject_witness_search": witness_census,
         "mobile_gene_gate_scan": gate_census,
+        "rna_scope": rna_scope_census,
         "viral_calls": {**viral_census,
                         "contigs_asked": len(contigs),
                         "frac_of_library": len(viral_contigs) / len(contigs),

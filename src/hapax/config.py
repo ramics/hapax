@@ -103,6 +103,23 @@ SCHEMA = {
                   # as not run with the reason, and the viral-role share then ships with
                   # its direction (up) and no control.
                   "nonviral_control",
+                  # `rna_scope` turns on the ADDITIVE RNA-scoped call set: a directory
+                  # holding `catalog.tsv` (accession -> taxid for the release the protein
+                  # index was built from) and the NCBI `nodes.dmp`. Given, the contig stage
+                  # writes `viral_calls_rna.tsv` BESIDE `viral_calls.tsv` and changes
+                  # nothing in it: the calls whose winning subject is an Orthornavirae
+                  # virus by lineage. `results/rna_only_scope/` prices the scope - plasmid
+                  # false calls 10.75% -> 0.00%, RNA 365 of 365 at 1,500 nt, dsDNA phage
+                  # 236 -> 0 by design, and 34.64% of this sample's shipped calls kept -
+                  # and `results/rna_all/` prices the looser operating point inside it.
+                  # A separate key from `protein_fasta` because the catalogue is a property
+                  # of the RELEASE DATE, not of the index file: a catalogue from another
+                  # release labels the subjects of proteins it does not contain
+                  # 'unresolved', the rule reads that as not-RNA, and the scoped output
+                  # shrinks silently. Left out, the stage records the output as not written
+                  # with its reason, the convention `witness`, `mobile_gate` and
+                  # `nonviral_control` already set.
+                  "rna_scope",
                   # The structural sort's two. `scop_tokens` is a SCOPe ASTRAL-40 3Di
                   # token corpus, which is the profile library's source: the library side
                   # runs on token strings rather than on coordinates, which is what lets

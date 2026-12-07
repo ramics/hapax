@@ -186,6 +186,79 @@ def label_subjects(subjects: set[str], catalog: dict[str, int],
 
 
 # --------------------------------------------------------------------------------------
+# the production stage's entry point into this module
+# --------------------------------------------------------------------------------------
+
+#: What a `--rna-scope-dir` must hold. One catalogue file and one taxonomy dump, named so
+#: that the stage refuses a directory that is missing either rather than labelling every
+#: subject unresolved - which the scope rule reads as "not RNA" and which would empty the
+#: scoped output while looking like specificity.
+SCOPE_DIR_FILES = ("catalog.tsv", "nodes.dmp")
+
+
+def labels_for_dir(d: Path, subjects: set[str]) -> tuple[dict[str, str], dict]:
+    """Label the subjects a run's calls name, from a staged scope directory.
+
+    THE PRODUCTION STAGE CALLS THIS RATHER THAN CARRYING ITS OWN LOOKUP, for the reason
+    `experiments/SHARED.md` records twice over: the label table IS the scope rule's
+    operating point, and a second lineage walk would be a second instrument answering
+    under one name. `results/rna_only_scope/` and `results/rna_all/` were measured with
+    these three functions, so a scoped output produced by anything else is not the thing
+    those reports priced.
+
+    REFUSES A MISSING FILE INSTEAD OF FALLING BACK. Same rule as `library_facts`: an
+    absent catalogue resolves nothing, the scope keeps nothing, and the run reports a
+    clean empty RNA output. The one failure this module exists to make impossible.
+    """
+    missing = [f for f in SCOPE_DIR_FILES if not (d / f).exists()]
+    if missing:
+        raise Disagrees(
+            f"{d} is missing {', '.join(missing)}. The scope rule needs an "
+            f"accession->taxid catalogue for the release the protein index was built "
+            f"from and the NCBI taxonomy dump; without either, every subject labels "
+            f"'unresolved', the rule keeps nothing, and the scoped output is empty for a "
+            f"reason no reader could see. `experiments/rna_only_scope_run.sh` holds the "
+            f"two commands that build this directory.")
+    catalog = read_catalog(d / "catalog.tsv")
+    parent = read_taxonomy(d / "nodes.dmp")
+    return label_subjects(subjects, catalog, parent)
+
+
+def scoped_call_set(rows: list[dict], d: Path, variant: str) -> tuple[list[dict], dict]:
+    """The RNA-scoped subset of a run's calls, and the census that makes it readable.
+
+    THE INPUT LIST IS NOT TOUCHED and the subset keeps its order, because the additive
+    output's one guarantee is that the primary call set is what it would have been. A
+    filter written in place here would be the same defect as the gate's
+    copy-of-the-winning-row: correct-looking, and silently a different output.
+
+    The class of every call is counted, not only the kept ones: an empty scoped file and a
+    scope that resolved nothing look identical otherwise, and this repo has had to learn
+    that twice (`experiments/SHARED.md`).
+    """
+    lab, label_census = labels_for_dir(d, {r["subject"] for r in rows if r.get("subject")})
+    want = scope_classes(variant)
+    kept = [r for r in rows if lab.get(r.get("subject"), "unresolved") in want]
+    census = {
+        "variant": variant,
+        "rule": "the call's WINNING subject is in kingdom by NCBI lineage (arm N-strict "
+                "of results/rna_only_scope/)",
+        "calls": len(kept),
+        "calls_asked": len(rows),
+        "contigs": len({r["contig"] for r in kept}),
+        "share_of_calls": (len(kept) / len(rows)) if rows else None,
+        "by_class": dict(collections.Counter(
+            lab.get(r.get("subject"), "unresolved") for r in rows)),
+        "label_table": label_census,
+        "what_it_does_not_say": (
+            "nothing here adjudicates a call. The scope says the nearest relative is an "
+            "RNA virus, not that the contig is one, and SPEC 11.18/11.19 forbid reading "
+            "either as a novelty claim or as a statement about a host"),
+    }
+    return kept, census
+
+
+# --------------------------------------------------------------------------------------
 # the scope rule, in its three declared forms, and the RdRp arm
 # --------------------------------------------------------------------------------------
 
@@ -195,6 +268,13 @@ def _rna_classes(variant: str) -> set[str]:
     if variant == "riboviria":
         return {"rna", "reverse_transcribing"}
     raise Disagrees(f"unknown scope variant {variant!r}")
+
+
+def scope_classes(variant: str) -> set[str]:
+    """The label classes a scope variant keeps. Public because the production stage needs
+    exactly this set and nothing else out of the rule, and a caller that re-typed
+    `{"rna"}` would be a second definition of the kingdom boundary."""
+    return _rna_classes(variant)
 
 
 def scope_keeps(name: str, surviving: list[dict], winning: dict | None,

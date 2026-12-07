@@ -334,3 +334,35 @@ reproduces [`mobile_gate_distant/`](mobile_gate_distant/REPORT.md)'s per-tier co
 calls that would matter for an RNA-only tool are host transcripts and rRNA, and that negative
 is not re-stageable here. Nothing in that report says an RNA-only tool would have no false
 calls. The deciding control fired as it had to: 236 dsDNA phage calls → 0. One seed, CPU, $0.
+
+## `rna_all/` — "all the RNA" as a second output: a looser floor the scope can afford
+
+[`rna_all/`](rna_all/REPORT.md) answers the question the run above closed with: can an
+RNA-scoped output afford a looser operating point and find RNA the shipped one misses? **Yes,
+at E ≤ 1e-3 and 35 bits** — 351 contigs of this library in scope against the shipped point's
+321, **+30 RNA calls**, at **0** of 45,180 shuffled contigs, **0** of 14,934 named-cellular
+contigs, 0 of 995 plasmid fragments and 0 of 400 dsDNA phage fragments, and with *more*
+divergent-panel retention rather than less (fragments 216 → 224 at id35, 53 → 54 at id25).
+The kill condition does not fire. Looser still turns the trade over: at E = 1 / 25 bits the
+gain is +168 and the shuffled arm reads **149**.
+
+**What makes it affordable is the scope, not the floor.** At that loosest point the library's
+raw calls go 752 → 2,350 and the shuffled twin's 0 → 1,554, and the Orthornavirae boundary
+removes **90.4%** of the shuffled arm's calls and **99.1%** of the plasmid arm's against
+79.2% of the real library's: noise arrives carrying DNA-virus subjects.
+
+**Two amendments, both found by controls not aimed at them.** The declared axis was not the
+binding floor — `read_hsps` filters at E ≤ 1e-5 *before* any bitscore, so the whole declared
+bitscore sweep saturates and the shuffled arm reads 0 at all of it (SPEC §11.38, and every
+"bitscore 50" in this repo is conditional on an E-value no table carries). And the label
+table had its own operating point: built at the shipped significance it labels subjects
+reachable only at looser points `unresolved`, which reads as not-RNA — 343 in scope with four
+arms and 351 with eight, from identical tables (SPEC §11.39). Neither declaration was
+edited; both are labelled post-hoc in the manifest.
+
+**What is wired is the output, not the looser point.** `[databases] rna_scope` writes
+`viral_calls_rna.tsv` beside `viral_calls.tsv` at the shipped operating point, and
+`tests/test_rna_scope_output.py` asserts the primary call set is byte-identical with it on
+and off. The plasmid 0.00% holds only at E ≤ 1e-3, and the named-cellular 0 of 14,934 is a
+partition rate and not an RNA-only false-call rate — that number is still unmeasured. One
+seed, CPU, $0.

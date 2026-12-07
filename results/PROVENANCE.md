@@ -366,3 +366,33 @@ measurement of this cascade.** `results/rna_margin/rule.json`'s grid prices a *b
 bitscore floor* on the divergent panel; the shipped cascade is strictly stricter, so its
 retention at the same floor is at most that and probably less. The report says so and the
 number is not labelled as the cascade's.
+
+## 12. `results/rna_all/` carries two post-hoc amendments and does not edit its declaration
+
+Both corrections this run made are in the manifest as `amendment_2_*` and `amendment_3_*`
+rather than in `experiments/rna_all.json`, which is unchanged: every manifest pins the
+declaration by `declaration_sha256`, so editing a pre-registration breaks the link to the
+runs that cite it. The same convention `results/rna_only_scope/`'s amendment 1 and
+`results/mobile_gate_distant/`'s amendment 2 follow.
+
+Amendment 2 is the one that reaches other directories. The declared axis — the operating
+bitscore — is not the binding floor, because `region_contest.read_hsps` filters at
+E ≤ 1e-5 before any bitscore applies. **That filter is an operating point no manifest in
+this repository records**, including the ones that quote a bitscore as though it were the
+threshold that decided. The fix is additive: `read_hsps` takes `significance=` with the
+module constant as its default, so every committed number stands and the 26 existing tests
+pass unchanged. Nothing has been re-run to add the field retrospectively, and until
+something is, a "bitscore 50" elsewhere in `results/` should be read as "bitscore 50 at
+E ≤ 1e-5" (SPEC §11.38).
+
+Amendment 3 is local but worth the entry because of how it was found: running the grid twice
+with different arm sets gave different answers from identical hit tables, which is the
+`chase a disagreement about a control before any result` rule paying for itself a second
+time. The label table is now built from every subject in every hit file at any E-value, and
+the grid raises on a subject it cannot find rather than labelling it `unresolved`.
+
+The committed inputs this run reads by hash and does not re-derive:
+`results/contig_fates/contig_fates_s1.tsv` for the fate partition and the named-cellular
+negative, and the two release catalogues. The cascade itself is re-derived and asserted with
+`--expect` and `--expect-tier` before any new number is read, including
+`results/mobile_gate_distant/`'s per-tier column (160/152/149/145/116).

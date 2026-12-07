@@ -1165,6 +1165,31 @@ section exists to prevent.
     the reverse of the plasmid gate, where a Pfam profile reached one call a RefSeq
     description missed and missed eleven it caught (`results/mobile_gene_gate/`). Do not re-propose a product-name channel for a taxonomic
     question (`results/rna_only_scope/`).
+38. **A bitscore sweep as the way to loosen this cascade.** The operating bitscore below
+    about 40 is not an axis at all: `region_contest.read_hsps` drops every HSP above
+    **E = 1e-5 before any bitscore applies**, so the protein tier reads 5,442 rows at 50
+    bits and 5,758 at 40, 35, 30 and 25 alike, and a dinucleotide-shuffled library reads
+    **exactly 0** at every one of them although its hit table holds 1.48 MB of rows
+    (`results/rna_all/`, amendment 2). The lever is the E-value. **The wider consequence is
+    a reporting defect, not a design one: every "operating bitscore 50" this project has
+    published is conditional on a significance filter that no table, report or manifest
+    carries**, which is this repo's own rule about operating points broken in the one place
+    nobody was looking. `read_hsps` now takes `significance=` as a keyword, defaulting to
+    the module constant so no published number moves. Do not propose a bitscore floor or
+    ceiling as a way to move this cascade's sensitivity without stating the E-value beside
+    it.
+39. **Building a subject label table from search output read at the operating point.** The
+    table that says which subjects are in scope has to be built from **every** subject in
+    **every** hit file at **any** E-value. Built at the shipped significance instead, a
+    subject reachable only at a looser point is absent, labels `unresolved`, and the scope
+    rule reads that as not-RNA - so the looser points silently refuse exactly the calls they
+    exist to admit, and by how much depends on which other arms happened to be in the same
+    invocation: 343 in scope at E = 1e-3 with four arms and 351 with eight, from identical
+    tables (`results/rna_all/`, amendment 3). It was found by a control that was not aimed
+    at it. A lookup table shares the operating point of whatever produced its keys, and the
+    general rule is the one `library_facts` already states: the fallback is the bug. The
+    scope lookup now raises on a subject reachable at the point being read but absent from
+    the table, and `absent` is kept distinct from the declared `unresolved` class.
 
 
 
@@ -1676,6 +1701,41 @@ kingdom), while the whole-genome unit reads 100% at every tier - a fragment-leve
 genome-level reading cannot see, the inverse of §11.33. And the boundary is **Orthornavirae,
 not Riboviria**: 4 of the panel's 160 records are molecule-word RNA and
 lineage reverse-transcribing, so the realm would quietly include DNA-genome viruses.
+
+### 12.21 A looser floor inside the RNA scope buys real RNA — the output is wired, the looser point is not
+
+`results/rna_all/` answers §12.20's closing question: an RNA-scoped output **can** afford a
+looser floor than the shipped one. On the real library the clean point is **E ≤ 1e-3 at 35
+bits**, which puts **351 contigs in scope against the shipped point's 321 — 30 more RNA
+calls** at **0 of 45,180 shuffled contigs, 0 of 14,934 named-cellular contigs, 0 of 995
+plasmid fragments and 0 of 400 dsDNA phage fragments** in scope, and with *more* divergent
+panel retention rather than less (fragments 216 → 224 at `id35` and 53 → 54 at `id25`,
+genomes 57 → 58 at `id25`). So the kill condition does not fire: the gain has ground truth
+behind it and is not an artefact of one library.
+
+**What makes it affordable is the scope gate, not the floor.** At E = 1 and 25 bits the
+library's raw calls go 752 → 2,350 and the shuffled twin's 0 → 1,554 — indefensible on the
+primary output — and the Orthornavirae boundary then removes **90.4% of the shuffled arm's
+calls and 99.1% of the plasmid arm's** against 79.2% of the real library's. Noise and mobile
+elements arrive carrying DNA-virus subjects. That asymmetry is the finding, and it is why a
+looser point is readable inside the scope and nowhere else.
+
+**Two numbers that must travel with it.** The plasmid **0.00% is an operating-point property
+and not a property of the scope** — 1 of 995 at E = 0.1, 2 of 995 at E = 1 — and the
+**named-cellular 0 of 14,934 is a partition rate, not a false-positive rate**: that partition
+is a second instrument whose bias runs in both directions (§12.20), and the one real
+measurement of this quantity is `results/rna_margin/`'s 16.95% for a different rule at a
+different point.
+
+**What is wired is the output, at the shipped operating point.** `[databases] rna_scope`
+writes `viral_calls_rna.tsv` beside `viral_calls.tsv` — the calls whose winning subject is
+Orthornavirae by lineage — and changes nothing in the primary call set, which
+`tests/test_rna_scope_output.py` asserts byte for byte rather than assuming. **The looser
+point is measured and not wired**: turning it on is a decision about what an output is for,
+and what it would still be taking on trust is the unmeasured RNA-only background rate above.
+The experiment that would settle *that* is unchanged from §12.20 and is a re-staging problem.
+
+---
 
 ## 13. Interface
 

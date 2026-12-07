@@ -76,7 +76,56 @@ python3 -I experiments/plasmid_calls.py --sets "$S/sets" --protein "$S/out_r222"
 #         makes --expect-tier's assertion mean anything. One shuffled seed here against
 #         that run's five, declared: the question is whether the SCOPE rule charges
 #         divergence, and the five-seed null is already a committed result.
-bash "$S/stage_rna.sh"
+step () { echo "=== $(date -Is) $*"; }
+mkdir -p "$W/hits"
+D=$DIAMOND
+WK=$W
+
+if [ ! -s "$WK/panel/members.json" ]; then
+  step panel
+  python3 -I experiments/mobile_gate_distant.py panel \
+    --gbff "$S/refseq/viral.1.genomic.gbff.gz" --out "$WK/panel" --seed 1
+fi
+if [ ! -s "$WK/viral_r238.dmnd" ]; then
+  step "makedb viral"
+  "$D" makedb --in "$S/refseq/viral.1.protein.faa.gz" -d "$WK/viral_r238" \
+    --quiet --threads "$THREADS"
+fi
+ln -sf "$S/cmp/sprot_name.dmnd" "$WK/sprot_name.dmnd"
+blastx_arm () {
+  local arm=$1 q=$2
+  if [ ! -s "$WK/hits/viral_$arm.tsv" ]; then
+    step "blastx $arm vs viral"
+    "$D" blastx --db "$WK/viral_r238" --query "$q" --out "$WK/hits/viral_$arm.tsv" \
+      $FMT --evalue 10 --sensitive --max-target-seqs 0 --quiet --threads "$THREADS"
+  fi
+  if [ ! -s "$WK/hits/cell_$arm.tsv" ]; then
+    step "blastx $arm vs sprot"
+    "$D" blastx --db "$WK/sprot_name" --query "$q" --out "$WK/hits/cell_$arm.tsv" \
+      $FMT --evalue 10 --sensitive --quiet --threads "$THREADS"
+  fi
+}
+blastx_arm panel_genomes "$WK/panel/panel_genomes.fna"
+blastx_arm panel_fragments "$WK/panel/panel_fragments.fna"
+blastx_arm shuffled_s1 "$WK/panel/shuffled_s1.fna"
+if [ ! -s "$WK/hits/panel_cds_blastp.tsv" ]; then
+  step "blastp panel CDS vs viral"
+  "$D" blastp --db "$WK/viral_r238" --query "$WK/panel/panel_cds.faa" \
+    --out "$WK/hits/panel_cds_blastp.tsv" $FMT --evalue 10 --sensitive \
+    --max-target-seqs 0 --quiet --threads "$THREADS"
+fi
+if [ ! -s "$WK/witness_vs_sprot.tsv" ]; then
+  step "witness subjects"
+  H=""
+  for f in "$WK"/hits/viral_*.tsv; do H="$H --hits $f"; done
+  python3 -I experiments/witness_subjects.py \
+    --viral-faa "$S/refseq/viral.1.protein.faa.gz" $H \
+    --out "$WK/witness_subjects.faa" --census "$WK/witness_census.json"
+  "$D" blastp --db "$WK/sprot_name" --query "$WK/witness_subjects.faa" \
+    --out "$WK/witness_vs_sprot.tsv" $FMT --evalue 10 --sensitive --quiet \
+    --threads "$THREADS"
+fi
+echo STAGE_RNA_DONE
 
 # ---- 5. the measurement ---------------------------------------------------------------
 mkdir -p "$RESULTS"
