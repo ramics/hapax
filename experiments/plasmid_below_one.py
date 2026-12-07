@@ -596,6 +596,10 @@ def main() -> None:
                     help="genomad_db/genomad_marker_metadata.tsv: arm O's oracle")
     ap.add_argument("--genomad-reduced", action="append", default=[], metavar="ARM=DIR")
     ap.add_argument("--virsorter", action="append", default=[], metavar="ARM=DIR")
+    ap.add_argument("--divergence-grid", type=Path, default=None,
+                    help="results/rna_margin/rule.json, an INPUT: the committed bitscore "
+                         "grid against the 152-genome divergent panel, which is what "
+                         "prices an operating point where this project operates")
     ap.add_argument("--expect", action="append", default=[], metavar="ARM:BEFORE/CONTEST/SHIPPED/GATED")
     ap.add_argument("--bootstrap", type=int, default=2000)
     ap.add_argument("--folds", type=int, default=5)
@@ -755,10 +759,21 @@ def main() -> None:
     if gm_red:
         tools["genomad_reduced_markers"] = {a: genomad_table(d) for a, d in gm_red.items()}
     if vs:
+        # VirSorter2's `final-viral-score.tsv` holds the sequences that PASSED
+        # `--min-score 0.5`, not every sequence it scored, so its curve exists only ABOVE
+        # its own preset. Everything below that threshold is unavailable from outside and
+        # the AUROC here is therefore a LOWER bound for that tool: the queries it does not
+        # list are padded in at -inf, which is right for a thresholded score and wrong for
+        # a tool that would have ranked them. SPEC 12.18 already records that its scored
+        # set is not recoverable from its committed output; this is the same limit.
         tools["virsorter2"] = {a: {"scored": {k: {"max_score": v}
                                               for k, v in vs2_table(d).items()}}
                                for a, d in vs.items()}
-    armT = {"note": "every tool scored over the SAME arms, with `asked` as the denominator "
+    armT = {"virsorter2_note": "VirSorter2's score table is its CALL table, so its curve "
+                               "exists only above its own --min-score 0.5 preset and its "
+                               "AUROC here is a lower bound. SPEC 12.18 records the same "
+                               "limit for its scored set.",
+            "note": "every tool scored over the SAME arms, with `asked` as the denominator "
                     "and a query the tool declined ranking below every scored query.",
             "tools": {}}
     for tool, byarm in tools.items():
@@ -985,6 +1000,54 @@ def main() -> None:
                 removed_neg=row[NEGATIVE]["removed"],
                 removed_pos=row[POSITIVE_DSDNA]["removed"],
                 rng=random.Random(args.seed), draws=args.bootstrap)
+
+    # ---- the price of each operating point where this project operates ----------------
+    # results/rna_margin/ already walked the bare best-hit rule up a bitscore grid against
+    # the 152-genome divergent panel of results/distant_range/. That grid is the only
+    # committed statement of what a score floor costs on the population this tool exists
+    # for, and reading it here is what keeps the plasmid number from being quoted without
+    # it. IT IS AN UPPER BOUND on what the floor costs the CASCADE, not the cascade's own
+    # retention: the cascade is strictly stricter than the bare rule, so a bare-rule
+    # retention at threshold X is at least the cascade-plus-X retention. The bound runs in
+    # the conservative direction for any argument that the floor is expensive.
+    if args.divergence_grid:
+        grid = json.loads(args.divergence_grid.read_text())["matched_specificity"]["best_grid"]
+        def interp(bits: float) -> dict:
+            lo = max((g for g in grid if g["bitscore"] <= bits),
+                     key=lambda g: g["bitscore"], default=None)
+            hi = min((g for g in grid if g["bitscore"] >= bits),
+                     key=lambda g: g["bitscore"], default=None)
+            if lo is None or hi is None:
+                return {"out_of_the_grid": bits,
+                        "grid_spans": [grid[0]["bitscore"], grid[-1]["bitscore"]]}
+            if lo["bitscore"] == hi["bitscore"]:
+                f = 0.0
+            else:
+                f = (bits - lo["bitscore"]) / (hi["bitscore"] - lo["bitscore"])
+            out = {"bitscore": bits, "between": [lo["bitscore"], hi["bitscore"]]}
+            for k in ("all", "DNA", "RNA"):
+                a, b = lo[k]["retention_percent"], hi[k]["retention_percent"]
+                out[f"panel_retention_{k}_percent"] = round(a + f * (b - a), 1)
+            out["background_percent"] = round(
+                lo["background_percent"] + f * (hi["background_percent"]
+                                                - lo["background_percent"]), 2)
+            return out
+        price = {"source": {"path": str(provenance.rel(args.divergence_grid)),
+                            "sha256": provenance._sha(args.divergence_grid)},
+                 "what_it_is": "the committed bitscore grid of results/rna_margin/ over the "
+                               "152-genome divergent panel, read at the bitscore each "
+                               "operating point implies. An UPPER BOUND on the cascade's "
+                               "retention under the same floor, not the cascade's own.",
+                 "the_shipped_cascade_for_comparison":
+                     "142 of 160 (88.8%) at 0.50% of the real background arm, "
+                     "results/distant_range/cascade.json",
+                 "by_operating_point": {}}
+        Rb = man["arm_R_the_reference_curve"]["by_positive_arm"].get(POSITIVE_DSDNA, {})
+        for pt in ("at_1pct", "at_0.6pct"):
+            o = Rb.get("by_score", {}).get("R1_bits", {}).get(pt)
+            if o:
+                price["by_operating_point"][f"R1_bits_{pt}"] = interp(o["threshold"])
+        man["the_price_at_distance"] = price
 
     man["provenance"] = provenance.provenance(__file__)
     (args.out / f"plasmid_below_one_s{args.seed}.json").write_text(
