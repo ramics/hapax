@@ -304,13 +304,76 @@ def genomad_table(outdir: Path) -> dict:
                     "end": int(r["end"]) if r.get("end", "").strip() else None,
                     "v": _f(r.get("virus_hallmark")), "p": _f(r.get("plasmid_hallmark")),
                     "uscg": _f(r.get("uscg")),
-                    "vscore": _f(r.get("virus_score")), "pscore": _f(r.get("plasmid_score")),
-                    "cscore": _f(r.get("chromosome_score"))})
+                    "uscg_id": r.get("uscg", "0")})
     if not genes:
         raise Disagrees(f"{outdir}: no gene table was read, so every per-gene arm would "
                         f"report zero evidence while looking measured")
-    return {"scored": scored, "genes": dict(genes),
+    comp = {}
+    for which, pat in (("marker", "*_marker_classification.tsv"),
+                       ("nn", "*_nn_classification.tsv")):
+        f = [q for q in outdir.rglob(pat) if "_provirus_" not in q.name]
+        if len(f) != 1:
+            raise Disagrees(f"{outdir}: expected one {pat}, found {len(f)}. geNomad's two "
+                            f"component scores are the only way its decision rule can be "
+                            f"ablated from outside, which SPEC 12.13 records as impossible "
+                            f"- it is possible, and only because both tables are written.")
+        tbl = {}
+        with f[0].open() as fh:
+            hdr = fh.readline().rstrip("\n").split("\t")
+            for line in fh:
+                r = dict(zip(hdr, line.rstrip("\n").split("\t")))
+                tbl[r["seq_name"]] = {"virus_score": float(r["virus_score"]),
+                                      "plasmid_score": float(r["plasmid_score"]),
+                                      "chromosome_score": float(r["chromosome_score"])}
+        comp[which] = tbl
+    return {"scored": scored, "genes": dict(genes), "components": comp,
             "gene_tables": sorted(str(p.name) for p in gt)}
+
+
+def marker_metadata(path: Path) -> dict:
+    """geNomad's own per-marker specificity, from its database metadata.
+
+    `SPM_C/P/V` are the authors' specificity measure of a marker for chromosome, plasmid
+    and virus, and `SPECIFICITY_CLASS` their own label. This is the per-gene plasmid
+    evidence arm O needs, and reading it is what makes arm O an ORACLE rather than another
+    proxy: it is the comparator's own curated answer to "is this gene a plasmid gene",
+    over 227,897 markers.
+
+    The gene table itself carries NO per-class score - only a marker name and two hallmark
+    flags - so an arm that read `virus_score` off a gene row would read zero for every
+    gene, refuse nothing, and report a clean inert result. That is the control-that-cannot-
+    fail defect this repo keeps finding, and it is why the positive census C4 counts genes
+    whose marker was RESOLVED, not genes that exist.
+    """
+    out = {}
+    with path.open() as fh:
+        hdr = fh.readline().rstrip("\n").split("\t")
+        for line in fh:
+            r = dict(zip(hdr, line.rstrip("\n").split("\t")))
+            out[r["MARKER"]] = {
+                "c": _f(r["SPM_C"]), "p": _f(r["SPM_P"]), "v": _f(r["SPM_V"]),
+                "klass": r["SPECIFICITY_CLASS"],
+                "plasmid_hallmark": _f(r["PLASMID_HALLMARK"]),
+                "virus_hallmark": _f(r["VIRUS_HALLMARK"]),
+                "description": r.get("ANNOTATION_DESCRIPTION", "NA")}
+    if len(out) < 1000:
+        raise Disagrees(f"{path} yielded {len(out)} markers; geNomad 1.7's database holds "
+                        f"227,897, so this is not that file and arm O would be an oracle "
+                        f"with nothing in it")
+    return out
+
+
+def with_marker_scores(genes: list[dict], meta: dict) -> list[dict]:
+    """Attach the marker's curated specificity to each gene, and say which resolved."""
+    out = []
+    for g in genes:
+        m = meta.get(g["marker"])
+        out.append(dict(g, pscore=m["p"] if m else 0.0, vscore=m["v"] if m else 0.0,
+                        cscore=m["c"] if m else 0.0,
+                        p=m["plasmid_hallmark"] if m else 0.0,
+                        v=m["virus_hallmark"] if m else 0.0,
+                        resolved=bool(m), klass=m["klass"] if m else "unmarked"))
+    return out
 
 
 def _f(x) -> float:
@@ -529,6 +592,8 @@ def main() -> None:
     ap.add_argument("--index", default="r222")
     ap.add_argument("--arm", action="append", default=[], required=True)
     ap.add_argument("--genomad", action="append", default=[], metavar="ARM=DIR")
+    ap.add_argument("--genomad-marker-metadata", type=Path, default=None,
+                    help="genomad_db/genomad_marker_metadata.tsv: arm O's oracle")
     ap.add_argument("--genomad-reduced", action="append", default=[], metavar="ARM=DIR")
     ap.add_argument("--virsorter", action="append", default=[], metavar="ARM=DIR")
     ap.add_argument("--expect", action="append", default=[], metavar="ARM:BEFORE/CONTEST/SHIPPED/GATED")
@@ -609,8 +674,21 @@ def main() -> None:
                         "rows": gated, "pre_gate": w["rows"], "base": w["base"],
                         "census": w["census"], "column": col,
                         "gate_removed": sorted(removed)}
+        # The near-exact leak census, the class results/public_bench/ defines: >=95%
+        # identity over >=50 aligned residues. It is reported per arm because this
+        # population is declared `measured_leaky_for_hapax` - the VirSorter2 deposit's
+        # contigs were curated into RefSeq viral after its paper - and a leak on the
+        # POSITIVE arm flatters hapax's recall, so any comparison hapax loses while leaking
+        # is a stronger result than the same comparison clean.
+        near = sum(1 for n in names if any(h["pident"] >= 95.0 and h["aln"] >= 50
+                                           for h in viral.get(n, [])))
         man["arms"][arm] = {
             "asked": len(names), "protein_tier": before,
+            "near_exact_leak_census": {
+                "queries_with_a_>=95%_identity_hit_over_>=50_aa": near,
+                "share": round(near / len(names), 6) if names else None,
+                "the_ceiling_this_puts_on_the_curve": round(before / len(names), 6)
+                if names else None},
             "contest_survivors": len(w["base"]), "after_the_witness": len(w["rows"]),
             "after_the_gate": len(gated),
             "rate_after_the_gate": round(len(gated) / len(names), 6) if names else None,
@@ -716,6 +794,48 @@ def main() -> None:
                 "roc": roc(tpos, npos, tneg, nneg, key),
             }
         armT["tools"][tool] = block
+        # geNomad's own decision rule, ABLATED from outside - which SPEC 12.13 records as
+        # impossible for these tools. It is possible for geNomad alone, and only because
+        # `marker-classification` and `nn-classification` each write their own table: one
+        # is gene-level marker aggregation, the other a nucleotide neural network, and the
+        # shipped score is a blend. Which of the two carries the advantage decides whether
+        # the advantage is a mechanism hapax could copy.
+        if tool.startswith("genomad") and "components" in byarm[NEGATIVE]:
+            for comp in ("marker", "nn"):
+                cneg = {k: {"virus_score": v["virus_score"]}
+                        for k, v in byarm[NEGATIVE]["components"][comp].items()}
+                cnegc = {k: v for k, v in cneg.items() if k in clean_names}
+                cb = {}
+                for parm in (POSITIVE_DSDNA, POSITIVE_RNA):
+                    if parm not in byarm or parm not in cascade:
+                        continue
+                    npos = len(cascade[parm]["names"])
+                    cpos = {k: {"virus_score": v["virus_score"]}
+                            for k, v in byarm[parm]["components"][comp].items()}
+                    pv = [v["virus_score"] for v in cpos.values()]
+                    nv = [v["virus_score"] for v in cneg.values()]
+                    cb[parm] = {
+                        "asked": npos, "answered": len(cpos),
+                        "auroc_as_labelled": round(auroc(pv, npos, nv, nneg), 4),
+                        "auroc_clean_tier": round(auroc(
+                            pv, npos, [v["virus_score"] for v in cnegc.values()], nclean), 4),
+                        "auroc_bootstrap_as_labelled": auroc_ci(
+                            pv, npos, nv, nneg, draws=args.bootstrap, rng=rng),
+                        "at_1pct": operating_point(cpos, npos, cneg, nneg, "virus_score",
+                                                   below=0.01,
+                                                   extra={"clean_tier": (cnegc, nclean)}),
+                        "at_0.6pct": operating_point(cpos, npos, cneg, nneg, "virus_score",
+                                                     below=0.006,
+                                                     extra={"clean_tier": (cnegc, nclean)}),
+                        "roc": roc(cpos, npos, cneg, nneg, "virus_score"),
+                    }
+                armT["tools"][f"{tool}__{comp}_component_only"] = {
+                    "note": "one of geNomad's two component scores, read from its own "
+                            "intermediate table. NOT a tool anyone ships; it is the "
+                            "ablation of its decision rule SPEC 12.13 says cannot be done "
+                            "from outside.",
+                    "answered_negative": len(cneg), "asked_negative": nneg,
+                    "by_positive_arm": cb}
     # the tools' OWN calls, at their own presets, which is the published point
     calls_dir = args.rivals.parent
     armT["own_calls_at_their_own_preset"] = {}
@@ -742,8 +862,12 @@ def main() -> None:
     man["arm_T_the_comparator_plane"] = armT
 
     # ---- arm O: the oracle ceiling over geNomad's own per-gene marker classes ----------
-    if "genomad_full_markers" in tools:
+    if "genomad_full_markers" in tools and args.genomad_marker_metadata:
+        meta = marker_metadata(args.genomad_marker_metadata)
         g = tools["genomad_full_markers"]
+        for a in g:
+            g[a]["genes"] = {k: with_marker_scores(v, meta)
+                             for k, v in g[a]["genes"].items()}
         armO = {"what_it_is": "arm G's declared aggregation grid with geNomad's OWN per-gene "
                               "marker classes in place of a Pfam-name proxy: an upper bound "
                               "on any per-gene plasmid-evidence rule, declared unshippable "
@@ -754,14 +878,25 @@ def main() -> None:
         for a in (NEGATIVE, POSITIVE_DSDNA):
             if a not in g or a not in cascade:
                 continue
-            got = sum(1 for n in cascade[a]["rows"] if g[a]["genes"].get(n))
+            got = sum(1 for n in cascade[a]["rows"]
+                      if any(x["resolved"] for x in g[a]["genes"].get(n, [])))
+            genes_total = sum(len(g[a]["genes"].get(n, [])) for n in cascade[a]["rows"])
+            genes_res = sum(1 for n in cascade[a]["rows"]
+                            for x in g[a]["genes"].get(n, []) if x["resolved"])
             gene_census[a] = {"calls": len(cascade[a]["rows"]),
-                              "calls_with_any_gene_annotation": got,
-                              "sequences_with_genes": len(g[a]["genes"])}
+                              "calls_with_a_RESOLVED_marker_gene": got,
+                              "genes_on_those_calls": genes_total,
+                              "genes_whose_marker_resolved": genes_res,
+                              "sequences_with_genes": len(g[a]["genes"]),
+                              "marker_classes": dict(collections.Counter(
+                                  x["klass"] for n in cascade[a]["rows"]
+                                  for x in g[a]["genes"].get(n, [])))}
         armO["positive_census_C4"] = gene_census
-        if any(v["calls_with_any_gene_annotation"] == 0 for v in gene_census.values()):
-            raise Disagrees("arm O read no gene annotation for any call on an arm. An empty "
-                            "gene table and a search that never ran are the same zero.")
+        if any(v["calls_with_a_RESOLVED_marker_gene"] == 0 for v in gene_census.values()):
+            raise Disagrees(
+                "arm O resolved no marker on any call of an arm. The gene table carries no "
+                "per-class score of its own, so an unresolved marker scores zero and the "
+                "whole grid would refuse nothing while reading as a clean measurement.")
         for excl in (False, True):
             for rule in AGG_RULES:
                 key = f"{rule}{'_excluding_the_called_gene' if excl else ''}"
