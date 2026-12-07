@@ -1150,6 +1150,21 @@ section exists to prevent.
     `nonrefseq_RNA` set the same floor leaves RNA at 98-100%, which reads as "RNA is
     untouched", and on the divergent panel it costs **42 points of RNA retention**
     (`results/plasmid_below_one/`).
+37. **A word test on the subject's product description as a way to restrict scope to RNA
+    viruses.** Declared as arm R of `experiments/rna_only_scope.json` and dead twice over.
+    It is fragile: the declared list said `rna-dependent rna polymerase`, RefSeq writes
+    **`RNA-directed RNA polymerase`**, and that one word took the arm from most of the RNA
+    set to **0 of 365** - on a set where 217 of the 365 winning subjects are called exactly
+    that. And corrected it is still strictly worse than the thing it was standing in for:
+    the amended list costs **24.7 points** of RNA recall at 1,500 nt (275 of 365) where a
+    taxonomy lineage lookup on the same subject costs **nothing**, because a third of those
+    fragments carry the maturation or coat protein rather than the polymerase. The wide
+    variant is not an RNA test at all - it keeps 397 of 934 mixed whole genomes against the
+    lineage rule's 340, i.e. it selects DNA-virus proteins. Note the direction, which runs
+    against this project's usual finding: here the curated route wins and the name loses,
+    the reverse of the plasmid gate, where a Pfam profile reached one call a RefSeq
+    description missed and missed eleven it caught (`results/mobile_gene_gate/`). Do not re-propose a product-name channel for a taxonomic
+    question (`results/rna_only_scope/`).
 
 
 
@@ -1623,6 +1638,44 @@ Two secondary things hold it back even if that run is clean. Its 0.6% column is 
 cluster of nine negatives - and it is a **trained model** in a tool whose whole design is
 rules with stated operating points, which is a question about what this tool is rather than
 about what the numbers say.
+
+### 12.20 An RNA-only scope costs nothing in RNA and 65% of the calls, and its own false-call rate is unmeasured
+
+`results/rna_only_scope/` prices Imo's proposal to shrink the tool to RNA viruses. Inside
+that scope there is no specificity/recall trade left: one lineage lookup on the subject the
+call already rests on takes the plasmid false-call rate from **10.75% to 0.00%** (0 of 995,
+0 of the 731 adjudicable) while RNA recall stays at **100%**, on the full-length unit and on
+the 1,500 nt unit alike. AUROC on RNA positives against the plasmid negatives is **0.9964**
+at the fragment unit against this cascade's 0.7488 on dsDNA phage. All 107 surviving plasmid
+false calls rest on a DNA-virus subject, which is why the rate is zero rather than small:
+the stratum §11.35 could not separate is a *phage* stratum.
+
+**The number that did not exist before that run is the one the decision turns on.** Every
+RNA figure this project had quoted was on 365 full-length genomes; the 1,500 nt RNA arm was
+staged and never searched. It reads **365 of 365**, against 260 of 400 for dsDNA phage at the
+same length, because an RNA virus genome is almost entirely coding. That is
+`results/rna_margin/`'s mechanism and §12.16's ceiling meeting in one place, and it says the
+RNA lead survives being put on the production regime's own unit, which it had never been.
+
+**What is open is not the rule, it is the negative set.** The 0.00% is against a DNA negative
+set, and for an RNA-only tool the false calls that matter are host transcripts, rRNA and
+cellular mRNA. The experiment is the scope rule on this library's own 2,000 taxonomically
+named background contigs, where `results/rna_margin/` measured the bare best-hit rule at
+16.95%; it is a re-staging problem (Berlin contigs, `data/` gitignored, SRA unreachable) and
+not a method problem, the same shape as §12.19's gap. The only thing provable from here is a
+bound: the scope rule only removes, so its background rate is at most the shipped cascade's.
+**No reading of that run supports "an RNA-only tool would have no false calls."**
+
+Three secondary facts belong with the decision. The scope keeps **340 of 934** post-snapshot
+viruses and **34.64% of the 742 calls the shipped production run reports**, so it gives up
+about two thirds of the tool's current output - while the existing false-call gates are
+already an RNA filter nobody designed as one, keeping 93% of RNA-subject rows against 7% of
+DNA-subject rows. The rule does not charge divergence at `id35` and charges **5.3% at
+`id25`** on the fragment unit (3 of 57 RNA genomes whose only surviving relative is out of
+kingdom), while the whole-genome unit reads 100% at every tier - a fragment-level loss a
+genome-level reading cannot see, the inverse of §11.33. And the boundary is **Orthornavirae,
+not Riboviria**: 4 of the panel's 160 records are molecule-word RNA and
+lineage reverse-transcribing, so the realm would quietly include DNA-genome viruses.
 
 ## 13. Interface
 

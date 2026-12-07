@@ -301,3 +301,36 @@ Controls that failed as they should: the fixed-total random null clears seven of
 rules and **cannot distinguish the eighth** from a random cut of its own size, and
 VirSorter2's `max_score = nan` rows had produced a false headline before they were caught.
 One seed, CPU, $0.
+
+## `rna_only_scope/` — shrinking to RNA viruses: free inside the scope, two thirds of the output outside it
+
+[`rna_only_scope/`](rna_only_scope/REPORT.md) prices Imo's proposal to scope the tool to RNA
+viruses. One lineage lookup on the subject a call already rests on takes the plasmid
+false-call rate **10.75% → 0.00%** (0 of 995; 7.52% → 0.00% on the adjudicable tier) with
+**no** loss of RNA recall, and 0 of 2,000 random cuts of the same size do that well. AUROC
+on RNA positives against those negatives is **0.9964** at the 1,500 nt unit against 0.7488
+for the same cascade on dsDNA phage. All 107 surviving plasmid false calls rest on a
+DNA-virus subject — the stratum §11.35 could not separate is a phage stratum.
+
+**The number that did not exist.** Every RNA figure this project had quoted was on 365
+full-length genomes; the 1,500 nt RNA arm was staged and never searched. It reads **365 of
+365**, against 260 of 400 for dsDNA phage at the same length, because an RNA virus genome is
+almost all coding. So geNomad's committed 91.23% on that same arm is beaten at a lower
+false-call rate, and the declared kill condition does not fire.
+
+**A word test cannot do it, and one word is why.** The declared RdRp list said
+`rna-dependent rna polymerase`; RefSeq writes `RNA-directed RNA polymerase`, so the arm read
+**0 of 365** on a set where 217 of 365 winning subjects are called exactly that. Corrected
+post hoc it still costs 24.7 points of RNA recall where the lineage costs nothing. SPEC
+§11.37; the declaration is left unedited because every manifest pins it by hash.
+
+**The price, and the gap.** The scope keeps 340 of 934 post-snapshot viruses and **34.64% of
+the 742 calls the shipped production run reports** — two thirds of the output given up,
+though the existing gates are already an RNA filter nobody designed as one (93% of
+RNA-subject rows survive them against 7% of DNA-subject rows). It is free at `id35` and costs
+**5.3% at `id25`** on the fragment unit, on a panel that rebuilt byte-identically and
+reproduces [`mobile_gate_distant/`](mobile_gate_distant/REPORT.md)'s per-tier column exactly
+(160/152/149/145/116, asserted). **And the 0.00% is against a DNA negative set**: the false
+calls that would matter for an RNA-only tool are host transcripts and rRNA, and that negative
+is not re-stageable here. Nothing in that report says an RNA-only tool would have no false
+calls. The deciding control fired as it had to: 236 dsDNA phage calls → 0. One seed, CPU, $0.
