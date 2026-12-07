@@ -1185,7 +1185,7 @@ section exists to prevent.
     rule reads that as not-RNA - so the looser points silently refuse exactly the calls they
     exist to admit, and by how much depends on which other arms happened to be in the same
     invocation: 343 in scope at E = 1e-3 with four arms and 351 with eight, from identical
-    tables (`results/rna_all/`, amendment 3). It was found by a control that was not aimed
+    tables, against 353 once the table is complete (`results/rna_all/`, amendment 3). It was found by a control that was not aimed
     at it. A lookup table shares the operating point of whatever produced its keys, and the
     general rule is the one `library_facts` already states: the fallback is the bug. The
     scope lookup now raises on a subject reachable at the point being read but absent from
@@ -1706,17 +1706,18 @@ lineage reverse-transcribing, so the realm would quietly include DNA-genome viru
 
 `results/rna_all/` answers §12.20's closing question: an RNA-scoped output **can** afford a
 looser floor than the shipped one. On the real library the clean point is **E ≤ 1e-3 at 35
-bits**, which puts **351 contigs in scope against the shipped point's 321 — 30 more RNA
+bits**, which puts **353 contigs in scope against the shipped point's 321 — 32 more RNA
 calls** at **0 of 45,180 shuffled contigs, 0 of 14,934 named-cellular contigs, 0 of 995
 plasmid fragments and 0 of 400 dsDNA phage fragments** in scope, and with *more* divergent
-panel retention rather than less (fragments 216 → 224 at `id35` and 53 → 54 at `id25`,
-genomes 57 → 58 at `id25`). So the kill condition does not fire: the gain has ground truth
+panel retention rather than less (fragments 216 → 226 at `id35` and 53 → 59 at `id25`,
+genomes 57 → 59 at `id25`). The committed invocation was run twice from clean and every
+point of every arm is identical. So the kill condition does not fire: the gain has ground truth
 behind it and is not an artefact of one library.
 
 **What makes it affordable is the scope gate, not the floor.** At E = 1 and 25 bits the
 library's raw calls go 752 → 2,350 and the shuffled twin's 0 → 1,554 — indefensible on the
-primary output — and the Orthornavirae boundary then removes **90.4% of the shuffled arm's
-calls and 99.1% of the plasmid arm's** against 79.2% of the real library's. Noise and mobile
+primary output — and the Orthornavirae boundary then removes **86.2% of the shuffled arm's
+calls and 99.1% of the plasmid arm's** against 76.6% of the real library's. Noise and mobile
 elements arrive carrying DNA-virus subjects. That asymmetry is the finding, and it is why a
 looser point is readable inside the scope and nowhere else.
 

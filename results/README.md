@@ -339,17 +339,17 @@ calls. The deciding control fired as it had to: 236 dsDNA phage calls → 0. One
 
 [`rna_all/`](rna_all/REPORT.md) answers the question the run above closed with: can an
 RNA-scoped output afford a looser operating point and find RNA the shipped one misses? **Yes,
-at E ≤ 1e-3 and 35 bits** — 351 contigs of this library in scope against the shipped point's
-321, **+30 RNA calls**, at **0** of 45,180 shuffled contigs, **0** of 14,934 named-cellular
+at E ≤ 1e-3 and 35 bits** — 353 contigs of this library in scope against the shipped point's
+321, **+32 RNA calls**, at **0** of 45,180 shuffled contigs, **0** of 14,934 named-cellular
 contigs, 0 of 995 plasmid fragments and 0 of 400 dsDNA phage fragments, and with *more*
-divergent-panel retention rather than less (fragments 216 → 224 at id35, 53 → 54 at id25).
+divergent-panel retention rather than less (fragments 216 → 226 at id35, 53 → 59 at id25).
 The kill condition does not fire. Looser still turns the trade over: at E = 1 / 25 bits the
-gain is +168 and the shuffled arm reads **149**.
+gain is +229 and the shuffled arm reads **215**.
 
 **What makes it affordable is the scope, not the floor.** At that loosest point the library's
 raw calls go 752 → 2,350 and the shuffled twin's 0 → 1,554, and the Orthornavirae boundary
-removes **90.4%** of the shuffled arm's calls and **99.1%** of the plasmid arm's against
-79.2% of the real library's: noise arrives carrying DNA-virus subjects.
+removes **86.2%** of the shuffled arm's calls and **99.1%** of the plasmid arm's against
+76.6% of the real library's: noise arrives carrying DNA-virus subjects.
 
 **Two amendments, both found by controls not aimed at them.** The declared axis was not the
 binding floor — `read_hsps` filters at E ≤ 1e-5 *before* any bitscore, so the whole declared
@@ -357,7 +357,9 @@ bitscore sweep saturates and the shuffled arm reads 0 at all of it (SPEC §11.38
 "bitscore 50" in this repo is conditional on an E-value no table carries). And the label
 table had its own operating point: built at the shipped significance it labels subjects
 reachable only at looser points `unresolved`, which reads as not-RNA — 343 in scope with four
-arms and 351 with eight, from identical tables (SPEC §11.39). Neither declaration was
+arms and 351 with eight, from identical tables, and 353 once it is built from every
+subject in every file (SPEC §11.39). The committed invocation reproduces twice from clean,
+point for point. Neither declaration was
 edited; both are labelled post-hoc in the manifest.
 
 **What is wired is the output, not the looser point.** `[databases] rna_scope` writes
